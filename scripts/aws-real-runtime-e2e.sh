@@ -256,7 +256,8 @@ install_target_checkpoint() {
   ssh_target 'umask 077; mkdir /home/ubuntu/qatq-checkpoint /home/ubuntu/permeant-checkpoint-seed'
   git -C "$PERMEANT_QATQ_SOURCE" archive --format=tar "$PERMEANT_QATQ_REVISION" |
     ssh_target 'tar -xf - -C /home/ubuntu/qatq-checkpoint'
-  tar -cf - -C "$RUN_DIR/checkpoint-seed" . |
+  # BSD tar otherwise sends macOS metadata as additional files on Linux.
+  COPYFILE_DISABLE=1 tar -cf - -C "$RUN_DIR/checkpoint-seed" . |
     ssh_target 'tar -xf - -C /home/ubuntu/permeant-checkpoint-seed'
   ssh_target 'cd /home/ubuntu/qatq-checkpoint && /home/ubuntu/.cargo/bin/cargo build --locked --release --bin qatq'
 }
