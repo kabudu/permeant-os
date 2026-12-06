@@ -1,8 +1,8 @@
 use chrono::Utc;
 use permeant_transport::{
     compute_crc32, decode_binary_frame, default_transport_candidates, encode_binary_frame,
-    negotiate_transport, recv_binary_frame, recv_message, send_binary_frame, send_message,
-    verify_chunk_crc32, AgentGraphBinding, AgentGraphBindingKvSpan, BinaryFrame,
+    negotiate_transport, recv_binary_frame, recv_message, recv_message_bounded, send_binary_frame,
+    send_message, verify_chunk_crc32, AgentGraphBinding, AgentGraphBindingKvSpan, BinaryFrame,
     BinaryFrameValidator, EndpointRole, MigrationMessage, PayloadCodecMetadata,
     ProductionTransportMode, ProductionTransportProfile, SecureSessionHello,
     SecureSessionHelloRequest, TransportCandidate,
@@ -12,6 +12,34 @@ use tokio::io::AsyncWriteExt;
 use tokio::net::{TcpListener, TcpStream};
 use usxf_core::crypto::{open_packet, seal_packet, SigningKey};
 use usxf_core::{AttentionType, ExchangeDtype, ModelCacheSpec, ModelIdentity, UsxfHeader};
+
+#[tokio::test]
+async fn checkpoint_object_requests_respect_control_frame_budget() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let mut sender = TcpStream::connect(listener.local_addr().unwrap())
+        .await
+        .unwrap();
+    let (mut receiver, _) = listener.accept().await.unwrap();
+    let names = vec![
+        "a".repeat(64),
+        format!("{}.{}.delta", "b".repeat(64), "c".repeat(64)),
+    ];
+    let message = MigrationMessage::CheckpointWant {
+        objects: names.clone(),
+    };
+
+    send_message(&mut sender, &message).await.unwrap();
+    let MigrationMessage::CheckpointWant { objects } =
+        recv_message_bounded(&mut receiver, 1024).await.unwrap()
+    else {
+        panic!("expected a checkpoint object request");
+    };
+    assert_eq!(objects, names);
+
+    send_message(&mut sender, &message).await.unwrap();
+    let error = recv_message_bounded(&mut receiver, 64).await.unwrap_err();
+    assert!(error.to_string().contains("Frame size too large"));
+}
 
 #[tokio::test]
 async fn test_tcp_handshake_and_exchange() {

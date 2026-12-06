@@ -78,6 +78,17 @@ pub enum MigrationMessage {
         accepted: bool,
         error_message: Option<String>,
     },
+    CheckpointBegin {
+        manifest_sha256: String,
+        raw_sha256: String,
+    },
+    CheckpointWant {
+        objects: Vec<String>,
+    },
+    CheckpointReady {
+        raw_sha256: String,
+        recover_ns: u64,
+    },
     CommitRequest,
     CommitResponse {
         success: bool,
@@ -582,6 +593,14 @@ pub async fn send_message(stream: &mut TcpStream, msg: &MigrationMessage) -> Res
 
 /// Helper to read a frame-length prefixed JSON-serialized message from a TcpStream.
 pub async fn recv_message(stream: &mut TcpStream) -> Result<MigrationMessage> {
+    recv_message_bounded(stream, 500 * 1024 * 1024).await
+}
+
+/// Reads one control message and rejects frames larger than the caller's byte budget.
+pub async fn recv_message_bounded(
+    stream: &mut TcpStream,
+    max_len: usize,
+) -> Result<MigrationMessage> {
     let mut len_bytes = [0u8; 4];
     stream
         .read_exact(&mut len_bytes)
@@ -589,8 +608,7 @@ pub async fn recv_message(stream: &mut TcpStream) -> Result<MigrationMessage> {
         .context("Failed to read frame length")?;
     let len = u32::from_be_bytes(len_bytes) as usize;
 
-    // Safety check for massive messages
-    if len > 500 * 1024 * 1024 {
+    if len > max_len {
         bail!("Frame size too large: {} bytes", len);
     }
 

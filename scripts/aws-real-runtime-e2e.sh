@@ -21,7 +21,13 @@ Environment overrides:
   PERMEANT_TARGET_RUNTIME            default: vllm
   PERMEANT_SEQ_LEN                   default: 2016
   PERMEANT_VLLM_MAX_MODEL_LEN        default: 2048
-  PERMEANT_TRANSFER_QUANTIZATION     default: none (none, fp8, qatq)
+  PERMEANT_TRANSFER_QUANTIZATION     default: none (none, fp8, qatq, qatq-checkpoint-v1, qatq-checkpoint-v2)
+  PERMEANT_CHECKPOINT_BASE_FIXTURE  frozen extractor JSON for the warm receiver seed
+  PERMEANT_CHECKPOINT_TARGET_FIXTURE frozen extractor JSON shared by both A/B arms
+  PERMEANT_CHECKPOINT_MODEL_SHA256  trusted SHA-256 identifying identical model weights
+  PERMEANT_QATQ_SOURCE              path to the QATQ Git repository for the target build
+  PERMEANT_QATQ_REVISION            full QATQ candidate commit SHA
+  PERMEANT_QATQ_CHECKPOINT_BIN      local QATQ CLI built from the same commit
   PERMEANT_CONTINUATION_MAX_TOKENS   default: 16
   PERMEANT_FIDELITY_HORIZONS         default: 16,32,64,128
   PERMEANT_SOURCE_URL                default: http://127.0.0.1:29101
@@ -156,6 +162,98 @@ need() {
   command -v "$1" >/dev/null 2>&1 || die "missing required command: $1"
 }
 
+checkpoint_transport_enabled() {
+  [[ "$PERMEANT_TRANSFER_QUANTIZATION" == qatq-checkpoint-v1 || "$PERMEANT_TRANSFER_QUANTIZATION" == qatq-checkpoint-v2 ]]
+}
+
+check_checkpoint_configuration() {
+  production_transport_enabled &&
+    [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == 0 &&
+       -s "${PERMEANT_CHECKPOINT_BASE_FIXTURE:-}" &&
+       -s "${PERMEANT_CHECKPOINT_TARGET_FIXTURE:-}" &&
+       -s "$PERMEANT_SOURCE_CONTINUATION_FILE" &&
+       -x "${PERMEANT_QATQ_CHECKPOINT_BIN:-}" &&
+       -n "$PERMEANT_VLLM_MODEL_REVISION" &&
+       "${PERMEANT_CHECKPOINT_MODEL_SHA256:-}" =~ ^[0-9a-f]{64}$ &&
+       "${PERMEANT_QATQ_REVISION:-}" =~ ^[0-9a-f]{40}$ ]] &&
+    git -C "${PERMEANT_QATQ_SOURCE:-/nonexistent}" cat-file -e "$PERMEANT_QATQ_REVISION^{commit}"
+}
+
+validate_checkpoint_fixtures() {
+  PYTHONPATH="$ROOT_DIR/adapters" python3 - "$PERMEANT_CHECKPOINT_BASE_FIXTURE" \
+    "$PERMEANT_CHECKPOINT_TARGET_FIXTURE" "$PERMEANT_SOURCE_CONTINUATION_FILE" \
+    "$PERMEANT_MODEL" "$PERMEANT_SEQ_LEN" "$PERMEANT_CONTINUATION_MAX_TOKENS" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+from agent_graph_span_metadata import sha256_bytes, token_hash
+
+base_path, target_path, continuation_path, model, seq_len, horizon = sys.argv[1:]
+seq_len, horizon = int(seq_len), int(horizon)
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+try:
+    base, target = (load(path)["agent_graph_span_metadata"] for path in (base_path, target_path))
+    continuation = load(continuation_path)
+    if any(capture["model_id"] != model or capture["prompt"]["token_count"] != seq_len
+           for capture in (base, target)):
+        raise ValueError("capture model or token count differs from the trial")
+    if base["prompt"]["tokenizer_hash"] != target["prompt"]["tokenizer_hash"]:
+        raise ValueError("captures use different tokenizers")
+    prompt = target["prompt"]
+    if (continuation["model_id"] != model
+            or len(continuation["prompt_token_ids"]) != seq_len
+            or prompt["token_hash"] != token_hash(continuation["prompt_token_ids"])
+            or prompt["byte_hash"] != sha256_bytes(continuation["prompt"].encode("utf-8"))
+            or len(continuation["token_ids"]) < horizon):
+        raise ValueError("continuation does not match the target capture and requested horizon")
+except (OSError, ValueError, KeyError, TypeError, OverflowError, AttributeError) as error:
+    raise SystemExit(f"invalid checkpoint fixture: {error}")
+PYTHON
+}
+
+checkpoint_model_environment() {
+  export PERMEANT_EXTRACTOR_MODE=json_command
+  export PERMEANT_EXTRACTOR_CMD="python3 $ROOT_DIR/adapters/mlx_extractor.py"
+  export PERMEANT_MODEL_ARCHITECTURE="$PERMEANT_MODEL"
+  export PERMEANT_MODEL_IDENTITY="$PERMEANT_MODEL"
+  export PERMEANT_MODEL_LAYER_COUNT="${PERMEANT_MODEL_LAYER_COUNT:-}"
+  export PERMEANT_MODEL_Q_HEADS="${PERMEANT_MODEL_Q_HEADS:-}"
+  export PERMEANT_MODEL_KV_HEADS="${PERMEANT_MODEL_KV_HEADS:-}"
+  export PERMEANT_MODEL_HEAD_DIM="${PERMEANT_MODEL_HEAD_DIM:-}"
+  export PERMEANT_MODEL_HIDDEN_SIZE="${PERMEANT_MODEL_HIDDEN_SIZE:-}"
+  export PERMEANT_MODEL_BLOCK_SIZE="${PERMEANT_MODEL_BLOCK_SIZE:-}"
+  export PERMEANT_CHECKPOINT_MODEL_SHA256 PERMEANT_QATQ_CHECKPOINT_BIN
+}
+
+prepare_checkpoint_seed() {
+  local start
+  start="$(python3 -c 'import time; print(time.monotonic_ns())')"
+  (
+    checkpoint_model_environment
+    export PERMEANT_EXTRACTOR_FIXTURE="$PERMEANT_CHECKPOINT_BASE_FIXTURE"
+    unset PERMEANT_EXTRACTOR_HOOK PERMEANT_MLX_RUNTIME_URL
+    "$ROOT_DIR/target/$PERMEANT_BUILD_PROFILE/permeant-cli" checkpoint-seed \
+      --seq-len "$PERMEANT_SEQ_LEN" --output "$RUN_DIR/checkpoint-seed"
+  )
+  python3 - "$start" <<'PYTHON' > "$RUN_DIR/checkpoint-seed-time-ns"
+import sys, time
+print(time.monotonic_ns() - int(sys.argv[1]))
+PYTHON
+}
+
+install_target_checkpoint() {
+  ssh_target 'umask 077; mkdir /home/ubuntu/qatq-checkpoint /home/ubuntu/permeant-checkpoint-seed'
+  git -C "$PERMEANT_QATQ_SOURCE" archive --format=tar "$PERMEANT_QATQ_REVISION" |
+    ssh_target 'tar -xf - -C /home/ubuntu/qatq-checkpoint'
+  tar -cf - -C "$RUN_DIR/checkpoint-seed" . |
+    ssh_target 'tar -xf - -C /home/ubuntu/permeant-checkpoint-seed'
+  ssh_target 'cd /home/ubuntu/qatq-checkpoint && /home/ubuntu/.cargo/bin/cargo build --locked --release --bin qatq'
+}
+
 production_transport_enabled() {
   [[ "$PERMEANT_MIGRATION_TRANSPORT" == "production-wss" ]]
 }
@@ -253,6 +351,11 @@ PY
 }
 
 refresh_source_continuation() {
+  if checkpoint_transport_enabled; then
+    validate_source_continuation_file
+    validate_checkpoint_fixtures
+    return
+  fi
   log "refreshing source continuation from live exporter"
   local capture=/dev/null
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
@@ -653,10 +756,17 @@ preflight_cmd() {
     check_status fail "configuration:validation_profile" "unknown PERMEANT_VALIDATION_PROFILE: $PERMEANT_VALIDATION_PROFILE" >> "$checks_file"
   fi
 
-  if [[ "$PERMEANT_TRANSFER_QUANTIZATION" == "none" || "$PERMEANT_TRANSFER_QUANTIZATION" == "fp8" || "$PERMEANT_TRANSFER_QUANTIZATION" == "qatq" ]]; then
+  if [[ "$PERMEANT_TRANSFER_QUANTIZATION" == "none" || "$PERMEANT_TRANSFER_QUANTIZATION" == "fp8" || "$PERMEANT_TRANSFER_QUANTIZATION" == "qatq" ]] || checkpoint_transport_enabled; then
     check_status pass "configuration:transfer_quantization" "$PERMEANT_TRANSFER_QUANTIZATION is supported by the current runner" >> "$checks_file"
   else
     check_status fail "configuration:transfer_quantization" "unsupported PERMEANT_TRANSFER_QUANTIZATION: $PERMEANT_TRANSFER_QUANTIZATION" >> "$checks_file"
+  fi
+  if checkpoint_transport_enabled; then
+    if check_checkpoint_configuration && validate_checkpoint_fixtures; then
+      check_status pass "checkpoint:inputs" "frozen fixtures and prompt-bound continuation, pinned QATQ and model revisions" >> "$checks_file"
+    else
+      check_status fail "checkpoint:inputs" "checkpoint trials require matching frozen fixtures and continuation, pinned QATQ and model revisions, a model digest, and production WSS" >> "$checks_file"
+    fi
   fi
   if [[ "$PERMEANT_AGENT_ACTIVITY_RESUME" == "0" || "$PERMEANT_AGENT_ACTIVITY_RESUME" == "1" ]]; then
     check_status pass "configuration:agent_activity_resume" "$PERMEANT_AGENT_ACTIVITY_RESUME" >> "$checks_file"
@@ -722,7 +832,9 @@ preflight_cmd() {
     check_status fail "local:permeant_cli" "missing local target/$PERMEANT_BUILD_PROFILE/permeant-cli; run cargo build before E2E" >> "$checks_file"
   fi
 
-  if [[ "$PERMEANT_PREFLIGHT_SKIP_SOURCE" == "1" ]]; then
+  if checkpoint_transport_enabled; then
+    check_status skip "source:mlx_exporter" "checkpoint A/B uses frozen fixtures" >> "$checks_file"
+  elif [[ "$PERMEANT_PREFLIGHT_SKIP_SOURCE" == "1" ]]; then
     check_status skip "source:continuation_file" "skipped by PERMEANT_PREFLIGHT_SKIP_SOURCE=1" >> "$checks_file"
     check_status skip "source:mlx_exporter" "skipped by PERMEANT_PREFLIGHT_SKIP_SOURCE=1" >> "$checks_file"
   else
@@ -1055,6 +1167,12 @@ fi
 if [[ '$PERMEANT_BINARY_INJECTOR' == '1' ]]; then
   warm_args+=(--binary-recovery)
 fi
+if [[ '$PERMEANT_TRANSFER_QUANTIZATION' == qatq-checkpoint-v1 || '$PERMEANT_TRANSFER_QUANTIZATION' == qatq-checkpoint-v2 ]]; then
+  export PERMEANT_CHECKPOINT_MODEL_SHA256='${PERMEANT_CHECKPOINT_MODEL_SHA256:-}'
+  export PERMEANT_CHECKPOINT_SEED=/home/ubuntu/permeant-checkpoint-seed
+  export PERMEANT_QATQ_CHECKPOINT_BIN=/home/ubuntu/qatq-checkpoint/target/release/qatq
+  export PERMEANT_RECOVERY_CHECKPOINT_SHA='${CHECKPOINT_SHA:-}'
+fi
 export PERMEANT_INJECTOR_PROFILE=1
 nohup /home/ubuntu/permeant-os/.venv/bin/python /home/ubuntu/permeant-os/adapters/vllm_runtime_receiver.py --host 127.0.0.1 --port 29100 --state-dir /tmp/permeant-vllm-state "\${warm_args[@]}" >/tmp/permeant-logs/receiver.log 2>&1 &
 receiver_pid=\$!
@@ -1356,6 +1474,8 @@ run_migration() {
       quant_args+=(--quant)
     elif [[ "$PERMEANT_TRANSFER_QUANTIZATION" == "qatq" ]]; then
       quant_args+=(--transfer-codec qatq)
+    elif checkpoint_transport_enabled; then
+      quant_args+=(--transfer-codec "$PERMEANT_TRANSFER_QUANTIZATION")
     elif [[ "$PERMEANT_TRANSFER_QUANTIZATION" != "none" ]]; then
       die "unsupported PERMEANT_TRANSFER_QUANTIZATION: $PERMEANT_TRANSFER_QUANTIZATION"
     fi
@@ -1371,6 +1491,13 @@ run_migration() {
     export PERMEANT_MODEL_HEAD_DIM="${PERMEANT_MODEL_HEAD_DIM:-}"
     export PERMEANT_MODEL_HIDDEN_SIZE="${PERMEANT_MODEL_HIDDEN_SIZE:-}"
     export PERMEANT_MODEL_BLOCK_SIZE="${PERMEANT_MODEL_BLOCK_SIZE:-}"
+    if checkpoint_transport_enabled; then
+      checkpoint_model_environment
+      export PERMEANT_EXTRACTOR_FIXTURE="$RUN_DIR/checkpoint-target.json"
+      export PERMEANT_CHECKPOINT_SEED="$RUN_DIR/checkpoint-seed"
+      export PERMEANT_RECOVERY_CHECKPOINT_SHA="$CHECKPOINT_SHA"
+      unset PERMEANT_EXTRACTOR_HOOK PERMEANT_MLX_RUNTIME_URL
+    fi
     if [[ "$PERMEANT_RECOVERY_FAST_PATH" == "1" ]]; then
       export PERMEANT_STREAM_WINDOW_CHUNKS="${PERMEANT_STREAM_WINDOW_CHUNKS:-8}"
     fi
@@ -1759,6 +1886,11 @@ run_cmd() {
   need ssh
   need ssh-keyscan
   [[ -x "$ROOT_DIR/target/$PERMEANT_BUILD_PROFILE/permeant-cli" ]] || die "missing local target/$PERMEANT_BUILD_PROFILE/permeant-cli; build locally before running"
+  if checkpoint_transport_enabled; then
+    check_checkpoint_configuration || die "invalid checkpoint trial configuration; run preflight"
+    umask 077
+    aws sts get-caller-identity --region "$AWS_REGION" >/dev/null || die "AWS authentication is required before a checkpoint trial"
+  fi
   case "$PERMEANT_INTEGRITY_RECOVERY_DRILL" in
     0) ;;
     1)
@@ -1817,11 +1949,20 @@ run_cmd() {
     CHECKPOINT_SHA="$(shasum -a 256 "$RUN_DIR/checkpoint.capture.json" | cut -d ' ' -f 1)"
     [[ -z "${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}" || "$CHECKPOINT_SHA" == "$PERMEANT_EXPECTED_CHECKPOINT_SHA" ]] || die "checkpoint differs from expected baseline"
   fi
+  if checkpoint_transport_enabled; then
+    cp "$PERMEANT_CHECKPOINT_TARGET_FIXTURE" "$RUN_DIR/checkpoint-target.json"
+    CHECKPOINT_SHA="$(shasum -a 256 "$RUN_DIR/checkpoint-target.json" | cut -d ' ' -f 1)"
+    json_set "$STATE_FILE" checkpoint_target_sha256 "$CHECKPOINT_SHA"
+    json_set "$STATE_FILE" checkpoint_base_sha256 "$(shasum -a 256 "$PERMEANT_CHECKPOINT_BASE_FIXTURE" | cut -d ' ' -f 1)"
+    json_set "$STATE_FILE" qatq_revision "$PERMEANT_QATQ_REVISION"
+    prepare_checkpoint_seed
+  fi
   discover_network
   write_remote_scripts
   provision
   generate_production_transport_certs
   copy_repo_and_setup
+  if checkpoint_transport_enabled; then install_target_checkpoint; fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     prepare_trusted_recovery
   fi
@@ -1860,6 +2001,22 @@ run_cmd() {
   fi
   analyze_artifacts
   enforce_qatq_live_compression_gate
+  if checkpoint_transport_enabled; then
+    python3 - "$RUN_DIR/fidelity-analysis.json" "$RUN_DIR/fidelity-horizons.json" "$PERMEANT_CONTINUATION_MAX_TOKENS" <<'PYTHON'
+import json, sys
+analysis, horizons = (json.load(open(name)) for name in sys.argv[1:3])
+if (analysis.get("vllm_prefix_cache_seed_success") is not True
+        or not analysis.get("vllm_prefix_cache_seeded_block_count")):
+    raise SystemExit("checkpoint trial did not seed the target prefix cache")
+for comparison in horizons["comparisons"]:
+    if (comparison["prompt_matches"] is not True
+            or comparison["max_exact_horizon"] < int(sys.argv[3])):
+        raise SystemExit(f"checkpoint trial failed exact continuation for {comparison['name']}")
+if {comparison["name"] for comparison in horizons["comparisons"]} != {
+        "source_vs_post_migration", "baseline_vs_post_migration"}:
+    raise SystemExit("checkpoint trial needs both MLX and fresh vLLM continuation comparisons")
+PYTHON
+  fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     python3 - "$RUN_DIR/fidelity-analysis.json" "$RUN_DIR/fidelity-horizons.json" "$TARGET_PROBE_LOCAL" "$PERMEANT_RECOVERY_FAST_PATH" "$PERMEANT_FULL_KV_RESTORE" "$PERMEANT_CONTINUATION_MAX_TOKENS" "$PERMEANT_SEQ_LEN" <<'PY'
 import json
