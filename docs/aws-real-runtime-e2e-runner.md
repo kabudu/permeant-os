@@ -47,6 +47,49 @@ The state directory contains:
 
 The state directory is intentionally gitignored because it can contain transient cloud metadata and local run artifacts.
 
+## Exact QATQ checkpoint A/B
+
+`scripts/aws-qatq-checkpoint-ab.sh` compares independent objects
+(`qatq-checkpoint-v1`) with base-relative deltas (`qatq-checkpoint-v2`). The
+runner seeds both endpoints with the same earlier checkpoint before measurement.
+Each arm uses a fresh AWS target and transports the later checkpoint through the
+production WSS/mTLS migration path. The target verifies and stages the exact KV
+bytes before the normal PermeantOS commit and vLLM continuation.
+
+Build `permeant-cli` locally with the selected build profile. Provide two frozen
+canonical MLX extractor responses captured from the same model revision and
+tokenizer, with equal sequence lengths and an edited prompt suffix. Capture the
+target's source continuation from that exact target prompt. Keep the prompt
+metadata emitted by the live MLX provider in both responses, and commit the
+PermeantOS tree used to build the remote target.
+
+Put an OpenSSL with `-x509_strict` and `-verify_hostname` support on `PATH`.
+On macOS, use OpenSSL 3 for this check.
+
+```bash
+export PERMEANT_CHECKPOINT_BASE_FIXTURE=/path/to/base.json
+export PERMEANT_CHECKPOINT_TARGET_FIXTURE=/path/to/target.json
+export PERMEANT_SOURCE_CONTINUATION_FILE=/path/to/continuation.json
+export PERMEANT_CHECKPOINT_MODEL_SHA256=<weights-sha256>
+export PERMEANT_VLLM_MODEL_REVISION=<model-commit-sha>
+export PERMEANT_QATQ_SOURCE=/path/to/qatq
+export PERMEANT_QATQ_REVISION=<qatq-commit-sha>
+export PERMEANT_QATQ_CHECKPOINT_BIN=/path/to/qatq/target/release/qatq
+export PERMEANT_SEQ_LEN=512
+export PERMEANT_FIDELITY_HORIZONS=16
+scripts/aws-qatq-checkpoint-ab.sh preflight
+scripts/aws-qatq-checkpoint-ab.sh run
+```
+
+The local QATQ binary must be built from `PERMEANT_QATQ_REVISION`. The AWS target
+builds that commit directly. The pair report records checkpoint frame bytes,
+preparation and recovery timings, and exact continuation. It requires the same
+restored digest, actual v2 delta frames, fewer frame bytes with v2, successful
+vLLM prefix-cache seeding, and verified cleanup for both trials. Frame counts
+include PMT1 headers and payloads. They omit WSS/TLS overhead and the one-time
+seed transfer. Timings are individual observations on separately provisioned
+targets.
+
 ## Defaults
 
 The default target configuration matches the validated real-runtime runs:

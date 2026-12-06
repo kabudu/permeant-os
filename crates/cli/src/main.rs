@@ -1,3 +1,4 @@
+mod checkpoint_wire;
 mod integrity_drill;
 
 use anyhow::{bail, Context, Result};
@@ -40,6 +41,8 @@ enum TransferCodec {
     None,
     Fp8,
     Qatq,
+    QatqCheckpointV1,
+    QatqCheckpointV2,
 }
 
 impl TransferCodec {
@@ -48,6 +51,8 @@ impl TransferCodec {
             Self::None => "none",
             Self::Fp8 => "fp8",
             Self::Qatq => "qatq",
+            Self::QatqCheckpointV1 => checkpoint_wire::V1,
+            Self::QatqCheckpointV2 => checkpoint_wire::V2,
         }
     }
 
@@ -56,6 +61,8 @@ impl TransferCodec {
             Self::None => None,
             Self::Fp8 => Some("fp8"),
             Self::Qatq => Some("qatq"),
+            Self::QatqCheckpointV1 => Some(checkpoint_wire::V1),
+            Self::QatqCheckpointV2 => Some(checkpoint_wire::V2),
         }
     }
 }
@@ -90,6 +97,13 @@ enum Commands {
         /// Create a new directory for persisted gateway state and reload it during recovery
         #[arg(long)]
         gateway_state_dir: Option<PathBuf>,
+    },
+    /// Prepare a private warm checkpoint seed for a migration trial
+    CheckpointSeed {
+        #[arg(long)]
+        seq_len: usize,
+        #[arg(long)]
+        output: PathBuf,
     },
     /// Start a migration daemon target listener
     Daemon {
@@ -135,6 +149,26 @@ async fn main() -> Result<()> {
     let cli = Cli::parse();
 
     match cli.command {
+        Commands::CheckpointSeed { seq_len, output } => {
+            let architecture = configured_model_architecture();
+            let identity = configured_model_identity();
+            let layers = configured_model_layer_count(&architecture, &identity);
+            let heads = configured_model_kv_heads(&architecture, &identity);
+            let width = configured_model_head_dim(&architecture, &identity);
+            let cache = extract_kv_cache(seq_len, layers, heads, width)?;
+            checkpoint_wire::seed(
+                &checkpoint_wire::Spec {
+                    layers,
+                    heads,
+                    width,
+                    sequence: seq_len,
+                    block: configured_model_block_size(),
+                },
+                &cache,
+                &output,
+            )?;
+        }
+
         Commands::IntegrityToolSigner { state_dir } => {
             integrity_drill::run_tool_signer(&state_dir)?
         }
@@ -329,100 +363,94 @@ async fn handle_migration_connection(
     let mut accumulated_blocks: HashMap<String, HashMap<String, Tensor>> = HashMap::new();
     let mut received_chunks: HashSet<(u32, u32, String)> = HashSet::new();
 
-    for _ in 0..(header.model_cache_spec.n_layers * 2 * expected_blocks) {
-        let chunk_msg = recv_message(socket).await?;
-        if !verify_chunk_crc32(&chunk_msg)? {
-            bail!("Payload chunk CRC32 checksum mismatch!");
-        }
-
-        if let MigrationMessage::PayloadChunk {
-            chunk_index,
-            layer_index,
-            tensor_name,
-            codec,
-            data,
-            ..
-        } = chunk_msg
-        {
-            let block_hash = validate_payload_chunk_metadata(
-                &header,
-                chunk_index,
-                layer_index,
-                &tensor_name,
-                &mut received_chunks,
-            )?;
-            let expected_float_count = block_float_count(&header, &tensor_name);
-            let decrypted_data = match header
-                .transfer_quantization
-                .as_ref()
-                .map(|quant| quant.scheme.as_str())
-            {
-                Some("fp8") => dequantize_e4m3_scaled(&data, 0.1),
-                Some("qatq") => {
-                    let codec = codec
-                        .as_ref()
-                        .context("QATQ payload chunk is missing codec metadata")?;
-                    if codec.transfer_codec != "qatq" {
-                        bail!(
-                            "QATQ header received payload codec metadata for {}",
-                            codec.transfer_codec
-                        );
-                    }
-                    match codec.storage.as_str() {
-                        QATQ_EXACT_F32LE_STORAGE
-                        | QATQ_PHASE2_STORAGE
-                        | RAW_F32LE_PASS_THROUGH_STORAGE => decode_qatq_phase2_transfer(
-                            &codec.storage,
-                            &data,
-                            expected_float_count,
-                        )?,
-                        other => bail!("Unsupported QATQ payload storage: {other}"),
-                    }
-                }
-                Some(other) => bail!("Unsupported transfer quantization scheme: {other}"),
-                None => data
-                    .as_chunks::<4>()
-                    .0
-                    .iter()
-                    .copied()
-                    .map(f32::from_be_bytes)
-                    .collect::<Vec<_>>(),
-            };
-
-            if decrypted_data.len() != expected_float_count {
-                bail!(
-                    "Decoded payload length mismatch for {} block {}: expected {}, got {}",
-                    tensor_name,
-                    chunk_index,
-                    expected_float_count,
-                    decrypted_data.len()
-                );
+    let checkpoint = header
+        .transfer_quantization
+        .as_ref()
+        .map(|q| q.scheme.as_str());
+    if let Some(mode @ (checkpoint_wire::V1 | checkpoint_wire::V2)) = checkpoint {
+        accumulated_blocks = checkpoint_wire::receive(socket, &header, mode).await?;
+    } else {
+        for _ in 0..(header.model_cache_spec.n_layers * 2 * expected_blocks) {
+            let chunk_msg = recv_message(socket).await?;
+            if !verify_chunk_crc32(&chunk_msg)? {
+                bail!("Payload chunk CRC32 checksum mismatch!");
             }
 
-            let shape = if tensor_name.ends_with(".key") {
-                vec![
-                    1,
-                    header.model_cache_spec.n_kv_heads,
-                    header.model_cache_spec.head_dim,
-                    header.block_size,
-                ]
-            } else {
-                vec![
-                    1,
-                    header.model_cache_spec.n_kv_heads,
-                    header.block_size,
-                    header.model_cache_spec.head_dim,
-                ]
-            };
+            if let MigrationMessage::PayloadChunk {
+                chunk_index,
+                layer_index,
+                tensor_name,
+                codec,
+                data,
+                ..
+            } = chunk_msg
+            {
+                let block_hash = validate_payload_chunk_metadata(
+                    &header,
+                    chunk_index,
+                    layer_index,
+                    &tensor_name,
+                    &mut received_chunks,
+                )?;
+                let expected_float_count = block_float_count(&header, &tensor_name);
+                let decrypted_data = match header
+                    .transfer_quantization
+                    .as_ref()
+                    .map(|quant| quant.scheme.as_str())
+                {
+                    Some("fp8") => dequantize_e4m3_scaled(&data, 0.1),
+                    Some("qatq") => {
+                        let codec = codec
+                            .as_ref()
+                            .context("QATQ payload chunk is missing codec metadata")?;
+                        if codec.transfer_codec != "qatq" {
+                            bail!(
+                                "QATQ header received payload codec metadata for {}",
+                                codec.transfer_codec
+                            );
+                        }
+                        match codec.storage.as_str() {
+                            QATQ_EXACT_F32LE_STORAGE
+                            | QATQ_PHASE2_STORAGE
+                            | RAW_F32LE_PASS_THROUGH_STORAGE => decode_qatq_phase2_transfer(
+                                &codec.storage,
+                                &data,
+                                expected_float_count,
+                            )?,
+                            other => bail!("Unsupported QATQ payload storage: {other}"),
+                        }
+                    }
+                    Some(other) => bail!("Unsupported transfer quantization scheme: {other}"),
+                    None => data
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .copied()
+                        .map(f32::from_be_bytes)
+                        .collect::<Vec<_>>(),
+                };
 
-            let block_tensor = Tensor::new(decrypted_data, shape);
-            accumulated_blocks
-                .entry(block_hash.clone())
-                .or_default()
-                .insert(tensor_name, block_tensor);
-            send_message(socket, &MigrationMessage::ChunkAck { chunk_index }).await?;
-        } else {
-            bail!("Protocol violation: Expected PayloadChunk");
+                if decrypted_data.len() != expected_float_count {
+                    bail!(
+                        "Decoded payload length mismatch for {} block {}: expected {}, got {}",
+                        tensor_name,
+                        chunk_index,
+                        expected_float_count,
+                        decrypted_data.len()
+                    );
+                }
+
+                let shape = target_block_shape(&header, &tensor_name);
+
+                let block_tensor = Tensor::new(decrypted_data, shape);
+                accumulated_blocks
+                    .entry(block_hash.clone())
+                    .or_default()
+                    .insert(tensor_name, block_tensor);
+                send_message(socket, &MigrationMessage::ChunkAck { chunk_index }).await?;
+            } else {
+                bail!("Protocol violation: Expected PayloadChunk");
+            }
         }
     }
 
@@ -1479,6 +1507,24 @@ fn normalize_canonical_kv_tensor(tensor_name: &str, tensor: &Tensor) -> Result<T
     }
 }
 
+fn target_block_shape(header: &UsxfHeader, tensor_name: &str) -> Vec<usize> {
+    if tensor_name.ends_with(".key") {
+        vec![
+            1,
+            header.model_cache_spec.n_kv_heads,
+            header.model_cache_spec.head_dim,
+            header.block_size,
+        ]
+    } else {
+        vec![
+            1,
+            header.model_cache_spec.n_kv_heads,
+            header.block_size,
+            header.model_cache_spec.head_dim,
+        ]
+    }
+}
+
 fn block_float_count(header: &UsxfHeader, tensor_name: &str) -> usize {
     if tensor_name.ends_with(".key") {
         header.model_cache_spec.n_kv_heads * header.model_cache_spec.head_dim * header.block_size
@@ -1530,6 +1576,10 @@ fn encode_payload(
     detail: &mut StreamingCompressionDetail,
 ) -> Result<EncodedPayload> {
     match transfer_codec {
+        TransferCodec::QatqCheckpointV1 | TransferCodec::QatqCheckpointV2 => {
+            bail!("checkpoint transfer requires the checkpoint stream")
+        }
+
         TransferCodec::None => {
             let mut bytes = Vec::with_capacity(data.len() * 4);
             for &f in data {
@@ -1819,114 +1869,122 @@ async fn run_sim_migrate(
     let mut pending_bytes = 0usize;
     let transfer_start = std::time::Instant::now();
 
-    for layer_idx in 0..n_layers {
-        let layout_start = std::time::Instant::now();
-        let key_name = format!("layer.{}.key", layer_idx);
-        let value_name = format!("layer.{}.value", layer_idx);
-        let key_tensor =
-            normalize_canonical_kv_tensor(&key_name, extracted_cache.get(&key_name).unwrap())?;
-        let value_tensor =
-            normalize_canonical_kv_tensor(&value_name, extracted_cache.get(&value_name).unwrap())?;
-
-        // Transpile to vLLM blocks
-        let vllm_key = canonical_to_vllm_block_key(&key_tensor, block_size)?;
-        let vllm_value = canonical_to_vllm_block_value(&value_tensor, block_size)?;
-        streaming_profile.layout_ms += elapsed_ms(layout_start);
-
-        // Stream each block
-        for block_idx in 0..expected_blocks {
-            // Extract single block slice from vLLM key/value tensors
-            // Key shape: [num_blocks, num_kv_heads, head_dim, block_size]
-            // Value shape: [num_blocks, num_kv_heads, block_size, head_dim]
-            let k_block_size = n_kv_heads * head_dim * block_size;
-            let v_block_size = n_kv_heads * block_size * head_dim;
-
-            let k_start = block_idx * k_block_size;
-            let k_data = &vllm_key.data[k_start..(k_start + k_block_size)];
-
-            let v_start = block_idx * v_block_size;
-            let v_data = &vllm_value.data[v_start..(v_start + v_block_size)];
-
-            let baseline_start = std::time::Instant::now();
-            baseline_compression_stats
-                .record_f32_chunk(k_data, &mut streaming_profile.compression_detail)?;
-            baseline_compression_stats
-                .record_f32_chunk(v_data, &mut streaming_profile.compression_detail)?;
-            streaming_profile.baseline_codec_ms += elapsed_ms(baseline_start);
-
-            // Format data payload (with optional quantization)
-            let codec_start = std::time::Instant::now();
-            let k_payload = encode_payload(
-                k_data,
-                transfer_codec,
-                &mut streaming_profile.compression_detail,
+    if let Some(mode @ (checkpoint_wire::V1 | checkpoint_wire::V2)) = transfer_codec.header_scheme()
+    {
+        (total_transferred_bytes, chunks_sent) =
+            checkpoint_wire::send(&mut socket, &header, &extracted_cache, mode).await?;
+    } else {
+        for layer_idx in 0..n_layers {
+            let layout_start = std::time::Instant::now();
+            let key_name = format!("layer.{}.key", layer_idx);
+            let value_name = format!("layer.{}.value", layer_idx);
+            let key_tensor =
+                normalize_canonical_kv_tensor(&key_name, extracted_cache.get(&key_name).unwrap())?;
+            let value_tensor = normalize_canonical_kv_tensor(
+                &value_name,
+                extracted_cache.get(&value_name).unwrap(),
             )?;
-            let v_payload = encode_payload(
-                v_data,
-                transfer_codec,
-                &mut streaming_profile.compression_detail,
-            )?;
-            streaming_profile.payload_codec_ms += elapsed_ms(codec_start);
 
-            qatq_decision_stats.record(&k_payload);
-            qatq_decision_stats.record(&v_payload);
+            // Transpile to vLLM blocks
+            let vllm_key = canonical_to_vllm_block_key(&key_tensor, block_size)?;
+            let vllm_value = canonical_to_vllm_block_value(&value_tensor, block_size)?;
+            streaming_profile.layout_ms += elapsed_ms(layout_start);
 
-            total_transferred_bytes += (k_payload.data.len() + v_payload.data.len()) as u64;
+            // Stream each block
+            for block_idx in 0..expected_blocks {
+                // Extract single block slice from vLLM key/value tensors
+                // Key shape: [num_blocks, num_kv_heads, head_dim, block_size]
+                // Value shape: [num_blocks, num_kv_heads, block_size, head_dim]
+                let k_block_size = n_kv_heads * head_dim * block_size;
+                let v_block_size = n_kv_heads * block_size * head_dim;
 
-            for (name, payload) in [(&key_name, k_payload), (&value_name, v_payload)] {
-                let payload_bytes = payload.data.len();
-                if wide_window_needs_drain(window, pending_bytes, payload_bytes)? {
-                    drain_stream_batch(
+                let k_start = block_idx * k_block_size;
+                let k_data = &vllm_key.data[k_start..(k_start + k_block_size)];
+
+                let v_start = block_idx * v_block_size;
+                let v_data = &vllm_value.data[v_start..(v_start + v_block_size)];
+
+                let baseline_start = std::time::Instant::now();
+                baseline_compression_stats
+                    .record_f32_chunk(k_data, &mut streaming_profile.compression_detail)?;
+                baseline_compression_stats
+                    .record_f32_chunk(v_data, &mut streaming_profile.compression_detail)?;
+                streaming_profile.baseline_codec_ms += elapsed_ms(baseline_start);
+
+                // Format data payload (with optional quantization)
+                let codec_start = std::time::Instant::now();
+                let k_payload = encode_payload(
+                    k_data,
+                    transfer_codec,
+                    &mut streaming_profile.compression_detail,
+                )?;
+                let v_payload = encode_payload(
+                    v_data,
+                    transfer_codec,
+                    &mut streaming_profile.compression_detail,
+                )?;
+                streaming_profile.payload_codec_ms += elapsed_ms(codec_start);
+
+                qatq_decision_stats.record(&k_payload);
+                qatq_decision_stats.record(&v_payload);
+
+                total_transferred_bytes += (k_payload.data.len() + v_payload.data.len()) as u64;
+
+                for (name, payload) in [(&key_name, k_payload), (&value_name, v_payload)] {
+                    let payload_bytes = payload.data.len();
+                    if wide_window_needs_drain(window, pending_bytes, payload_bytes)? {
+                        drain_stream_batch(
+                            &mut socket,
+                            &mut pending,
+                            &mut pending_bytes,
+                            &mut streaming_profile,
+                        )
+                        .await?;
+                    }
+                    let send_start = std::time::Instant::now();
+                    let chunk_index = block_idx as u32;
+                    let crc32 = compute_crc32(&payload.data);
+                    send_message(
                         &mut socket,
-                        &mut pending,
-                        &mut pending_bytes,
-                        &mut streaming_profile,
+                        &MigrationMessage::PayloadChunk {
+                            chunk_index,
+                            layer_index: layer_idx as u32,
+                            tensor_name: name.clone(),
+                            codec: payload.codec,
+                            data: payload.data,
+                            crc32,
+                        },
                     )
                     .await?;
-                }
-                let send_start = std::time::Instant::now();
-                let chunk_index = block_idx as u32;
-                let crc32 = compute_crc32(&payload.data);
-                send_message(
-                    &mut socket,
-                    &MigrationMessage::PayloadChunk {
-                        chunk_index,
-                        layer_index: layer_idx as u32,
-                        tensor_name: name.clone(),
-                        codec: payload.codec,
-                        data: payload.data,
-                        crc32,
-                    },
-                )
-                .await?;
-                streaming_profile.send_ms += elapsed_ms(send_start);
-                chunks_sent += 1;
-                pending.push(chunk_index);
-                pending_bytes = pending_bytes
-                    .checked_add(payload_bytes)
-                    .context("unacknowledged payload byte count overflow")?;
-                streaming_profile.peak_unacknowledged_payload_bytes = streaming_profile
-                    .peak_unacknowledged_payload_bytes
-                    .max(pending_bytes);
-                if pending.len() == window {
-                    drain_stream_batch(
-                        &mut socket,
-                        &mut pending,
-                        &mut pending_bytes,
-                        &mut streaming_profile,
-                    )
-                    .await?;
+                    streaming_profile.send_ms += elapsed_ms(send_start);
+                    chunks_sent += 1;
+                    pending.push(chunk_index);
+                    pending_bytes = pending_bytes
+                        .checked_add(payload_bytes)
+                        .context("unacknowledged payload byte count overflow")?;
+                    streaming_profile.peak_unacknowledged_payload_bytes = streaming_profile
+                        .peak_unacknowledged_payload_bytes
+                        .max(pending_bytes);
+                    if pending.len() == window {
+                        drain_stream_batch(
+                            &mut socket,
+                            &mut pending,
+                            &mut pending_bytes,
+                            &mut streaming_profile,
+                        )
+                        .await?;
+                    }
                 }
             }
         }
+        drain_stream_batch(
+            &mut socket,
+            &mut pending,
+            &mut pending_bytes,
+            &mut streaming_profile,
+        )
+        .await?;
     }
-    drain_stream_batch(
-        &mut socket,
-        &mut pending,
-        &mut pending_bytes,
-        &mut streaming_profile,
-    )
-    .await?;
     let transfer_time = elapsed_ms(transfer_start);
 
     let uncompressed_bytes = (n_layers * 2 * n_kv_heads * head_dim * seq_len * 4) as u64; // float32 = 4 bytes
