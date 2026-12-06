@@ -1181,6 +1181,7 @@ if [[ '$PERMEANT_TRANSFER_QUANTIZATION' == qatq-checkpoint-v1 || '$PERMEANT_TRAN
   export PERMEANT_QATQ_CHECKPOINT_BIN=/home/ubuntu/qatq-checkpoint/target/release/qatq
   export PERMEANT_RECOVERY_CHECKPOINT_SHA='${CHECKPOINT_SHA:-}'
   export PERMEANT_VLLM_RUNTIME_TARGET=vllm_real_runtime_target:get_runtime
+  export PERMEANT_VLLM_RECOVERY_METRICS=1
   export PERMEANT_VLLM_BATCH_KV_WRITES=1
   warm_args+=(--warm-runtime)
 fi
