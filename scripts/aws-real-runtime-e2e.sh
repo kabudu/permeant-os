@@ -1172,6 +1172,9 @@ if [[ '$PERMEANT_TRANSFER_QUANTIZATION' == qatq-checkpoint-v1 || '$PERMEANT_TRAN
   export PERMEANT_CHECKPOINT_SEED=/home/ubuntu/permeant-checkpoint-seed
   export PERMEANT_QATQ_CHECKPOINT_BIN=/home/ubuntu/qatq-checkpoint/target/release/qatq
   export PERMEANT_RECOVERY_CHECKPOINT_SHA='${CHECKPOINT_SHA:-}'
+  export PERMEANT_VLLM_RUNTIME_TARGET=vllm_real_runtime_target:get_runtime
+  export PERMEANT_VLLM_BATCH_KV_WRITES=1
+  warm_args+=(--warm-runtime)
 fi
 export PERMEANT_INJECTOR_PROFILE=1
 nohup /home/ubuntu/permeant-os/.venv/bin/python /home/ubuntu/permeant-os/adapters/vllm_runtime_receiver.py --host 127.0.0.1 --port 29100 --state-dir /tmp/permeant-vllm-state "\${warm_args[@]}" >/tmp/permeant-logs/receiver.log 2>&1 &
@@ -1200,7 +1203,7 @@ if [[ '$PERMEANT_MIGRATION_TRANSPORT' == 'production-wss' ]]; then
 fi
 fi
 sleep 5
-if [[ '$PERMEANT_INTEGRITY_RECOVERY_DRILL' == '1' ]]; then
+if [[ '$PERMEANT_INTEGRITY_RECOVERY_DRILL' == '1' || '$PERMEANT_TRANSFER_QUANTIZATION' == qatq-checkpoint-* ]]; then
   for attempt in \$(seq 1 300); do
     grep -q 'runtime receiver listening' /tmp/permeant-logs/receiver.log && break
     kill -0 "\$receiver_pid" 2>/dev/null || break
