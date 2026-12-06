@@ -63,6 +63,9 @@ target's source continuation from that exact target prompt. Keep the prompt
 metadata emitted by the live MLX provider in both responses, and commit the
 PermeantOS tree used to build the remote target.
 
+Put an OpenSSL with `-x509_strict` and `-verify_hostname` support on `PATH`.
+On macOS, use OpenSSL 3 for this check.
+
 ```bash
 export PERMEANT_CHECKPOINT_BASE_FIXTURE=/path/to/base.json
 export PERMEANT_CHECKPOINT_TARGET_FIXTURE=/path/to/target.json

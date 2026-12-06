@@ -162,6 +162,13 @@ need() {
   command -v "$1" >/dev/null 2>&1 || die "missing required command: $1"
 }
 
+check_production_openssl() {
+  command -v openssl >/dev/null 2>&1 || return 1
+  local verify_help
+  verify_help="$(openssl verify -help 2>&1 || true)"
+  [[ "$verify_help" == *-x509_strict* && "$verify_help" == *-verify_hostname* ]]
+}
+
 checkpoint_transport_enabled() {
   [[ "$PERMEANT_TRANSFER_QUANTIZATION" == qatq-checkpoint-v1 || "$PERMEANT_TRANSFER_QUANTIZATION" == qatq-checkpoint-v2 ]]
 }
@@ -799,10 +806,10 @@ preflight_cmd() {
   fi
 
   if production_transport_enabled; then
-    if command -v openssl >/dev/null 2>&1; then
-      check_status pass "command:openssl" "found" >> "$checks_file"
+    if check_production_openssl; then
+      check_status pass "command:openssl" "supports strict, hostname-aware certificate verification" >> "$checks_file"
     else
-      check_status fail "command:openssl" "production-wss transport requires openssl for ephemeral mTLS certs" >> "$checks_file"
+      check_status fail "command:openssl" "production WSS requires openssl verify with -x509_strict and -verify_hostname" >> "$checks_file"
     fi
   else
     check_status skip "command:openssl" "PERMEANT_MIGRATION_TRANSPORT=$PERMEANT_MIGRATION_TRANSPORT" >> "$checks_file"
@@ -1889,6 +1896,9 @@ run_cmd() {
   need ssh
   need ssh-keyscan
   [[ -x "$ROOT_DIR/target/$PERMEANT_BUILD_PROFILE/permeant-cli" ]] || die "missing local target/$PERMEANT_BUILD_PROFILE/permeant-cli; build locally before running"
+  if production_transport_enabled; then
+    check_production_openssl || die "put an OpenSSL with strict and hostname-aware verification on PATH before running"
+  fi
   if checkpoint_transport_enabled; then
     check_checkpoint_configuration || die "invalid checkpoint trial configuration; run preflight"
     umask 077
