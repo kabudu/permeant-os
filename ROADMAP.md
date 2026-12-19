@@ -4,6 +4,14 @@ PermeantOS currently proves live KV-cache migration across real heterogeneous ru
 
 This roadmap describes the next major expansion: full agent memory graph migration. The goal is to migrate not only KV cache tensors, but the structured continuity state of an agent: conversation state, tool calls, artifacts, retrieval memory, pending work, provenance, and the KV spans that make resumed decoding fast.
 
+## Agent Seeds: regeneration after host loss
+
+The [full Agent Seeds proposal](docs/agent-seeds.md) asks which parts of the
+memory graph must survive independently and which can be rebuilt. It proposes
+seed-only recovery, optional QATQ acceleration, and Anasemble-style verification
+before a replacement receives write authority. This is a research proposal,
+not a shipped recovery guarantee.
+
 ## Current baseline
 
 Implemented and validated:
