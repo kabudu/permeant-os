@@ -164,6 +164,8 @@ What is still experimental:
   Graph package validation for the graph-attached MLX-to-vLLM path.
 - `docs/aws-real-runtime-qatq-2026-06-20.md`: experimental
   Quaternion-Augmented TurboQuant AWS real-runtime validation.
+- [Native KV transport](docs/native-kv.md): binary MLX extraction, typed QATQ
+  transfer, vLLM handoff and a reproducible BF16 versus F32 benchmark.
 - `docs/qatq-aws-migration-integration.md`: crate-first QATQ integration
   guide for the next AWS live-migration confirmation pass before QATQ API
   freeze.

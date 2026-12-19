@@ -26,6 +26,42 @@ def frame(tensors=(VALUE, KEY), *, block_hash=BLOCK_HASH):
     return b"PKV1" + struct.pack("<I", len(header)) + header + struct.pack("<4f", 2, -2, -0.0, 1.5)
 
 
+def native_frame(dtype="bfloat16"):
+    header = json.dumps({"block_hash": BLOCK_HASH, "block_size": 2,
+                         "tensors": [KEY, VALUE], "dtype": dtype}).encode()
+    words = [0x8000, 0x3f80, 0x0001, 0x4000]
+    raw = (struct.pack("<4I", *(w << 16 for w in words)) if dtype == "float32"
+           else struct.pack("<4H", *words))
+    return b"PKV2" + struct.pack("<I", len(header)) + header + raw
+
+
+@pytest.mark.parametrize("data", [native_frame("bad"), native_frame()[:-1], native_frame()+b"x"])
+def test_native_rejects_malformed(data):
+    with pytest.raises(AdapterError):
+        decode_binary_block(data)
+
+
+@pytest.mark.parametrize("dtype", ["bfloat16", "float16", "float32"])
+def test_native_write_bytes(dtype, monkeypatch):
+    torch = pytest.importorskip("torch")
+    from vllm_live_runtime_registry import _write_combined_cache
+
+    layer = decode_binary_block(native_frame(dtype))["layers"][0]
+    cache = torch.zeros((1, 2, 2, 1, 1), dtype=getattr(torch, dtype))
+    assert _write_combined_cache(cache, layer) == "batched_torch"
+    raw = layer["key_tensor"]["data"].raw + layer["value_tensor"]["data"].raw
+    assert bytes(cache.view(torch.uint8).flatten().tolist()) == raw
+    if dtype == "bfloat16":
+        monkeypatch.delenv("PERMEANT_ALLOW_BF16_TO_FP16", raising=False)
+        half = cache.half().zero_()
+        with pytest.raises(RuntimeError, match="dtype differs"):
+            _write_combined_cache(half, layer)
+        assert torch.count_nonzero(half) == 0
+        monkeypatch.setenv("PERMEANT_ALLOW_BF16_TO_FP16", "1")
+        _write_combined_cache(half, layer)
+        assert torch.equal(half, cache.half())
+
+
 def test_binary_decode_preserves_shape_and_float32_bits():
     state = decode_binary_block(frame())
     key = state["layers"][0]["key_tensor"]

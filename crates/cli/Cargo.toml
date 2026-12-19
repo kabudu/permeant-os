@@ -10,6 +10,7 @@ readme.workspace = true
 
 [dependencies]
 serde.workspace = true
+sha2.workspace = true
 serde_json.workspace = true
 lz4_flex.workspace = true
 zstd.workspace = true

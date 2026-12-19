@@ -40,6 +40,8 @@ Environment overrides:
   PERMEANT_STREAM_WINDOW_CHUNKS      default in fast recovery: 8; allowed 1–32
   PERMEANT_FULL_KV_RESTORE           default: 0; require all checkpoint positions and imported prefix reuse
   PERMEANT_BINARY_INJECTOR          default: 0; use bounded binary tensor handoff within the target host
+  PERMEANT_NATIVE_KV                default: binary injector + qatq; 0 replays legacy JSON pins
+  PERMEANT_ALLOW_BF16_TO_FP16       default: 0; explicitly allow finite BF16 conversion on FP16 targets
   PERMEANT_RECOVERY_SSH_REUSE        default: 0; reuse one authenticated SSH connection during the recovery drill
   PERMEANT_RECOVERY_CHECKPOINT_CODEC default: none; use zstd for the off-host recovery artifact (not the migration payload)
   PERMEANT_RECOVERY_DEFER_DIAGNOSTICS default: 0; fetch non-gating diagnostics after recovery task verification
@@ -97,6 +99,10 @@ esac
 PERMEANT_RECOVERY_FAST_PATH="${PERMEANT_RECOVERY_FAST_PATH:-0}"
 PERMEANT_FULL_KV_RESTORE="${PERMEANT_FULL_KV_RESTORE:-0}"
 PERMEANT_BINARY_INJECTOR="${PERMEANT_BINARY_INJECTOR:-0}"
+native_default=0
+if [[ "$PERMEANT_BINARY_INJECTOR:$PERMEANT_TRANSFER_QUANTIZATION" == "1:qatq" ]]; then native_default=1; fi
+PERMEANT_NATIVE_KV="${PERMEANT_NATIVE_KV:-$native_default}"
+PERMEANT_ALLOW_BF16_TO_FP16="${PERMEANT_ALLOW_BF16_TO_FP16:-0}"
 PERMEANT_RECOVERY_SSH_REUSE="${PERMEANT_RECOVERY_SSH_REUSE:-0}"
 PERMEANT_RECOVERY_CHECKPOINT_CODEC="${PERMEANT_RECOVERY_CHECKPOINT_CODEC:-none}"
 PERMEANT_RECOVERY_DEFER_DIAGNOSTICS="${PERMEANT_RECOVERY_DEFER_DIAGNOSTICS:-0}"
@@ -254,14 +260,15 @@ PY
 
 refresh_source_continuation() {
   log "refreshing source continuation from live exporter"
-  local capture=/dev/null
+  local capture=/dev/null format=""
+  if [[ "$PERMEANT_NATIVE_KV" == "1" ]]; then format=',"tensor_format":"PKC1"'; fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     capture="$RUN_DIR/checkpoint.capture.json"
   fi
   curl -fsS \
     --max-time 900 \
     -H 'Content-Type: application/json' \
-    --data "{\"seq_len\":$PERMEANT_SEQ_LEN}" \
+    --data "{\"seq_len\":$PERMEANT_SEQ_LEN$format}" \
     "$(source_extract_url)" >"$capture"
   validate_source_continuation_file
 }
@@ -1047,6 +1054,8 @@ if [[ '$PERMEANT_INTEGRITY_RECOVERY_DRILL' == '1' ]]; then
   export PERMEANT_VLLM_RUNTIME_TARGET=vllm_real_runtime_target:get_runtime
   export PERMEANT_VLLM_RECOVERY_METRICS=1
   export PERMEANT_VLLM_BATCH_KV_WRITES='$PERMEANT_RECOVERY_FAST_PATH'
+  export PERMEANT_ALLOW_BF16_TO_FP16='$PERMEANT_ALLOW_BF16_TO_FP16'
+  export PERMEANT_NATIVE_KV='$PERMEANT_NATIVE_KV'
   if [[ '$PERMEANT_FULL_KV_RESTORE' == '1' ]]; then
     export PERMEANT_RECOVERY_CHECKPOINT_SHA='${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}'
   fi
@@ -1360,6 +1369,7 @@ run_migration() {
       die "unsupported PERMEANT_TRANSFER_QUANTIZATION: $PERMEANT_TRANSFER_QUANTIZATION"
     fi
     export PERMEANT_EXTRACTOR_MODE=json_command
+    if [[ "$PERMEANT_NATIVE_KV" == "1" ]]; then export PERMEANT_EXTRACTOR_MODE=binary_command; fi
     export PERMEANT_EXTRACTOR_CMD="python3 $ROOT_DIR/adapters/mlx_extractor.py"
     export PERMEANT_EXTRACTOR_HOOK="$ROOT_DIR/adapters/mlx_http_cache_provider.py:get_live_cache"
     export PERMEANT_MLX_RUNTIME_URL="$PERMEANT_SOURCE_URL"
@@ -1489,17 +1499,17 @@ manifest_path = Path(sys.argv[1])
 out_path = Path(sys.argv[2])
 manifest = json.loads(manifest_path.read_text())
 
-raw = int(manifest.get("raw_f32le_baseline_bytes") or manifest.get("uncompressed_bytes") or 0)
+raw = int(manifest.get("raw_tensor_bytes") or manifest.get("raw_f32le_baseline_bytes") or manifest.get("uncompressed_bytes") or 0)
 transferred = int(manifest.get("transferred_bytes") or 0)
-zstd_bytes = int(manifest.get("zstd_raw_f32le_bytes") or 0)
-lz4_bytes = int(manifest.get("lz4_raw_f32le_bytes") or 0)
+zstd_bytes = int(manifest.get("zstd_tensor_bytes") or manifest.get("zstd_raw_f32le_bytes") or 0)
+lz4_bytes = int(manifest.get("lz4_tensor_bytes") or manifest.get("lz4_raw_f32le_bytes") or 0)
 pass_through = int(manifest.get("qatq_pass_through_chunks") or 0)
 compressed_chunks = int(manifest.get("qatq_compressed_chunks") or 0)
 strategies = manifest.get("qatq_strategies") or {}
 
 checks = {
     "migration_success": manifest.get("success") is True,
-    "uses_qatq_exact": strategies.get("qatq-exact", 0) > 0,
+    "uses_qatq_exact": strategies.get("qatq-exact", 0) == compressed_chunks > 0,
     "no_qatq_pass_through": pass_through == 0,
     "qatq_lte_raw": transferred <= raw if raw else False,
     "qatq_lte_zstd": transferred <= zstd_bytes if zstd_bytes else False,
@@ -1513,10 +1523,11 @@ report = {
     "status": "pass" if passed else "fail",
     "manifest": str(manifest_path),
     "checks": checks,
-    "raw_f32le_baseline_bytes": raw,
+    "dtype": manifest.get("dtype"),
+    "raw_tensor_bytes": raw,
     "qatq_transferred_bytes": transferred,
-    "zstd_raw_f32le_bytes": zstd_bytes,
-    "lz4_raw_f32le_bytes": lz4_bytes,
+    "zstd_tensor_bytes": zstd_bytes,
+    "lz4_tensor_bytes": lz4_bytes,
     "qatq_ratio_vs_raw": ratio(transferred, raw),
     "zstd_ratio_vs_raw": ratio(zstd_bytes, raw),
     "lz4_ratio_vs_raw": ratio(lz4_bytes, raw),
@@ -1785,6 +1796,11 @@ run_cmd() {
     *) die "PERMEANT_FULL_KV_RESTORE must be 0 or enabled with the fast recovery path" ;;
   esac
 
+  case "$PERMEANT_NATIVE_KV:$PERMEANT_BINARY_INJECTOR:$PERMEANT_TRANSFER_QUANTIZATION" in
+    0:*|1:1:qatq) ;;
+    *) die "native KV requires binary injector and qatq" ;;
+  esac
+  [[ "$PERMEANT_ALLOW_BF16_TO_FP16" =~ ^[01]$ ]] || die "invalid BF16 conversion flag"
   case "$PERMEANT_BINARY_INJECTOR:$PERMEANT_FULL_KV_RESTORE" in
     0:*|1:1) ;;
     *) die "PERMEANT_BINARY_INJECTOR requires the full KV restore drill" ;;

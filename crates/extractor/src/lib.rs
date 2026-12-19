@@ -106,6 +106,27 @@ fn extract_via_command(
     n_kv_heads: usize,
     head_dim: usize,
 ) -> Result<HashMap<String, Tensor>> {
+    let bytes = command_output(seq_len, n_layers, n_kv_heads, head_dim, false)?;
+    parse_json(&bytes, n_layers)
+}
+
+/// Read a PKC1 frame, without interpreting tensor bytes as floats.
+pub fn extract_binary(
+    seq_len: usize,
+    n_layers: usize,
+    n_kv_heads: usize,
+    head_dim: usize,
+) -> Result<Vec<u8>> {
+    command_output(seq_len, n_layers, n_kv_heads, head_dim, true)
+}
+
+fn command_output(
+    seq_len: usize,
+    n_layers: usize,
+    n_kv_heads: usize,
+    head_dim: usize,
+    binary: bool,
+) -> Result<Vec<u8>> {
     let command = std::env::var("PERMEANT_EXTRACTOR_CMD")
         .context("PERMEANT_EXTRACTOR_CMD must be set when PERMEANT_EXTRACTOR_MODE=json_command")?;
 
@@ -115,7 +136,11 @@ fn extract_via_command(
         n_kv_heads,
         head_dim,
     };
-    let request_bytes = serde_json::to_vec(&request)?;
+    let mut control = serde_json::to_value(request)?;
+    if binary {
+        control["tensor_format"] = "PKC1".into();
+    }
+    let request_bytes = serde_json::to_vec(&control)?;
 
     let mut child = Command::new("sh")
         .arg("-c")
@@ -126,7 +151,11 @@ fn extract_via_command(
         .env("PERMEANT_HEAD_DIM", head_dim.to_string())
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
+        .stderr(if binary {
+            Stdio::inherit()
+        } else {
+            Stdio::piped()
+        })
         .spawn()
         .with_context(|| format!("Failed to start extractor command: {}", command))?;
 
@@ -136,6 +165,27 @@ fn extract_via_command(
             .context("Failed to write extractor request to stdin")?;
     }
 
+    if binary {
+        use std::io::Read;
+        let limit = 512 * 1024 * 1024;
+        let mut bytes = Vec::new();
+        let read = child
+            .stdout
+            .take()
+            .context("missing extractor stdout")?
+            .take(limit + 1)
+            .read_to_end(&mut bytes);
+        if read.is_err() || bytes.len() as u64 > limit {
+            let _ = child.kill();
+            let _ = child.wait();
+            read?;
+            bail!("PKC1 checkpoint exceeds limit");
+        }
+        if !child.wait()?.success() {
+            bail!("binary extractor command failed");
+        }
+        return Ok(bytes);
+    }
     let output = child
         .wait_with_output()
         .context("Failed to wait for extractor command")?;
@@ -144,8 +194,12 @@ fn extract_via_command(
         bail!("Extractor command failed: {}", stderr.trim());
     }
 
-    let response: ExtractorResponseEnvelope = serde_json::from_slice(&output.stdout)
-        .context("Failed to parse extractor command JSON output")?;
+    Ok(output.stdout)
+}
+
+fn parse_json(bytes: &[u8], n_layers: usize) -> Result<HashMap<String, Tensor>> {
+    let response: ExtractorResponseEnvelope =
+        serde_json::from_slice(bytes).context("Failed to parse extractor command JSON output")?;
 
     let tensors = match response {
         ExtractorResponseEnvelope::Response(response) => response.tensors,

@@ -38,6 +38,10 @@ def get_live_cache(request: dict[str, Any] | None = None) -> Any:
     timeout_seconds = float(os.getenv("PERMEANT_MLX_RUNTIME_TIMEOUT", "30"))
     try:
         with urllib.request.urlopen(http_request, timeout=timeout_seconds) as response:
+            if (request or {}).get("tensor_format") == "PKC1":
+                if response.headers.get_content_type() != "application/octet-stream":
+                    raise AdapterError("expected native binary checkpoint")
+                return response.read(512 * 1024**2 + 1)
             raw = response.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")

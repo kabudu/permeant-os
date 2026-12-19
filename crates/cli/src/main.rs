@@ -1,4 +1,5 @@
 mod integrity_drill;
+mod native;
 
 use anyhow::{bail, Context, Result};
 use chrono::Utc;
@@ -304,7 +305,34 @@ async fn handle_migration_connection(
             serde_json::from_slice(&plaintext).context("Failed to deserialize USXF header")?;
 
         validate_header(&header).context("USXF metadata validation failed")?;
+        let is_native = header
+            .transfer_quantization
+            .as_ref()
+            .is_some_and(|q| q.scheme == native::SCHEME);
+        if std::env::var("PERMEANT_NATIVE_KV").as_deref() == Ok("1") && !is_native {
+            bail!("native checkpoint required");
+        }
+        if is_native {
+            let spec = &header.model_cache_spec;
+            native::validate_geometry(
+                spec.n_layers,
+                header.block_hashes.len(),
+                spec.n_kv_heads,
+                spec.head_dim,
+                header.block_size,
+                native::format(&header.dtype).2,
+            )?;
+            if header.block_hashes.iter().collect::<HashSet<_>>().len() != header.block_hashes.len()
+            {
+                bail!("duplicate native block identity");
+            }
+        } else if header.dtype != ExchangeDtype::Float32 {
+            bail!("legacy transfer requires float32");
+        }
         if let Some(digest) = recovery_checkpoint_digest()? {
+            if is_native && header.checksum != format!("sha256:{digest}") {
+                bail!("native checkpoint checksum differs from trusted pin");
+            }
             let expected_ids =
                 checkpoint_block_ids(&digest, header.seq_len.div_ceil(header.block_size));
             if header.block_hashes != expected_ids {
@@ -327,6 +355,15 @@ async fn handle_migration_connection(
     println!("[Daemon] Streaming payload chunks starting...");
     let expected_blocks = header.seq_len.div_ceil(header.block_size);
     let mut accumulated_blocks: HashMap<String, HashMap<String, Tensor>> = HashMap::new();
+    let native_mode = header
+        .transfer_quantization
+        .as_ref()
+        .is_some_and(|q| q.scheme == native::SCHEME);
+    let mut native_blocks = if native_mode {
+        vec![Vec::new(); expected_blocks]
+    } else {
+        Vec::new()
+    };
     let mut received_chunks: HashSet<(u32, u32, String)> = HashSet::new();
 
     for _ in 0..(header.model_cache_spec.n_layers * 2 * expected_blocks) {
@@ -352,6 +389,25 @@ async fn handle_migration_connection(
                 &mut received_chunks,
             )?;
             let expected_float_count = block_float_count(&header, &tensor_name);
+            if native_mode {
+                let b = chunk_index as usize;
+                let layer = layer_index as usize;
+                let key = tensor_name.ends_with(".key");
+                let ordinal = (layer * expected_blocks + b) * 2 + usize::from(!key);
+                if ordinal != received_chunks.len() - 1 {
+                    bail!("native chunks out of order");
+                }
+                let raw =
+                    native::decode(&data, codec.as_ref(), &header.dtype, expected_float_count)?;
+                let spec = &header.model_cache_spec;
+                let mut shape = vec![1, spec.n_kv_heads, header.block_size, spec.head_dim];
+                if key {
+                    shape.swap(2, 3);
+                }
+                native_blocks[b].push((tensor_name, shape, raw));
+                send_message(socket, &MigrationMessage::ChunkAck { chunk_index }).await?;
+                continue;
+            }
             let decrypted_data = match header
                 .transfer_quantization
                 .as_ref()
@@ -467,8 +523,18 @@ async fn handle_migration_connection(
         println!("[Daemon] Injecting staged blocks into KVConnectorBase_V1...");
         // The header owns the logical order. Legacy repeated token hashes
         // still register once; recovery IDs have already been checked above.
-        for hash in &header.block_hashes {
-            if let Some(tensors) = accumulated_blocks.remove(hash) {
+        if native_mode {
+            native::verify(&header, &native_blocks)?;
+        }
+        for (idx, hash) in header.block_hashes.iter().enumerate() {
+            if native_mode {
+                injector.inject_native(
+                    hash,
+                    header.block_size,
+                    native::format(&header.dtype).0,
+                    &native_blocks[idx],
+                )?;
+            } else if let Some(tensors) = accumulated_blocks.remove(hash) {
                 injector.inject_block_tensors(hash.clone(), tensors)?;
             }
         }
@@ -627,11 +693,8 @@ struct MigrationManifest {
     uncompressed_bytes: u64,
     transferred_bytes: u64,
     compression_ratio: f64,
-    raw_f32le_baseline_bytes: u64,
-    zstd_raw_f32le_bytes: u64,
-    zstd_raw_f32le_ratio: f64,
-    lz4_raw_f32le_bytes: u64,
-    lz4_raw_f32le_ratio: f64,
+    #[serde(flatten)]
+    baselines: serde_json::Value,
     qatq_compressed_chunks: u64,
     qatq_pass_through_chunks: u64,
     qatq_compressed_bytes: u64,
@@ -861,19 +924,42 @@ impl TransferCompressionBaselineStats {
         for value in values {
             raw.extend_from_slice(&value.to_le_bytes());
         }
-        self.raw_f32le_bytes += raw.len() as u64;
         detail.comparator_pack_f32le_ms += elapsed_ms(started);
+        self.record_bytes(&raw, detail)
+    }
+
+    fn record_bytes(&mut self, raw: &[u8], detail: &mut StreamingCompressionDetail) -> Result<()> {
+        self.raw_f32le_bytes += raw.len() as u64;
         let started = std::time::Instant::now();
-        self.zstd_raw_f32le_bytes += zstd::bulk::compress(&raw, 3)
-            .context("failed to zstd-compress raw f32 transfer chunk")?
+        self.zstd_raw_f32le_bytes += zstd::bulk::compress(raw, 3)
+            .context("failed to zstd-compress raw transfer chunk")?
             .len() as u64;
         detail.comparator_zstd_level3_ms += elapsed_ms(started);
         let started = std::time::Instant::now();
-        self.lz4_raw_f32le_bytes += lz4_flex::compress_prepend_size(&raw).len() as u64;
+        self.lz4_raw_f32le_bytes += lz4_flex::compress_prepend_size(raw).len() as u64;
         detail.comparator_lz4_ms += elapsed_ms(started);
         Ok(())
     }
 
+    fn report(&self, native: bool) -> serde_json::Value {
+        if native {
+            serde_json::json!({
+                "raw_tensor_bytes": self.raw_f32le_bytes,
+                "zstd_tensor_bytes": self.zstd_raw_f32le_bytes,
+                "zstd_tensor_ratio": self.zstd_ratio(),
+                "lz4_tensor_bytes": self.lz4_raw_f32le_bytes,
+                "lz4_tensor_ratio": self.lz4_ratio()
+            })
+        } else {
+            serde_json::json!({
+                "raw_f32le_baseline_bytes": self.raw_f32le_bytes,
+                "zstd_raw_f32le_bytes": self.zstd_raw_f32le_bytes,
+                "zstd_raw_f32le_ratio": self.zstd_ratio(),
+                "lz4_raw_f32le_bytes": self.lz4_raw_f32le_bytes,
+                "lz4_raw_f32le_ratio": self.lz4_ratio()
+            })
+        }
+    }
     fn zstd_ratio(&self) -> f64 {
         ratio(self.zstd_raw_f32le_bytes, self.raw_f32le_bytes)
     }
@@ -1508,10 +1594,12 @@ impl QatqDecisionStats {
             return;
         };
         match codec.storage.as_str() {
-            QATQ_EXACT_F32LE_STORAGE | QATQ_PHASE2_STORAGE => {
+            native::SCHEME | QATQ_EXACT_F32LE_STORAGE | QATQ_PHASE2_STORAGE => {
                 self.compressed_chunks += 1;
                 self.compressed_bytes += payload.data.len() as u64;
-                if let Some(strategy) = &codec.strategy {
+                if codec.storage == native::SCHEME {
+                    *self.strategies.entry("qatq-exact".into()).or_default() += 1;
+                } else if let Some(strategy) = &codec.strategy {
                     *self.strategies.entry(strategy.clone()).or_default() += 1;
                 }
             }
@@ -1655,10 +1743,37 @@ async fn run_sim_migrate(
     let block_size = configured_model_block_size();
 
     println!("Step 1: Extracting local agent KV cache state...");
-    let extracted_cache = extract_kv_cache(seq_len, n_layers, n_kv_heads, head_dim)?;
-    let integrity = integrity_recovery_drill
-        .then(|| verify_shadow_checkpoint(&extracted_cache))
-        .transpose()?;
+    let binary = std::env::var("PERMEANT_EXTRACTOR_MODE").as_deref() == Ok("binary_command");
+    let (native_cache, extracted_cache, integrity) = if binary {
+        if transfer_codec != TransferCodec::Qatq {
+            bail!("native migration requires --transfer-codec qatq");
+        }
+        let mut frame =
+            permeant_extractor::extract_binary(seq_len, n_layers, n_kv_heads, head_dim)?;
+        let cache =
+            native::Cache::parse(&frame, n_layers, seq_len, n_kv_heads, head_dim, block_size)?;
+        if let Some(pin) = recovery_checkpoint_digest()? {
+            if cache.digest != format!("sha256:{pin}") {
+                bail!("binary checkpoint differs from recovery pin");
+            }
+        }
+        let evidence = integrity_recovery_drill.then(|| {
+            frame[24] ^= 1;
+            (
+                cache.digest.clone(),
+                compute_sha256(&frame),
+                Utc::now().timestamp_millis(),
+                std::time::Instant::now(),
+            )
+        });
+        (Some(cache), HashMap::new(), evidence)
+    } else {
+        let cache = extract_kv_cache(seq_len, n_layers, n_kv_heads, head_dim)?;
+        let evidence = integrity_recovery_drill
+            .then(|| verify_shadow_checkpoint(&cache))
+            .transpose()?;
+        (None, cache, evidence)
+    };
     let integrity_evidence = || {
         integrity.as_ref().map(
             |(trusted, rejected, wall, alert)| IntegrityRecoveryEvidence {
@@ -1671,7 +1786,7 @@ async fn run_sim_migrate(
     };
     println!(
         "Extracted cache: {} tensors (Layers 0-{} keys/values)",
-        extracted_cache.len(),
+        n_layers * 2,
         n_layers - 1
     );
 
@@ -1723,18 +1838,29 @@ async fn run_sim_migrate(
     let dummy_tokens = vec![42u32; seq_len];
     let block_hashes = match recovery_checkpoint_digest()? {
         Some(digest) => checkpoint_block_ids(&digest, seq_len.div_ceil(block_size)),
-        None => compute_token_block_hashes(&dummy_tokens, block_size),
+        None => match &native_cache {
+            Some(c) => checkpoint_block_ids(
+                c.digest.trim_start_matches("sha256:"),
+                seq_len.div_ceil(block_size),
+            ),
+            None => compute_token_block_hashes(&dummy_tokens, block_size),
+        },
     };
     let block_hash_count = block_hashes.len();
 
-    // Compute a dummy checksum of the payload data
-    let checksum =
-        "sha256:0000000000000000000000000000000000000000000000000000000000000000".to_string();
+    let checksum = native_cache
+        .as_ref()
+        .map(|c| c.digest.clone())
+        .unwrap_or_else(|| format!("sha256:{}", "0".repeat(64)));
 
     let transfer_quant = transfer_codec
         .header_scheme()
         .map(|scheme| usxf_core::QuantizationInfo {
-            scheme: scheme.to_string(),
+            scheme: if binary {
+                native::SCHEME.into()
+            } else {
+                scheme.to_string()
+            },
             group_size: None,
             scales: None,
         });
@@ -1762,7 +1888,10 @@ async fn run_sim_migrate(
         token_ids: dummy_tokens,
         seq_len,
         batch_size: 1,
-        dtype: ExchangeDtype::Float32,
+        dtype: native_cache
+            .as_ref()
+            .map(|c| c.dtype.clone())
+            .unwrap_or(ExchangeDtype::Float32),
         source_quantization: None,
         transfer_quantization: transfer_quant,
         block_size,
@@ -1823,50 +1952,74 @@ async fn run_sim_migrate(
         let layout_start = std::time::Instant::now();
         let key_name = format!("layer.{}.key", layer_idx);
         let value_name = format!("layer.{}.value", layer_idx);
-        let key_tensor =
-            normalize_canonical_kv_tensor(&key_name, extracted_cache.get(&key_name).unwrap())?;
-        let value_tensor =
-            normalize_canonical_kv_tensor(&value_name, extracted_cache.get(&value_name).unwrap())?;
+        let legacy = if binary {
+            None
+        } else {
+            let key_tensor =
+                normalize_canonical_kv_tensor(&key_name, extracted_cache.get(&key_name).unwrap())?;
+            let value_tensor = normalize_canonical_kv_tensor(
+                &value_name,
+                extracted_cache.get(&value_name).unwrap(),
+            )?;
 
-        // Transpile to vLLM blocks
-        let vllm_key = canonical_to_vllm_block_key(&key_tensor, block_size)?;
-        let vllm_value = canonical_to_vllm_block_value(&value_tensor, block_size)?;
+            // Transpile to vLLM blocks
+            let vllm_key = canonical_to_vllm_block_key(&key_tensor, block_size)?;
+            let vllm_value = canonical_to_vllm_block_value(&value_tensor, block_size)?;
+            Some((vllm_key, vllm_value))
+        };
         streaming_profile.layout_ms += elapsed_ms(layout_start);
-
-        // Stream each block
         for block_idx in 0..expected_blocks {
-            // Extract single block slice from vLLM key/value tensors
-            // Key shape: [num_blocks, num_kv_heads, head_dim, block_size]
-            // Value shape: [num_blocks, num_kv_heads, block_size, head_dim]
-            let k_block_size = n_kv_heads * head_dim * block_size;
-            let v_block_size = n_kv_heads * block_size * head_dim;
+            let (k_payload, v_payload) = if let Some(cache) = &native_cache {
+                let i = (layer_idx * expected_blocks + block_idx) * 2;
+                let (k, v) = (&cache.chunks[i], &cache.chunks[i + 1]);
+                let start = std::time::Instant::now();
+                let detail = &mut streaming_profile.compression_detail;
+                baseline_compression_stats.record_bytes(k, detail)?;
+                baseline_compression_stats.record_bytes(v, detail)?;
+                streaming_profile.baseline_codec_ms += elapsed_ms(start);
+                let start = std::time::Instant::now();
+                let pair = (
+                    native::encode(k, &cache.dtype, detail)?,
+                    native::encode(v, &cache.dtype, detail)?,
+                );
+                streaming_profile.payload_codec_ms += elapsed_ms(start);
+                pair
+            } else {
+                let (vllm_key, vllm_value) = legacy.as_ref().context("missing legacy layout")?;
+                // Extract single block slice from vLLM key/value tensors
+                // Key shape: [num_blocks, num_kv_heads, head_dim, block_size]
+                // Value shape: [num_blocks, num_kv_heads, block_size, head_dim]
+                let k_block_size = n_kv_heads * head_dim * block_size;
+                let v_block_size = n_kv_heads * block_size * head_dim;
 
-            let k_start = block_idx * k_block_size;
-            let k_data = &vllm_key.data[k_start..(k_start + k_block_size)];
+                let k_start = block_idx * k_block_size;
+                let k_data = &vllm_key.data[k_start..(k_start + k_block_size)];
 
-            let v_start = block_idx * v_block_size;
-            let v_data = &vllm_value.data[v_start..(v_start + v_block_size)];
+                let v_start = block_idx * v_block_size;
+                let v_data = &vllm_value.data[v_start..(v_start + v_block_size)];
 
-            let baseline_start = std::time::Instant::now();
-            baseline_compression_stats
-                .record_f32_chunk(k_data, &mut streaming_profile.compression_detail)?;
-            baseline_compression_stats
-                .record_f32_chunk(v_data, &mut streaming_profile.compression_detail)?;
-            streaming_profile.baseline_codec_ms += elapsed_ms(baseline_start);
+                let baseline_start = std::time::Instant::now();
+                baseline_compression_stats
+                    .record_f32_chunk(k_data, &mut streaming_profile.compression_detail)?;
+                baseline_compression_stats
+                    .record_f32_chunk(v_data, &mut streaming_profile.compression_detail)?;
+                streaming_profile.baseline_codec_ms += elapsed_ms(baseline_start);
 
-            // Format data payload (with optional quantization)
-            let codec_start = std::time::Instant::now();
-            let k_payload = encode_payload(
-                k_data,
-                transfer_codec,
-                &mut streaming_profile.compression_detail,
-            )?;
-            let v_payload = encode_payload(
-                v_data,
-                transfer_codec,
-                &mut streaming_profile.compression_detail,
-            )?;
-            streaming_profile.payload_codec_ms += elapsed_ms(codec_start);
+                // Format data payload (with optional quantization)
+                let codec_start = std::time::Instant::now();
+                let k_payload = encode_payload(
+                    k_data,
+                    transfer_codec,
+                    &mut streaming_profile.compression_detail,
+                )?;
+                let v_payload = encode_payload(
+                    v_data,
+                    transfer_codec,
+                    &mut streaming_profile.compression_detail,
+                )?;
+                streaming_profile.payload_codec_ms += elapsed_ms(codec_start);
+                (k_payload, v_payload)
+            };
 
             qatq_decision_stats.record(&k_payload);
             qatq_decision_stats.record(&v_payload);
@@ -1929,7 +2082,8 @@ async fn run_sim_migrate(
     .await?;
     let transfer_time = elapsed_ms(transfer_start);
 
-    let uncompressed_bytes = (n_layers * 2 * n_kv_heads * head_dim * seq_len * 4) as u64; // float32 = 4 bytes
+    let uncompressed_bytes =
+        (n_layers * 2 * n_kv_heads * head_dim * seq_len * native::format(&header.dtype).2) as u64;
     let compression_ratio = ratio(total_transferred_bytes, uncompressed_bytes);
     let average_chunk_bytes = if chunks_sent > 0 {
         total_transferred_bytes as f64 / chunks_sent as f64
@@ -1982,17 +2136,13 @@ async fn run_sim_migrate(
                     block_size,
                     expected_blocks,
                     block_hash_count,
-                    dtype: "float32".to_string(),
+                    dtype: native::format(&header.dtype).0.to_owned(),
                     source_quantization: "none".to_string(),
                     transfer_quantization: transfer_codec.manifest_value().to_string(),
                     uncompressed_bytes,
                     transferred_bytes: total_transferred_bytes,
                     compression_ratio,
-                    raw_f32le_baseline_bytes: baseline_compression_stats.raw_f32le_bytes,
-                    zstd_raw_f32le_bytes: baseline_compression_stats.zstd_raw_f32le_bytes,
-                    zstd_raw_f32le_ratio: baseline_compression_stats.zstd_ratio(),
-                    lz4_raw_f32le_bytes: baseline_compression_stats.lz4_raw_f32le_bytes,
-                    lz4_raw_f32le_ratio: baseline_compression_stats.lz4_ratio(),
+                    baselines: baseline_compression_stats.report(binary),
                     qatq_compressed_chunks: qatq_decision_stats.compressed_chunks,
                     qatq_pass_through_chunks: qatq_decision_stats.pass_through_chunks,
                     qatq_compressed_bytes: qatq_decision_stats.compressed_bytes,
@@ -2063,17 +2213,13 @@ async fn run_sim_migrate(
                 block_size,
                 expected_blocks,
                 block_hash_count,
-                dtype: "float32".to_string(),
+                dtype: native::format(&header.dtype).0.to_owned(),
                 source_quantization: "none".to_string(),
                 transfer_quantization: transfer_codec.manifest_value().to_string(),
                 uncompressed_bytes,
                 transferred_bytes: total_transferred_bytes,
                 compression_ratio,
-                raw_f32le_baseline_bytes: baseline_compression_stats.raw_f32le_bytes,
-                zstd_raw_f32le_bytes: baseline_compression_stats.zstd_raw_f32le_bytes,
-                zstd_raw_f32le_ratio: baseline_compression_stats.zstd_ratio(),
-                lz4_raw_f32le_bytes: baseline_compression_stats.lz4_raw_f32le_bytes,
-                lz4_raw_f32le_ratio: baseline_compression_stats.lz4_ratio(),
+                baselines: baseline_compression_stats.report(binary),
                 qatq_compressed_chunks: qatq_decision_stats.compressed_chunks,
                 qatq_pass_through_chunks: qatq_decision_stats.pass_through_chunks,
                 qatq_compressed_bytes: qatq_decision_stats.compressed_bytes,
@@ -2120,17 +2266,13 @@ async fn run_sim_migrate(
                 block_size,
                 expected_blocks,
                 block_hash_count,
-                dtype: "float32".to_string(),
+                dtype: native::format(&header.dtype).0.to_owned(),
                 source_quantization: "none".to_string(),
                 transfer_quantization: transfer_codec.manifest_value().to_string(),
                 uncompressed_bytes,
                 transferred_bytes: total_transferred_bytes,
                 compression_ratio,
-                raw_f32le_baseline_bytes: baseline_compression_stats.raw_f32le_bytes,
-                zstd_raw_f32le_bytes: baseline_compression_stats.zstd_raw_f32le_bytes,
-                zstd_raw_f32le_ratio: baseline_compression_stats.zstd_ratio(),
-                lz4_raw_f32le_bytes: baseline_compression_stats.lz4_raw_f32le_bytes,
-                lz4_raw_f32le_ratio: baseline_compression_stats.lz4_ratio(),
+                baselines: baseline_compression_stats.report(binary),
                 qatq_compressed_chunks: qatq_decision_stats.compressed_chunks,
                 qatq_pass_through_chunks: qatq_decision_stats.pass_through_chunks,
                 qatq_compressed_bytes: qatq_decision_stats.compressed_bytes,
@@ -2381,6 +2523,34 @@ mod tests {
             }],
             artifacts: vec![],
         }
+    }
+
+    #[test]
+    fn native_pin_covers_dtype_content_and_padding() -> Result<()> {
+        let mut header = test_header(vec!["block".into()], 1);
+        header.model_cache_spec.n_layers = 1;
+        header.model_cache_spec.n_kv_heads = 1;
+        header.model_cache_spec.head_dim = 1;
+        header.block_size = 2;
+        header.dtype = ExchangeDtype::Bfloat16;
+        let mut frame = b"PKC1".to_vec();
+        frame.extend([1u32; 5].into_iter().flat_map(u32::to_le_bytes));
+        frame.extend([1, 2, 3, 4]);
+        header.checksum = compute_sha256(&frame);
+        let mut blocks = vec![vec![
+            ("k".into(), vec![], vec![1, 2, 0, 0]),
+            ("v".into(), vec![], vec![3, 4, 0, 0]),
+        ]];
+        native::verify(&header, &blocks)?;
+        blocks[0][0].2[0] ^= 1;
+        assert!(native::verify(&header, &blocks).is_err());
+        blocks[0][0].2[0] ^= 1;
+        blocks[0][1].2[3] = 1;
+        assert!(native::verify(&header, &blocks).is_err());
+        blocks[0][1].2[3] = 0;
+        header.dtype = ExchangeDtype::Float16;
+        assert!(native::verify(&header, &blocks).is_err());
+        Ok(())
     }
 
     #[test]
