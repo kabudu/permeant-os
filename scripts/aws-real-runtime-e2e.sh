@@ -2182,6 +2182,12 @@ PY
 
 run_isolated_seed() {
   local revision="$1" status=0 logs="$RUN_DIR/target-logs/seed-recovery.log"
+  local action="${2:-recover}"
+  if [[ "$action" == preflight ]]; then
+    logs="$RUN_DIR/target-logs/seed-preflight.log"
+  elif [[ "$action" != recover ]]; then
+    return 2
+  fi
   # Keep the workload disconnected. Only the outer provisioning shell reads
   # the unit journal, including on failure, before EXIT terminates the worker.
   ssh_target "sudo systemd-run --wait --collect --unit=permeant-seed --uid=ubuntu \
@@ -2189,7 +2195,7 @@ run_isolated_seed() {
     --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
     -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
     -E PATH=/home/ubuntu/seed/.venv/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin \
-    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_offhost.py recover vault \
+    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_offhost.py $action vault \
     target/release/examples/seed_codec $revision result.json" </dev/null || status=$?
   if ! ssh_target 'sudo journalctl --no-pager -o cat -n 300 -u permeant-seed.service' > "$logs"; then
     log "could not retrieve complete seed recovery journal"
@@ -2198,6 +2204,22 @@ run_isolated_seed() {
     log "isolated recovery failed ($status); private diagnostics: $logs"
     return "$status"
   fi
+}
+
+seed_startup_check() {
+  local revision="$1" attempt=1 answer tree
+  until run_isolated_seed "$revision" preflight; do
+    [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 && "$attempt" -lt 4 ]] || return 1
+    mv "$RUN_DIR/target-logs/seed-preflight.log" "$RUN_DIR/target-logs/seed-preflight-$attempt.log" || return 1
+    log "Preflight failed. Type retry within 300 seconds to retest the committed engine adapter on this worker."
+    read -r -t 300 answer || return 1
+    [[ "$answer" == retry ]] || return 1
+    tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')" || return 1
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_vllm.py |
+      ssh_target 'tar -xf - -C /home/ubuntu/seed' || return 1
+    json_set "$STATE_FILE" seed_adapter_tree "$tree" || return 1
+    attempt=$((attempt+1))
+  done
 }
 
 seed_recovery() {
@@ -2225,13 +2247,21 @@ seed_recovery() {
   git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,-target-setup.sh} |
     ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
   ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh'
+  log "checking isolated vLLM startup before publication"
+  seed_startup_check "$revision"
   log "publishing witnessed generations"
   "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
     -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
     'cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py publish vault target/release/examples/seed_codec' \
     | tee "$RUN_DIR/publication.json"
   log "source terminated; starting loopback-only recovery"
-  run_isolated_seed "$revision"
+  if ! run_isolated_seed "$revision"; then
+    if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
+      log "Recovery failed. Holding the isolated worker for diagnostics for up to 300 seconds; press Enter to clean up."
+      read -r -t 300 _ || true
+    fi
+    return 1
+  fi
   scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
   python3 - "$RUN_DIR" <<'PY'
 import json, sys

@@ -165,7 +165,11 @@ def recover(root, codec, snapshot):
 if __name__ == "__main__":
     os.umask(0o077)
     action, directory, executable, *args = sys.argv[1:]
-    if action == "publish":
+    if action == "preflight":
+        require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
+        from seed_vllm import regenerate
+        regenerate(Path(args[0]))
+    elif action == "publish":
         print(json.dumps(publish(Path(directory), executable, sys.stdin.buffer)))
     elif action == "recover":
         report = recover(Path(directory), executable, Path(args[0]))

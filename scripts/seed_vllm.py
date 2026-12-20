@@ -18,7 +18,7 @@ def first_token_s(metrics, wall_start, duration):
     return arrival - wall_start + latency
 
 
-def regenerate(snapshot, ids):
+def regenerate(snapshot, ids=None):
     started = time.monotonic()
     require(snapshot.name == REVISION and {p.name for p in snapshot.iterdir()} == set(FILES),
             "unexpected snapshot")
@@ -38,6 +38,10 @@ def regenerate(snapshot, ids):
                  enforce_eager=True, gpu_memory_utilization=0.4, enable_prefix_caching=False,
                  max_num_seqs=1, disable_log_stats=False)
     loaded = time.monotonic()
+    if ids is None:
+        # Preflight uses no source data and its process exits before publication.
+        print("seed: isolated engine startup passed", flush=True)
+        return
     print("seed: engine loaded; starting generation", flush=True)
     called = time.monotonic()
     wall_start = time.time()
