@@ -41,3 +41,33 @@ def test_termination_gate(tmp_path, monkeypatch, state):
     else:
         with pytest.raises(ValueError):
             controller.check_loss(data)
+
+
+@pytest.mark.parametrize("fault", [None, "revision", "history", "key", "changed", "owner"])
+def test_resume_only_accepts_exact_unowned_fence(tmp_path, fault):
+    import base64
+    from seed_drill import prepare, transaction
+    path = tmp_path/"ledger"
+    prepare(path, "test", b"item")
+    original = path.read_bytes()
+    piece = dict(revision=2, image_sha256=seed.sha(original))
+    row = dict(mod_revision=2, key="key", value=base64.b64encode(original))
+    local = SimpleNamespace(key="key", post=lambda *args: {"kvs": [row]})
+    seed.fence(path)
+    revision = 3
+    if fault == "revision":
+        revision += 1
+    if fault == "history":
+        row["mod_revision"] = 1
+    if fault == "key":
+        row["key"] = "other"
+    if fault == "changed":
+        row["value"] = base64.b64encode(original+b"changed")
+    if fault == "owner":
+        with transaction(path) as db:
+            db.execute("UPDATE authority SET owner='other'")
+    if fault:
+        with pytest.raises(ValueError):
+            seed.resume_publication(local, piece, revision, path.read_bytes())
+    else:
+        assert seed.resume_publication(local, piece, revision, path.read_bytes()) == (2, original)

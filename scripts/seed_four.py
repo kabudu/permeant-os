@@ -1,5 +1,5 @@
 """AWS 2-of-3 release fixture: D signs an altered share with its enrolled identity."""
-from contextlib import ExitStack
+from contextlib import ExitStack, closing
 import json
 import os
 from pathlib import Path
@@ -12,11 +12,12 @@ from Cryptodome.PublicKey import ECC
 from Cryptodome.Signature import eddsa
 
 from seed_cross import CODEC, VAULT, receive, send
+from seed_drill import owns
 from seed_ha import voters
 from seed_independent import HANDOFF, RACE, SHARE, channel, exchange, recover
 from seed_mlx import require
-from seed_offhost import fence, publish
-from seed_quorum import elect, evaluate, staging
+from seed_offhost import publish
+from seed_quorum import elect, staging
 from seed_threshold import Approval, Envelope, Request, approve, sha, unlock, wrap
 
 BAD_PORT = 19445
@@ -45,7 +46,7 @@ def distribute(addresses):
     rev, observed = nodes[2].read()
     require(observed == image and all(v.read() == (rev, image) for v in nodes[:2]),
             "publication mismatch")
-    _, expected = evaluate(image, b"", fence)
+    expected = publication_fence(image)
     with ExitStack() as stack:
         receivers = [stack.enter_context(channel(c, peer, HANDOFF, False, identity="release"))
                      for peer in (a, b, d)]
@@ -112,6 +113,7 @@ def fault(role, addresses):
         request = Request(**receive(conn))
         send(conn, signed(piece, request, corrupt=True))
 
+
 def check_release(env, request, own, other, bad):
     # Prove that D really signed the wrong share, not just a broken transport.
     eddsa.new(eddsa.import_public_key(env.identities[2]), "rfc8032").verify(
@@ -134,15 +136,12 @@ def publication_fence(image):
     # Reproduce C's SQLite secure-delete build in an isolated staging copy.
     # Bytes 96:100 record the last writing SQLite version, not the epoch.
     with staging(image, b"") as (_, path):
-        db = sqlite3.connect(path)
-        try:
-            db.execute("PRAGMA secure_delete=ON")
+        with closing(sqlite3.connect(path)) as db:
+            require(db.execute("PRAGMA secure_delete=ON").fetchone() == (1,),
+                    "unsupported publication encoding")
             with db:
-                from seed_drill import owns
                 require(owns(db, 1, b"source"), "invalid publication owner")
                 db.execute("UPDATE authority SET epoch=2,owner=NULL WHERE epoch=1")
-        finally:
-            db.close()
         result = path.read_bytes()
     return result[:96]+image[96:100]+result[100:]
 

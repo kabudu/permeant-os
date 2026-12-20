@@ -1,4 +1,5 @@
 """Supervisor-loss fixture: independent T4 replay and majority-gated effect commit."""
+import base64
 from contextlib import contextmanager
 import hashlib
 import json
@@ -110,6 +111,20 @@ def exchange(conn, message):
     send(conn, message)
     return receive(conn)
 
+
+def resume_publication(local, piece, current_rev, current):
+    require(current_rev == piece["revision"]+1, "not an interrupted initial fence")
+    row, = local.post("kv/range", {"key": local.key,
+                                   "revision": str(piece["revision"])})["kvs"]
+    require(row["key"] == local.key and int(row["mod_revision"]) == piece["revision"],
+            "unexpected historical revision")
+    image = base64.b64decode(row["value"], validate=True)
+    require(sha(image) == piece["image_sha256"], "publication changed")
+    _, staged = evaluate(image, b"", fence)
+    require(staged == current, "wrong interrupted fence")
+    return piece["revision"], image
+
+
 def recover(role, addresses, conn, *, release=None, resume=False):
     require(not VAULT.exists(), "unexpected supervisor vault")
     piece = json.loads(SHARE.read_bytes())
@@ -132,12 +147,8 @@ def recover(role, addresses, conn, *, release=None, resume=False):
     leader = elect(nodes)
     revision, image = local.read()
     if resume:
-        import base64
-        require(release is not None and revision == piece["revision"]+1,
-                "not an interrupted initial fence")
-        row, = local.post("kv/range", {"key": local.key,
-                                       "revision": str(piece["revision"])})["kvs"]
-        revision, image = int(row["mod_revision"]), base64.b64decode(row["value"], validate=True)
+        require(release is not None, "resume requires threshold release")
+        revision, image = resume_publication(local, piece, revision, image)
     require(revision == piece["revision"] and sha(image) == piece["image_sha256"],
             "publication changed")
     _, staged = evaluate(image, b"", fence)
@@ -148,7 +159,7 @@ def recover(role, addresses, conn, *, release=None, resume=False):
         other_fenced = exchange(conn, fenced_by_me)
         require(other_fenced is (not fenced_by_me), "ambiguous fence")
     rev, fenced = local.read()
-    require(rev > revision and fenced == staged, "missing durable fence")
+    require(rev == revision+1 and fenced == staged, "missing durable fence")
     evidence = {}
     if release is None:
         anchor = combine(piece, exchange(conn, piece))

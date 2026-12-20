@@ -79,6 +79,24 @@ def test_four_host_drill_requires_genuine_signed_fault(issued):
             four.check_release(env, request, a, b, invalid)
 
 
+def test_publication_fence_preserves_writer_identity(tmp_path):
+    import seed_four as four
+    from seed_drill import prepare, transaction
+    path = tmp_path / "ledger"
+    prepare(path, "test", b"item")
+    original = path.read_bytes()
+    version = (3045001).to_bytes(4, "big")
+    old = original[:96] + version + original[100:]
+    result = four.publication_fence(old)
+    assert result[96:100] == version and path.read_bytes() == original
+    assert result == four.publication_fence(old)
+    with t.staging(result, b"") as (_, copy):
+        with transaction(copy) as db:
+            assert db.execute("SELECT epoch,owner FROM authority").fetchall() == [(2, None)]
+    with pytest.raises(ValueError, match="owner"):
+        four.publication_fence(result)
+
+
 @pytest.mark.skipif(not os.getenv("ETCD_BIN"), reason="requires ETCD_BIN")
 def test_holder_without_gateway_certificate_cannot_write():
     with t.authenticated_cluster(os.environ["ETCD_BIN"]) as (ports, ctx):
