@@ -52,10 +52,12 @@ jobs:
       - name: Verify off-host recovery with the native seed codec
         run: |
           cargo build --locked -p usxf-core --example seed_codec
+          cargo build --locked -p permeant-cli --example seed_live
           python3 -m venv "$RUNNER_TEMP/seed-tests"
           "$RUNNER_TEMP/seed-tests/bin/python" -m pip install pytest
           PERMEANT_TEST_SEED_CODEC="$PWD/target/debug/examples/seed_codec" \
-            "$RUNNER_TEMP/seed-tests/bin/python" -m pytest -q tests/test_seed_offhost.py
+            PERMEANT_TEST_SEED_LIVE="$PWD/target/debug/examples/seed_live" \
+            "$RUNNER_TEMP/seed-tests/bin/python" -m pytest -q tests/test_seed_offhost.py tests/test_seed_live.py
 
       - name: Run starter migration demo
         run: cargo run --locked --bin permeant-cli -- starter-demo --seq-len 128 --out-dir /tmp/permeantos-starter-demo --timeout-seconds 30

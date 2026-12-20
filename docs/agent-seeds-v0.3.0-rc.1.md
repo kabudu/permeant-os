@@ -46,9 +46,13 @@ make regeneration opt-in. An unchecked item blocks the candidate.
 - [x] Exercise refusal for invalid witnesses, missing clean history, forks,
   stale or cross-session cuts, interrupted head publication, damaged storage
   and failed fencing. A stopped stream cannot publish or fence again.
-- [ ] Connect live MLX/vLLM cut producers and an off-host witness to the
-  native supervisor. Detect silence separately from changed IDs and prove
-  isolation of the source, gateway and signing authority during faults.
+- [x] Connect live MLX publication to the native off-host witness and
+  prewarmed vLLM target. [One T4 run](seed-aws-20261220-210538.json)
+  detected a changed token, fenced the source and recovered generation 2
+  with zero KV transfer and 128/128 matching IDs.
+- [ ] Detect silence separately from changed IDs, support live publication
+  from vLLM and isolate signing authority from the gateway and target host.
+  Replace fixed reference digests with independent workload-specific witnesses.
 - [ ] Extract actual IDs, evaluated vs pending positions, masks, sampler/RNG,
   model/tokenizer, adapters, modality inputs and runtime inventory at a
   consistent cut. Bind policy, objective, workflow cursor, observations,

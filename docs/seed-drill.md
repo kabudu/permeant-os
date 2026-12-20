@@ -47,6 +47,44 @@ There is no automatic fallback to an older object. This is a local,
 single-process trust simulation, not a host compromise detector, heartbeat
 monitor or qualification of the distributed MLX/vLLM path.
 
+## Live native witness: MLX to a prewarmed T4
+
+This command **incurs AWS charges** for one g4dn.xlarge. Use the cached MLX
+snapshot and a committed tree. Keep the runner alive through cleanup.
+
+```sh
+PERMEANT_SEED_PREWARM=native \
+PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed-native" \
+  bash scripts/aws-real-runtime-e2e.sh seed-recovery
+```
+
+The Mac sends only little-endian IDs: 1,920 prefill, 16 outputs and one
+deliberately altered output. The controller waits for two publication
+acknowledgements, terminates the MLX process and forwards the final ID.
+The AWS witness signs expected histories derived from independent pinned
+references, not from the incoming data. The native supervisor compares
+each cut, requests fencing on mismatch and waits for a durable gateway
+acknowledgement before replay. The target receives the verified 1,936 IDs
+over a local socket. It has no access to the vault and must report zero
+cached tokens. The ledger issues write authority only after receipt checks
+and an exact digest match over all 128 output IDs (16 retained, 112 new).
+
+The witness is off the source host but shares the target host with the
+gateway and a separate network-isolated inference service. The provisioning
+operator is trusted. This tests observed token divergence against known
+references, not arbitrary host compromise or silence. Detection starts on
+receipt of the final cut, excluding SSH transit. Alert times start at the
+native fence request. The first token timestamp comes from vLLM and is
+validated retrospectively; full-output validation is timed separately.
+Report prewarming separately. Do not infer percentiles from one run.
+
+[Run 20261220-210538](seed-aws-20261220-210538.json) at `b3eebdc`:
+228.185 s prewarm, 0.399 ms detection after receipt, 9.277 ms alert to
+durable fence, 0.823 s to first generated token, 2.579 s to full validation
+and 2.598 s to durable confirmation. Both generations (8,500 and 8,633
+bytes) were sealed on AWS. Source ID traffic was 7,748 bytes excluding
+protocol overhead, including the rejected ID. No KV moved or was reused.
+
 ## Native replay check
 
 The off-host fixture uses one Rust call for both generations. Python checks
