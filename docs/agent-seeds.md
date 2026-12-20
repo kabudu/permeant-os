@@ -270,7 +270,9 @@ effect, even when equivalent inputs are presented differently.
 - [ ] Maintain verified QATQ generations, base availability and retention rules.
 - [ ] Implement compatible delta and sealed-cache restore with corruption tests.
 - [ ] Benchmark recompute versus transfer and select plans under explicit budgets.
-- [ ] Prove a passive replica cannot write or race another target to activation.
+- [x] [Prewarm a passive T4 engine](seed-drill.md#prewarmed-passive-target)
+  with no vault access, reject unauthorised writes, and verify zero prefix reuse.
+- [ ] Race independent prewarmed replicas and prove only one can activate.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 

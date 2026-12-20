@@ -63,22 +63,31 @@ See the [full design and remaining experiments](agent-seeds.md).
 
 ## Off-host experiment: restart without the source
 
-**Passed once on a T4 with a scripted task.** This command incurs AWS charges.
+**Both cold and prewarmed T4 runs passed for a scripted task.** This command incurs AWS charges.
 It needs the same local MLX fixture, AWS credentials and a committed checkout.
 It creates one g4dn.xlarge, then terminates it. The prior PKC1 transfer results
 are not evidence that a seed alone can complete this test.
 
 ```sh
+PERMEANT_SEED_PREWARM=1 \
 PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
   bash scripts/aws-real-runtime-e2e.sh seed-recovery
 ```
 
 Before publication a loopback-only service checks the pinned model and starts
-vLLM with no prompt. That process exits. Compiled GPU kernels and OS file
-caches may remain warm; its engine and KV do not carry over. A failed check
-normally triggers cleanup. For an attended investigation only,
-`PERMEANT_SEED_DEBUG=1` permits bounded preflight retries on that worker
-using the latest committed engine adapter. It never retries a fenced task.
+vLLM with no prompt. In prewarmed mode it stays alive, without the vault,
+task ledger or a lease. It signals readiness with a one-shot Unix socket.
+The worker refuses to start if it can list the private directory, and times
+out after 240 seconds waiting for the pinned cursor. The supervisor probes
+write rejection with a non-authorised lease before fencing, after fencing and
+after activation. Neither a successful model load nor a model response can
+grant write access.
+
+Omit `PERMEANT_SEED_PREWARM` for the cold baseline. The startup-check
+process then exits. Compiled GPU kernels and OS file caches may remain warm;
+its engine and KV do not carry over. A failed check normally triggers cleanup.
+For attended investigations only, `PERMEANT_SEED_DEBUG=1` permits bounded
+startup retries on that worker. It never retries a fenced task.
 
 1. The controller sends 7,744 bytes of pinned IDs to a trusted supervisor
    over SSH. The source model process remains alive until acknowledgement.
@@ -93,12 +102,14 @@ using the latest committed engine adapter. It never retries a fenced task.
    separate Linux service runs on the T4 host with loopback networking only.
    It advances the gateway epoch, rejects the stale source, checks the anchor,
    opens both generations and checks the witnessed cursor and receipt.
-4. A fresh vLLM engine generates the remaining 112 tokens from IDs alone.
+4. The supervisor sends only verified IDs to the prewarmed engine, or starts
+   a new engine in cold mode. vLLM regenerates the remaining 112 tokens.
    The supervisor checks the full output digest and rechecks the receipt
    in the activation transaction before confirming once. No KV is uploaded.
-   The timer starts before fencing, after service startup, and includes cold
-   dependency checks, model loading and generation. It excludes provisioning,
-   model downloads, publication and source termination.
+   The timer starts immediately before fencing, after supervisor startup.
+   It excludes provisioning, downloads, standby preparation, publication,
+   source termination and the controller's SSH trigger. Only the cold path
+   loads a new engine within the timed interval.
 
 This isolates recovery from the Mac, not from an attacker controlling the T4
 host. The anchor, ledger and objects share that host. The authority is durable
@@ -136,6 +147,34 @@ the 5 s / 10 s research targets.
 Cleanup completed at 14:10:04 UTC. Independent queries confirmed instance
 termination and no remaining test volume, network interface, security group
 or key pair. The local SSH private key was absent.
+
+### Prewarmed passive target
+
+[Run 20261220-143602](seed-aws-20261220-143602.json), commit `5fe20f5`,
+used the same pinned Qwen workload, runtime profile, precision and T4 type
+as the [cold run](seed-aws-20261220-135527.json). Each used one instance.
+
+| Seconds | Cold engine | Prewarmed engine |
+| --- | ---: | ---: |
+| Engine preparation before publication | 222.879 | 227.126 |
+| Fencing to verified generations and receipt | 0.014 | 0.013 |
+| Fencing to first valid new token | 22.673 | 0.841 |
+| Generation of 112 new tokens | 2.385 | 2.541 |
+| Fencing to durable confirmation | 24.358 | 2.570 |
+
+The standby waited 27.599 s after preparation before receiving any IDs.
+Both runs matched all 128 reference IDs and used zero transferred KV bytes
+and zero cached prompt tokens. The prewarmed trial rejected passive and
+stale leases and a duplicate task, with one reservation and one confirmation.
+Rows overlap; first-token validity was established by checking the completed
+sequence before activation. The time saved came from moving engine setup
+before the fault, not faster generation. Keeping a loaded GPU available
+costs memory and billed time. These are single observations on different
+workers, not a latency distribution or a measure of fault detection time.
+
+Cleanup completed at 14:50:18 UTC. Independent EC2 queries confirmed
+termination and no matching volume, network interface, security group or
+key pair. The temporary local SSH private key was also removed.
 
 ### Earlier failed attempt
 
