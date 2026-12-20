@@ -47,12 +47,15 @@ def certificates(root, addresses, *, independent=False):
             (folder/(ca+".ca")).write_bytes((root/(ca+".ca")).read_bytes())
 
 
-def etcd_args(i, addresses):
+def etcd_args(i, addresses, *, peer_ports=None, client_port=2379):
     url = "https://"+addresses[i]
-    cluster = ",".join(f"m{j}=https://{host}:2380" for j, host in enumerate(addresses))
+    peer_ports = peer_ports or [2380]*len(addresses)
+    cluster = ",".join(f"m{j}=https://{host}:{peer_ports[j]}" for j, host in enumerate(addresses))
+    peer = f"{url}:{peer_ports[i]}"
+    client = f"{url}:{client_port}"
     return ["--name", f"m{i}", "--data-dir", "private/data", "--initial-cluster", cluster,
-            "--initial-advertise-peer-urls", url+":2380", "--listen-peer-urls", url+":2380",
-            "--listen-client-urls", url+":2379", "--advertise-client-urls", url+":2379",
+            "--initial-advertise-peer-urls", peer, "--listen-peer-urls", peer,
+            "--listen-client-urls", client, "--advertise-client-urls", client,
             "--peer-cert-file=private/peer.crt", "--peer-key-file=private/peer.key",
             "--peer-client-cert-auth=true", "--peer-trusted-ca-file=private/peer.ca",
             "--cert-file=private/server.crt", "--key-file=private/server.key",
