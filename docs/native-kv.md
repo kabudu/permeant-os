@@ -85,25 +85,11 @@ the actual injector buffers, reused 1,904 tokens and processed the remaining
 F32 was narrowed only after verifying every low halfword was zero.
 The test does not establish cross-runtime continuation on vLLM.
 
-## Next experiment: one-host AWS recovery comparison (pending)
+## One-host AWS recovery comparison
 
-No EC2 resources were provisioned for this comparison. Start with fresh AWS
-authentication. Build both release binaries from the same committed tree,
-including the native adapters. Before provisioning, adapt the single-run
-runner to reuse one g4dn.xlarge for both arms with one outer cleanup trap.
-Do not run two independent provisioning cycles.
-
-1. Capture PKC1 once. Derive the exact widened F32 arm as in the benchmark,
-   pin both frame hashes independently, and retain the same token reference.
-   Use the same 32-chunk window, transport, archive codec and vLLM revision.
-2. Reset the worker, cache, gateway, leases and staging between arms. Prewarm
-   each target before the alert. Both source formats must reach the same T4
-   cache dtype. The current conversion guard allows BF16 to FP16 by explicit
-   opt-in but rejects native F32 to FP16. Implement and test a controlled
-   comparison path before launch; verify the two destination tensors agree.
-3. Measure alert to first valid token and first completed fixture task.
-   Check off-host restore, source fencing, replay rejection, eight blocks,
-   prefix reuse and 128 continuation IDs. Record any destination rounding
-   separately from exact transport. Retain timing uncertainty and failures.
-4. Verify instance termination and removal of the volume, network interface,
-   security group, key pair, temporary credentials and local listeners.
+The [paired T4 run](native-kv-aws-2026-12-20.md) verified both arms on a
+single g4dn.xlarge. Set `PERMEANT_PRECISION_PAIR=1` for the pinned profile
+in the AWS runner. It derives the F32 control from one BF16 capture, checks
+both hashes, randomizes order and resets the worker and authority between
+arms. Only the comparison permits exactly widened BF16 in F32 storage to
+take the explicit BF16 → FP16 route. Ordinary F32 narrowing stays disabled.

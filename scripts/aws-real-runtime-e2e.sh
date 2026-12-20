@@ -42,6 +42,7 @@ Environment overrides:
   PERMEANT_BINARY_INJECTOR          default: 0; use bounded binary tensor handoff within the target host
   PERMEANT_NATIVE_KV                default: binary injector + qatq; 0 replays legacy JSON pins
   PERMEANT_ALLOW_BF16_TO_FP16       default: 0; explicitly allow finite BF16 conversion on FP16 targets
+  PERMEANT_PRECISION_PAIR          default: 0; pinned Qwen BF16 and widened F32 on one T4
   PERMEANT_RECOVERY_SSH_REUSE        default: 0; reuse one authenticated SSH connection during the recovery drill
   PERMEANT_RECOVERY_CHECKPOINT_CODEC default: none; use zstd for the off-host recovery artifact (not the migration payload)
   PERMEANT_RECOVERY_DEFER_DIAGNOSTICS default: 0; fetch non-gating diagnostics after recovery task verification
@@ -103,6 +104,8 @@ native_default=0
 if [[ "$PERMEANT_BINARY_INJECTOR:$PERMEANT_TRANSFER_QUANTIZATION" == "1:qatq" ]]; then native_default=1; fi
 PERMEANT_NATIVE_KV="${PERMEANT_NATIVE_KV:-$native_default}"
 PERMEANT_ALLOW_BF16_TO_FP16="${PERMEANT_ALLOW_BF16_TO_FP16:-0}"
+PERMEANT_PRECISION_PAIR="${PERMEANT_PRECISION_PAIR:-0}"
+PRECISION_ARM=""
 PERMEANT_RECOVERY_SSH_REUSE="${PERMEANT_RECOVERY_SSH_REUSE:-0}"
 PERMEANT_RECOVERY_CHECKPOINT_CODEC="${PERMEANT_RECOVERY_CHECKPOINT_CODEC:-none}"
 PERMEANT_RECOVERY_DEFER_DIAGNOSTICS="${PERMEANT_RECOVERY_DEFER_DIAGNOSTICS:-0}"
@@ -933,7 +936,7 @@ generate_production_transport_certs() {
     -in "$PRODUCTION_TRANSPORT_CERT_DIR/server.csr" \
     -CA "$PRODUCTION_TRANSPORT_CERT_DIR/ca.crt" \
     -CAkey "$PRODUCTION_TRANSPORT_CERT_DIR/ca.key" \
-    -CAcreateserial \
+    -CAserial "$PRODUCTION_TRANSPORT_CERT_DIR/ca.srl" -CAcreateserial \
     -out "$PRODUCTION_TRANSPORT_CERT_DIR/server.crt" \
     -days 1 \
     -sha256 \
@@ -955,7 +958,7 @@ generate_production_transport_certs() {
     -in "$PRODUCTION_TRANSPORT_CERT_DIR/client.csr" \
     -CA "$PRODUCTION_TRANSPORT_CERT_DIR/ca.crt" \
     -CAkey "$PRODUCTION_TRANSPORT_CERT_DIR/ca.key" \
-    -CAcreateserial \
+    -CAserial "$PRODUCTION_TRANSPORT_CERT_DIR/ca.srl" -CAcreateserial \
     -out "$PRODUCTION_TRANSPORT_CERT_DIR/client.crt" \
     -days 1 \
     -sha256 \
@@ -1056,6 +1059,7 @@ if [[ '$PERMEANT_INTEGRITY_RECOVERY_DRILL' == '1' ]]; then
   export PERMEANT_VLLM_BATCH_KV_WRITES='$PERMEANT_RECOVERY_FAST_PATH'
   export PERMEANT_ALLOW_BF16_TO_FP16='$PERMEANT_ALLOW_BF16_TO_FP16'
   export PERMEANT_NATIVE_KV='$PERMEANT_NATIVE_KV'
+  export PERMEANT_PRECISION_ARM='$PRECISION_ARM'
   if [[ '$PERMEANT_FULL_KV_RESTORE' == '1' ]]; then
     export PERMEANT_RECOVERY_CHECKPOINT_SHA='${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}'
   fi
@@ -1078,7 +1082,7 @@ export PERMEANT_VLLM_RUNTIME_HOOK=/home/ubuntu/permeant-os/adapters/vllm_http_ru
 export PERMEANT_VLLM_RUNTIME_URL=http://127.0.0.1:29100
 if [[ "\${1:-}" != receiver-only ]]; then
 nohup /home/ubuntu/permeant-os/target/$PERMEANT_BUILD_PROFILE/permeant-cli daemon --addr 127.0.0.1:29099 >/tmp/permeant-logs/daemon.log 2>&1 &
-if [[ '$PERMEANT_MIGRATION_TRANSPORT' == 'production-wss' ]]; then
+if [[ '$PERMEANT_MIGRATION_TRANSPORT' == 'production-wss' && "\${1:-}" != next-arm ]]; then
   nohup /home/ubuntu/permeant-os/.venv/bin/python /home/ubuntu/permeant-os/adapters/production_transport_proxy.py server \
     --listen-host 0.0.0.0 \
     --listen-port '$PERMEANT_PRODUCTION_TRANSPORT_PORT' \
@@ -1748,6 +1752,13 @@ cleanup_cmd() {
     [[ "$count" == 0 ]] || die "could not verify network interface deletion: $eni"
   fi
   if [[ -n "$RUN_DIR" && "$RUN_DIR" == */"$RUN_ID" ]]; then
+    local arm
+    for arm in bfloat16 float32; do
+      if [[ -d "$RUN_DIR/$arm" && ! -L "$RUN_DIR/$arm" ]]; then
+        rm -f -- "$RUN_DIR/$arm/checkpoint.capture.json" "$RUN_DIR/$arm/checkpoint.capture.zst" \
+          "$RUN_DIR/$arm/checkpoint.restore.json" "$RUN_DIR/$arm/checkpoint.restore.json.download" || return 1
+      fi
+    done
     rm -f -- "$RUN_DIR/checkpoint.capture.json" "$RUN_DIR/checkpoint.capture.zst" \
       "$RUN_DIR/checkpoint.restore.json" "$RUN_DIR/checkpoint.restore.json.download" \
       "$RUN_DIR/checkpoint.rejected.json.download" || return 1
@@ -1759,6 +1770,30 @@ cleanup_cmd() {
   rm -f "$PEM_FILE" || return 1
   json_set "$STATE_FILE" cleanup_verified_at "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" || return 1
   log "cleanup complete"
+}
+
+reset_precision_target() {
+  stop_tunnel
+  stop_recovery_ssh_master
+  # This isolated worker owns one disposable transaction. Retain the first
+  # arm's evidence on the host until termination; never share its ledger.
+  ssh_target 'bash -se' <<'RESET'
+set -eu
+pid=$(cat /tmp/permeant-logs/receiver.pid)
+[[ "$pid" =~ ^[1-9][0-9]*$ ]]
+grep -aq vllm_runtime_receiver.py "/proc/$pid/cmdline"
+kill "$pid"
+for attempt in {1..60}; do
+  kill -0 "$pid" 2>/dev/null || break
+  sleep 1
+done
+if kill -0 "$pid" 2>/dev/null; then exit 1; fi
+mkdir -m 700 /tmp/permeant-first-arm
+mv /home/ubuntu/recovery-authority /tmp/permeant-vllm-state /tmp/permeant-vllm-runtime-probe.json /tmp/permeant-first-arm/
+for f in /tmp/permeant-vllm-runtime-state.json /tmp/permeant-vllm-reverse-runtime-state.json; do
+  if [[ -f "$f" ]]; then mv "$f" /tmp/permeant-first-arm/; fi
+done
+RESET
 }
 
 run_cmd() {
@@ -1823,27 +1858,70 @@ run_cmd() {
     *) die "PERMEANT_RECOVERY_FAILURE_PROBES requires the integrity recovery drill" ;;
   esac
 
+  local arms=(single)
+  if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
+    [[ "$AWS_INSTANCE_TYPE:$PERMEANT_NATIVE_KV:$PERMEANT_FULL_KV_RESTORE:$PERMEANT_ALLOW_BF16_TO_FP16" == g4dn.xlarge:1:1:1 &&
+       "$PERMEANT_BUILD_PROFILE:$PERMEANT_SEQ_LEN:$PERMEANT_CONTINUATION_MAX_TOKENS:$PERMEANT_RECOVERY_FAILURE_PROBES" == release:1920:128:0 &&
+       "$PERMEANT_VLLM_MODEL_REVISION" == 7ae557604adf67be50417f59c2c2f167def9a775 &&
+       "${PERMEANT_STREAM_WINDOW_CHUNKS:-8}" == 32 ]] || die "paired comparison requires pinned full Qwen recovery profile"
+    arms=(bfloat16 float32)
+    if (( RANDOM % 2 )); then arms=(float32 bfloat16); fi
+  elif [[ "$PERMEANT_PRECISION_PAIR" != 0 ]]; then
+    die "invalid precision pair flag"
+  fi
+  if production_transport_enabled; then
+    local verify_help
+    verify_help="$(openssl verify -help 2>&1 || true)"
+    if [[ "$verify_help" != *-verify_hostname* && -x /opt/homebrew/opt/openssl@3/bin/openssl ]]; then
+      openssl() { /opt/homebrew/opt/openssl@3/bin/openssl "$@"; }
+      verify_help="$(openssl verify -help 2>&1 || true)"
+    fi
+    [[ "$verify_help" == *-verify_hostname* && "$verify_help" == *-x509_strict* ]] ||
+      die "production WSS requires OpenSSL with hostname and strict certificate verification"
+  fi
   create_state
   rm -f "$PERMEANT_STATE_DIR/latest"
   ln -s "$RUN_DIR" "$PERMEANT_STATE_DIR/latest"
   log "state file: $STATE_FILE"
   trap '( if [[ -n "$(public_ip)" ]]; then collect_artifacts; fi ) || true; cleanup_cmd "$STATE_FILE" || true' EXIT
   refresh_source_continuation
+  local root_run="$RUN_DIR" arm restart=""
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     CHECKPOINT_SHA="$(shasum -a 256 "$RUN_DIR/checkpoint.capture.json" | cut -d ' ' -f 1)"
     [[ -z "${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}" || "$CHECKPOINT_SHA" == "$PERMEANT_EXPECTED_CHECKPOINT_SHA" ]] || die "checkpoint differs from expected baseline"
+  fi
+  if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
+    python3 "$ROOT_DIR/scripts/precision-pair.py" prepare "$root_run"
+    json_set "$STATE_FILE" precision_order "${arms[*]}"
   fi
   discover_network
   write_remote_scripts
   provision
   generate_production_transport_certs
   copy_repo_and_setup
+  copy_production_transport_certs_to_target
+  copy_agent_graph_package_to_target
+  for arm in "${arms[@]}"; do
+  if [[ "$arm" != single ]]; then
+    if [[ -n "$PRECISION_ARM" ]]; then
+      reset_precision_target
+      restart=next-arm
+    fi
+    PRECISION_ARM="$arm"
+    RUN_DIR="$root_run/$arm"
+    TARGET_LOG_DIR="$RUN_DIR/target-logs"
+    TARGET_PROBE_LOCAL="$RUN_DIR/vllm-runtime-probe.json"
+    TARGET_REVERSE_RUNTIME_STATE_LOCAL="$RUN_DIR/vllm-reverse-runtime-state.json"
+    PERMEANT_EXPECTED_CHECKPOINT_SHA="$(head -1 "$ROOT_DIR/docs/native-kv-samples.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$arm")"
+    CHECKPOINT_SHA="$(shasum -a 256 "$RUN_DIR/checkpoint.capture.json" | cut -d ' ' -f 1)"
+    [[ "$CHECKPOINT_SHA" == "$PERMEANT_EXPECTED_CHECKPOINT_SHA" ]] || die "arm checkpoint changed"
+    write_remote_scripts
+    log "starting paired recovery: $arm"
+  fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     prepare_trusted_recovery
   fi
-  copy_production_transport_certs_to_target
-  copy_agent_graph_package_to_target
-  start_target
+  start_target "$restart"
   start_tunnel
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     if [[ "$PERMEANT_RECOVERY_SSH_REUSE" == "1" ]]; then
@@ -2030,6 +2108,14 @@ print(json.dumps({
 PY
   fi
   run_agent_activity_return_home
+  if [[ "$arm" != single ]]; then
+    cp "$ROOT_DIR/$(json_get "$STATE_FILE" manifest)" "$RUN_DIR/manifest.json"
+  fi
+  done
+  RUN_DIR="$root_run"
+  if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
+    python3 "$ROOT_DIR/scripts/precision-pair.py" compare "$RUN_DIR" | tee "$RUN_DIR/precision-comparison.json"
+  fi
   cleanup_cmd "$STATE_FILE"
   trap - EXIT
   log "run complete: $RUN_DIR"

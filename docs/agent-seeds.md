@@ -245,7 +245,7 @@ effect, even when equivalent inputs are presented differently.
 ### 1. Minimal viable seed
 
 - [x] Pin QATQ 0.9.0 and demonstrate native binary KV transfer locally.
-- [ ] Complete the [one-host native precision comparison](native-kv.md#next-experiment-one-host-aws-recovery-comparison-pending).
+- [x] Complete the [one-host native precision comparison](native-kv-aws-2026-12-20.md).
 - [ ] Replace placeholder token history with authoritative runtime capture.
 - [ ] Define AgentSeedV1 schema, versioning, canonical encoding, limits,
   validation, dependency closure and negative fixtures.

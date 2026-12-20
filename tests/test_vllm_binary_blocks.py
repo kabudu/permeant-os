@@ -62,6 +62,32 @@ def test_native_write_bytes(dtype, monkeypatch):
         assert torch.equal(half, cache.half())
 
 
+def test_pinned_comparison_readback(monkeypatch):
+    torch = pytest.importorskip("torch")
+    from vllm_live_runtime_registry import _write_combined_cache
+
+    monkeypatch.setenv("PERMEANT_RECOVERY_CHECKPOINT_SHA", "a" * 64)
+    monkeypatch.setenv("PERMEANT_ALLOW_BF16_TO_FP16", "1")
+    digests = []
+    for dtype in ("bfloat16", "float32"):
+        monkeypatch.setenv("PERMEANT_PRECISION_ARM", dtype)
+        layer = decode_binary_block(native_frame(dtype))["layers"][0]
+        cache = torch.zeros((1, 2, 2, 1, 1), dtype=torch.float16)
+        _write_combined_cache(cache, layer)
+        placement = layer["key_tensor"]["placement"]
+        assert placement["rounded"] == 1
+        digests.append(placement["sha256"])
+    assert digests[0] == digests[1]
+    layer["value_tensor"]["data"].raw[0] = 1
+    cache.zero_()
+    with pytest.raises(RuntimeError, match="exactly widened"):
+        _write_combined_cache(cache, layer)
+    assert torch.count_nonzero(cache) == 0
+    monkeypatch.delenv("PERMEANT_PRECISION_ARM")
+    with pytest.raises(RuntimeError, match="dtype differs"):
+        _write_combined_cache(cache, layer)
+
+
 def test_binary_decode_preserves_shape_and_float32_bits():
     state = decode_binary_block(frame())
     key = state["layers"][0]["key_tensor"]
