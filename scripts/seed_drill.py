@@ -88,12 +88,14 @@ def certify(db, boundary, head, now):
     return effect[0]
 
 
-def activate(path, boundary, head, output, lease):
+def activate(path, boundary, head, output, lease, *, expected_receipt=None):
     require(hashlib.sha256(output).hexdigest() == OUTPUT, "continuation mismatch")
     with transaction(path) as db:
         if db.execute("SELECT owner FROM authority").fetchone()[0] is not None:
             return False
         receipt = certify(db, boundary, head, int(time.time()))
+        if expected_receipt is not None:
+            require(receipt == expected_receipt, "reservation changed before activation")
         db.execute("UPDATE journal SET receipt=? WHERE id='reserve-1'", (receipt,))
         db.execute("UPDATE authority SET owner=?", (digest(lease),))
         return True

@@ -47,7 +47,7 @@ def generate(mode, snapshot):
     model, tokenizer = load(str(snapshot))
     cache = make_prompt_cache(model)
     require(all(c.offset == 0 for c in cache), "nonempty cache")
-    if mode == "source":
+    if mode in ("source", "publish"):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "adapters"))
         from mlx_live_runtime import _build_prompt_text
         _, prompt = _build_prompt_text(tokenizer, 1920)
@@ -59,13 +59,21 @@ def generate(mode, snapshot):
         prompt = list(struct.unpack("<1936I", raw))
         count = 112
     ids = list(prompt)
-    for _ in range(count):
+    for step in range(count):
         logits = model(mx.array([prompt]), cache=cache)
         prompt = [mx.argmax(logits[0, -1]).item()]
+        if mode == "publish" and step == 0:
+            require(all(c.offset == len(ids) for c in cache), "unexpected prefill cursor")
+            sys.stdout.buffer.write(struct.pack("<1920I", *ids))
+            sys.stdout.buffer.flush()
         ids.extend(prompt)
     require(all(c.offset == len(ids) - 1 for c in cache), "unexpected evaluated cursor")
     result = ids if mode == "source" else ids[1920:]
     sys.stdout.buffer.write(struct.pack(f"<{len(result)}I", *result))
+    if mode == "publish":
+        sys.stdout.buffer.flush()
+        # Keep only this disposable model process alive until durable publication.
+        sys.stdin.buffer.read(1)
 
 
 if __name__ == "__main__":

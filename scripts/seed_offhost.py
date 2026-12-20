@@ -1,0 +1,171 @@
+"""Off-origin supervisor for the fixed, two-generation Qwen reservation experiment."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import struct
+import sys
+import time
+
+from seed_drill import (activate, canonical, certify, check_observation, confirm, digest,
+                        invoke, owns, prepare, transaction)
+from seed_mlx import CURSOR, FILES, OUTPUT, PROFILE, REVISION, require
+
+PREFILL = "08a4ae6f2b985432a320783bc880f1e045ea4fbe0339f35fad88cb53959d59c7"
+TARGET = dict(source=PROFILE, engine="vllm", version="0.23.0", dtype="float16",
+              gpu="Tesla T4", prefix_cache=False, max_length=2048)
+POLICY = digest(canonical(["continuation", OUTPUT, "one-writer"]))
+MEMORY = canonical({"item": "A", "quantity": 1, "next": "confirm-reservation"})
+
+
+def bridge(codec, **fields):
+    return json.loads(invoke([codec], canonical(fields)))
+
+
+def boundary(session, generation, parent, issued):
+    request = digest(canonical([session, "reserve-1", digest(MEMORY)]))
+    cursor = PREFILL if generation == 1 else CURSOR
+    return dict(agent="reservation", session=session, generation=generation, predecessor=parent,
+                epoch=1, issued=issued, expires=issued+1800, profile=digest(canonical(TARGET)),
+                policy=POLICY, memory=digest(MEMORY),
+                witness=digest(canonical([session, cursor, request, "pending"])),
+                objective="confirm-reservation", cursor=1, operation="reserve-1", request=request,
+                input_count=1920, evaluated_count=1920 if generation == 1 else 1935)
+
+
+def publish(root, codec, stream):
+    root.mkdir(mode=0o700)
+    path = root / "authority.db"
+    session = secrets.token_hex(16)
+    key = list(secrets.token_bytes(32))
+    signing = list(secrets.token_bytes(32))
+    request = prepare(path, session, MEMORY)
+    with transaction(path) as db:
+        result = db.execute("SELECT result FROM effects WHERE id='reserve-1' AND request=?",
+                            (request,)).fetchone()[0]
+        receipt_pin = digest(canonical([session, request, result]))
+        db.execute("CREATE TABLE history(generation INTEGER PRIMARY KEY, pin TEXT UNIQUE, issued INTEGER)")
+    parent = None
+    history = b""
+    pins = []
+    for gen, count, reference in [(1, 1920, PREFILL), (2, 16, CURSOR)]:
+        history += stream.read(count*4)
+        require(hashlib.sha256(history).hexdigest() == reference, "unwitnessed cursor")
+        if gen == 2:
+            require(not stream.read(1), "trailing history")
+        b = boundary(session, gen, parent, int(time.time()))
+        ids = list(struct.unpack(f"<{len(history)//4}I", history))
+        sealed = bridge(codec, action="Seal", signing=signing, key=key,
+                        seed=dict(boundary=b, tokens=ids))
+        wire = bytes(sealed["wire"])
+        pin = digest(wire)
+        require(pin == sealed["digest"], "publication mismatch")
+        with transaction(path) as db:
+            check_observation(db, request, None)
+            db.execute("INSERT INTO objects VALUES(?,?)", (pin, wire))
+            db.execute("INSERT INTO history VALUES(?,?,?)", (gen, pin, b["issued"]))
+            changed = db.execute("UPDATE authority SET head=?,witness=? WHERE epoch=1 AND head IS ?",
+                                 (pin, b["witness"], parent)).rowcount
+            require(changed == 1, "stale publication")
+        pins.append(pin)
+        parent = pin
+    with transaction(path) as db:
+        try:
+            check_observation(db, request, "forged")
+        except ValueError:
+            pass
+        else:
+            raise ValueError("forged receipt accepted")
+    # Separate from the object database. Never export signing or decryption keys.
+    anchor = canonical(dict(signer=sealed["signer"], key=key, session=session, pins=pins,
+                            receipt_pin=receipt_pin))
+    with (root / "anchor").open("xb") as file:
+        file.write(anchor)
+        file.flush()
+        os.fsync(file.fileno())
+    fd = os.open(root, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    return pins
+
+
+def fence(path):
+    with transaction(path) as db:
+        require(owns(db, 1, b"source"), "source already fenced")
+        db.execute("UPDATE authority SET epoch=2,owner=NULL WHERE epoch=1")
+    require(confirm(path, b"source") == "fenced", "stale lease survived")
+
+
+def restore(root, codec):
+    anchor = json.loads((root / "anchor").read_bytes())
+    pins = anchor["pins"]
+    require(len(pins) == 2, "incomplete trusted chain")
+    session = anchor["session"]
+    parent = None
+    sizes = []
+    with transaction(root / "authority.db") as db:
+        rows = db.execute("SELECT generation,pin,issued FROM history ORDER BY generation").fetchall()
+        require([row[:2] for row in rows] == list(enumerate(pins, 1)), "history mismatch")
+        require(rows[0][2] <= rows[1][2], "generation time regressed")
+        for gen, pin, issued in rows:
+            b = boundary(session, gen, parent, issued)
+            row = db.execute("SELECT contents FROM objects WHERE hash=? AND length(contents)<=32768",
+                             (pin,)).fetchone()
+            require(row is not None, "missing generation")
+            sizes.append(len(row[0]))
+            seed = bridge(codec, action="Open", wire=list(row[0]), key=anchor["key"],
+                          signer=anchor["signer"], digest=pin, session=session, generation=gen,
+                          fenced_epoch=2, now=int(time.time()))
+            require(seed["boundary"] == b, "unexpected signed boundary")
+            ids = seed["tokens"]
+            expected = PREFILL if gen == 1 else CURSOR
+            require(digest(struct.pack(f"<{len(ids)}I", *ids)) == "sha256:" + expected,
+                    "unexpected history")
+            parent = pin
+        receipt = certify(db, b, pin, int(time.time()))
+        require(digest(canonical([session, b["request"], receipt])) == anchor["receipt_pin"],
+                "unwitnessed reservation result")
+    return b, pins, ids, sizes, receipt
+
+
+def recover(root, codec, snapshot):
+    require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
+    path = root / "authority.db"
+    started = time.monotonic()
+    fence(path)
+    b, pins, ids, sizes, receipt = restore(root, codec)
+    verified = time.monotonic()
+    from seed_vllm import regenerate
+    output, metrics = regenerate(snapshot, ids)
+    lease = secrets.token_bytes(32)
+    require(activate(path, b, pins[-1], output, lease, expected_receipt=receipt), "activation refused")
+    require(confirm(path, lease) == "confirmed", "confirmation failed")
+    elapsed = time.monotonic() - started
+    require(confirm(path, lease) == "duplicate" and confirm(path, b"source") == "fenced",
+            "replay or stale write")
+    with transaction(path) as db:
+        require(db.execute("SELECT count(*) FROM effects").fetchone() == (2,), "effect count")
+        require(db.execute("SELECT result FROM effects WHERE id='confirm-1'").fetchone() == (receipt,),
+                "confirmation mismatch")
+    return dict(profile=b["profile"], seed_pins=pins, seed_sizes=sizes, memory_bytes=len(MEMORY),
+                kv_bytes=0, verified_generation=2, exact_new_tokens=112, continuation_sha256=OUTPUT,
+                stale_write_rejected=True, duplicate_rejected=True, reservations=1, confirmations=1,
+                network="loopback-only", fence_to_verified_s=verified-started,
+                fence_to_confirmation_s=elapsed, **metrics)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    action, directory, executable, *args = sys.argv[1:]
+    if action == "publish":
+        print(json.dumps(publish(Path(directory), executable, sys.stdin.buffer)))
+    elif action == "recover":
+        report = recover(Path(directory), executable, Path(args[0]))
+        with Path(args[1]).open("x") as file:
+            json.dump(report, file, indent=2)
+    else:
+        raise SystemExit("expected publish or recover")

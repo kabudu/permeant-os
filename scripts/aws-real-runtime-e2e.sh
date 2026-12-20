@@ -2179,7 +2179,61 @@ PY
   log "run complete: $RUN_DIR"
 }
 
+seed_recovery() {
+  [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge ]] || die "seed recovery requires one g4dn.xlarge"
+  umask 077
+  local revision=7ae557604adf67be50417f59c2c2f167def9a775
+  local snapshot="$ROOT_DIR/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/$revision"
+  local python="$ROOT_DIR/.venv-mlx/bin/python" tree ip
+  [[ -x "$python" && -d "$snapshot" ]] || die "missing offline MLX fixture"
+  PYTHONPATH="$ROOT_DIR/scripts" "$python" -B -c 'import seed_mlx,sys,pathlib; seed_mlx.verify(pathlib.Path(sys.argv[1]))' "$snapshot"
+  tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+  git -C "$ROOT_DIR" diff --quiet HEAD -- scripts crates Cargo.toml Cargo.lock adapters || die "commit the drill first"
+  PERMEANT_MIGRATION_TRANSPORT=ssh-tunnel
+  PERMEANT_SEQ_LEN=1936
+  PERMEANT_CONTINUATION_MAX_TOKENS=112
+  PERMEANT_VLLM_MODEL_REVISION="$revision"
+  PERMEANT_BUILD_PROFILE=release
+  create_state
+  trap 'cleanup_cmd "$STATE_FILE" || log "cleanup failed: $STATE_FILE"' EXIT
+  log "seed state: $STATE_FILE"
+  json_set "$STATE_FILE" target_git_tree "$tree"
+  discover_network
+  provision
+  ip="$(public_ip)"
+  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,-target-setup.sh} |
+    ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
+  ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh'
+  log "publishing witnessed generations"
+  "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
+    'cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py publish vault target/release/examples/seed_codec' \
+    | tee "$RUN_DIR/publication.json"
+  log "source terminated; starting loopback-only recovery"
+  ssh_target "sudo systemd-run --wait --collect --uid=ubuntu -p PrivateNetwork=yes -p RuntimeMaxSec=720 \
+    --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
+    -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
+    /home/ubuntu/seed/.venv/bin/python -B scripts/seed_offhost.py recover vault \
+    target/release/examples/seed_codec $revision result.json" </dev/null
+  scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
+  python3 - "$RUN_DIR" <<'PY'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+report = json.loads((root/"result.json").read_text())
+if report["seed_pins"] != json.loads((root/"publication.json").read_text())["pins"]:
+    raise SystemExit("recovered generation differs from publication")
+print(json.dumps(report, indent=2))
+PY
+  cleanup_cmd "$STATE_FILE"
+  trap - EXIT
+}
+
 case "$COMMAND" in
+  seed-recovery)
+    apply_validation_profile_cache_spec
+    seed_recovery
+    ;;
   preflight)
     apply_validation_profile_cache_spec
     preflight_cmd
