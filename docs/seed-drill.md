@@ -478,6 +478,56 @@ confirmed all three instances terminated and zero matching volumes, network
 interfaces, security groups or key pairs. All three temporary local SSH
 private keys were absent.
 
+### Local two-of-three release
+
+Use the local MLX environment, an etcd 3.7.5 binary, OpenSSL supporting
+`-copy_extensions` and the optional `pycryptodomex==3.23.0` dependency.
+For example, install the dependency in an isolated target directory and
+set `THRESHOLD_LIBS` to that directory:
+
+```sh
+cargo build --locked -p usxf-core --example seed_codec
+PYTHONPATH="$THRESHOLD_LIBS" .venv-mlx/bin/python -B scripts/seed_threshold.py \
+  /absolute/path/to/etcd target/debug/examples/seed_codec \
+  .hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+```
+
+The fixture uses [PyCryptodome's Shamir implementation](https://pycryptodome.readthedocs.io/en/v3.23.0/src/protocol/ss.html)
+to split a fresh 16-byte AES-GCM wrapping key, not the model's KV cache.
+The gateway retains the authenticated ciphertext and a roster of three
+distinct Ed25519 public keys with per-slot share hashes. Each child process
+receives one share and the expected fenced image hash. After the original
+publication directory is removed, the harness kills one child and fences
+the source. The two remaining holders sign the revision, fenced image hash,
+challenge, expiry, slot and share hash. The gateway checks the current
+ledger, distinct signatures and share commitments before opening the anchor.
+It checks the signed seed chain and runs two cold MLX replays before racing
+two activation transactions. Share holders do not receive write credentials.
+
+[Local trials on an Apple M4](seed-threshold-20261220.json), commit
+`6343d25`. Times start before fencing and include negative duplicate-share
+checks. Publication, cluster startup and the original source are excluded.
+
+| Offline holder | Approved pair | Anchor opened | Task confirmed | Winner |
+| --- | --- | ---: | ---: | --- |
+| 1 | 2 + 3 | 48.1 ms | 8.689 s | B |
+| 2 | 1 + 3 | 45.8 ms | 8.367 s | B |
+| 3 | 1 + 2 | 47.1 ms | 8.781 s | A |
+
+Each trial matched all 128 reference IDs on both replays (16 retained,
+112 regenerated), transferred zero KV and recorded one reservation and
+one confirmation. The three voters stayed online. These are single trials
+per pair, not latency guarantees or a prewarmed GPU comparison.
+
+This is a trusted local gateway with ephemeral processes, not a distributed
+key-management service. The same test account runs all processes. The
+gateway creates the wrapping key, handles the shares during provisioning
+and reconstruction, and has ledger access. The drill does not establish
+isolation from that account, memory erasure, gateway failover or independent
+authorisation of requests from an untrusted gateway. Separate tests cover
+corrupt signed shares, stale releases, impersonation and unauthenticated
+ledger writes. Set `ETCD_BIN` for the integration test.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins

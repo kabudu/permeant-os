@@ -284,8 +284,11 @@ effect, even when equivalent inputs are presented differently.
 - [x] [Terminate the original supervisor before recovery](seed-drill.md#recovery-after-supervisor-termination).
   Reconstruct the anchor on two trusted services, keep write credentials out of
   model processes and race independent claims against the surviving quorum.
-- [ ] Test unavailable or compromised recovery services under an independently
-  enforced release policy. The two-share fixture still requires both survivors.
+- [x] [Test two-of-three local custody](seed-drill.md#local-two-of-three-release)
+  with each holder offline in turn, signed releases, corrupted shares and
+  rejection of ledger writes without the gateway certificate.
+- [ ] Enforce release policy across independent hosts and test a compromised
+  holder. The local fixture assumes a trusted gateway and shared host OS.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 
