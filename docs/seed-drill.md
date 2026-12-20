@@ -282,6 +282,55 @@ EC2 queries confirmed both instances terminated and zero matching volumes,
 network interfaces, security groups or key pairs. Both temporary local
 private keys were removed.
 
+### Local quorum failover
+
+Run only on a trusted development machine. This experimental harness needs
+the local MLX fixture above and an etcd executable (tested with 3.7.5).
+It starts three **unauthenticated loopback-only** voters and three disposable
+TCP relays on random ports. Do not expose them or use real agent data.
+
+```sh
+cargo build --locked -p usxf-core --example seed_codec
+.venv-mlx/bin/python -B scripts/seed_quorum.py /path/to/etcd \
+  target/debug/examples/seed_codec \
+  .hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+```
+
+The supervisor stages the existing SQLite checks against a private image
+read from etcd. Only a successful compare-and-swap on the revision commits
+the next image. The 57,344-byte ledger image includes both encrypted objects;
+it is replicated separately from the 7,744-byte replay cursor. The trusted
+anchor remains with the supervisor. Staged confirmations are database rows,
+not calls to an external service. A timeout is an unknown outcome, never
+permission to act.
+
+After two cold MLX replays, the harness cuts **all** peer links. It attempts
+one activation per voter, waits until at least six seconds of isolation
+and checks all three report no leader, then tries once more per voter.
+It kills the former leader, restores links and requires a linearizable
+read of the unchanged fenced revision from the surviving majority. Two
+claims race through different voters. The winner confirms once. Restarting
+the old leader on its original disk must not allow either stale revision
+to commit. All endpoints must agree on the final ledger.
+
+[Three local trials](seed-quorum-20261220.json) on an Apple M4, commit
+`0ac83a4`, matched all 128 reference IDs on both workers with zero KV
+transfer. Each recorded one owner, one reservation and one confirmation.
+All 18 isolated writes timed out. An earlier pilot with only early probes
+is retained separately and excluded from these ranges.
+
+| Interval | Observed seconds |
+| --- | ---: |
+| Full peer isolation | 7.852–7.885 |
+| Restore links to elected majority read | 0.463–1.149 |
+| Majority read to committed confirmation | 0.042–0.043 |
+| Fencing to confirmation, including cold MLX and isolation | 16.988–20.294 |
+
+These observations exercise process loss on **one machine**, not host or
+supervisor loss, continuous majority availability during an asymmetric
+partition, or a multi-host production authority. They do not measure
+first-token latency or compare directly to the prewarmed T4 runs.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins

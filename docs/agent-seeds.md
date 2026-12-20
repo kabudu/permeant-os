@@ -276,7 +276,10 @@ effect, even when equivalent inputs are presented differently.
   and prove only one can activate against the shared authority.
 - [x] [Race two T4 hosts](seed-drill.md#cross-host-competition-and-fault-injection)
   after a temporary partition; verify rollback and lost-ack recovery on one ledger.
-- [ ] Test sustained isolation, loss of the authority host and quorum-backed failover.
+- [x] [Test quorum loss and re-election](seed-drill.md#local-quorum-failover)
+  with three local etcd voters, blocked peer links and a killed leader.
+- [ ] Repeat across three independent hosts with authenticated peer links and
+  actual authority-host loss. Test continued majority progress during isolation.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 

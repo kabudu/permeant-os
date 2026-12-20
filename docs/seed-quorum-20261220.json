@@ -1,0 +1,173 @@
+{
+  "commit": "0ac83a4",
+  "tree": "4fee0634eadd0aa59e5b22b572a8fdd937d45ea4",
+  "machine": "Apple M4",
+  "os": "macOS 27.0.1",
+  "etcd": "3.7.5 fa584c3d1",
+  "runtime": "MLX 0.31.2",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "codec": "cargo debug --locked",
+  "voters": 3,
+  "hosts": 1,
+  "pilot_early_probes_only_before_commit": {
+    "seed_pins": [
+      "sha256:3151bfe5a6ce45b440acdbd3b3dc914952c7b4e926fd7a63c8604a04d83c001f",
+      "sha256:1ad32e9db427acf2393c29c83643c3a28a2dfd34dd70641f5b1faf707e19ec9e"
+    ],
+    "seed_sizes": [
+      8500,
+      8633
+    ],
+    "kv_bytes": 0,
+    "cursor_bytes": 7744,
+    "output_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+    "exact_new_tokens": 112,
+    "winner": "b",
+    "authorised_writers": 1,
+    "reservations": 1,
+    "confirmations": 1,
+    "unavailable_attempts": 3,
+    "old_leader_rejoined": true,
+    "stale_cas_rejected": true,
+    "source_fenced": true,
+    "loser_fenced": true,
+    "duplicate_rejected": true,
+    "image_bytes": 57344,
+    "fence_to_verified_s": 0.07663404103368521,
+    "verified_to_cold_replays_s": 10.554029749706388,
+    "split_s": 6.0487942500039935,
+    "heal_to_elected_read_s": 0.6734119998291135,
+    "elected_to_confirm_s": 0.04095087479799986,
+    "fence_to_confirmation_s": 17.410233750008047,
+    "rejoin_checks_s": 0.21245312504470348
+  },
+  "samples": [
+    {
+      "seed_pins": [
+        "sha256:8e38698cd14f529b14d569e91128d9906f8903e510d64ff3fa6338a58667e239",
+        "sha256:ed98eecfb48afd6f767ecb63e9eb933d87fc37d3aad18c00f6b85a3b1ffc9a94"
+      ],
+      "seed_sizes": [
+        8500,
+        8633
+      ],
+      "kv_bytes": 0,
+      "cursor_bytes": 7744,
+      "output_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+      "exact_new_tokens": 112,
+      "winner": "a",
+      "authorised_writers": 1,
+      "reservations": 1,
+      "confirmations": 1,
+      "unavailable_attempts": 6,
+      "early": [
+        "timed out",
+        "timed out",
+        "timed out"
+      ],
+      "late": [
+        "timed out",
+        "timed out",
+        "timed out"
+      ],
+      "old_leader_rejoined": true,
+      "stale_cas_rejected": true,
+      "source_fenced": true,
+      "loser_fenced": true,
+      "duplicate_rejected": true,
+      "image_bytes": 57344,
+      "fence_to_verified_s": 0.11231966596096754,
+      "verified_to_cold_replays_s": 11.083667625673115,
+      "split_s": 7.885107833892107,
+      "heal_to_elected_read_s": 1.1486534159630537,
+      "elected_to_confirm_s": 0.0423422921448946,
+      "fence_to_confirmation_s": 20.29377045854926,
+      "rejoin_checks_s": 0.2722264574840665
+    },
+    {
+      "seed_pins": [
+        "sha256:b4f2c3f3b2229d682ac00856927d8e951fa0599ac60b99e46b0efdc08ef29045",
+        "sha256:7c80beebf256870dedf4d962b8bc3117494f88275c2971f293140cd85478bc7e"
+      ],
+      "seed_sizes": [
+        8500,
+        8633
+      ],
+      "kv_bytes": 0,
+      "cursor_bytes": 7744,
+      "output_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+      "exact_new_tokens": 112,
+      "winner": "b",
+      "authorised_writers": 1,
+      "reservations": 1,
+      "confirmations": 1,
+      "unavailable_attempts": 6,
+      "early": [
+        "timed out",
+        "timed out",
+        "timed out"
+      ],
+      "late": [
+        "timed out",
+        "timed out",
+        "timed out"
+      ],
+      "old_leader_rejoined": true,
+      "stale_cas_rejected": true,
+      "source_fenced": true,
+      "loser_fenced": true,
+      "duplicate_rejected": true,
+      "image_bytes": 57344,
+      "fence_to_verified_s": 0.05800954159349203,
+      "verified_to_cold_replays_s": 10.77379016764462,
+      "split_s": 7.855407875031233,
+      "heal_to_elected_read_s": 0.4631759999319911,
+      "elected_to_confirm_s": 0.04285816755145788,
+      "fence_to_confirmation_s": 19.212675167247653,
+      "rejoin_checks_s": 0.18919337447732687
+    },
+    {
+      "seed_pins": [
+        "sha256:3ea6176fa0a8d1d5ff75c30f6975007050383bd3b488a37cf869e3f067a2b459",
+        "sha256:fd66d978d6db08c29a6318205572597aab3696a476c53a6b85ad8c4a42ac9b00"
+      ],
+      "seed_sizes": [
+        8500,
+        8633
+      ],
+      "kv_bytes": 0,
+      "cursor_bytes": 7744,
+      "output_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+      "exact_new_tokens": 112,
+      "winner": "a",
+      "authorised_writers": 1,
+      "reservations": 1,
+      "confirmations": 1,
+      "unavailable_attempts": 6,
+      "early": [
+        "timed out",
+        "timed out",
+        "timed out"
+      ],
+      "late": [
+        "timed out",
+        "timed out",
+        "timed out"
+      ],
+      "old_leader_rejoined": true,
+      "stale_cas_rejected": true,
+      "source_fenced": true,
+      "loser_fenced": true,
+      "duplicate_rejected": true,
+      "image_bytes": 57344,
+      "fence_to_verified_s": 0.0678672082722187,
+      "verified_to_cold_replays_s": 8.159949666820467,
+      "split_s": 7.85221629217267,
+      "heal_to_elected_read_s": 0.85079091694206,
+      "elected_to_confirm_s": 0.043043166399002075,
+      "fence_to_confirmation_s": 16.98803429119289,
+      "rejoin_checks_s": 0.17483154125511646
+    }
+  ]
+}
