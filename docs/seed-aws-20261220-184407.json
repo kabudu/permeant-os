@@ -1,0 +1,163 @@
+{
+  "run": "20261220-184407",
+  "commit": "be78b9c22d720c52f2d112b27db26c55b8b1ccb5",
+  "tree": "b8facc80a7a8e1736c29583d3b40f5718d8a840c",
+  "instances": [
+    {
+      "member": "a",
+      "type": "g4dn.xlarge",
+      "ami": "ami-01011b868ec560823"
+    },
+    {
+      "member": "b",
+      "type": "g4dn.xlarge",
+      "ami": "ami-01011b868ec560823"
+    },
+    {
+      "member": "c",
+      "type": "t3.small",
+      "ami": "ami-0bc61800db4b2b4d5"
+    },
+    {
+      "member": "d",
+      "type": "t3.small",
+      "ami": "ami-0bc61800db4b2b4d5"
+    }
+  ],
+  "availability_zone": "us-east-1d",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "float16",
+  "driver": "580.159.04",
+  "etcd": "3.7.5 fa584c3",
+  "pycryptodomex": "3.23.0",
+  "publication": {
+    "source_terminated": true,
+    "history_bytes": 7744,
+    "pins": [
+      "sha256:765b0a590ced4df744b22e33a5c4e4af969801fee016b3a490e38a1e51339f12",
+      "sha256:9f1c4fa2ce84f7e76d57f378c2ddae2178a789c9d6a394d60cd6e1bcc6be077a"
+    ],
+    "observed_at": "2026-12-20T18:51:51.876318+00:00",
+    "observed_monotonic": 4533558.353876625
+  },
+  "recovery": {
+    "supervisor_terminated_at_check": "2026-12-20T18:52:33.862673+00:00",
+    "supervisor_cleanup_at": "2026-12-20T18:52:32Z",
+    "source_exit_to_recovery_launch_s": 41.98614679090679,
+    "launch_to_both_reports_s": 13.225781000219285,
+    "source_exit_to_both_reports_s": 55.21192779112607,
+    "winner": "b",
+    "authorised_writers": 1,
+    "confirmation_lower_s": 3.1447575500000085,
+    "confirmation_upper_s": 3.1451314740000385,
+    "replicas": {
+      "a": {
+        "role": "a",
+        "pins": [
+          "sha256:765b0a590ced4df744b22e33a5c4e4af969801fee016b3a490e38a1e51339f12",
+          "sha256:9f1c4fa2ce84f7e76d57f378c2ddae2178a789c9d6a394d60cd6e1bcc6be077a"
+        ],
+        "sizes": [
+          8500,
+          8633
+        ],
+        "ledger_sha256": "f5cfacceaa44210a76f48aa6734250df7dd866e266618b6db812c90edb558fde",
+        "leader": "b",
+        "fence_won": true,
+        "granted": false,
+        "retry": "fenced",
+        "effect": "fenced",
+        "reservations": 1,
+        "confirmations": 1,
+        "kv_bytes": 0,
+        "exact_new_tokens": 112,
+        "preexisting_vault": false,
+        "start_bound_s": 0.0003739240000300015,
+        "verified_s": 0.3882306680000056,
+        "attempt_s": 3.095408323000015,
+        "completed_s": null,
+        "checked_s": 3.1734289440000225,
+        "metrics": {
+          "generation_s": 2.5249506740000243,
+          "cached_tokens": 0,
+          "device": "Tesla T4",
+          "vllm": "0.23.0",
+          "prewarm_s": 224.305446181,
+          "standby_idle_s": 115.58505261300002,
+          "vault_inaccessible": true,
+          "peer_pid": 3158,
+          "first_s": 0.7971671416219124,
+          "duration_s": 2.5265786630000093,
+          "request_s": 0.3882306680000056,
+          "response_s": 2.9148833360000026,
+          "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+          "first_lower_s": 1.185397809621918,
+          "first_upper_s": 1.1854718146219057
+        },
+        "resumed_fence": false,
+        "approved_holders": [
+          "a",
+          "b"
+        ],
+        "rejected_holder": "d",
+        "corrupt_signature_valid": true,
+        "insufficient_batches_rejected": 3,
+        "release_s": 0.3801674660000458
+      },
+      "b": {
+        "role": "b",
+        "pins": [
+          "sha256:765b0a590ced4df744b22e33a5c4e4af969801fee016b3a490e38a1e51339f12",
+          "sha256:9f1c4fa2ce84f7e76d57f378c2ddae2178a789c9d6a394d60cd6e1bcc6be077a"
+        ],
+        "sizes": [
+          8500,
+          8633
+        ],
+        "ledger_sha256": "f5cfacceaa44210a76f48aa6734250df7dd866e266618b6db812c90edb558fde",
+        "leader": "b",
+        "fence_won": false,
+        "granted": true,
+        "retry": "duplicate",
+        "effect": "confirmed",
+        "reservations": 1,
+        "confirmations": 1,
+        "kv_bytes": 0,
+        "exact_new_tokens": 112,
+        "preexisting_vault": false,
+        "start_bound_s": 0,
+        "verified_s": 0.3889339419999942,
+        "attempt_s": 3.0950826509999843,
+        "completed_s": 3.1447575500000085,
+        "checked_s": 3.173144633999982,
+        "metrics": {
+          "generation_s": 2.6959993049999866,
+          "cached_tokens": 0,
+          "device": "Tesla T4",
+          "vllm": "0.23.0",
+          "prewarm_s": 239.35853600099998,
+          "standby_idle_s": 100.20529657399999,
+          "vault_inaccessible": true,
+          "peer_pid": 3094,
+          "first_s": 0.825599003274931,
+          "duration_s": 2.6976990769999816,
+          "request_s": 0.3889339419999942,
+          "response_s": 3.086712471999988,
+          "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+          "first_lower_s": 1.2145329452749252,
+          "first_upper_s": 1.2146123982749373
+        },
+        "resumed_fence": false,
+        "approved_holders": [
+          "a",
+          "b"
+        ],
+        "rejected_holder": "d",
+        "corrupt_signature_valid": true,
+        "insufficient_batches_rejected": 3,
+        "release_s": 0.38055078599995795
+      }
+    }
+  }
+}

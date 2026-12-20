@@ -568,6 +568,47 @@ credential theft or a Byzantine consensus protocol. This particular harness
 requires D to answer so the fault can be proven. Loss of an honest holder
 at the same time would leave fewer than two valid shares.
 
+#### Uninterrupted four-host run
+
+[Run 20261220-184407](seed-aws-20261220-184407.json) used commit `be78b9c`
+on all four hosts, with debug pauses disabled. A and B prewarmed in
+parallel for 224.305 s and 239.359 s. All three holders acknowledged
+publication before source exit. The controller confirmed C terminated
+at 18:52:33 UTC before launching the fault and recovery services. Both
+reported `resumed_fence: false`. There was no restart or manual intervention.
+
+| From the authenticated start signal on A | Seconds |
+| --- | ---: |
+| Both services rejected D and recovered the anchor with A+B | ≤0.381 |
+| Both verified the checkpoint and receipt | ≤0.390 |
+| A first valid token | 1.1853–1.1855 |
+| B first valid token | 1.2145–1.2150 |
+| B committed the confirmation | 3.1447–3.1452 |
+| Both verified retries and ledger agreement | ≤3.174 |
+
+A fenced the source. Only B won activation. Both services verified D's
+signature and rejected D alone, A+D and B+D. A's write and retry were
+fenced. B's retry returned `duplicate`. The final ledger hashes matched,
+with one reservation and one confirmation. Both workers matched the
+independent 128-token MLX reference (16 retained, 112 regenerated), with
+zero cached prompt tokens and zero KV bytes transferred. The source
+published 7,744 bytes of token IDs. The two sealed objects were 8,500
+and 8,633 bytes, excluding custody and ledger traffic.
+
+B's upper bounds include the full 0.374 ms start handshake. The controller
+measured 41.986 s from observing source exit through C's termination checks,
+then 13.226 s to launch the services and receive both reports: **55.212 s**
+overall. The internal clock starts after launch and connection setup. This
+is one observation, not a latency distribution.
+
+The runner exited with status 0. Cleanup finished at 18:52:32 UTC for C,
+18:53:30 for D and 18:59:45 for both T4 hosts. Independent EC2 queries
+confirmed all four instances terminated and zero matching volumes, network
+interfaces, security groups or key pairs. All four local private keys
+were absent.
+
+#### Previous four-host run with intervention
+
 [Run 20261220-175756](seed-aws-20261220-175756.json) passed **on resume**,
 not as an uninterrupted run. Commit `630dea4` published the checkpoint and
 terminated C. Both workers refused release after fencing: C's SQLite

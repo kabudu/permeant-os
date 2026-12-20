@@ -288,9 +288,9 @@ effect, even when equivalent inputs are presented differently.
   with each holder offline in turn, signed releases, corrupted shares and
   rejection of ledger writes without the gateway certificate.
 - [x] [Reject a genuinely signed corrupted share across four hosts](seed-drill.md#four-host-signed-corruption-drill)
-  after supervisor loss. Verified on resume with two trusted recovery hosts.
-- [ ] Repeat the full four-host path without intervention and test compromised
-  gateway behaviour separately from a corrupt non-voting holder.
+  after supervisor loss. [Verified without intervention](seed-drill.md#uninterrupted-four-host-run)
+  with two trusted recovery hosts and a fresh source fence.
+- [ ] Test compromised gateway behaviour separately from a corrupt non-voting holder.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 
