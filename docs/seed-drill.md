@@ -60,3 +60,56 @@ The report is not independently signed. The experiment does not yet demonstrate
 off-host publication, survival of supervisor failure, autonomous compromise
 detection, distributed exactly-once effects or cross-runtime seed recovery.
 See the [full design and remaining experiments](agent-seeds.md).
+
+## Off-host experiment: restart without the source
+
+**Experimental, not yet a passing GPU drill.** This command incurs AWS charges.
+It needs the same local MLX fixture, AWS credentials and a committed checkout.
+It creates one g4dn.xlarge, then terminates it. The prior PKC1 transfer results
+are not evidence that a seed alone can complete this test.
+
+```sh
+PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
+  bash scripts/aws-real-runtime-e2e.sh seed-recovery
+```
+
+1. The controller sends 7,744 bytes of pinned IDs to a trusted supervisor
+   over SSH. The source model process remains alive until acknowledgement.
+   This fixture batches both cursors in one upload, not continuous replication.
+2. The supervisor creates the fixture reservation and publishes two signed,
+   encrypted objects. Generation one holds the 1,920-token prefill. Generation
+   two includes the first 16 generated IDs and the previous envelope digest.
+   The SQLite transaction couples each object with its history row and head.
+   Only after both commits does the supervisor sync a separate private anchor
+   with the expected pins, receipt digest, signer, session and decryption key.
+3. After acknowledgement the controller kills its disposable MLX child. A
+   separate Linux service runs on the T4 host with loopback networking only.
+   It advances the gateway epoch, rejects the stale source, checks the anchor,
+   opens both generations and checks the witnessed cursor and receipt.
+4. The intended next steps are to load an empty vLLM engine, generate the
+   remaining 112 tokens, check the full output digest and recheck the receipt
+   in the activation transaction before confirming once. No KV is uploaded.
+   The timer starts before fencing, after service startup, and includes cold
+   dependency checks, model loading and generation. It excludes provisioning,
+   model downloads, publication and source termination.
+
+This isolates recovery from the Mac, not from an attacker controlling the T4
+host. The anchor, ledger and objects share that host. The authority is durable
+across process restart, not host failure or rollback of the entire disk. The
+fixture source lease is not a production credential. There is no automatic
+rollback or unfenced retry. The local two-contender test is separate.
+
+### Recorded attempt
+
+Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins
+were acknowledged and the source process was killed. The isolated process
+reached vLLM initialization, which follows verification and reconciliation.
+It exited with status 1 after 59.584 s of service time, without a recovery
+report. That duration is **not** time to first token or task completion.
+The exception was not retained. Subsequent runner versions collect the
+private service journal in `target-logs/seed-recovery.log` before cleanup.
+Keep this log private; do not publish raw engine diagnostics.
+
+Cleanup was verified at 13:53:16 UTC: the instance terminated, and independent
+queries found no matching volume, network interface, security group or key
+pair. The local SSH private key was removed.
