@@ -287,8 +287,10 @@ effect, even when equivalent inputs are presented differently.
 - [x] [Test two-of-three local custody](seed-drill.md#local-two-of-three-release)
   with each holder offline in turn, signed releases, corrupted shares and
   rejection of ledger writes without the gateway certificate.
-- [ ] Enforce release policy across independent hosts and test a compromised
-  holder. The local fixture assumes a trusted gateway and shared host OS.
+- [x] [Reject a genuinely signed corrupted share across four hosts](seed-drill.md#four-host-signed-corruption-drill)
+  after supervisor loss. Verified on resume with two trusted recovery hosts.
+- [ ] Repeat the full four-host path without intervention and test compromised
+  gateway behaviour separately from a corrupt non-voting holder.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 

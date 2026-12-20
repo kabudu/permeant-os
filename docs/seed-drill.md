@@ -528,6 +528,91 @@ authorisation of requests from an untrusted gateway. Separate tests cover
 corrupt signed shares, stale releases, impersonation and unauthenticated
 ledger writes. Set `ETCD_BIN` for the integration test.
 
+### Four-host signed corruption drill
+
+This command incurs AWS charges for **two g4dn.xlarge and two t3.small
+instances**. Use the same pinned MLX fixture and prerequisites as the
+three-host trial. The runner installs a hash-pinned Linux wheel on the
+disposable hosts. The controller needs no threshold library.
+
+```sh
+PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
+  AWS_REGION=us-east-1 AWS_AZ=us-east-1d AWS_INSTANCE_TYPE=g4dn.xlarge \
+  bash scripts/aws-real-runtime-e2e.sh seed-threshold
+```
+
+The three voters are A, B and C. The three share holders are A, B and D.
+C is the publishing supervisor and initial voting leader. D is a separate
+CPU host on a different certificate trust root from the ledger, without
+client or Raft credentials. A and B are trusted recovery services with
+isolated T4 engines. They retain their own write leases.
+
+1. Each holder generates its own Ed25519 identity. C accepts the identities
+   over authenticated private links, binds the wrapped anchor to the expected
+   fenced ledger image and sends each holder the envelope and only its own
+   share. C checks all three durable storage receipts before source exit.
+2. C must terminate and pass the same independent AWS gate as in the
+   two-share trial before any recovery or fault process starts.
+3. A and B fence the source, agree on a fresh challenge and independently
+   query D. D changes one bit of its share **before signing** the response
+   with its enrolled key. Both services must verify that signature, detect
+   the commitment mismatch, and reject D alone, A+D and B+D. A transport
+   error, invalid signature or missing fault fails this experiment.
+4. Both services must open the anchor with A+B despite receiving D's
+   response first, recheck the ledger, independently verify the chain and
+   regenerate their continuations. They race separate claims, test retries
+   and compare the final ledger hashes.
+
+This tests a malicious share response, not compromise of a voting host,
+credential theft or a Byzantine consensus protocol. This particular harness
+requires D to answer so the fault can be proven. Loss of an honest holder
+at the same time would leave fewer than two valid shares.
+
+[Run 20261220-175756](seed-aws-20261220-175756.json) passed **on resume**,
+not as an uninterrupted run. Commit `630dea4` published the checkpoint and
+terminated C. Both workers refused release after fencing: C's SQLite
+3.45.1 build and the workers' 3.55.0 build encoded the same transition
+differently (secure deletion and writer version). The ledger remained at
+revision 3, epoch 2, with no owner and only the original reservation.
+
+On the same surviving instances, commit `68cebe9` retrieved the immutable
+revision 2 by its pinned digest, regenerated the local fence and compared
+it byte for byte with revision 3. It separately reproduced the supervisor's
+expected digest using secure deletion and the original writer version on
+a scratch copy. No live bytes, share commitments, pins or quorum history
+were replaced. Both engines had timed out, so the retry loaded fresh empty
+engines with compiled kernels available. EC2 termination was rechecked.
+Commit `855ade6` subsequently made the publisher use the same explicit
+encoding and tightened resume checks; those changes were tested locally.
+
+| From resumed start on A | Seconds |
+| --- | ---: |
+| Both holders rejected D and released the anchor | ≤0.209 |
+| Both signed generations and receipt verified | ≤0.217 |
+| B first valid token | 0.9795–0.9799 |
+| A first valid token | 1.0494–1.0496 |
+| B confirmed the reservation | 3.0147–3.0151 |
+| Both retry checks and ledger comparison | ≤3.043 |
+
+A was ledger leader but only B won activation. Both replicas reported
+a valid signature over D's invalid share and accepted only A+B. A's write
+and retry were fenced; B's retry was a duplicate. Both ledger hashes
+matched, with one reservation and one confirmation. Both outputs matched
+all 128 MLX reference IDs, with 112 regenerated, zero cached prompt tokens
+and zero KV transferred.
+
+The controller took 8.773 s to launch the retry and collect both reports.
+The **243.858 s** from source exit to final reports includes termination,
+the failed attempt, diagnosis and restart. The internal timings exclude
+the earlier fence and are not clean end-to-end failover measurements.
+
+The original runner retained its failure status. The separate resume
+controller exited successfully. C was verified gone at 18:06:06 UTC;
+cleanup rechecked it at 18:09:40. D's cleanup completed at 18:10:18,
+and A and B at 18:16:37. Independent EC2 queries confirmed four terminated
+instances and zero matching volumes, interfaces, security groups or key
+pairs. All four local SSH private keys were absent.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins
