@@ -2192,7 +2192,7 @@ run_isolated_seed() {
     logs="$RUN_DIR/target-logs/seed-preflight.log"
   elif [[ "$action" == warm || "$action" == race ]]; then
     vault=private/vault
-  elif [[ "$action" != recover ]]; then
+  elif [[ "$action" != recover && "$action" != adaptive ]]; then
     return 2
   fi
   # Keep the workload disconnected. Only the outer provisioning shell reads
@@ -2256,13 +2256,14 @@ seed_startup_check() {
 
 seed_recovery() {
   [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge ]] || die "seed recovery requires one g4dn.xlarge"
-  local mode=recover vault=vault
+  local mode=recover vault=vault publish_action=publish
   case "${PERMEANT_SEED_PREWARM:-0}" in
     0) ;;
     1) mode=warm; vault=private/vault ;;
     2) mode=race; vault=private/vault ;;
     native) mode=native; vault=private/vault ;;
-    *) die "PERMEANT_SEED_PREWARM must be 0, 1, 2 or native" ;;
+    adaptive) mode=adaptive; publish_action=adaptive-publish ;;
+    *) die "PERMEANT_SEED_PREWARM must be 0, 1, 2, native or adaptive" ;;
   esac
   umask 077
   local revision=7ae557604adf67be50417f59c2c2f167def9a775
@@ -2284,11 +2285,12 @@ seed_recovery() {
   discover_network
   provision
   ip="$(public_ip)"
-  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_live.py,-target-setup.sh} |
+  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates adapters/vllm_real_runtime_target.py scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_live.py,_adaptive.py,-target-setup.sh} |
     ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
   ssh_target "bash /home/ubuntu/seed/scripts/seed-target-setup.sh $mode"
-  log "checking isolated vLLM startup before publication"
-  if [[ "$mode" != recover ]]; then
+  if [[ "$mode" == adaptive ]]; then
+    log "adaptive benchmark will prewarm once inside the isolated service"
+  elif [[ "$mode" != recover ]]; then
     ssh_target 'mkdir -m 700 /home/ubuntu/seed/private'
     local suffix engines=("")
     if [[ "$mode" == race ]]; then engines=(-a -b); fi
@@ -2324,7 +2326,7 @@ seed_recovery() {
   else
     "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
       -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
-      "cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py publish $vault target/release/examples/seed_codec" \
+      "cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py $publish_action $vault target/release/examples/seed_codec" \
       | tee "$RUN_DIR/publication.json"
     log "source terminated; starting loopback-only recovery"
     if ! run_isolated_seed "$revision" "$mode"; then

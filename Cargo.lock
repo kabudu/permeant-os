@@ -846,9 +846,9 @@ dependencies = [
 
 [[package]]
 name = "qatq"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06c9dda2b9101730627e67fa9319bdb5df7531482d2a8d2c9d3148ac078f205d"
+checksum = "8ff6f7e1a6b24d0a031fd3747eeb953a55d05f2a36c400b48ae004e33460fbfd"
 dependencies = [
  "getrandom 0.3.4",
  "hmac",

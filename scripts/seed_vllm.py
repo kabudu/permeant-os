@@ -23,7 +23,7 @@ def first_token_s(metrics, wall_start, duration):
     return arrival - wall_start + latency
 
 
-def load_engine(snapshot):
+def load_engine(snapshot, *, adaptive=False):
     started = time.monotonic()
     require(snapshot.name == REVISION and {p.name for p in snapshot.iterdir()} == set(FILES),
             "unexpected snapshot")
@@ -40,7 +40,8 @@ def load_engine(snapshot):
             "unexpected GPU")
     print("seed: dependencies verified; loading empty vLLM engine", flush=True)
     engine = LLM(model=str(snapshot.resolve()), dtype="float16", max_model_len=2048,
-                 enforce_eager=True, gpu_memory_utilization=0.4, enable_prefix_caching=False,
+                 enforce_eager=True, gpu_memory_utilization=0.4, enable_prefix_caching=adaptive,
+                 **({"block_size": 16} if adaptive else {}),
                  max_num_seqs=1, disable_log_stats=False)
     return engine, time.monotonic()-started
 
@@ -55,7 +56,7 @@ def regenerate(snapshot, ids=None):
     return output, dict(metrics, cold_setup_s=setup)
 
 
-def generate(engine, ids):
+def generate(engine, ids, *, expected_cached=0):
     import torch
     from vllm import SamplingParams
     print("seed: engine loaded; starting generation", flush=True)
@@ -66,14 +67,14 @@ def generate(engine, ids):
                               use_tqdm=False)
     finished = time.monotonic()
     require(len(outputs) == 1 and outputs[0].prompt_token_ids == ids
-            and outputs[0].num_cached_tokens == 0, "unexpected prompt or cache reuse")
+            and outputs[0].num_cached_tokens == expected_cached, "unexpected prompt or cache reuse")
     new = list(outputs[0].outputs[0].token_ids)
     require(len(new) == 112, "incomplete continuation")
     first = first_token_s(outputs[0].metrics, wall_start, finished-called)
     return struct.pack("<128I", *ids[1920:], *new), dict(
         generation_s=finished-called,
         first_token_monotonic=called+first,
-        cached_tokens=0, device=torch.cuda.get_device_name(0), vllm=version("vllm"))
+        cached_tokens=outputs[0].num_cached_tokens, device=torch.cuda.get_device_name(0), vllm=version("vllm"))
 
 
 def receive(conn, limit):

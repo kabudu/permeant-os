@@ -9,6 +9,8 @@ fi
 export PATH=/home/ubuntu/.cargo/bin:$PATH
 if [[ "${1:-}" == native ]]; then
   cargo build --locked --release -p permeant-cli --example seed_live
+elif [[ "${1:-}" == adaptive ]]; then
+  cargo build --locked --release -p permeant-cli --example seed_adaptive -p usxf-core --example seed_codec
 else
   cargo build --locked --release -p usxf-core --example seed_codec
 fi

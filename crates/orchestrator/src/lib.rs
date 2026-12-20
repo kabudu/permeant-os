@@ -1,3 +1,4 @@
+pub mod adaptive;
 pub mod decision;
 pub mod policy;
 pub mod seed;

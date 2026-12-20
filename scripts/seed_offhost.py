@@ -246,11 +246,19 @@ def recover(root, codec, snapshot, *, standby=None, race=False):
 if __name__ == "__main__":
     os.umask(0o077)
     action, directory, executable, *args = sys.argv[1:]
+    if action in ("adaptive-publish", "adaptive"):
+        TARGET.update(prefix_cache=True, block_size=16, qatq="0.9.1")
+    if action == "adaptive":
+        from seed_adaptive import benchmark
+        report = benchmark(Path(directory), executable, Path(args[0]), fence, restore)
+        with Path(args[1]).open("x") as file:
+            json.dump(report, file, indent=2)
+        sys.exit(0)
     if action == "preflight":
         require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
         from seed_vllm import regenerate
         regenerate(Path(args[0]))
-    elif action == "publish":
+    elif action in ("publish", "adaptive-publish"):
         print(json.dumps(publish(Path(directory), executable, sys.stdin.buffer)))
     elif action in ("recover", "warm", "race"):
         report = recover(Path(directory), executable, Path(args[0]),
