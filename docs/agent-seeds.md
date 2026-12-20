@@ -281,8 +281,11 @@ effect, even when equivalent inputs are presented differently.
 - [x] [Verify progress on a two-host majority](seed-drill.md#three-host-majority-recovery)
   while the third voter (the initial leader) is isolated. Terminate that host
   and verify a fresh majority commit and rejection of stale rollback.
-- [ ] Remove the remaining dependency on one supervisor and its local anchor;
-  test loss of that host before recovery without exporting authority to replicas.
+- [x] [Terminate the original supervisor before recovery](seed-drill.md#recovery-after-supervisor-termination).
+  Reconstruct the anchor on two trusted services, keep write credentials out of
+  model processes and race independent claims against the surviving quorum.
+- [ ] Test unavailable or compromised recovery services under an independently
+  enforced release policy. The two-share fixture still requires both survivors.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 

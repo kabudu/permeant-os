@@ -403,6 +403,81 @@ for B. Independent EC2 queries confirmed all three instances terminated
 and zero matching volumes, network interfaces, security groups or key
 pairs. All three local SSH private keys were removed.
 
+### Recovery after supervisor termination
+
+Run the same three-host topology with `seed-independent` instead of
+`seed-ha`. This provisions **two g4dn.xlarge instances and one t3.small**.
+The supervisor is now on C, not A. C also starts as Raft leader.
+
+```sh
+PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
+  AWS_REGION=us-east-1 AWS_AZ=us-east-1d AWS_INSTANCE_TYPE=g4dn.xlarge \
+  bash scripts/aws-real-runtime-e2e.sh seed-independent
+```
+
+1. C accepts the pinned MLX cursor, seals two generations, and checks the
+   same ledger at all three endpoints. C splits the anchor into a fresh
+   random mask and its XOR complement. Each trusted recovery service receives
+   one share over mutual TLS, checks its ledger hash and revision, and syncs
+   its share before acknowledgement. The MLX source is killed after both
+   acknowledgements. The controller receives pins, not shares.
+2. The runner terminates C and verifies cleanup. A separate EC2 state check
+   must return `terminated` before the controller starts the two recovery
+   services. No pre-existing supervisor vault is allowed on either host.
+3. A and B independently check the published revision and propose a source
+   fence. Exactly one revision compare-and-swap must succeed. Both verify
+   the resulting ledger before exchanging shares. Each reconstructs the
+   anchor in memory and independently verifies and opens the signed chain.
+   No reconstructed anchor file is required. Each isolated vLLM worker
+   receives its own 7,744-byte token cursor and no ledger credential.
+4. After matching output proofs, each service creates a private lease and
+   attempts activation against its own voter endpoint. Only the winning
+   service can commit the confirmation. The services check stale retries,
+   ownership, effect rows and matching final ledger hashes. No lease is
+   sent to the other service.
+
+This is a two-of-two recovery fixture, not a general threshold service.
+Both surviving hosts and the controller must be available. The services
+are trusted and each can reconstruct the complete anchor after exchange.
+Neither the credentialed services nor their exchange are protected from a
+compromised host OS. The EC2 termination gate belongs to the test controller,
+not an attestation protocol or independent proof of supervisor death.
+
+[Run 20261220-170259](seed-aws-20261220-170259.json), commit `bc5b08c`,
+used the same pinned Qwen fixture, vLLM 0.23.0 and etcd 3.7.5 in us-east-1d.
+The controller observed source exit at 17:10:18 UTC. C's cleanup completed
+at 17:11:00 UTC. A fresh EC2 query confirmed termination at 17:11:01 UTC,
+before launching either recovery service. A and B had prewarmed in parallel
+for 231.432 s and 230.860 s respectively, with no prompt.
+
+| From authenticated start on A | Seconds |
+| --- | ---: |
+| Both services checked the fence, shares, seed and receipt | ≤0.150 |
+| B first valid token | 0.9566–0.9570 |
+| A first valid token | 0.9763–0.9765 |
+| A committed the task confirmation | 2.8824 |
+| Both services verified retries and ledger agreement | ≤2.910 |
+
+A won the fence and activation. B's write and retry were fenced; A's
+second attempt found the existing confirmation. Both final ledger hashes
+matched. Each saw one reservation and one confirmation, regenerated 112
+tokens, matched the full 128-token MLX reference, and reported zero cached
+prompt tokens. No KV was transferred. The signed envelopes were 8,500 and
+8,633 bytes, excluding the anchor shares, ledger and replication traffic.
+
+The start signal follows SSH launch and mutual TLS. B's upper bounds
+include the entire 0.285 ms start handshake. The controller measured
+43.132 s from observing source exit to launching recovery (including AWS
+termination, cleanup and its independent check), then 5.377 s to receive
+both reports, **48.509 s overall**. Election could finish during the wait.
+Do not interpret the 2.8824 s internal time as detection-to-recovery latency
+or as a speedup over the previous partition trial.
+
+Both GPU cleanup jobs completed at 17:17:55 UTC. Independent EC2 queries
+confirmed all three instances terminated and zero matching volumes, network
+interfaces, security groups or key pairs. All three temporary local SSH
+private keys were absent.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins
