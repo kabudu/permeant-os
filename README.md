@@ -10,6 +10,11 @@ PermeantOS has demonstrated that agents can move for validated real-runtime path
 
 ## Status
 
+[Agent Seeds](docs/agent-seeds-v0.3.0-rc.1.md) is in development. Can an
+agent finish its task after losing its machine and model cache? The
+[native replay check](docs/seed-drill.md#native-replay-check) verifies
+two saved generations without giving the replacement permission to write.
+
 Validated early platform. PermeantOS has moved beyond the initial validation threshold: it has repeatable real-runtime evidence, public schemas, CI, transport foundations, adapter scaffolding, and documented proof reports. It is still pre-1.0 infrastructure, so compatibility guarantees are scoped and runtime support is limited to validated paths.
 
 What works today:

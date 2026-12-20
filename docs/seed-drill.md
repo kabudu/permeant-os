@@ -5,6 +5,43 @@ Starting over could reserve the item twice. In this local experiment the
 replacement checks the reservation ledger and sends one confirmation.
 Two replacements try; only one gets permission to write.
 
+## Native replay check
+
+The off-host fixture uses one Rust call for both generations. Python checks
+the fence and reconciles the receipt before sending private replay inputs,
+checks the returned token digest and revalidates the receipt. The Rust
+verifier checks both signed envelopes and their full prompt/continuation
+relationship. It does not elect a writer, contact a gateway or run a model.
+The single-generation local example below still uses the original codec API.
+
+Run the off-host checks with synthetic IDs, the real codec and no GPU:
+
+```sh
+cargo build --locked -p usxf-core --example seed_codec
+PERMEANT_TEST_SEED_CODEC="$PWD/target/debug/examples/seed_codec" \
+  python3 -m pytest -q tests/test_seed_offhost.py
+cargo test --locked -p permeant-cli --test seed_verify
+```
+
+For read-only inspection, pipe a trusted controller's compact JSON
+[ReplayPair](../crates/usxf-core/src/agent_seed.rs) directly to
+`permeant-cli seed-verify` on private stdin. Use the inner pair, not the
+drill's action wrapper. Never log or persist this request. The controller
+must supply the 32-byte decryption key and verifying key (`key`, `signer`
+as byte arrays), `fenced_epoch` and exactly two ordered `records`.
+Each record contains `wire` (encrypted byte array), `pin` (wire digest),
+`expected` (complete Boundary) and `tokens_sha256` (digest of little-endian
+u32 IDs). Digests use `sha256:` plus lowercase hex. See the
+[executable example](../crates/cli/tests/seed_verify.rs) for construction.
+
+Only wire bytes may be untrusted. Supplying keys and expectations from the
+same untrusted archive proves nothing about its authority. Input is capped
+at 288 KiB with 32 KiB per envelope. The command checks local Unix time and
+prints only profile, generation, sizes, counts and `write_authorised: false`.
+Refusal returns nonzero without replay output. This profile requires both
+generations to be live, the same task and epoch, and an exact extension of
+the prefill. It does not handle arbitrary graph updates or key rotation.
+
 ## Run it
 
 On Apple Silicon with the cached Qwen2.5-0.5B-Instruct snapshot, Python 3.11+

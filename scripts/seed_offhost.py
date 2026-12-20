@@ -109,6 +109,7 @@ def restore(root, codec, *, anchor_bytes=None):
     session = anchor["session"]
     parent = None
     sizes = []
+    records = []
     with transaction(root / "authority.db") as db:
         rows = db.execute("SELECT generation,pin,issued FROM history ORDER BY generation").fetchall()
         require([row[:2] for row in rows] == list(enumerate(pins, 1)), "history mismatch")
@@ -119,18 +120,19 @@ def restore(root, codec, *, anchor_bytes=None):
                              (pin,)).fetchone()
             require(row is not None, "missing generation")
             sizes.append(len(row[0]))
-            seed = bridge(codec, action="Open", wire=list(row[0]), key=anchor["key"],
-                          signer=anchor["signer"], digest=pin, session=session, generation=gen,
-                          fenced_epoch=2, now=int(time.time()))
-            require(seed["boundary"] == b, "unexpected signed boundary")
-            ids = seed["tokens"]
             expected = PREFILL if gen == 1 else CURSOR
-            require(digest(struct.pack(f"<{len(ids)}I", *ids)) == "sha256:" + expected,
-                    "unexpected history")
+            records.append(dict(wire=list(row[0]), pin=pin, expected=b,
+                                tokens_sha256="sha256:" + expected))
             parent = pin
         receipt = certify(db, b, pin, int(time.time()))
         require(digest(canonical([session, b["request"], receipt])) == anchor["receipt_pin"],
                 "unwitnessed reservation result")
+        pair = dict(records=records, key=anchor["key"], signer=anchor["signer"],
+                    fenced_epoch=b["epoch"] + 1)
+        ids = bridge(codec, action="Replay", pair=pair)
+        require(digest(struct.pack(f"<{len(ids)}I", *ids)) == "sha256:" + CURSOR,
+                "unexpected replay output")
+        require(certify(db, b, pin, int(time.time())) == receipt, "receipt changed during replay")
     return b, pins, ids, sizes, receipt
 
 

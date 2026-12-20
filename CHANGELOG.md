@@ -7,6 +7,11 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [Unreleased]
 
+- Added experimental native verification of two linked Agent Seed generations
+  to off-host recovery and the read-only `permeant-cli seed-verify` command.
+  Rebuild the drill codec alongside the scripts; the new replay request
+  requires a matching build. The PAS1 envelope format is unchanged.
+
 ## [0.2.0] - 2026-11-25
 
 PermeantOS adds an opt-in integrity-recovery preview. On a pinned MLX-to-vLLM setup, a controlled integrity alert fences the source, restores a verified off-host checkpoint, and resumes with exact continuation before enabling target writes.

@@ -1,5 +1,6 @@
 import io
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 import time
@@ -88,11 +89,19 @@ def published(tmp_path, monkeypatch):
         if action == "Seal":
             wire = s.canonical(fields["seed"])
             return dict(wire=list(wire), digest=s.digest(wire), signer=[0]*32)
-        wire = bytes(fields["wire"])
-        s.require(s.digest(wire) == fields["digest"], "bad pin")
-        return json.loads(wire)
+        assert action == "Replay"
+        for record in fields["pair"]["records"]:
+            wire = bytes(record["wire"])
+            s.require(s.digest(wire) == record["pin"], "bad pin")
+            seed = json.loads(wire)
+            s.require(seed["boundary"] == record["expected"], "bad boundary")
+        return seed["tokens"]
 
-    monkeypatch.setattr(s, "bridge", bridge)
+    if codec := os.environ.get("PERMEANT_TEST_SEED_CODEC"):
+        native = s.bridge
+        monkeypatch.setattr(s, "bridge", lambda _, **fields: native(codec, **fields))
+    else:
+        monkeypatch.setattr(s, "bridge", bridge)
     root = tmp_path / "vault"
     pins = s.publish(root, None, io.BytesIO(data))
     path = root / "authority.db"
@@ -118,6 +127,15 @@ def test_damaged_history_stays_fenced(published, fault):
     with s.transaction(path) as db:
         assert db.execute("SELECT epoch,owner FROM authority").fetchone() == (2, None)
         assert not db.execute("SELECT * FROM effects WHERE id='confirm-1'").fetchall()
+
+
+def test_no_private_replay_before_source_fence(published, monkeypatch):
+    root, path, _ = published
+    with s.transaction(path) as db:
+        db.execute("UPDATE authority SET epoch=1, owner=?", (b"source",))
+    monkeypatch.setattr(s, "bridge", lambda *a, **kw: pytest.fail("premature decryption"))
+    with pytest.raises(ValueError, match="no trusted fenced head"):
+        s.restore(root, None)
 
 
 def test_reconcile_again_at_activation(published, monkeypatch):

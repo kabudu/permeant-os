@@ -6,6 +6,8 @@ use anyhow::{ensure, Result};
 use serde::{Deserialize, Serialize};
 
 pub const MAX_SEED_BYTES: usize = 32 * 1024;
+/// Two JSON byte arrays (up to four characters per byte) plus trust metadata.
+pub const MAX_REPLAY_REQUEST_BYTES: usize = 9 * MAX_SEED_BYTES;
 const MAGIC: &[u8; 4] = b"PAS1";
 const DOMAIN: &[u8] = b"PermeantOS/AgentSeedV1/greedy-causal/v1\0";
 const OVERHEAD: usize = 4 + 12 + 64 + 16;
@@ -57,6 +59,83 @@ fn digest(value: &str) -> bool {
             && s.bytes()
                 .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
     })
+}
+
+/// Only the wire bytes may come from untrusted storage. Supply the expected
+/// boundary and both digests from independent policy and witness records.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReplayRecord {
+    pub wire: Vec<u8>,
+    pub pin: String,
+    pub expected: Boundary,
+    pub tokens_sha256: String,
+}
+
+/// Private input from the authority, never a self-authenticating package.
+/// This profile covers prefill followed by one greedy continuation.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ReplayPair {
+    pub key: [u8; 32],
+    pub signer: [u8; 32],
+    pub fenced_epoch: u64,
+    pub records: [ReplayRecord; 2],
+}
+
+impl ReplayPair {
+    /// Verify both generations at the same trusted Unix second. This checks
+    /// replay input only, not actual lease revocation or external effects.
+    pub fn verify(&self, now: u64) -> Result<AgentSeedV1> {
+        let signer = VerifyingKey::from_bytes(&self.signer)?;
+        let [base, head] = &self.records;
+        let open = |record: &ReplayRecord, generation| -> Result<AgentSeedV1> {
+            let seed = AgentSeedV1::open(
+                &record.wire,
+                &self.key,
+                TrustedHead {
+                    signer: &signer,
+                    digest: &record.pin,
+                    session: &base.expected.session,
+                    generation,
+                    fenced_epoch: self.fenced_epoch,
+                    now,
+                },
+            )?;
+            ensure!(seed.boundary == record.expected, "unexpected seed boundary");
+            let bytes: Vec<_> = seed.tokens.iter().flat_map(|id| id.to_le_bytes()).collect();
+            ensure!(
+                compute_sha256(&bytes) == record.tokens_sha256,
+                "unwitnessed seed history"
+            );
+            Ok(seed)
+        };
+        let first = open(base, 1)?;
+        let last = open(head, 2)?;
+        let a = &first.boundary;
+        let b = &last.boundary;
+        ensure!(
+            b.predecessor.as_ref() == Some(&base.pin)
+                && a.issued <= b.issued
+                && a.agent == b.agent
+                && a.profile == b.profile
+                && a.policy == b.policy
+                && a.memory == b.memory
+                && a.objective == b.objective
+                && a.cursor == b.cursor
+                && a.operation == b.operation
+                && a.request == b.request,
+            "discontinuous seed chain"
+        );
+        ensure!(
+            a.input_count == b.input_count
+                && first.tokens.len() == a.input_count as usize
+                && last.tokens.len() > first.tokens.len()
+                && last.tokens.starts_with(&first.tokens),
+            "invalid greedy extension"
+        );
+        Ok(last)
+    }
 }
 
 impl AgentSeedV1 {

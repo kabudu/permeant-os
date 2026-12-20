@@ -10,7 +10,9 @@ The [full Agent Seeds proposal](docs/agent-seeds.md) asks which parts of the
 memory graph must survive independently and which can be rebuilt. It proposes
 seed-only recovery, optional QATQ acceleration, and Anasemble-style verification
 before a replacement receives write authority. This is a research proposal,
-not a shipped recovery guarantee.
+not a shipped recovery guarantee. Track the native integration, four
+reconstruction paths and release gates in the
+[v0.3.0-rc.1 checklist](docs/agent-seeds-v0.3.0-rc.1.md).
 
 The [local reservation experiment](docs/seed-drill.md) shows how two fresh
 processes can resume one interrupted task without copying the model's cache.

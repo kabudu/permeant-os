@@ -63,6 +63,8 @@ impl TransferCodec {
 
 #[derive(Subcommand, Debug)]
 enum Commands {
+    /// Verify a private PAS1 replay pair from stdin without authorising writes
+    SeedVerify,
     #[command(hide = true)]
     IntegrityToolSigner { state_dir: PathBuf },
     #[command(hide = true)]
@@ -131,11 +133,42 @@ enum Commands {
     },
 }
 
+fn verify_seed() -> Result<()> {
+    use std::io::{self, Read};
+    use usxf_core::agent_seed::{ReplayPair, MAX_REPLAY_REQUEST_BYTES};
+
+    let mut buf = Vec::new();
+    io::stdin()
+        .take((MAX_REPLAY_REQUEST_BYTES + 1) as u64)
+        .read_to_end(&mut buf)?;
+    if buf.len() > MAX_REPLAY_REQUEST_BYTES {
+        bail!("oversized replay request");
+    }
+    let pair: ReplayPair =
+        serde_json::from_slice(&buf).map_err(|_| anyhow::anyhow!("invalid replay request"))?;
+    let seed = pair
+        .verify(Utc::now().timestamp().try_into()?)
+        .map_err(|_| anyhow::anyhow!("seed replay refused"))?;
+    println!(
+        "{}",
+        serde_json::json!({
+            "profile": "PAS1-greedy-pair",
+            "generation": seed.boundary.generation,
+            "token_count": seed.tokens.len(),
+            "evaluated_count": seed.boundary.evaluated_count,
+            "envelope_bytes": pair.records.each_ref().map(|record| record.wire.len()),
+            "write_authorised": false,
+        })
+    );
+    Ok(())
+}
+
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
 
     match cli.command {
+        Commands::SeedVerify => verify_seed()?,
         Commands::IntegrityToolSigner { state_dir } => {
             integrity_drill::run_tool_signer(&state_dir)?
         }
