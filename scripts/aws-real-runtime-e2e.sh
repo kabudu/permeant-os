@@ -9,6 +9,7 @@ Usage:
   scripts/aws-real-runtime-e2e.sh seed-pair       # provisions two g4dn.xlarge
   scripts/aws-real-runtime-e2e.sh seed-ha         # adds one t3.small voter to a T4 pair
   scripts/aws-real-runtime-e2e.sh seed-independent # terminate CPU supervisor before recovery
+  scripts/aws-real-runtime-e2e.sh seed-threshold # two T4s, CPU supervisor and faulty CPU holder
   scripts/aws-real-runtime-e2e.sh preflight
   scripts/aws-real-runtime-e2e.sh status [STATE_FILE]
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
@@ -2445,14 +2446,25 @@ seed_ha_cleanup() {
   fi
   ( if [[ -f "$HA_C" ]]; then cleanup_cmd "$HA_C"; fi ) &
   witness=$!
-  seed_pair_cleanup || failed=1
+  seed_survivor_cleanup || failed=1
   wait "$witness" || failed=1
+  return "$failed"
+}
+
+seed_survivor_cleanup() {
+  local extra failed=0
+  if [[ "$COMMAND" == seed-threshold && -f "$HA_D" ]]; then
+    ( cleanup_cmd "$HA_D" ) &
+    extra=$!
+  fi
+  seed_pair_cleanup || failed=1
+  if [[ -n "${extra:-}" ]]; then wait "$extra" || failed=1; fi
   return "$failed"
 }
 
 seed_ha_setup() {
   RUN_ID="$PAIR_ID-$1"
-  if [[ "$1" == c ]]; then
+  if [[ "$1" == c || "$1" == d ]]; then
     AWS_INSTANCE_TYPE=t3.small
     AWS_AMI_ID="$witness_ami"
   fi
@@ -2461,12 +2473,18 @@ seed_ha_setup() {
   discover_network
   provision
   ssh_target 'mkdir -m 700 seed seed/private && sudo -n iptables -V' </dev/null
-  if [[ "$1" == c ]]; then
+  if [[ "$1" == c || "$1" == d ]]; then
     git -C "$ROOT_DIR" archive "$tree" scripts/seed_{ha_controller,mlx,ha,independent,offhost,quorum,cross,drill,vllm}.py |
       ssh_target 'tar -xf - -C seed'
   else
     git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,_quorum.py,_ha.py,_ha_controller.py,_independent.py,-target-setup.sh} |
       ssh_target 'tar -xf - -C seed'
+  fi
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_{threshold,four}.py scripts/seed-threshold-setup.sh |
+      ssh_target 'tar -xf - -C seed'
+    ssh_target 'bash seed/scripts/seed-threshold-setup.sh' </dev/null
+    if [[ "$1" == d ]]; then return 0; fi
   fi
   ssh_target 'cd seed && python3 -B scripts/seed_ha_controller.py install' </dev/null
   if [[ "$1" != c ]]; then
@@ -2477,7 +2495,7 @@ seed_ha_setup() {
 
 seed_ha_ingress() {
   local group clients="{CidrIp=$a/32}"
-  if [[ "$COMMAND" == seed-independent ]]; then
+  if [[ "$COMMAND" == seed-independent || "$COMMAND" == seed-threshold ]]; then
     clients="$clients,{CidrIp=$b/32},{CidrIp=$c/32}"
   fi
   group="$(json_get "$1" security_group_id)"
@@ -2488,7 +2506,15 @@ seed_ha_ingress() {
 
 seed_independent() {
   local target controller="$ROOT_DIR/scripts/seed_independent_controller.py"
-  for target in "$PAIR_A" "$PAIR_B"; do
+  local holders=("$PAIR_A" "$PAIR_B")
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    holders+=("$HA_D")
+    aws ec2 authorize-security-group-ingress --region "$AWS_REGION" \
+      --group-id "$(json_get "$HA_D" security_group_id)" --ip-permissions \
+      "IpProtocol=tcp,FromPort=19445,ToPort=19445,IpRanges=[{CidrIp=$a/32}]" \
+      "IpProtocol=tcp,FromPort=19446,ToPort=19446,IpRanges=[{CidrIp=$b/32}]" >/dev/null
+  fi
+  for target in "${holders[@]}"; do
     aws ec2 authorize-security-group-ingress --region "$AWS_REGION" \
       --group-id "$(json_get "$target" security_group_id)" \
       --ip-permissions "IpProtocol=tcp,FromPort=19444,ToPort=19444,IpRanges=[{CidrIp=$c/32}]" >/dev/null
@@ -2496,7 +2522,12 @@ seed_independent() {
   # Both AMIs are x86_64 Ubuntu; only C runs the publication supervisor.
   ssh_target 'cd seed && tar -cf - target/release/examples/seed_codec' |
     ( load_state "$HA_C"; ssh_target 'tar -xf - -C seed' )
-  "$python" -B "$ROOT_DIR/scripts/seed_ha_controller.py" independent "${cluster_args[@]}"
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    cluster_args=("$PAIR_A" "$PAIR_B" "$HA_C" "$HA_D" "$a" "$b" "$c" "$(seed_pair_ip "$HA_D")")
+    "$python" -B "$controller" configure "$snapshot" "${cluster_args[@]}"
+  else
+    "$python" -B "$ROOT_DIR/scripts/seed_ha_controller.py" independent "${cluster_args[@]}"
+  fi
   "$python" -B "$controller" publish "$snapshot" "${cluster_args[@]}"
   log "terminating publication supervisor and leader before recovery"
   ( cleanup_cmd "$HA_C" )
@@ -2522,7 +2553,8 @@ seed_ha() {
   PAIR_A="$PERMEANT_STATE_DIR/$PAIR_ID-a/state.json"
   PAIR_B="$PERMEANT_STATE_DIR/$PAIR_ID-b/state.json"
   HA_C="$PERMEANT_STATE_DIR/$PAIR_ID-c/state.json"
-  [[ ! -e "$PAIR_A" && ! -e "$PAIR_B" && ! -e "$HA_C" ]] || die "existing cluster"
+  HA_D="$PERMEANT_STATE_DIR/$PAIR_ID-d/state.json"
+  [[ ! -e "$PAIR_A" && ! -e "$PAIR_B" && ! -e "$HA_C" && ! -e "$HA_D" ]] || die "existing cluster"
   trap 'seed_ha_cleanup || log "check cleanup for $PAIR_ID"' EXIT
   log "cluster $PAIR_ID: starting two T4 engines and a CPU voter"
   seed_ha_setup a &
@@ -2531,9 +2563,16 @@ seed_ha() {
   right=$!
   seed_ha_setup c &
   witness=$!
+  local fourth=""
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    log "starting separate CPU share holder for signed corruption test"
+    seed_ha_setup d &
+    fourth=$!
+  fi
   wait "$left" || failed=1
   wait "$right" || failed=1
   wait "$witness" || failed=1
+  if [[ -n "$fourth" ]]; then wait "$fourth" || failed=1; fi
   [[ "$failed" == 0 ]] || die "cluster setup failed"
   load_state "$PAIR_A"
   a="$(seed_pair_ip "$PAIR_A")"
@@ -2547,10 +2586,10 @@ seed_ha() {
     --ip-permissions "IpProtocol=tcp,FromPort=19443,ToPort=19443,IpRanges=[{CidrIp=$b/32}]" >/dev/null
   local controller="$ROOT_DIR/scripts/seed_ha_controller.py"
   local cluster_args=("$PAIR_A" "$PAIR_B" "$HA_C" "$a" "$b" "$c")
-  if [[ "$COMMAND" == seed-independent ]]; then
+  if [[ "$COMMAND" == seed-independent || "$COMMAND" == seed-threshold ]]; then
     seed_independent
     trap - EXIT
-    seed_pair_cleanup
+    seed_survivor_cleanup
     return
   fi
   log "configuring authenticated voters and transferring leadership"
@@ -2569,7 +2608,7 @@ seed_ha() {
 }
 
 case "$COMMAND" in
-  seed-ha|seed-independent)
+  seed-ha|seed-independent|seed-threshold)
     apply_validation_profile_cache_spec
     seed_ha
     ;;

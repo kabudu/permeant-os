@@ -49,7 +49,7 @@ def combine(local, other):
 
 
 @contextmanager
-def channel(address, peer, port, listen):
+def channel(address, peer, port, listen, *, identity="peer"):
     if listen:
         with socket.socket() as listener:
             listener.bind((address, port))
@@ -63,7 +63,7 @@ def channel(address, peer, port, listen):
     with raw:
         raw.settimeout(60)
         raw.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        with tls("peer", server=listen).wrap_socket(
+        with tls(identity, server=listen).wrap_socket(
                 raw, server_side=listen, server_hostname=None if listen else peer) as conn:
             require(("IP Address", peer) in conn.getpeercert()["subjectAltName"], "peer mismatch")
             yield conn
@@ -110,7 +110,7 @@ def exchange(conn, message):
     send(conn, message)
     return receive(conn)
 
-def recover(role, addresses, conn):
+def recover(role, addresses, conn, *, release=None):
     require(not VAULT.exists(), "unexpected supervisor vault")
     piece = json.loads(SHARE.read_bytes())
     require(piece["role"] == role, "wrong share")
@@ -140,7 +140,13 @@ def recover(role, addresses, conn):
     require(other_fenced is (not fenced_by_me), "ambiguous fence")
     rev, fenced = local.read()
     require(rev > revision and fenced == staged, "missing durable fence")
-    anchor = combine(piece, exchange(conn, piece))
+    evidence = {}
+    if release is None:
+        anchor = combine(piece, exchange(conn, piece))
+    else:
+        anchor, evidence = release(conn, piece, rev, fenced)
+        require(local.read() == (rev, fenced), "fence changed during release")
+        evidence["release_s"] = elapsed()
     with staging(fenced, b"") as (root, _):
         b, pins, ids, sizes, receipt = restore(root, CODEC, anchor_bytes=anchor)
     del anchor, piece
@@ -186,7 +192,7 @@ def recover(role, addresses, conn):
                 retry=retry, effect=result, reservations=1, confirmations=1,
                 kv_bytes=0, exact_new_tokens=112, preexisting_vault=False,
                 start_bound_s=skew_bound, verified_s=verified, attempt_s=attempt,
-                completed_s=completed, checked_s=elapsed(), metrics=metrics)
+                completed_s=completed, checked_s=elapsed(), metrics=metrics, **evidence)
 
 
 if __name__ == "__main__":

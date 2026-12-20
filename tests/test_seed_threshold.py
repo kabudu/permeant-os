@@ -65,6 +65,20 @@ def test_corrupt_envelope_refused(issued):
         t.unlock(replace(envelope, ciphertext=b"forged"), request, replies)
 
 
+def test_four_host_drill_requires_genuine_signed_fault(issued):
+    import seed_four as four
+    env, request, (a, b, d), keys = issued
+    piece = dict(role="d", part=d.share.hex(), envelope=four.pack(env),
+                 private=keys[2].export_key(format="DER").hex())
+    assert four.unpack(piece["envelope"]) == env
+    bad = four.parse(four.signed(piece, request, corrupt=True), 3)
+    anchor, report = four.check_release(env, request, a, b, bad)
+    assert anchor == b"anchor" and report["approved_holders"] == ["a", "b"]
+    for invalid in (d, replace(bad, signature=d.signature)):
+        with pytest.raises(ValueError):
+            four.check_release(env, request, a, b, invalid)
+
+
 @pytest.mark.skipif(not os.getenv("ETCD_BIN"), reason="requires ETCD_BIN")
 def test_holder_without_gateway_certificate_cannot_write():
     with t.authenticated_cluster(os.environ["ETCD_BIN"]) as (ports, ctx):
