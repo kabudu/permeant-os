@@ -42,7 +42,8 @@ def check():
 def reference(frame, dtype):
     import numpy as np
     pin = sha(frame)
-    words = np.frombuffer(frame, "<u2" if dtype == "bfloat16" else "<u4", offset=24)
+    offset = 24 + (1920 * 4 if frame.startswith(b"PKC2") else 0)
+    words = np.frombuffer(frame, "<u2" if dtype == "bfloat16" else "<u4", offset=offset)
     layers = words.reshape(24, 2, 1920, 2, 64)
     expected = {}
     for b in range(8):
@@ -144,6 +145,19 @@ def main():
     if struct.unpack("<4s5I", frame[:24]) != (b"PKC1", 1, 24, 1920, 2, 64):
         raise ValueError("requires pinned Qwen BF16 geometry")
     source = mlx._ensure_runtime(1920)
+    if os.getenv("PERMEANT_CHECKPOINT_FORMAT") == "PKC2":
+        capture = mlx.provider({"seq_len": 1920, "tensor_format": "PKC2"})
+        history = struct.pack("<1920I", *source.prompt_tokens[:1920])
+        if capture != b"PKC2" + frame[4:24] + history + frame[24:]:
+            raise ValueError("prefill history or tensor mismatch")
+        print(json.dumps({"pkc2": sha(capture), "history_bytes": len(history),
+                          "pkc1": sha(frame)}), flush=True)
+        run(cli, capture, reference(capture, "bfloat16"), source)
+        if len(sys.argv) == 3:
+            subprocess.run([sys.executable, "-B", str(ROOT / "scripts/replay-prefill.py"),
+                            sys.argv[2]], input=capture[24:24 + len(history)],
+                           check=True, timeout=120)
+        return
     original = np.frombuffer(frame, "<u2", offset=24).reshape(24, 2, 1920, 2, 64)
     for i, cache in enumerate(source.caches):
         for j, tensor in enumerate((cache.keys, cache.values)):

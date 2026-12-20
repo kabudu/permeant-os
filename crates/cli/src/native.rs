@@ -1,5 +1,13 @@
 use super::*;
 pub const SCHEME: &str = "qatq-native-v1";
+pub const TOKEN_SCHEME: &str = "qatq-native-v2";
+
+pub fn is_native(header: &UsxfHeader) -> bool {
+    header
+        .transfer_quantization
+        .as_ref()
+        .is_some_and(|q| matches!(q.scheme.as_str(), SCHEME | TOKEN_SCHEME))
+}
 
 pub fn format(dtype: &ExchangeDtype) -> (&'static str, qatq::TensorDType, usize) {
     match dtype {
@@ -10,6 +18,7 @@ pub fn format(dtype: &ExchangeDtype) -> (&'static str, qatq::TensorDType, usize)
 }
 
 pub struct Cache {
+    pub token_ids: Option<Vec<u32>>,
     pub dtype: ExchangeDtype,
     pub chunks: Vec<Vec<u8>>,
     pub digest: String,
@@ -32,9 +41,13 @@ impl Cache {
         dim: usize,
         block: usize,
     ) -> Result<Self> {
-        if frame.len() < 24 || &frame[..4] != b"PKC1" {
-            bail!("invalid PKC1 header");
+        if !(24..=512 * 1024 * 1024).contains(&frame.len())
+            || !matches!(&frame[..4], b"PKC1" | b"PKC2")
+        {
+            bail!("invalid native header");
         }
+        let with_tokens = frame.starts_with(b"PKC2");
+        let offset = 24 + if with_tokens { size(&[tokens, 4])? } else { 0 };
         let mut fields = frame[4..24]
             .as_chunks::<4>()
             .0
@@ -48,16 +61,16 @@ impl Cache {
         };
         let width = format(&dtype).2;
         if !fields.eq([layers, tokens, heads, dim])
-            || size(&[layers, 2, tokens, heads, dim, width])? + 24 != frame.len()
+            || size(&[layers, 2, tokens, heads, dim, width])? + offset != frame.len()
             || block == 0
         {
-            bail!("PKC1 shape or length mismatch");
+            bail!("native checkpoint shape or length mismatch");
         }
         let blocks = tokens.div_ceil(block);
         validate_geometry(layers, blocks, heads, dim, block, width)?;
         let mut chunks = Vec::new();
         // Preserve IEEE words including NaN payloads and signed zero through both permutations.
-        for layer in frame[24..].chunks_exact(2 * tokens * heads * dim * width) {
+        for layer in frame[offset..].chunks_exact(2 * tokens * heads * dim * width) {
             let (keys, values) = layer.split_at(layer.len() / 2);
             for b in 0..blocks {
                 let mut k = vec![0; heads * dim * block * width];
@@ -78,6 +91,15 @@ impl Cache {
             }
         }
         Ok(Self {
+            token_ids: with_tokens.then(|| {
+                frame[24..offset]
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .copied()
+                    .map(u32::from_le_bytes)
+                    .collect()
+            }),
             dtype,
             chunks,
             digest: compute_sha256(frame),
@@ -87,7 +109,7 @@ impl Cache {
 
 pub type Block = Vec<(String, Vec<usize>, Vec<u8>)>;
 
-/// Rebuild the canonical PKC1 hash independently, before any target writes.
+/// Rebuild the canonical native hash independently, before any target writes.
 /// Only one unpadded tensor block of scratch is needed.
 pub fn verify(header: &UsxfHeader, blocks: &[Block]) -> Result<()> {
     use sha2::{Digest, Sha256};
@@ -106,9 +128,22 @@ pub fn verify(header: &UsxfHeader, blocks: &[Block]) -> Result<()> {
         ExchangeDtype::Float32 => 3,
     };
     let mut hash = Sha256::new();
-    hash.update(b"PKC1");
+    let with_tokens = header
+        .transfer_quantization
+        .as_ref()
+        .is_some_and(|q| q.scheme == TOKEN_SCHEME);
+    hash.update(if with_tokens { b"PKC2" } else { b"PKC1" });
     for n in [tag, layers, tokens, h, d] {
         hash.update(u32::try_from(n)?.to_le_bytes());
+    }
+    if with_tokens {
+        anyhow::ensure!(
+            header.token_ids.len() == tokens,
+            "runtime history length mismatch"
+        );
+        for id in &header.token_ids {
+            hash.update(id.to_le_bytes());
+        }
     }
     let mut scratch = vec![0; size(&[b, h, d, w])?];
     for i in 0..layers * 2 {

@@ -26,9 +26,10 @@ def _provider_hook():
 
 def _call_provider(hook, request: dict):
     result = hook(request)
-    if request.get("tensor_format") == "PKC1":
-        if not isinstance(result, bytes) or not result.startswith(b"PKC1"):
-            raise AdapterError("provider does not support PKC1")
+    fmt = request.get("tensor_format")
+    if fmt in ("PKC1", "PKC2"):
+        if not isinstance(result, bytes) or not result.startswith(fmt.encode()):
+            raise AdapterError(f"provider does not support {fmt}")
         return result
     return normalize_extractor_payload(result)
 

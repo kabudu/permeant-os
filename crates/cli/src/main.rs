@@ -305,10 +305,15 @@ async fn handle_migration_connection(
             serde_json::from_slice(&plaintext).context("Failed to deserialize USXF header")?;
 
         validate_header(&header).context("USXF metadata validation failed")?;
-        let is_native = header
-            .transfer_quantization
-            .as_ref()
-            .is_some_and(|q| q.scheme == native::SCHEME);
+        let is_native = native::is_native(&header);
+        if std::env::var("PERMEANT_CHECKPOINT_FORMAT").as_deref() == Ok("PKC2")
+            && !header
+                .transfer_quantization
+                .as_ref()
+                .is_some_and(|q| q.scheme == native::TOKEN_SCHEME)
+        {
+            bail!("runtime token history required");
+        }
         if std::env::var("PERMEANT_NATIVE_KV").as_deref() == Ok("1") && !is_native {
             bail!("native checkpoint required");
         }
@@ -355,10 +360,7 @@ async fn handle_migration_connection(
     println!("[Daemon] Streaming payload chunks starting...");
     let expected_blocks = header.seq_len.div_ceil(header.block_size);
     let mut accumulated_blocks: HashMap<String, HashMap<String, Tensor>> = HashMap::new();
-    let native_mode = header
-        .transfer_quantization
-        .as_ref()
-        .is_some_and(|q| q.scheme == native::SCHEME);
+    let native_mode = native::is_native(&header);
     let mut native_blocks = if native_mode {
         vec![Vec::new(); expected_blocks]
     } else {
@@ -1774,7 +1776,7 @@ async fn run_sim_migrate(
 
     println!("Step 1: Extracting local agent KV cache state...");
     let binary = std::env::var("PERMEANT_EXTRACTOR_MODE").as_deref() == Ok("binary_command");
-    let (native_cache, extracted_cache, integrity) = if binary {
+    let (mut native_cache, extracted_cache, integrity) = if binary {
         if transfer_codec != TransferCodec::Qatq {
             bail!("native migration requires --transfer-codec qatq");
         }
@@ -1865,7 +1867,9 @@ async fn run_sim_migrate(
     // 3. Build USXF Header
     println!("Step 3: Building USXF Header...");
     let header_start = std::time::Instant::now();
-    let dummy_tokens = vec![42u32; seq_len];
+    let history = native_cache.as_mut().and_then(|c| c.token_ids.take());
+    let has_history = history.is_some();
+    let token_ids = history.unwrap_or_else(|| vec![42u32; seq_len]);
     let block_hashes = match recovery_checkpoint_digest()? {
         Some(digest) => checkpoint_block_ids(&digest, seq_len.div_ceil(block_size)),
         None => match &native_cache {
@@ -1873,7 +1877,7 @@ async fn run_sim_migrate(
                 c.digest.trim_start_matches("sha256:"),
                 seq_len.div_ceil(block_size),
             ),
-            None => compute_token_block_hashes(&dummy_tokens, block_size),
+            None => compute_token_block_hashes(&token_ids, block_size),
         },
     };
     let block_hash_count = block_hashes.len();
@@ -1886,7 +1890,9 @@ async fn run_sim_migrate(
     let transfer_quant = transfer_codec
         .header_scheme()
         .map(|scheme| usxf_core::QuantizationInfo {
-            scheme: if binary {
+            scheme: if has_history {
+                native::TOKEN_SCHEME.into()
+            } else if binary {
                 native::SCHEME.into()
             } else {
                 scheme.to_string()
@@ -1915,7 +1921,7 @@ async fn run_sim_migrate(
         },
         mla_spec: None,
         chat_state: None,
-        token_ids: dummy_tokens,
+        token_ids,
         seq_len,
         batch_size: 1,
         dtype: native_cache
@@ -2560,6 +2566,41 @@ mod tests {
             }],
             artifacts: vec![],
         }
+    }
+
+    #[test]
+    fn runtime_tokens_are_in_the_checkpoint_pin() -> Result<()> {
+        let mut header = test_header(vec!["block".into()], 1);
+        header.model_cache_spec.n_layers = 1;
+        header.model_cache_spec.n_kv_heads = 1;
+        header.model_cache_spec.head_dim = 1;
+        header.block_size = 2;
+        header.dtype = ExchangeDtype::Bfloat16;
+        header.transfer_quantization = Some(usxf_core::QuantizationInfo {
+            scheme: native::TOKEN_SCHEME.into(),
+            group_size: None,
+            scales: None,
+        });
+        let mut frame = b"PKC2".to_vec();
+        frame.extend([1u32; 5].into_iter().flat_map(u32::to_le_bytes));
+        frame.extend(123456u32.to_le_bytes());
+        frame.extend([1, 2, 3, 4]);
+        let cache = native::Cache::parse(&frame, 1, 1, 1, 1, 2)?;
+        header.token_ids = cache.token_ids.unwrap();
+        assert_eq!(header.token_ids, [123456]);
+        header.checksum = cache.digest;
+        let blocks = vec![cache
+            .chunks
+            .into_iter()
+            .map(|bytes| (String::new(), vec![], bytes))
+            .collect()];
+        native::verify(&header, &blocks)?;
+        header.token_ids[0] ^= 1;
+        assert!(native::verify(&header, &blocks).is_err());
+        header.token_ids.clear();
+        assert!(native::verify(&header, &blocks).is_err());
+        assert!(native::Cache::parse(&frame[..frame.len() - 1], 1, 1, 1, 1, 2).is_err());
+        Ok(())
     }
 
     #[test]

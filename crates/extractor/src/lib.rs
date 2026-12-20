@@ -110,7 +110,7 @@ fn extract_via_command(
     parse_json(&bytes, n_layers)
 }
 
-/// Read a PKC1 frame, without interpreting tensor bytes as floats.
+/// Read a native frame without interpreting tensor bytes as floats.
 pub fn extract_binary(
     seq_len: usize,
     n_layers: usize,
@@ -138,7 +138,11 @@ fn command_output(
     };
     let mut control = serde_json::to_value(request)?;
     if binary {
-        control["tensor_format"] = "PKC1".into();
+        control["tensor_format"] = match std::env::var("PERMEANT_CHECKPOINT_FORMAT") {
+            Ok(fmt) if matches!(fmt.as_str(), "PKC1" | "PKC2") => fmt.into(),
+            Err(std::env::VarError::NotPresent) => "PKC1".into(),
+            _ => bail!("expected PKC1 or PKC2 checkpoint format"),
+        };
     }
     let request_bytes = serde_json::to_vec(&control)?;
 
@@ -179,10 +183,13 @@ fn command_output(
             let _ = child.kill();
             let _ = child.wait();
             read?;
-            bail!("PKC1 checkpoint exceeds limit");
+            bail!("native checkpoint exceeds limit");
         }
         if !child.wait()?.success() {
             bail!("binary extractor command failed");
+        }
+        if bytes.get(..4) != control["tensor_format"].as_str().map(str::as_bytes) {
+            bail!("extractor returned a different checkpoint format");
         }
         return Ok(bytes);
     }

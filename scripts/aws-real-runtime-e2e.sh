@@ -41,6 +41,7 @@ Environment overrides:
   PERMEANT_FULL_KV_RESTORE           default: 0; require all checkpoint positions and imported prefix reuse
   PERMEANT_BINARY_INJECTOR          default: 0; use bounded binary tensor handoff within the target host
   PERMEANT_NATIVE_KV                default: binary injector + qatq; 0 replays legacy JSON pins
+  PERMEANT_CHECKPOINT_FORMAT        PKC1 (legacy pins) or PKC2 (native KV + prefill IDs)
   PERMEANT_ALLOW_BF16_TO_FP16       default: 0; explicitly allow finite BF16 conversion on FP16 targets
   PERMEANT_PRECISION_PAIR          default: 0; pinned Qwen BF16 and widened F32 on one T4
   PERMEANT_RECOVERY_SSH_REUSE        default: 0; reuse one authenticated SSH connection during the recovery drill
@@ -103,6 +104,7 @@ PERMEANT_BINARY_INJECTOR="${PERMEANT_BINARY_INJECTOR:-0}"
 native_default=0
 if [[ "$PERMEANT_BINARY_INJECTOR:$PERMEANT_TRANSFER_QUANTIZATION" == "1:qatq" ]]; then native_default=1; fi
 PERMEANT_NATIVE_KV="${PERMEANT_NATIVE_KV:-$native_default}"
+export PERMEANT_CHECKPOINT_FORMAT="${PERMEANT_CHECKPOINT_FORMAT:-PKC1}"
 PERMEANT_ALLOW_BF16_TO_FP16="${PERMEANT_ALLOW_BF16_TO_FP16:-0}"
 PERMEANT_PRECISION_PAIR="${PERMEANT_PRECISION_PAIR:-0}"
 PRECISION_ARM=""
@@ -264,7 +266,9 @@ PY
 refresh_source_continuation() {
   log "refreshing source continuation from live exporter"
   local capture=/dev/null format=""
-  if [[ "$PERMEANT_NATIVE_KV" == "1" ]]; then format=',"tensor_format":"PKC1"'; fi
+  if [[ "$PERMEANT_NATIVE_KV" == "1" ]]; then
+    format=",\"tensor_format\":\"$PERMEANT_CHECKPOINT_FORMAT\""
+  fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     capture="$RUN_DIR/checkpoint.capture.json"
   fi
@@ -274,6 +278,19 @@ refresh_source_continuation() {
     --data "{\"seq_len\":$PERMEANT_SEQ_LEN$format}" \
     "$(source_extract_url)" >"$capture"
   validate_source_continuation_file
+  if [[ "$PERMEANT_CHECKPOINT_FORMAT" == PKC2 ]]; then
+    python3 - "$capture" "$PERMEANT_SOURCE_CONTINUATION_FILE" "$PERMEANT_SEQ_LEN" <<'PY'
+import json, struct, sys
+count = int(sys.argv[3])
+with open(sys.argv[1], "rb") as frame, open(sys.argv[2]) as reference:
+    magic, _, _, tokens, _, _ = struct.unpack("<4s5I", frame.read(24))
+    ids = json.load(reference)["prompt_token_ids"]
+    if (magic != b"PKC2" or tokens != count or len(ids) != count
+            or any(type(i) is not int for i in ids)
+            or frame.read(4 * count) != struct.pack(f"<{count}I", *ids)):
+        raise SystemExit("checkpoint history differs from the prefill reference")
+PY
+  fi
 }
 
 load_state() {
@@ -1063,6 +1080,7 @@ if [[ '$PERMEANT_INTEGRITY_RECOVERY_DRILL' == '1' ]]; then
   export PERMEANT_VLLM_BATCH_KV_WRITES='$PERMEANT_RECOVERY_FAST_PATH'
   export PERMEANT_ALLOW_BF16_TO_FP16='$PERMEANT_ALLOW_BF16_TO_FP16'
   export PERMEANT_NATIVE_KV='$PERMEANT_NATIVE_KV'
+  export PERMEANT_CHECKPOINT_FORMAT='$PERMEANT_CHECKPOINT_FORMAT'
   export PERMEANT_PRECISION_ARM='$PRECISION_ARM'
   if [[ '$PERMEANT_FULL_KV_RESTORE' == '1' ]]; then
     export PERMEANT_RECOVERY_CHECKPOINT_SHA='${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}'
@@ -1893,6 +1911,10 @@ run_cmd() {
     *) die "PERMEANT_RECOVERY_FAILURE_PROBES requires the integrity recovery drill" ;;
   esac
 
+  case "$PERMEANT_CHECKPOINT_FORMAT:$PERMEANT_NATIVE_KV:$PERMEANT_PRECISION_PAIR" in
+    PKC1:*|PKC2:1:0) ;;
+    *) die "PKC2 requires single-arm native recovery; precision pairs require PKC1" ;;
+  esac
   local arms=(single)
   if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
     [[ "$AWS_INSTANCE_TYPE:$PERMEANT_NATIVE_KV:$PERMEANT_FULL_KV_RESTORE:$PERMEANT_ALLOW_BF16_TO_FP16" == g4dn.xlarge:1:1:1 &&

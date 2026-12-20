@@ -105,3 +105,41 @@ With deferred diagnostics, the runner streams the complete gzip-compressed
 probe over SSH and caps decoded data at 64 MiB. It still validates locally
 before activation. These changes were not present in the linked AWS run.
 Keep post-fence downloads separate from any future pre-positioned results.
+
+## Runtime token history (PKC2)
+
+Set `PERMEANT_CHECKPOINT_FORMAT=PKC2` for native binary extraction and
+on the receiving daemon. This is opt-in: legacy PKC1 pins and paired runs
+retain their original layout and simulation-only placeholder IDs. Never
+use that placeholder history for regeneration. Treat real IDs as sensitive
+prompt contents; use a trusted transport and protect checkpoint storage.
+
+PKC2 uses the PKC1 geometry with magic `PKC2`, then exactly `seq_len`
+little-endian u32 IDs from the MLX prefill, then the unchanged KV bytes.
+The CLI places those IDs in USXF with scheme `qatq-native-v2`. The target
+recomputes the complete frame hash from the received history and decoded
+tensors before writing. A separately trusted pin is required for recovery.
+The AWS single-arm runner also checks the IDs against the reference before
+provisioning. The pinned two-arm comparison remains PKC1.
+
+Run the local fixture from the repository root with the cached model:
+
+```sh
+cargo build --locked --release -p permeant-cli
+HF_HUB_OFFLINE=1 HF_HOME="$PWD/.hf-cache" \
+PERMEANT_MLX_MODEL_ID=Qwen/Qwen2.5-0.5B-Instruct PERMEANT_MLX_TARGET_SEQ_LEN=1920 \
+PERMEANT_CHECKPOINT_FORMAT=PKC2 .venv-mlx/bin/python -B scripts/benchmark-native-kv.py \
+  target/release/permeant-cli \
+  .hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+```
+
+On the local Apple Silicon fixture, PKC2 SHA-256 was
+`b20a66c068f911886dc207b6a48c3875f14d057df168cc48290327a6edf03277`.
+The KV transfer verified 384 exact chunks. Separately, a fresh MLX process
+received only the 7,680 history bytes over stdin. With the model loaded
+and an empty cache, one run generated token one at 1,419.25 ms and token
+128 at 3,741.78 ms. The 128 greedy IDs matched the pinned MLX reference.
+These are generation times, excluding load, transport, fencing and validation.
+The model snapshot is a local prerequisite, not attested by this fixture.
+This is a prefill replay baseline, not a complete seed, an external task or
+a test of recovery after loss of the source host.

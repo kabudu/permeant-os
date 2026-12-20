@@ -246,7 +246,9 @@ effect, even when equivalent inputs are presented differently.
 
 - [x] Pin QATQ 0.9.0 and demonstrate native binary KV transfer locally.
 - [x] Complete the [one-host native precision comparison](native-kv-aws-2026-12-20.md).
-- [ ] Replace placeholder token history with authoritative runtime capture.
+- [x] Replace placeholder token history for [native MLX prefill](native-kv.md#runtime-token-history-pkc2).
+- [ ] Extend capture beyond prefill to the committed generation cursor, including
+  unevaluated IDs, positions, decoding settings and sampler state.
 - [ ] Define AgentSeedV1 schema, versioning, canonical encoding, limits,
   validation, dependency closure and negative fixtures.
 - [ ] Publish coherent signed generations to independent storage.

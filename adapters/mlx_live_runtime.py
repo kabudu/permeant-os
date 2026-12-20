@@ -317,8 +317,8 @@ def get_live_runtime() -> LiveRuntime:
     return _ensure_runtime(_target_seq_len())
 
 
-def native_checkpoint(caches, tokens: int) -> bytes:
-    """PKC1: fixed LE header, then layer-major K,V in [token, head, dim] order."""
+def native_checkpoint(caches, tokens: int, *, token_ids=None) -> bytes:
+    """PKC2 inserts the exact prefill IDs between the PKC1 fields and KV."""
     import struct
     import mlx.core as mx
     import numpy as np
@@ -333,9 +333,16 @@ def native_checkpoint(caches, tokens: int) -> bytes:
     tag, word, le = formats[first.dtype]
     _, heads, _, dim = first.shape
     size = 24 + len(caches) * 2 * tokens * heads * dim * np.dtype(le).itemsize
+    if token_ids is not None:
+        size += 4 * tokens
+        if len(token_ids) != tokens or any(type(t) is not int or not 0 <= t < 2**32 for t in token_ids):
+            raise AdapterError("invalid prefill token history")
     if size > 512 * 1024**2 or min(heads, dim) <= 0:
         raise AdapterError("native checkpoint outside size limits")
-    buf = bytearray(struct.pack("<4s5I", b"PKC1", tag, len(caches), tokens, heads, dim))
+    magic = b"PKC1" if token_ids is None else b"PKC2"
+    buf = bytearray(struct.pack("<4s5I", magic, tag, len(caches), tokens, heads, dim))
+    if token_ids is not None:
+        buf.extend(np.asarray(token_ids, dtype="<u4").tobytes())
     for layer in caches:
         for t in (layer.keys, layer.values):
             if (t.dtype != first.dtype or t.ndim != 4 or t.shape[0] != 1
@@ -354,6 +361,9 @@ def provider(request: dict[str, Any]) -> dict[str, Any] | bytes:
     minimum_tokens = int(request.get("seq_len") or _target_seq_len())
     runtime = _ensure_runtime(minimum_tokens)
     _maybe_write_source_continuation(runtime)
+    if request.get("tensor_format") == "PKC2":
+        return native_checkpoint(runtime.caches, minimum_tokens,
+                                 token_ids=runtime.prompt_tokens[:minimum_tokens])
     if request.get("tensor_format") == "PKC1":
         return native_checkpoint(runtime.caches, minimum_tokens)
     response = build_extractor_response_from_cache(
