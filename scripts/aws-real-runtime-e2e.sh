@@ -2261,7 +2261,8 @@ seed_recovery() {
     0) ;;
     1) mode=warm; vault=private/vault ;;
     2) mode=race; vault=private/vault ;;
-    *) die "PERMEANT_SEED_PREWARM must be 0, 1 or 2" ;;
+    native) mode=native; vault=private/vault ;;
+    *) die "PERMEANT_SEED_PREWARM must be 0, 1, 2 or native" ;;
   esac
   umask 077
   local revision=7ae557604adf67be50417f59c2c2f167def9a775
@@ -2283,9 +2284,9 @@ seed_recovery() {
   discover_network
   provision
   ip="$(public_ip)"
-  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,-target-setup.sh} |
+  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_live.py,-target-setup.sh} |
     ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
-  ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh'
+  ssh_target "bash /home/ubuntu/seed/scripts/seed-target-setup.sh $mode"
   log "checking isolated vLLM startup before publication"
   if [[ "$mode" != recover ]]; then
     ssh_target 'mkdir -m 700 /home/ubuntu/seed/private'
@@ -2313,18 +2314,27 @@ seed_recovery() {
     seed_startup_check "$revision"
   fi
   log "publishing witnessed generations"
-  "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
-    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
-    "cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py publish $vault target/release/examples/seed_codec" \
-    | tee "$RUN_DIR/publication.json"
-  log "source terminated; starting loopback-only recovery"
-  if ! run_isolated_seed "$revision" "$mode"; then
-    if [[ "$mode" != recover ]]; then seed_standby_log; fi
-    if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
-      log "Recovery failed. Holding the isolated worker for diagnostics for up to 300 seconds; press Enter to clean up."
-      read -r -t 300 _ || true
+  if [[ "$mode" == native ]]; then
+    "$python" -B "$ROOT_DIR/scripts/seed_live.py" source "$snapshot" ssh -T -o BatchMode=yes \
+      -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
+      "sudo -n systemd-run --quiet --pipe --wait --collect --unit=permeant-native --uid=ubuntu \
+       -p PrivateNetwork=yes -p RuntimeMaxSec=190 -p UMask=0077 \
+       --working-directory=/home/ubuntu/seed /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_live.py target" \
+      | tee "$RUN_DIR/publication.json" || { seed_standby_log; return 1; }
+  else
+    "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+      -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
+      "cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py publish $vault target/release/examples/seed_codec" \
+      | tee "$RUN_DIR/publication.json"
+    log "source terminated; starting loopback-only recovery"
+    if ! run_isolated_seed "$revision" "$mode"; then
+      if [[ "$mode" != recover ]]; then seed_standby_log; fi
+      if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
+        log "Recovery failed. Holding the isolated worker for diagnostics for up to 300 seconds; press Enter to clean up."
+        read -r -t 300 _ || true
+      fi
+      return 1
     fi
-    return 1
   fi
   if [[ "$mode" != recover ]]; then seed_standby_log; fi
   scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"

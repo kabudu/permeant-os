@@ -7,7 +7,11 @@ if ! command -v cargo >/dev/null; then
   curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
 fi
 export PATH=/home/ubuntu/.cargo/bin:$PATH
-cargo build --locked --release -p usxf-core --example seed_codec
+if [[ "${1:-}" == native ]]; then
+  cargo build --locked --release -p permeant-cli --example seed_live
+else
+  cargo build --locked --release -p usxf-core --example seed_codec
+fi
 scratch="$(mktemp -d /opt/dlami/nvme/permeant-seed.XXXXXXXX)"
 export UV_CACHE_DIR="$scratch/cache"
 if ! python3 -m pip --version; then
