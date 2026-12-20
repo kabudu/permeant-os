@@ -7,6 +7,11 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [Unreleased]
 
+- Upgraded QATQ to 0.9.1. Added the read-only `seed-plan` command,
+  native recovery cost ranking and an opt-in three-path T4 benchmark
+  using offline LP01 optimisation. PAS1 and existing transfer formats
+  are unchanged.
+
 - Added continuous witnessed PAS1 publication in the Rust orchestrator and
   a local `seed-integrity-drill` for automatic divergence detection, durable
   fencing and verified task resumption. Existing replay and migration

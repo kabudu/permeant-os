@@ -1,0 +1,215 @@
+{
+  "run": "20261220-212842",
+  "commit": "87314f9299e94d50d60bff46b2cad8d1fdf41ea8",
+  "tree": "b2ab7b01ecaa3c75e77009bce772d42b639cd3e0",
+  "instances": [
+    {
+      "type": "g4dn.xlarge",
+      "ami": "ami-01011b868ec560823"
+    }
+  ],
+  "region": "us-east-1",
+  "mode": "adaptive",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "publication": {
+    "source_terminated": true,
+    "history_bytes": 7744,
+    "pins": [
+      "sha256:a227c42f5487047abfbcef47372930d064b52652e6702198df060799edb46a55",
+      "sha256:9b117c59caf74982f4cde4c18d61f3bbfb24a820c708963dd0c1eff3faf4cfe8"
+    ]
+  },
+  "result": {
+    "seed_pins": [
+      "sha256:a227c42f5487047abfbcef47372930d064b52652e6702198df060799edb46a55",
+      "sha256:9b117c59caf74982f4cde4c18d61f3bbfb24a820c708963dd0c1eff3faf4cfe8"
+    ],
+    "seed_sizes": [
+      8500,
+      8633
+    ],
+    "prewarm_s": 213.27129108099996,
+    "checkpoint_sha256": "f657ddcdda9d46b682c218c670ce0331bc85a88a41467d8a24668766b3271064",
+    "base_sha256": "de82c4acdec4d1e0d33860883f0ee495f8d28d2a6ac392810acfa7b37f4d05ec",
+    "cursor": "44c5825448df600a9676112c4bf61cdfd5befaee4cedc69e20adb7081929c2a1",
+    "output_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+    "profile": "sha256:ba3012b1bb266d4b7095539fdcba0ccb0029b186fadd958af464a27d59a27346",
+    "qatq": "0.9.1",
+    "artifacts": {
+      "seed": {
+        "bytes": 0,
+        "raw_bytes": 0,
+        "resident_bytes": 0
+      },
+      "delta": {
+        "bytes": 1116563,
+        "content": "6749fa0930d5a1af920efa098ebf8e6366c7c5b5b8830938578a74e4f389497f",
+        "original_bytes": 1429925,
+        "pin": "287ae083d2b690594103819b1c4545f4c5facf546edfa3edfffb1c2541798852",
+        "identity": "603a6450bfe4b351297488ed3b89d37853611c685136fa4ee84aa782f56d90d3",
+        "rows": 128,
+        "raw_bytes": 1572864,
+        "resident_bytes": 22020096,
+        "raw_sha256": "2e7cae2727eb9967cb5e8ae3e689584144be3022a08d46d49e1d5bef0eba17fe",
+        "preparation_s": 0.6237443439999879
+      },
+      "full": {
+        "bytes": 16710397,
+        "content": "9f60ce9f50b6cbf3563858a5691ea36bcd7f38458a2f281fd7009b328db0018e",
+        "original_bytes": 16910456,
+        "pin": "cd142f4a552418450f8faf455beb5abc1b9a217f7c94878cdfc8584bab898e66",
+        "identity": "b757bccc3208605a176215a75687dd41492b6fee104f9915dfa702f18a709c04",
+        "rows": 1920,
+        "raw_bytes": 23592960,
+        "resident_bytes": 0,
+        "raw_sha256": "f657ddcdda9d46b682c218c670ce0331bc85a88a41467d8a24668766b3271064",
+        "preparation_s": 7.831809870000029
+      }
+    },
+    "samples": [
+      {
+        "path": "delta",
+        "verify_s": 0.011862495999935163,
+        "placement_s": 0.17710390199999893,
+        "first_s": 0.223994230135645,
+        "validated_s": 1.9507083689999263,
+        "task_s": 1.9609185209999396,
+        "exact_ids": 128,
+        "generation_s": 1.7607105639999645,
+        "cached_tokens": 1920,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "seed",
+        "verify_s": 0.011343104999923526,
+        "placement_s": 4.2500005292822607e-7,
+        "first_s": 0.07512078533261501,
+        "validated_s": 1.7815639959999316,
+        "task_s": 1.7920356820000052,
+        "exact_ids": 128,
+        "generation_s": 1.7692621180000287,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "full",
+        "verify_s": 0.011239253999974608,
+        "placement_s": 0.48094086100002187,
+        "first_s": 0.5275166547539811,
+        "validated_s": 2.2355856770000173,
+        "task_s": 2.2458968610000056,
+        "exact_ids": 128,
+        "generation_s": 1.7424234869999964,
+        "cached_tokens": 1920,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "seed",
+        "verify_s": 0.011387053000021297,
+        "placement_s": 3.029999788850546e-7,
+        "first_s": 0.07267805873834732,
+        "validated_s": 1.7728561860000127,
+        "task_s": 1.7841648769999665,
+        "exact_ids": 128,
+        "generation_s": 1.7605163970000604,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "full",
+        "verify_s": 0.011439015999940239,
+        "placement_s": 0.4650133300000334,
+        "first_s": 0.5113181772931057,
+        "validated_s": 2.220783906999941,
+        "task_s": 2.231105808999928,
+        "exact_ids": 128,
+        "generation_s": 1.7404026169999725,
+        "cached_tokens": 1920,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "delta",
+        "verify_s": 0.011139405999983865,
+        "placement_s": 0.17408499199996186,
+        "first_s": 0.2199139771718137,
+        "validated_s": 1.9201029289999951,
+        "task_s": 1.9309999779999316,
+        "exact_ids": 128,
+        "generation_s": 1.733899455000028,
+        "cached_tokens": 1920,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "full",
+        "verify_s": 0.011305064999987735,
+        "placement_s": 0.45185128799994345,
+        "first_s": 0.4976738496332018,
+        "validated_s": 2.202631010999994,
+        "task_s": 2.213378722000016,
+        "exact_ids": 128,
+        "generation_s": 1.7353715589999865,
+        "cached_tokens": 1920,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "delta",
+        "verify_s": 0.012381304999962595,
+        "placement_s": 0.17421962799994617,
+        "first_s": 0.2213190803084899,
+        "validated_s": 1.9248598969999193,
+        "task_s": 1.9358280039999727,
+        "exact_ids": 128,
+        "generation_s": 1.7372944189999089,
+        "cached_tokens": 1920,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      },
+      {
+        "path": "seed",
+        "verify_s": 0.011361263000026156,
+        "placement_s": 3.2399998417531606e-7,
+        "first_s": 0.07446616126526351,
+        "validated_s": 1.8022960160000139,
+        "task_s": 1.812806548000026,
+        "exact_ids": 128,
+        "generation_s": 1.7899838150000278,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0"
+      }
+    ],
+    "decision": {
+      "path": "seed",
+      "predicted_us": 1792036
+    },
+    "selected": {
+      "path": "seed",
+      "verify_s": 0.010989602999984527,
+      "placement_s": 4.2500005292822607e-7,
+      "first_s": 0.07432462970552933,
+      "validated_s": 1.7871247429999357,
+      "task_s": 1.7987273190000224,
+      "exact_ids": 128,
+      "generation_s": 1.7751779999999826,
+      "cached_tokens": 0,
+      "device": "Tesla T4",
+      "vllm": "0.23.0"
+    },
+    "exact_cache_decision": {
+      "path": "delta",
+      "predicted_us": 1935828
+    }
+  },
+  "cleanup": {
+    "verified_at": null,
+    "last_observed_instance_state": "shutting-down",
+    "reason": "AWS credentials expired during termination waiter; repeat cleanup against original run state."
+  }
+}

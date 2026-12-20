@@ -1,19 +1,13 @@
 //! Private T4 benchmark bridge. Ordered, token-major K then V per layer.
 use anyhow::{anyhow, ensure, Context, Result};
-use permeant_orchestrator::adaptive::{choose, Budget, Estimate};
 use qatq::checkpoint::portable::living::{Geometry, Precision, Sealed, Store};
-use serde::Deserialize;
 use std::{
     io::{self, Read, Write},
     path::Path,
 };
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct Request {
-    candidates: [Estimate; 3],
-    budget: Budget,
-}
+#[path = "../src/seed_plan.rs"]
+mod seed_plan;
 
 fn check<T>(r: Result<T, String>) -> Result<T> {
     r.map_err(|e| anyhow!(e))
@@ -22,13 +16,7 @@ fn check<T>(r: Result<T, String>) -> Result<T> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args == ["plan"] {
-        let mut raw = Vec::new();
-        io::stdin().take(4097).read_to_end(&mut raw)?;
-        ensure!(raw.len() <= 4096, "oversized plan");
-        let req: Request = serde_json::from_slice(&raw)?;
-        let decision = choose(&req.candidates, req.budget).context("no eligible recovery path")?;
-        serde_json::to_writer(io::stdout(), &decision)?;
-        return Ok(());
+        return seed_plan::run();
     }
     let [op, dir, identity, count, rest @ ..] = args.as_slice() else {
         anyhow::bail!("invalid arguments")

@@ -1,5 +1,6 @@
 mod integrity_drill;
 mod native;
+mod seed_plan;
 
 use anyhow::{bail, Context, Result};
 use chrono::Utc;
@@ -63,6 +64,8 @@ impl TransferCodec {
 
 #[derive(Subcommand, Debug)]
 enum Commands {
+    /// Rank authorised recovery paths from a bounded JSON request on stdin
+    SeedPlan,
     /// Verify a private PAS1 replay pair from stdin without authorising writes
     SeedVerify,
     /// Witness a local greedy stream and recover autonomously on corruption
@@ -176,6 +179,7 @@ async fn main() -> Result<()> {
     let cli = Cli::parse();
 
     match cli.command {
+        Commands::SeedPlan => seed_plan::run()?,
         Commands::SeedVerify => verify_seed()?,
         Commands::SeedIntegrityDrill {
             state_dir,

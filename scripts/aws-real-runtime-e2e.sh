@@ -2330,7 +2330,7 @@ seed_recovery() {
       | tee "$RUN_DIR/publication.json"
     log "source terminated; starting loopback-only recovery"
     if ! run_isolated_seed "$revision" "$mode"; then
-      if [[ "$mode" != recover ]]; then seed_standby_log; fi
+      if [[ "$mode" != recover && "$mode" != adaptive ]]; then seed_standby_log; fi
       if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
         log "Recovery failed. Holding the isolated worker for diagnostics for up to 300 seconds; press Enter to clean up."
         read -r -t 300 _ || true
@@ -2338,7 +2338,7 @@ seed_recovery() {
       return 1
     fi
   fi
-  if [[ "$mode" != recover ]]; then seed_standby_log; fi
+  if [[ "$mode" != recover && "$mode" != adaptive ]]; then seed_standby_log; fi
   scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
   python3 - "$RUN_DIR" <<'PY'
 import json, sys

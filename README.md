@@ -17,6 +17,9 @@ two saved generations without giving the replacement permission to write.
 The [local recovery drill](docs/seed-drill.md#continuous-native-publication)
 detects a changed token, blocks the old writer and resumes a deterministic
 task from the last verified seed.
+The [adaptive planner](docs/seed-drill.md#adaptive-recovery) chooses
+whether to rebuild the cache, restore missing blocks or load the whole
+reusable prefix.
 
 Validated early platform. PermeantOS has moved beyond the initial validation threshold: it has repeatable real-runtime evidence, public schemas, CI, transport foundations, adapter scaffolding, and documented proof reports. It is still pre-1.0 infrastructure, so compatibility guarantees are scoped and runtime support is limited to validated paths.
 

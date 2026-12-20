@@ -92,6 +92,13 @@ make regeneration opt-in. An unchecked item blocks the candidate.
 
 ## 4. Minimum-cost reconstruction (depends on 2; activation requires 3)
 
+- [x] [Benchmark three exact-continuation paths on one T4](seed-aws-20261220-212842.json).
+  Run the Rust cost planner on measured local completion medians, enforce
+  policy and budgets and execute its choice. Validate the restored full
+  prefix by GPU readback and verify every continuation and ledger effect.
+- [ ] Extend calibration beyond this one profile: use independent held-out
+  checkpoints, measured remote transfer rates and peak memory. Exercise
+  runtime invalidation and budget-aware retry, not just offline ranking.
 - [ ] Implement four policy-filtered plans: seed-only prefill; verified
   QATQ base plus changed tiles and suffix replay; sealed full cache; explicitly
   authorised bounded functional reconstruction. Never relax an exact request.

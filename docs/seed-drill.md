@@ -85,6 +85,84 @@ and 2.598 s to durable confirmation. Both generations (8,500 and 8,633
 bytes) were sealed on AWS. Source ID traffic was 7,748 bytes excluding
 protocol overhead, including the rejected ID. No KV moved or was reused.
 
+## Adaptive recovery
+
+Use the planner on a trusted controller with **estimates**, not keys or
+model inputs. This example uses synthetic numbers:
+
+```sh
+cargo run --locked -p permeant-cli -- seed-plan < crates/cli/tests/seed-plan.example.json
+```
+
+Supply one candidate per path in at most 4 KiB of JSON. The controller
+must establish policy, lineage, compatibility and verification independently.
+The planner does not authenticate those claims or grant a lease. Set
+`local_us` to the calibrated local cost through completion, `fetch_bytes`
+to additional remote traffic only, and `working_bytes` to the required
+working set for the budget being enforced. Include the resident base.
+Filter by policy, trusted prerequisites, memory and byte limits. Add the
+rounded-up transfer time at the supplied goodput and discard deadline
+misses. Prefer lower predicted time, then fewer bytes. If exact cache
+recovery is required, prefill alone is ineligible. A nonzero exit means
+no decision. After failure invalidate the candidate and recalculate with
+remaining budgets, never silently downgrade the requested guarantee.
+
+### Paired T4 benchmark
+
+This command incurs AWS charges for one g4dn.xlarge:
+
+```sh
+PERMEANT_SEED_PREWARM=adaptive PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed-adaptive" \
+  bash scripts/aws-real-runtime-e2e.sh seed-recovery
+```
+
+Publish one pinned MLX history, stop the source and start an offline
+vLLM 0.23.0 process. Build a **target-native F16** reference once from
+verified IDs. All paths use the same seed pins, 1,936 IDs and 112 new
+greedy outputs. The final 16 IDs must be evaluated for logits. Here
+"full" means all 1,920 reusable tokens, not every allocated GPU slot.
+
+- Seed: reset the prefix cache and recompute from IDs.
+- Delta: stage 1,792 resident tokens outside the timer. Inside the timer,
+  verify the base, restore the last 128 reusable tokens and verify the
+  complete GPU readback.
+- Full: restore and verify all 1,920 reusable tokens from LP01.
+
+The private benchmark directory contains sensitive model state. QATQ
+sealing provides integrity, not encryption. Verify original vs optimised
+ordered content IDs, with a 0% size allowance above the smallest encoding
+tested. Offline capture, preparation and prewarm are excluded. These are
+local reads, not simulated remote transfers. The benchmark's memory
+budget applies to restored KV, not total process or GPU memory.
+
+Each arm starts from a fresh copy of the frozen ledger. Time from fence
+initiation through verified seed replay, placement, generation and durable
+confirmation. Report vLLM's first token separately from full validation.
+Require zero reused tokens for seed, exactly 1,920 for both cache paths,
+the same 128-ID digest, one reservation and one confirmation per isolated
+trial. Rotate a seeded order over three rounds, then use median completion
+times to choose and run one additional trial. The choice is local to this
+workload and machine. A failed arm invalidates the comparison.
+
+[T4 run 20261220-212842](seed-aws-20261220-212842.json), revision `87314f9`,
+three trials per path, all with 128/128 IDs and the same receipt checks:
+
+| Path | Extra local LP01 bytes | First token median | Full validation median | Durable task median (range) |
+| --- | ---: | ---: | ---: | ---: |
+| Seed | 0 | 74.5 ms | 1.782 s | 1.792 s (1.784 to 1.813) |
+| Delta | 1,116,563 | 221.3 ms | 1.925 s | 1.936 s (1.931 to 1.961) |
+| Full | 16,710,397 | 511.3 ms | 2.221 s | 2.231 s (2.213 to 2.246) |
+
+The seed envelopes were 8,500 and 8,633 bytes. Delta additionally needed
+21 MiB resident on the GPU. Both cache arms verified 22.5 MiB of restored
+prefix state. Median placement and verification took 174 ms for delta
+and 465 ms for full, more than the prefill they saved. QATQ 0.9.1 repacking
+reduced the initially sealed tile files by 21.9% and 1.2% respectively;
+this is not a version-to-version comparison. Preparation took 0.624 and
+7.832 s respectively. Prewarm took 213.271 s. The selected seed follow-up
+completed in 1.799 s vs 1.792 s predicted. Requiring exact reusable cache
+selected delta. No separate cold-start or production latency claim is implied.
+
 ## Native replay check
 
 The off-host fixture uses one Rust call for both generations. Python checks
