@@ -1,7 +1,8 @@
 # PermeantOS Agent Seeds
 
-**Status:** The [local AgentSeedV1 experiment](seed-drill.md) demonstrates
-one recovery path. The broader design below remains research, originally
+**Status:** The [AgentSeedV1 experiments](seed-drill.md) demonstrate local
+recovery and a network-isolated MLX → vLLM restart with zero KV transfer
+for one scripted reservation. The broader design remains research, originally
 proposed for v0.3.0, not a release commitment.
 
 **Research question:** What is the minimum information that must survive for
@@ -254,10 +255,13 @@ effect, even when equivalent inputs are presented differently.
 - [x] Define the experimental AgentSeedV1 greedy schema, versioning, canonical
   encoding, limits and negative fixtures.
 - [ ] Validate arbitrary graph dependency closure beyond the single-object fixture.
-- [ ] Publish coherent signed generations to independent storage.
+- [x] Publish two linked signed generations off the source host in the T4 fixture.
+- [ ] Replicate the journal, objects and protected trust anchor across independent
+  failure domains and prevent rollback of the entire authority.
 - [ ] Bind witnessed inputs and pending effects to the seed and test fabricated
   observations, lost acknowledgements and unknown compromise boundaries.
-- [ ] Restore into a fresh runtime with no KV available anywhere.
+- [x] Restore into a fresh vLLM process after destroying the source process,
+  with no saved KV, no network access to the source and zero cached prompt tokens.
 - [x] Verify deterministic continuation, memory, task cursor and tool receipts
   in the local interrupted-reservation fixture.
 
@@ -278,7 +282,8 @@ effect, even when equivalent inputs are presented differently.
 
 ### 4. Destructive validation in isolated fixtures
 
-- [ ] Remove the source runtime and KV copies; prohibit source communication.
+- [x] Remove the source runtime and KV copies; prohibit source communication
+  in the [isolated T4 fixture](seed-drill.md#passing-run-mlx-to-vllm-without-transferred-kv).
 - [ ] Inject corrupt, stale, cross-session, incomplete and post-fault generations.
 - [ ] Exercise unavailable targets, simultaneous restores, stale leases, lost
   acknowledgements, ambiguous effects and interrupted activation.

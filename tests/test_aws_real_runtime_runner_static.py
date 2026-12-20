@@ -21,13 +21,14 @@ def shell_function(name):
 
 
 @pytest.mark.parametrize("status", [0, 1, 42])
-def test_isolated_seed_collects_journal_before_exit(tmp_path, status):
+@pytest.mark.parametrize("action", ["preflight", "recover"])
+def test_isolated_seed_collects_journal_before_exit(tmp_path, status, action):
     (tmp_path / "target-logs").mkdir()
     setup = """
         log() { :; }
         ssh_target() {
             case "$1" in
-                *systemd-run*PrivateNetwork=yes*seed_offhost.py*) return "$STATUS";;
+                *systemd-run*PrivateNetwork=yes*"seed_offhost.py $ACTION vault"*) return "$STATUS";;
                 *journalctl*permeant-seed.service*) echo "retained failure context";;
                 *) return 99;;
             esac
@@ -35,11 +36,26 @@ def test_isolated_seed_collects_journal_before_exit(tmp_path, status):
     """
     result = subprocess.run(
         ["bash", "-euo", "pipefail", "-c",
-         f"{setup}\n{shell_function('run_isolated_seed')}\nrun_isolated_seed revision"],
-        env={**os.environ, "STATUS": str(status), "RUN_DIR": str(tmp_path)}, timeout=10,
+         f"{setup}\n{shell_function('run_isolated_seed')}\nrun_isolated_seed revision {action}"],
+        env={**os.environ, "STATUS": str(status), "ACTION": action, "RUN_DIR": str(tmp_path)}, timeout=10,
     )
     assert result.returncode == status
-    assert (tmp_path / "target-logs/seed-recovery.log").read_text().strip() == "retained failure context"
+    name = "seed-preflight.log" if action == "preflight" else "seed-recovery.log"
+    assert (tmp_path / "target-logs" / name).read_text().strip() == "retained failure context"
+
+
+def test_failed_seed_preflight_does_not_publish_or_reprovision():
+    body = shell_function("seed_recovery")
+    assert body.count("\n  provision\n") == 1
+    assert body.index("seed_startup_check") < body.index("seed_source.py")
+    assert body.index("seed_source.py") < body.index('run_isolated_seed "$revision"')
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c",
+         "run_isolated_seed() { return 1; }\n" + shell_function("seed_startup_check")
+         + "\nseed_startup_check revision\necho unexpected"],
+        env={**os.environ, "PERMEANT_SEED_DEBUG": "0"}, capture_output=True, timeout=5,
+    )
+    assert result.returncode == 1 and not result.stdout
 
 
 @pytest.mark.parametrize(

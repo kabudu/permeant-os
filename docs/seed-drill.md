@@ -63,7 +63,7 @@ See the [full design and remaining experiments](agent-seeds.md).
 
 ## Off-host experiment: restart without the source
 
-**Experimental, not yet a passing GPU drill.** This command incurs AWS charges.
+**Passed once on a T4 with a scripted task.** This command incurs AWS charges.
 It needs the same local MLX fixture, AWS credentials and a committed checkout.
 It creates one g4dn.xlarge, then terminates it. The prior PKC1 transfer results
 are not evidence that a seed alone can complete this test.
@@ -72,6 +72,13 @@ are not evidence that a seed alone can complete this test.
 PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
   bash scripts/aws-real-runtime-e2e.sh seed-recovery
 ```
+
+Before publication a loopback-only service checks the pinned model and starts
+vLLM with no prompt. That process exits. Compiled GPU kernels and OS file
+caches may remain warm; its engine and KV do not carry over. A failed check
+normally triggers cleanup. For an attended investigation only,
+`PERMEANT_SEED_DEBUG=1` permits bounded preflight retries on that worker
+using the latest committed engine adapter. It never retries a fenced task.
 
 1. The controller sends 7,744 bytes of pinned IDs to a trusted supervisor
    over SSH. The source model process remains alive until acknowledgement.
@@ -86,8 +93,8 @@ PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
    separate Linux service runs on the T4 host with loopback networking only.
    It advances the gateway epoch, rejects the stale source, checks the anchor,
    opens both generations and checks the witnessed cursor and receipt.
-4. The intended next steps are to load an empty vLLM engine, generate the
-   remaining 112 tokens, check the full output digest and recheck the receipt
+4. A fresh vLLM engine generates the remaining 112 tokens from IDs alone.
+   The supervisor checks the full output digest and rechecks the receipt
    in the activation transaction before confirming once. No KV is uploaded.
    The timer starts before fencing, after service startup, and includes cold
    dependency checks, model loading and generation. It excludes provisioning,
@@ -99,7 +106,38 @@ across process restart, not host failure or rollback of the entire disk. The
 fixture source lease is not a production credential. There is no automatic
 rollback or unfenced retry. The local two-contender test is separate.
 
-### Recorded attempt
+### Passing run: MLX to vLLM without transferred KV
+
+[Run 20261220-135527](seed-aws-20261220-135527.json) used commit `cce50fd`,
+one g4dn.xlarge in us-east-1d, Qwen2.5-0.5B-Instruct and vLLM 0.23.0 in
+FP16. Isolated startup passed on the first attempt. The service had the
+virtual environment and CUDA compiler on its explicit search path. The
+earlier failure's exact cause remains unknown.
+
+| Measurement | Seconds |
+| --- | ---: |
+| Isolated startup check, outside recovery | 222.879 |
+| Start of fencing to verified generations and receipt | 0.014 |
+| Dependency checks and fresh engine setup | 21.937 |
+| Start of fencing to first new token | 22.673 |
+| Generation of all 112 new tokens | 2.385 |
+| Start of fencing to durable confirmation | 24.358 |
+
+Rows overlap. The first token was validated retrospectively. The 16 retained
+outputs plus 112 regenerated IDs matched the independent 128-token MLX
+reference. No KV was transferred and vLLM reported zero cached prompt tokens.
+The two encrypted generations were 8,500 and 8,633 bytes, plus 54 bytes
+of memory (17,187 bytes total, excluding the journal, anchor, model,
+runtime, indexes and transport overhead). The test recorded one reservation,
+one confirmation, and rejected stale source writes and duplicate confirmation.
+This single sample does not establish a latency distribution or demonstrate
+the 5 s / 10 s research targets.
+
+Cleanup completed at 14:10:04 UTC. Independent queries confirmed instance
+termination and no remaining test volume, network interface, security group
+or key pair. The local SSH private key was absent.
+
+### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins
 were acknowledged and the source process was killed. The isolated process
