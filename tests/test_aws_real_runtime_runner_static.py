@@ -20,6 +20,28 @@ def shell_function(name):
     return script[start : script.index("\n}", start) + 2]
 
 
+@pytest.mark.parametrize("status", [0, 1, 42])
+def test_isolated_seed_collects_journal_before_exit(tmp_path, status):
+    (tmp_path / "target-logs").mkdir()
+    setup = """
+        log() { :; }
+        ssh_target() {
+            case "$1" in
+                *systemd-run*PrivateNetwork=yes*seed_offhost.py*) return "$STATUS";;
+                *journalctl*permeant-seed.service*) echo "retained failure context";;
+                *) return 99;;
+            esac
+        }
+    """
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c",
+         f"{setup}\n{shell_function('run_isolated_seed')}\nrun_isolated_seed revision"],
+        env={**os.environ, "STATUS": str(status), "RUN_DIR": str(tmp_path)}, timeout=10,
+    )
+    assert result.returncode == status
+    assert (tmp_path / "target-logs/seed-recovery.log").read_text().strip() == "retained failure context"
+
+
 @pytest.mark.parametrize(
     "case,expected_phases",
     [

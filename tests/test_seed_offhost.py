@@ -2,11 +2,24 @@ import io
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import seed_offhost as s
+from seed_vllm import first_token_s
+
+
+def test_first_token_must_be_inside_generation():
+    metrics = SimpleNamespace(arrival_time=100.25, first_token_latency=0.125)
+    assert first_token_s(metrics, 100, 1) == 0.375
+    for invalid in (None, SimpleNamespace(is_corrupted=True),
+                    SimpleNamespace(arrival_time=99, first_token_latency=1.5),
+                    SimpleNamespace(arrival_time=100, first_token_latency=float("nan")),
+                    SimpleNamespace(arrival_time=100, first_token_latency=2)):
+        with pytest.raises(ValueError):
+            first_token_s(invalid, 100, 1)
 
 
 @pytest.fixture

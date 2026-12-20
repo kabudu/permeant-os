@@ -139,8 +139,12 @@ def recover(root, codec, snapshot):
     fence(path)
     b, pins, ids, sizes, receipt = restore(root, codec)
     verified = time.monotonic()
+    print(json.dumps(dict(stage="verified", pins=pins, sizes=sizes, epoch=2,
+                          network="loopback-only", elapsed_s=verified-started)), flush=True)
     from seed_vllm import regenerate
     output, metrics = regenerate(snapshot, ids)
+    metrics["fence_to_first_token_s"] = metrics.pop("first_token_monotonic") - started
+    print(json.dumps(dict(stage="generated", **metrics)), flush=True)
     lease = secrets.token_bytes(32)
     require(activate(path, b, pins[-1], output, lease, expected_receipt=receipt), "activation refused")
     require(confirm(path, lease) == "confirmed", "confirmation failed")

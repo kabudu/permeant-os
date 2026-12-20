@@ -5,6 +5,7 @@ usage() {
   cat <<'USAGE'
 Usage:
   scripts/aws-real-runtime-e2e.sh run
+  scripts/aws-real-runtime-e2e.sh seed-recovery   # provisions one g4dn.xlarge
   scripts/aws-real-runtime-e2e.sh preflight
   scripts/aws-real-runtime-e2e.sh status [STATE_FILE]
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
@@ -2179,6 +2180,26 @@ PY
   log "run complete: $RUN_DIR"
 }
 
+run_isolated_seed() {
+  local revision="$1" status=0 logs="$RUN_DIR/target-logs/seed-recovery.log"
+  # Keep the workload disconnected. Only the outer provisioning shell reads
+  # the unit journal, including on failure, before EXIT terminates the worker.
+  ssh_target "sudo systemd-run --wait --collect --unit=permeant-seed --uid=ubuntu \
+    -p PrivateNetwork=yes -p RuntimeMaxSec=720 -p UMask=0077 \
+    --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
+    -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
+    -E PATH=/home/ubuntu/seed/.venv/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin \
+    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_offhost.py recover vault \
+    target/release/examples/seed_codec $revision result.json" </dev/null || status=$?
+  if ! ssh_target 'sudo journalctl --no-pager -o cat -n 300 -u permeant-seed.service' > "$logs"; then
+    log "could not retrieve complete seed recovery journal"
+  fi
+  if [[ "$status" != 0 ]]; then
+    log "isolated recovery failed ($status); private diagnostics: $logs"
+    return "$status"
+  fi
+}
+
 seed_recovery() {
   [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge ]] || die "seed recovery requires one g4dn.xlarge"
   umask 077
@@ -2210,11 +2231,7 @@ seed_recovery() {
     'cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py publish vault target/release/examples/seed_codec' \
     | tee "$RUN_DIR/publication.json"
   log "source terminated; starting loopback-only recovery"
-  ssh_target "sudo systemd-run --wait --collect --uid=ubuntu -p PrivateNetwork=yes -p RuntimeMaxSec=720 \
-    --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
-    -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
-    /home/ubuntu/seed/.venv/bin/python -B scripts/seed_offhost.py recover vault \
-    target/release/examples/seed_codec $revision result.json" </dev/null
+  run_isolated_seed "$revision"
   scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
   python3 - "$RUN_DIR" <<'PY'
 import json, sys
