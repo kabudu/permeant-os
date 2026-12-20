@@ -1,5 +1,7 @@
 import io
 import json
+from concurrent.futures import ThreadPoolExecutor
+import time
 from pathlib import Path
 import sys
 from types import SimpleNamespace
@@ -8,7 +10,57 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import seed_offhost as s
+import seed_vllm as worker
 from seed_vllm import first_token_s
+
+
+def test_standby_refuses_visible_vault(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "private").mkdir()
+    monkeypatch.setattr(worker.socket, "if_nameindex", lambda: [(1, "lo")])
+    with pytest.raises(ValueError, match="authority directory"):
+        worker.serve(None, Path("standby.sock"))
+
+
+@pytest.mark.parametrize("cached", [0, 1])
+def test_standby_consumes_one_cursor_without_prefix_reuse(tmp_path, monkeypatch, cached):
+    monkeypatch.chdir(tmp_path)
+    endpoint = Path("standby.sock")
+    monkeypatch.setattr(worker.socket, "if_nameindex", lambda: [(1, "lo")])
+    monkeypatch.setattr(worker, "CURSOR", worker.hashlib.sha256(bytes(7744)).hexdigest())
+    real_listdir = worker.os.listdir
+
+    def listdir(path="."):
+        if path == "private":
+            raise PermissionError()
+        return real_listdir(path)
+
+    monkeypatch.setattr(worker.os, "listdir", listdir)
+    monkeypatch.setattr(worker, "load_engine", lambda _: ("loaded", 42))
+    calls = []
+
+    def generate(engine, ids):
+        calls.append((engine, len(ids)))
+        return bytes(512), dict(cached_tokens=cached, device="Tesla T4", vllm="0.23.0")
+
+    monkeypatch.setattr(worker, "generate", generate)
+    with ThreadPoolExecutor(1) as pool:
+        job = pool.submit(worker.serve, None, endpoint)
+        for _ in range(200):
+            if endpoint.is_socket() or job.done():
+                break
+            time.sleep(.01)
+        assert not calls
+        with pytest.raises(ValueError, match="unverified"):
+            worker.request_standby(endpoint, [1]*1936)
+        if cached:
+            with pytest.raises(ValueError, match="profile"):
+                worker.request_standby(endpoint, [0]*1936)
+        else:
+            data, metrics = worker.request_standby(endpoint, [0]*1936)
+            assert data == bytes(512) and metrics["prewarm_s"] == 42
+        job.result(timeout=5)
+    assert not endpoint.exists() and calls == [("loaded", 1936)]
 
 
 def test_first_token_must_be_inside_generation():

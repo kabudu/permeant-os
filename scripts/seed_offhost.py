@@ -132,30 +132,41 @@ def restore(root, codec):
     return b, pins, ids, sizes, receipt
 
 
-def recover(root, codec, snapshot):
+def recover(root, codec, snapshot, *, standby=None):
     require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
     path = root / "authority.db"
+    passive = secrets.token_bytes(32)
+    require(confirm(path, passive) == "fenced", "standby wrote before fencing")
     started = time.monotonic()
     fence(path)
+    require(confirm(path, passive) == "fenced", "standby wrote before activation")
     b, pins, ids, sizes, receipt = restore(root, codec)
     verified = time.monotonic()
     print(json.dumps(dict(stage="verified", pins=pins, sizes=sizes, epoch=2,
                           network="loopback-only", elapsed_s=verified-started)), flush=True)
-    from seed_vllm import regenerate
-    output, metrics = regenerate(snapshot, ids)
-    metrics["fence_to_first_token_s"] = metrics.pop("first_token_monotonic") - started
+    from seed_vllm import regenerate, request_standby
+    requested = time.monotonic()
+    if standby is None:
+        output, metrics = regenerate(snapshot, ids)
+    else:
+        output, metrics = request_standby(standby, ids)
+    first = metrics.pop("first_token_monotonic")
+    require(requested <= first <= time.monotonic(), "first token outside recovery request")
+    metrics["fence_to_first_token_s"] = first - started
     print(json.dumps(dict(stage="generated", **metrics)), flush=True)
     lease = secrets.token_bytes(32)
     require(activate(path, b, pins[-1], output, lease, expected_receipt=receipt), "activation refused")
     require(confirm(path, lease) == "confirmed", "confirmation failed")
     elapsed = time.monotonic() - started
-    require(confirm(path, lease) == "duplicate" and confirm(path, b"source") == "fenced",
+    require(confirm(path, lease) == "duplicate" and confirm(path, b"source") == "fenced"
+            and confirm(path, passive) == "fenced",
             "replay or stale write")
     with transaction(path) as db:
         require(db.execute("SELECT count(*) FROM effects").fetchone() == (2,), "effect count")
         require(db.execute("SELECT result FROM effects WHERE id='confirm-1'").fetchone() == (receipt,),
                 "confirmation mismatch")
     return dict(profile=b["profile"], seed_pins=pins, seed_sizes=sizes, memory_bytes=len(MEMORY),
+                prewarmed=standby is not None, passive_write_rejected=True,
                 kv_bytes=0, verified_generation=2, exact_new_tokens=112, continuation_sha256=OUTPUT,
                 stale_write_rejected=True, duplicate_rejected=True, reservations=1, confirmations=1,
                 network="loopback-only", fence_to_verified_s=verified-started,
@@ -171,8 +182,9 @@ if __name__ == "__main__":
         regenerate(Path(args[0]))
     elif action == "publish":
         print(json.dumps(publish(Path(directory), executable, sys.stdin.buffer)))
-    elif action == "recover":
-        report = recover(Path(directory), executable, Path(args[0]))
+    elif action in ("recover", "warm"):
+        report = recover(Path(directory), executable, Path(args[0]),
+                         standby=Path("standby.sock") if action == "warm" else None)
         with Path(args[1]).open("x") as file:
             json.dump(report, file, indent=2)
     else:

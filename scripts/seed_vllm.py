@@ -1,10 +1,15 @@
 """Offline, empty-cache T4 replay. No incoming cache or prompt text."""
 import hashlib
+import json
+import os
+from pathlib import Path
+import socket
+import sys
 from importlib.metadata import version
 import struct
 import time
 
-from seed_mlx import FILES, REVISION, require
+from seed_mlx import CURSOR, FILES, REVISION, require
 
 
 def first_token_s(metrics, wall_start, duration):
@@ -18,7 +23,7 @@ def first_token_s(metrics, wall_start, duration):
     return arrival - wall_start + latency
 
 
-def regenerate(snapshot, ids=None):
+def load_engine(snapshot):
     started = time.monotonic()
     require(snapshot.name == REVISION and {p.name for p in snapshot.iterdir()} == set(FILES),
             "unexpected snapshot")
@@ -30,18 +35,29 @@ def regenerate(snapshot, ids=None):
         require(sha.hexdigest() == pin, "model dependency mismatch")
     require(version("vllm") == "0.23.0", "unexpected vLLM")
     import torch
-    from vllm import LLM, SamplingParams
+    from vllm import LLM
     require(torch.cuda.device_count() == 1 and torch.cuda.get_device_name(0) == "Tesla T4",
             "unexpected GPU")
     print("seed: dependencies verified; loading empty vLLM engine", flush=True)
     engine = LLM(model=str(snapshot.resolve()), dtype="float16", max_model_len=2048,
                  enforce_eager=True, gpu_memory_utilization=0.4, enable_prefix_caching=False,
                  max_num_seqs=1, disable_log_stats=False)
-    loaded = time.monotonic()
+    return engine, time.monotonic()-started
+
+
+def regenerate(snapshot, ids=None):
+    engine, setup = load_engine(snapshot)
     if ids is None:
         # Preflight uses no source data and its process exits before publication.
         print("seed: isolated engine startup passed", flush=True)
         return
+    output, metrics = generate(engine, ids)
+    return output, dict(metrics, cold_setup_s=setup)
+
+
+def generate(engine, ids):
+    import torch
+    from vllm import SamplingParams
     print("seed: engine loaded; starting generation", flush=True)
     called = time.monotonic()
     wall_start = time.time()
@@ -55,6 +71,64 @@ def regenerate(snapshot, ids=None):
     require(len(new) == 112, "incomplete continuation")
     first = first_token_s(outputs[0].metrics, wall_start, finished-called)
     return struct.pack("<128I", *ids[1920:], *new), dict(
-        cold_setup_s=loaded-started, generation_s=finished-called,
+        generation_s=finished-called,
         first_token_monotonic=called+first,
         cached_tokens=0, device=torch.cuda.get_device_name(0), vllm=version("vllm"))
+
+
+def receive(conn, limit):
+    with conn.makefile("rb") as stream:
+        data = stream.read(limit + 1)
+    require(len(data) <= limit, "oversized standby message")
+    return data
+
+
+def serve(snapshot, endpoint):
+    """One empty engine, one verified cursor. No authority or vault access."""
+    require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
+    try:
+        os.listdir("private")
+    except PermissionError:
+        pass
+    else:
+        raise ValueError("standby can access the authority directory")
+    engine, setup = load_engine(snapshot)
+    with socket.socket(socket.AF_UNIX) as listener:
+        listener.bind(str(endpoint))
+        try:
+            listener.listen(1)
+            listener.settimeout(240)
+            ready = time.monotonic()
+            print("seed: passive engine ready", flush=True)
+            conn, _ = listener.accept()
+            with conn:
+                conn.settimeout(60)
+                raw = receive(conn, 7744)
+                require(hashlib.sha256(raw).hexdigest() == CURSOR, "unexpected standby cursor")
+                requested = time.monotonic()
+                output, metrics = generate(engine, list(struct.unpack("<1936I", raw)))
+                conn.sendall(output + json.dumps(dict(metrics, prewarm_s=setup,
+                    standby_idle_s=requested-ready, vault_inaccessible=True)).encode())
+        finally:
+            endpoint.unlink(missing_ok=True)
+
+
+def request_standby(endpoint, ids):
+    raw = struct.pack("<1936I", *ids)
+    require(hashlib.sha256(raw).hexdigest() == CURSOR, "unverified standby input")
+    with socket.socket(socket.AF_UNIX) as conn:
+        conn.settimeout(90)
+        conn.connect(str(endpoint))
+        conn.sendall(raw)
+        conn.shutdown(socket.SHUT_WR)
+        response = receive(conn, 4096)
+    require(len(response) > 512, "missing standby output")
+    metrics = json.loads(response[512:])
+    require(metrics["cached_tokens"] == 0 and metrics["vault_inaccessible"] is True
+            and metrics["device"] == "Tesla T4" and metrics["vllm"] == "0.23.0",
+            "unexpected standby profile")
+    return response[:512], metrics
+
+
+if __name__ == "__main__":
+    serve(Path(sys.argv[1]), Path(sys.argv[2]))
