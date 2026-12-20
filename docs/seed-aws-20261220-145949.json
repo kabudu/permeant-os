@@ -1,0 +1,88 @@
+{
+  "run": "20261220-145949",
+  "commit": "978656c",
+  "tree": "51d607d6433e03659921db8996af482c6d9e76ad",
+  "instance_type": "g4dn.xlarge",
+  "availability_zone": "us-east-1d",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "float16",
+  "publication": {
+    "source_terminated": true,
+    "history_bytes": 7744,
+    "pins": [
+      "sha256:26a36e684ca1fa9f7c2bf43431b31d7a18c1e1b2a2951a78d99779a1abbad433",
+      "sha256:66dd5c9bcfc1bda2f7b30c06a8b11b66bdf67dcc0cd2fea4e38838c178114bf6"
+    ]
+  },
+  "recovery": {
+    "profile": "sha256:2d0e862c97bd7212d42df97758ecb78ba35c7efd067c153a0e1d354543d12c18",
+    "seed_pins": [
+      "sha256:26a36e684ca1fa9f7c2bf43431b31d7a18c1e1b2a2951a78d99779a1abbad433",
+      "sha256:66dd5c9bcfc1bda2f7b30c06a8b11b66bdf67dcc0cd2fea4e38838c178114bf6"
+    ],
+    "seed_sizes": [
+      8500,
+      8633
+    ],
+    "memory_bytes": 54,
+    "prewarmed": true,
+    "passive_write_rejected": true,
+    "kv_bytes": 0,
+    "verified_generation": 2,
+    "exact_new_tokens": 112,
+    "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+    "stale_write_rejected": true,
+    "duplicate_rejected": true,
+    "reservations": 1,
+    "confirmations": 1,
+    "network": "loopback-only",
+    "fence_to_verified_s": 0.016720731000020805,
+    "fence_to_confirmation_s": 2.6819832319999932,
+    "winner": "b",
+    "replicas": {
+      "a": {
+        "generation_s": 2.6114311659999885,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0",
+        "prewarm_s": 233.48016467699998,
+        "standby_idle_s": 37.12441694900002,
+        "vault_inaccessible": true,
+        "peer_pid": 2855,
+        "fence_to_first_token_s": 0.8335695547621071,
+        "request_s": 0.01899631200001295,
+        "response_s": 2.6323525299999915,
+        "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+        "exact_new_tokens": 112,
+        "granted": false,
+        "attempt_s": 2.6532364830000006,
+        "decision_s": 2.6721581489999835,
+        "write": "fenced"
+      },
+      "b": {
+        "generation_s": 2.6313024680000012,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0",
+        "prewarm_s": 23.64582819399999,
+        "standby_idle_s": 9.967018886999995,
+        "vault_inaccessible": true,
+        "peer_pid": 4005,
+        "fence_to_first_token_s": 0.8336319963675578,
+        "request_s": 0.019253671000001304,
+        "response_s": 2.6522566599999777,
+        "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+        "exact_new_tokens": 112,
+        "granted": true,
+        "attempt_s": 2.6531819300000166,
+        "decision_s": 2.663877370000023,
+        "write": "confirmed"
+      }
+    },
+    "authorised_writers": 1,
+    "cached_tokens": 0,
+    "loser_retry_rejected": true,
+    "fence_to_first_token_s": 0.8336319963675578
+  }
+}

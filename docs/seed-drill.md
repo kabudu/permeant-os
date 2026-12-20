@@ -176,6 +176,43 @@ Cleanup completed at 14:50:18 UTC. Independent EC2 queries confirmed
 termination and no matching volume, network interface, security group or
 key pair. The temporary local SSH private key was also removed.
 
+### Competing passive replicas
+
+Set `PERMEANT_SEED_PREWARM=2` in the command above. This starts two
+isolated vLLM services on **one** T4, staggered to limit startup contention.
+Both must be ready before publication. Neither has vault access. After
+fencing, the supervisor sends the verified token IDs to both workers and
+checks distinct socket peer PIDs, overlapping requests and both full output
+digests. It then releases two concurrent claims against the same SQLite
+authority, each with its own lease candidate. This deliberately waits for
+both valid outputs to exercise contention, not fastest-response failover.
+
+[Run 20261220-145949](seed-aws-20261220-145949.json), commit `978656c`,
+used the same pinned Qwen fixture as the single standby. The source was
+terminated before recovery. The requests overlapped for 2.613 s and claim
+attempts started about 55 µs apart.
+
+| Measurement (seconds) | A | B |
+| --- | ---: | ---: |
+| Engine preparation before publication | 233.480 | 23.646 |
+| Fencing to first new token, validated retrospectively | 0.83357 | 0.83363 |
+| Fencing to activation decision | 2.672 | 2.664 |
+| Write result | Fenced | Confirmed |
+
+Only B was authorised. Its durable confirmation took **2.682 s** from
+fencing, versus 2.570 s in the single-standby trial. The gateway rejected
+the stale source, passive writes, A's retry and a duplicate confirmation.
+The scripted ledger contained one reservation and one confirmation.
+Both workers regenerated 112 IDs and matched the full 128-ID reference
+with zero cached prompt tokens and zero KV bytes transferred. The source
+uploaded 7,744 bytes of IDs once; the supervisor replayed them locally
+to each engine. This single trial tests process contention, not independent
+host failure, distributed consensus or arbitrary external side effects.
+
+Cleanup completed at 15:14:14 UTC. Independent queries confirmed instance
+termination and no matching volume, network interface, security group or
+key pair. The temporary local private key was gone.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins

@@ -272,7 +272,9 @@ effect, even when equivalent inputs are presented differently.
 - [ ] Benchmark recompute versus transfer and select plans under explicit budgets.
 - [x] [Prewarm a passive T4 engine](seed-drill.md#prewarmed-passive-target)
   with no vault access, reject unauthorised writes, and verify zero prefix reuse.
-- [ ] Race independent prewarmed replicas and prove only one can activate.
+- [x] [Race two prewarmed processes on one T4](seed-drill.md#competing-passive-replicas)
+  and prove only one can activate against the shared authority.
+- [ ] Repeat with independent hosts and verify fencing across a network partition.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 
