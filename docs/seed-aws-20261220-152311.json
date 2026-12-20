@@ -1,0 +1,91 @@
+{
+  "run": "20261220-152311",
+  "commit": "9cd7b31",
+  "tree": "40bec1d296b172c1eec575c00ee2c9d63defc9a2",
+  "instances": 2,
+  "instance_type": "g4dn.xlarge",
+  "availability_zone": "us-east-1d",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "float16",
+  "driver": "580.159.04",
+  "publication": {
+    "source_terminated": true,
+    "history_bytes": 7744,
+    "pins": [
+      "sha256:c1f659c9f0be98a9a585535f3db99f21a737a4b2f82b2b85a638fcef2348ee9d",
+      "sha256:6b43673bd16da38e82315f209d4584b7227e37dde23349095ab3347d9d92e457"
+    ]
+  },
+  "peer": {
+    "retry": "duplicate",
+    "blocked_s": 0.7506864270000051
+  },
+  "recovery": {
+    "winner": "b",
+    "claim_gap_s": 0.00007873099997368627,
+    "replicas": {
+      "a": {
+        "generation_s": 2.510270702000014,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0",
+        "prewarm_s": 227.508275698,
+        "standby_idle_s": 24.27427606799995,
+        "vault_inaccessible": true,
+        "peer_pid": 2992,
+        "first_s": 0.7993013118874615,
+        "duration_s": 2.5119560720000322,
+        "request_s": 0.01703123999999434,
+        "response_s": 2.5292548529999976,
+        "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+        "first_lower_s": 0.8163325518874558,
+        "first_upper_s": 0.8166000928874269
+      },
+      "b": {
+        "generation_s": 2.607983064999985,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0",
+        "prewarm_s": 226.98400585300004,
+        "standby_idle_s": 24.926314966999996,
+        "vault_inaccessible": true,
+        "peer_pid": 2916,
+        "first_s": 0.8181426198255508,
+        "duration_s": 2.6097817999999506,
+        "request_s": 0.01726590800001304,
+        "response_s": 2.65115010400001,
+        "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+        "first_lower_s": 0.8354085278255639,
+        "first_upper_s": 0.85951092382561
+      }
+    },
+    "seed_pins": [
+      "sha256:c1f659c9f0be98a9a585535f3db99f21a737a4b2f82b2b85a638fcef2348ee9d",
+      "sha256:6b43673bd16da38e82315f209d4584b7227e37dde23349095ab3347d9d92e457"
+    ],
+    "seed_sizes": [
+      8500,
+      8633
+    ],
+    "kv_bytes": 0,
+    "cursor_bytes": 7744,
+    "exact_new_tokens": 112,
+    "authorised_writers": 1,
+    "reservations": 1,
+    "confirmations": 1,
+    "stale_write_rejected": true,
+    "loser_fenced": true,
+    "duplicate_rejected": true,
+    "remote_retry": "duplicate",
+    "partition_timeout_s": 0.7506864270000051,
+    "partition_to_reconnect_s": 0.8174656090000099,
+    "rollback_verified": true,
+    "lost_ack_reconciled": true,
+    "fence_to_verified_s": 0.016968151000014586,
+    "fence_to_rollback_verified_s": 3.5607822449999844,
+    "fence_to_commit_upper_s": 3.6793904969999858,
+    "fence_to_reconciled_s": 3.6804802280000217,
+    "fence_to_remote_retry_s": 3.681205305999981
+  }
+}

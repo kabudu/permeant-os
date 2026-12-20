@@ -213,6 +213,75 @@ Cleanup completed at 15:14:14 UTC. Independent queries confirmed instance
 termination and no matching volume, network interface, security group or
 key pair. The temporary local private key was gone.
 
+### Cross-host competition and fault injection
+
+This command incurs charges for **two** g4dn.xlarge instances in one AZ.
+It requires the same offline MLX fixture and a clean committed runner.
+
+```sh
+PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
+  AWS_REGION=us-east-1 AWS_AZ=us-east-1d AWS_INSTANCE_TYPE=g4dn.xlarge \
+  bash scripts/aws-real-runtime-e2e.sh seed-pair
+```
+
+Each host starts an isolated one-shot engine. A holds the vault and the
+SQLite ledger. B connects to A over private TLS using an ephemeral pinned
+certificate and a random link credential delivered over SSH. The GPU
+processes cannot read the vault. After MLX exits, A fences the source and
+verifies both generations. Only 7,744 bytes of token IDs go to each engine.
+Both proofs must match before the supervisor can submit competing claims.
+
+1. After returning its proof, B closes the connection and drops outbound
+   packets to A's private recovery port. A connection attempt must time out.
+   A checks for a fenced write, no owner and no confirmation before accepting
+   the competing leases. B removes the rule and reconnects. A missing peer
+   blocks progress; there is no single-replica fallback in this drill.
+2. The supervisor kills an authority process after updating the receipt and
+   owner but before transaction commit. Reopening must find neither update.
+3. A fresh authority process races the two candidates in separate SQLite
+   transactions. It must fence the loser, commit the winner's confirmation
+   and die before acknowledging that confirmation. The surviving supervisor
+   reopens the ledger, verifies the unique owner and both effect rows, then
+   retries both leases and the old source. B also retries over TLS.
+
+The supervisor measures from fencing, after prewarm, publication and link
+setup. First-token bounds use each worker's local elapsed time plus the
+supervisor's request interval; they require no cross-host clock sync.
+The confirmation upper bound includes observing the second process exit.
+Reconciliation includes reopening the ledger and checking retries. This is
+a scripted task with one durable authority, not quorum failover, survival
+of disk loss, or an exactly-once guarantee for external APIs.
+
+[Run 20261220-152311](seed-aws-20261220-152311.json), commit `9cd7b31`,
+used two g4dn.xlarge instances in us-east-1d, Qwen2.5-0.5B-Instruct
+and vLLM 0.23.0 FP16. B won; A and the former source were fenced. Claims
+started 79 µs apart on A. B's network retry returned `duplicate`. The
+ledger held one reservation and one matching confirmation. Both replicas
+reproduced the 128-ID MLX reference (16 retained, 112 regenerated), with
+zero cached prompt tokens and zero KV bytes transferred.
+
+| Event | Seconds from start of fencing |
+| --- | ---: |
+| Verified signed chain and receipt | 0.017 |
+| First valid token A, bounded | 0.8163–0.8167 |
+| First valid token B, bounded | 0.8354–0.8596 |
+| Both complete proofs received | 2.651 |
+| Uncommitted activation rolled back and checked | 3.561 |
+| Task committed, upper bound | ≤3.680 |
+| Durable result reconciled | 3.6805 |
+| Remote retry checked | 3.6812 |
+
+The disconnected interval lasted 0.817 s including a 0.751 s connection
+timeout. Engine setup took 227.508 s on A and 226.984 s on B in parallel,
+outside recovery. This is one combined-fault observation. The partition
+occurred after inference and healed before the race. It does not establish
+availability during a sustained outage or isolate each fault's latency cost.
+
+Cleanup completed at 15:38:03 UTC (A) and 15:38:05 UTC (B). Independent
+EC2 queries confirmed both instances terminated and zero matching volumes,
+network interfaces, security groups or key pairs. Both temporary local
+private keys were removed.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins

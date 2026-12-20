@@ -274,7 +274,9 @@ effect, even when equivalent inputs are presented differently.
   with no vault access, reject unauthorised writes, and verify zero prefix reuse.
 - [x] [Race two prewarmed processes on one T4](seed-drill.md#competing-passive-replicas)
   and prove only one can activate against the shared authority.
-- [ ] Repeat with independent hosts and verify fencing across a network partition.
+- [x] [Race two T4 hosts](seed-drill.md#cross-host-competition-and-fault-injection)
+  after a temporary partition; verify rollback and lost-ack recovery on one ledger.
+- [ ] Test sustained isolation, loss of the authority host and quorum-backed failover.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 
