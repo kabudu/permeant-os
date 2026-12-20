@@ -11,6 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import seed_offhost as s
+import seed_cross as cross
 import seed_vllm as worker
 from seed_vllm import first_token_s
 
@@ -171,3 +172,40 @@ def test_two_claimants_share_one_durable_lease(published, monkeypatch, fault):
         with s.transaction(path) as db:
             assert s.owns(db, 2, lease)
             assert db.execute("SELECT count(*) FROM effects").fetchone() == (2,)
+
+
+def test_cross_host_crashes_and_replay(published, monkeypatch, tmp_path):
+    root, path, pins = published
+    b, _, _, _, receipt = s.restore(root, None)
+    output = bytes(512)
+    expected = s.hashlib.sha256(output).hexdigest()
+    monkeypatch.setattr("seed_drill.OUTPUT", expected)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "private").mkdir()
+    (tmp_path / "private/vault").symlink_to(root)
+    # Run the real process-death paths, substituting only the fixture digest.
+    driver = tmp_path / "driver.py"
+    driver.write_text(f"import sys,runpy\nsys.path.insert(0,{str(Path(cross.__file__).parent)!r})\n"
+                      f"import seed_drill\nseed_drill.OUTPUT={expected!r}\n"
+                      "runpy.run_module('seed_cross',run_name='__main__')\n")
+    monkeypatch.setattr(cross, "__file__", str(driver))
+    args = b, pins[-1], receipt, dict(a=output, b=output), dict(a=b"a", b=b"b")
+    assert not cross.crash("rollback", *args)
+    cross.untouched(path)
+    winner = json.loads(cross.crash("lost-ack", *args))["winner"]
+    cross.reconcile(path, *args, winner)
+    with pytest.raises(ValueError, match="wrong owner"):
+        cross.reconcile(path, *args, "a" if winner == "b" else "b")
+
+
+def test_cross_host_timing_bounds_and_fidelity(monkeypatch):
+    output = bytes(512)
+    monkeypatch.setattr(cross, "OUTPUT", s.hashlib.sha256(output).hexdigest())
+    reply = dict(output=output.hex(), metrics=dict(device="Tesla T4", vllm="0.23.0",
+                 cached_tokens=0, vault_inaccessible=True, first_s=1, duration_s=3))
+    _, metrics = cross.validate(reply, 2, 6)
+    assert (metrics["first_lower_s"], metrics["first_upper_s"]) == (3, 4)
+    with pytest.raises(ValueError, match="timing"):
+        cross.validate(reply, 2, 4)
+    with pytest.raises(ValueError, match="continuation"):
+        cross.validate(dict(reply, output="00"), 2, 6)

@@ -6,6 +6,7 @@ usage() {
 Usage:
   scripts/aws-real-runtime-e2e.sh run
   scripts/aws-real-runtime-e2e.sh seed-recovery   # provisions one g4dn.xlarge
+  scripts/aws-real-runtime-e2e.sh seed-pair       # provisions two g4dn.xlarge
   scripts/aws-real-runtime-e2e.sh preflight
   scripts/aws-real-runtime-e2e.sh status [STATE_FILE]
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
@@ -2337,7 +2338,108 @@ PY
   trap - EXIT
 }
 
+seed_pair_cleanup() {
+  local left right failed=0
+  ( if [[ -f "$PAIR_A" ]]; then cleanup_cmd "$PAIR_A"; fi ) &
+  left=$!
+  ( if [[ -f "$PAIR_B" ]]; then cleanup_cmd "$PAIR_B"; fi ) &
+  right=$!
+  wait "$left" || failed=1
+  wait "$right" || failed=1
+  return "$failed"
+}
+
+seed_pair_setup() {
+  RUN_ID="$PAIR_ID-$1"
+  create_state
+  json_set "$STATE_FILE" target_git_tree "$tree"
+  discover_network
+  provision
+  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,-target-setup.sh} |
+    ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
+  ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh' </dev/null
+  ssh_target 'mkdir -m 700 /home/ubuntu/seed/private && sudo -n iptables -V' </dev/null
+  start_seed_standby "$revision" || { seed_standby_log; return 1; }
+}
+
+seed_pair_ip() {
+  aws ec2 describe-instances --region "$AWS_REGION" --instance-ids "$(json_get "$1" instance_id)" \
+    --query 'Reservations[0].Instances[0].PrivateIpAddress' --output text
+}
+
+seed_pair() {
+  [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge ]] || die "seed pair requires two g4dn.xlarge"
+  umask 077
+  local revision=7ae557604adf67be50417f59c2c2f167def9a775
+  local snapshot="$ROOT_DIR/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/$revision"
+  local python="$ROOT_DIR/.venv-mlx/bin/python" tree left right failed=0 a b server
+  PYTHONPATH="$ROOT_DIR/scripts" "$python" -B -c 'import seed_mlx,sys,pathlib; seed_mlx.verify(pathlib.Path(sys.argv[1]))' "$snapshot"
+  tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+  git -C "$ROOT_DIR" diff --quiet HEAD -- scripts crates Cargo.toml Cargo.lock adapters || die "commit the drill first"
+  PERMEANT_MIGRATION_TRANSPORT=ssh-tunnel
+  PERMEANT_SEQ_LEN=1936
+  PERMEANT_CONTINUATION_MAX_TOKENS=112
+  PERMEANT_VLLM_MODEL_REVISION="$revision"
+  PERMEANT_BUILD_PROFILE=release
+  PAIR_ID="$(date -u '+%Y%m%d-%H%M%S')"
+  PAIR_A="$PERMEANT_STATE_DIR/$PAIR_ID-a/state.json"
+  PAIR_B="$PERMEANT_STATE_DIR/$PAIR_ID-b/state.json"
+  [[ ! -e "$PAIR_A" && ! -e "$PAIR_B" ]] || die "existing pair"
+  trap 'seed_pair_cleanup || log "check cleanup for $PAIR_ID"' EXIT
+  log "pair $PAIR_ID: starting two independent T4 engines"
+  seed_pair_setup a &
+  left=$!
+  seed_pair_setup b &
+  right=$!
+  wait "$left" || failed=1
+  wait "$right" || failed=1
+  [[ "$failed" == 0 ]] || die "pair setup failed"
+  load_state "$PAIR_A"
+  a="$(seed_pair_ip "$PAIR_A")"
+  b="$(seed_pair_ip "$PAIR_B")"
+  [[ "$a" != "$b" && "$a" =~ ^[0-9.]+$ && "$b" =~ ^[0-9.]+$ ]] || die "expected distinct hosts"
+  aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$(security_group_id)" \
+    --ip-permissions "IpProtocol=tcp,FromPort=19443,ToPort=19443,IpRanges=[{CidrIp=$b/32,Description=seed-peer}]" >/dev/null
+  log "preparing private peer link"
+  ssh_target 'cd seed/private && umask 077 && openssl rand -out link.secret 32 && openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=seed-authority -addext subjectAltName=DNS:seed-authority -keyout link.key -out link.crt 2>/dev/null && tar -cf - link.secret link.crt' |
+    ( load_state "$PAIR_B"; ssh_target 'tar -xf - -C seed/private' )
+  ( load_state "$PAIR_B"; ssh_target 'test -S seed/standby.sock' )
+  ssh_target 'test -S seed/standby.sock'
+  "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$(public_ip)" \
+    "cd seed && .venv/bin/python -B scripts/seed_offhost.py publish private/vault target/release/examples/seed_codec" \
+    | tee "$RUN_DIR/publication.json"
+  log "source terminated; starting partition and crash drill"
+  ssh_target "cd seed && .venv/bin/python -B scripts/seed_cross.py serve $b $a" > "$RUN_DIR/server.log" &
+  server=$!
+  for _ in {1..100}; do
+    if grep -qx ready "$RUN_DIR/server.log"; then break; fi
+    sleep 0.1
+  done
+  grep -qx ready "$RUN_DIR/server.log" || die "authority not ready"
+  ( load_state "$PAIR_B"; ssh_target "cd seed && .venv/bin/python -B scripts/seed_cross.py peer $a" ) | tee "$RUN_DIR/peer.json"
+  wait "$server"
+  scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
+  "$python" -B - "$RUN_DIR" <<'PY'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+report = json.loads((root/"result.json").read_text())
+pub = json.loads((root/"publication.json").read_text())
+peer = json.loads((root/"peer.json").read_text())
+if not pub["source_terminated"] or report["seed_pins"] != pub["pins"] or peer["retry"] != report["remote_retry"]:
+    raise SystemExit("inconsistent evidence")
+print(json.dumps(report, indent=2))
+PY
+  trap - EXIT
+  seed_pair_cleanup
+}
+
 case "$COMMAND" in
+  seed-pair)
+    apply_validation_profile_cache_spec
+    seed_pair
+    ;;
   seed-recovery)
     apply_validation_profile_cache_spec
     seed_recovery
