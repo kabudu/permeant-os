@@ -48,3 +48,37 @@ This is checkpoint recovery under a controlled fault, not seed-only recovery.
 the phase timestamps. Missing/corrupt archive probes were not exercised
 in this timed pair. Cleanup verified termination and removal of the volume,
 network interface, security group, key pair, local keys and listeners.
+
+## Follow-up: rolling window, SSH stream and compressed probe
+
+Run `20261220-130016`, commit `11b1f33`, tree
+`ef28ee939ff5032837ab321969818daf6ef4b04a`, same profile and two PKC1 pins.
+F32 ran first this time. One prewarmed g4dn.xlarge, separate workers and
+leases. [Phase timings and CLI profiles](native-kv-aws-stream-2026-12-20.json).
+This run did not use the subsequent PKC2 implementation.
+
+| Seconds | BF16 before | BF16 after | F32 before | F32 after |
+| --- | ---: | ---: | ---: | ---: |
+| Alert → first generated token validated retrospectively | 14.642 | 8.207 | 100.155 | 11.246 |
+| Alert → first durable fixture task | 27.011 | 12.414 | 118.229 | 15.501 |
+| Post-fence archive download | 5.722 | 1.561 | 91.173 | 2.250 |
+| Streaming | 4.904 | 2.940 | 5.036 | 3.332 |
+| ACK wait within streaming | 4.504 | 2.599 | 4.395 | 2.797 |
+| CLI commit | 4.475 | 4.883 | 5.042 | 5.149 |
+| Commit → full probe collected | 7.822 | 0.551 | 12.981 | 0.532 |
+
+Clock uncertainty for the new cross-host times was ±0.125 s BF16 and
+±0.141 s F32. Full fidelity verification finished at 11.839 s and 14.896 s
+respectively, before activation. No checkpoint was prefetched. QATQ payload
+sizes were unchanged, with 384 exact chunks each. Both restored the verified
+off-host archive, reused 1,904 tokens and matched 128/128 IDs against both
+references. Fencing, replay rejection and all 192 cross-arm placement hashes
+passed. Both arms rounded 134 values on explicit FP16 placement.
+
+Do not attribute all elapsed savings to the code or the dtype. The network
+intervals varied sharply, the F32 header took 1.378 s versus 0.182 s BF16,
+and the three changes were deployed together. Commit was slower on both
+arms. This is one pair per version, not a latency distribution.
+
+Cleanup completed at 13:24:20 UTC. Independent EC2 queries confirmed
+termination and absence of the test volume, ENI, key pair and security group.
