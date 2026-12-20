@@ -331,6 +331,78 @@ supervisor loss, continuous majority availability during an asymmetric
 partition, or a multi-host production authority. They do not measure
 first-token latency or compare directly to the prewarmed T4 runs.
 
+### Three-host majority recovery
+
+This command incurs AWS charges for **two g4dn.xlarge instances and one
+t3.small**. It requires the local MLX fixture, AWS credentials, an available
+default subnet, OpenSSL with `-copy_extensions`, and a committed runner.
+
+```sh
+PERMEANT_STATE_DIR="$PWD/.permeant-e2e/aws-seed" \
+  AWS_REGION=us-east-1 AWS_AZ=us-east-1d AWS_INSTANCE_TYPE=g4dn.xlarge \
+  bash scripts/aws-real-runtime-e2e.sh seed-ha
+```
+
+A and B each prewarm a T4 engine; C is a CPU-only **full voting member**,
+not a data-free witness. All three store the encrypted seed chain and the
+scripted ledger. Ephemeral certificates authenticate private Raft traffic
+and the separate client service. The controller restricts remote ledger
+access to A's private IP. A holds the independent anchor and coordinates
+both claims. The isolated model processes cannot access that directory.
+
+1. Elect C before publication. All voters must return the same published
+   image before the controller kills the source. Remove A's staging database.
+2. Verify C still leads. Block inbound and outbound traffic involving TCP
+   port 2380 on C, including established connections. Keep management and
+   client traffic available to check the minority directly.
+3. Start the recovery clock when A receives the partition acknowledgement.
+   A and B must elect a replacement, fence the source, verify the signed
+   chain, regenerate both continuations and commit one confirmation. Submit
+   competing claims through distinct voters against the same revision.
+4. Probe C during the race and again after at least ten seconds. Require a
+   reachable, leaderless voter with no commit decision. Never interpret a
+   timeout as proof of rollback. Compare both majority reads to the confirmed
+   image and reject stale and duplicate retries.
+5. Terminate C, verify its cleanup, then require A and B to read back the
+   exact ledger digest, commit a new audit marker, reject a stale rollback
+   and agree on the result. This final check is outside task latency.
+
+The timer excludes infrastructure setup, model warmup, publication, source
+exit, TLS connection setup and firewall installation. First-token bounds
+use the same local-duration method as the two-host trial. A remains a
+trusted supervisor; neither its destruction nor loss of a whole availability
+zone is exercised. The post-termination write is an audit, not a second
+inference task or a claim of exactly-once external API delivery.
+
+[Run 20261220-161803](seed-aws-20261220-161803.json), commit `bee7eec`,
+used etcd 3.7.5, Qwen2.5-0.5B-Instruct FP16 and vLLM 0.23.0 in us-east-1d.
+C was the initial leader. A became leader and won the claim. B produced
+tokens first but was fenced, including on retry. The journal contained
+one reservation and one matching confirmation. Both workers matched all
+128 prior MLX output IDs (16 retained and 112 regenerated), with no cached
+prompt tokens and zero KV bytes transferred. The cursor was 7,744 bytes;
+the replicated SQLite image was 57,344 bytes, not a measure of network
+traffic. Prewarm took 226.746 s on A and 224.446 s on B in parallel.
+
+| Event | Seconds from partition acknowledgement |
+| --- | ---: |
+| Verified replacement leader and majority read | 0.801 |
+| Fenced source and verified signed history and receipt | 0.846 |
+| B first valid token, bounded | 1.5940–1.5949 |
+| A first valid token, bounded | 1.6521–1.6525 |
+| Durable confirmation | 3.467 |
+| Late minority probe and majority verification finished | 10.830 |
+
+Both client writes to the isolated former leader timed out. C was never
+reconnected. After EC2 terminated C, the read, audit commit, stale-write
+rejection and agreement checks on A and B took **0.079 s** in total.
+One combined-fault trial does not establish a latency distribution.
+
+Cleanup completed at 16:26:00 UTC for C, 16:32:49 for A and 16:33:04
+for B. Independent EC2 queries confirmed all three instances terminated
+and zero matching volumes, network interfaces, security groups or key
+pairs. All three local SSH private keys were removed.
+
 ### Earlier failed attempt
 
 Run `20261220-134228`, commit `cca3794`, us-east-1d. Both publication pins

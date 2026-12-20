@@ -1,0 +1,112 @@
+{
+  "run": "20261220-161803",
+  "commit": "bee7eec",
+  "tree": "10f2850944978229baf18553c90057947f56b472",
+  "instances": [
+    {
+      "member": "a",
+      "type": "g4dn.xlarge",
+      "ami": "ami-01011b868ec560823"
+    },
+    {
+      "member": "b",
+      "type": "g4dn.xlarge",
+      "ami": "ami-01011b868ec560823"
+    },
+    {
+      "member": "c",
+      "type": "t3.small",
+      "ami": "ami-0bc61800db4b2b4d5"
+    }
+  ],
+  "availability_zone": "us-east-1d",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "float16",
+  "driver": "580.159.04",
+  "etcd": "3.7.5 fa584c3",
+  "publication": {
+    "source_terminated": true,
+    "history_bytes": 7744,
+    "pins": [
+      "sha256:21e0523f66275d0c6479e78857b6816d8b2a1033f824cb258e5f3ba23114d5a8",
+      "sha256:c0d7c543ed4668c1e73a3683c344c1925be59973a0a5402349c96173653e4e35"
+    ]
+  },
+  "peer": {
+    "retry": "fenced"
+  },
+  "recovery": {
+    "winner": "a",
+    "replicas": {
+      "a": {
+        "generation_s": 2.540171780000037,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0",
+        "prewarm_s": 226.746447407,
+        "standby_idle_s": 26.844413429000042,
+        "vault_inaccessible": true,
+        "peer_pid": 3048,
+        "first_s": 0.8065015899588275,
+        "duration_s": 2.5419150060000106,
+        "request_s": 0.8456610549999937,
+        "response_s": 3.387819228000012,
+        "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+        "first_lower_s": 1.6521626449588211,
+        "first_upper_s": 1.652405811958829
+      },
+      "b": {
+        "generation_s": 2.449617568000008,
+        "cached_tokens": 0,
+        "device": "Tesla T4",
+        "vllm": "0.23.0",
+        "prewarm_s": 224.445949279,
+        "standby_idle_s": 29.122820810999997,
+        "vault_inaccessible": true,
+        "peer_pid": 2969,
+        "first_s": 0.7481755362570652,
+        "duration_s": 2.4514281499999697,
+        "request_s": 0.8458856440000204,
+        "response_s": 3.29812018399997,
+        "continuation_sha256": "67f8d5c3165e7465a73152e99975b4b1dc59f9aaa77e026b5ad11fb9feb18fe5",
+        "first_lower_s": 1.5940611802570857,
+        "first_upper_s": 1.5948675702570654
+      }
+    },
+    "seed_pins": [
+      "sha256:21e0523f66275d0c6479e78857b6816d8b2a1033f824cb258e5f3ba23114d5a8",
+      "sha256:c0d7c543ed4668c1e73a3683c344c1925be59973a0a5402349c96173653e4e35"
+    ],
+    "seed_sizes": [
+      8500,
+      8633
+    ],
+    "cursor_bytes": 7744,
+    "kv_bytes": 0,
+    "exact_new_tokens": 112,
+    "authorised_writers": 1,
+    "reservations": 1,
+    "confirmations": 1,
+    "stale_write_rejected": true,
+    "loser_fenced": true,
+    "duplicate_rejected": true,
+    "remote_retry": "fenced",
+    "initial_leader": "c",
+    "majority_leader": "a",
+    "minority_probes": [
+      "The read operation timed out",
+      "The read operation timed out"
+    ],
+    "isolated_to_election_s": 0.8011024709999788,
+    "isolated_to_verified_s": 0.8455995869999811,
+    "isolated_to_confirmation_s": 3.4665466989999913,
+    "isolation_checked_s": 10.829653560999986,
+    "ledger_sha256": "6aee6bd3cfcc76ba50a3ea0e342507f3e24d5ac14e6df1f8236020eae48b382e",
+    "ledger_bytes": 57344
+  },
+  "audit": {
+    "post_loss_commit_verified": true,
+    "post_loss_audit_s": 0.0789310060000048
+  }
+}

@@ -278,8 +278,11 @@ effect, even when equivalent inputs are presented differently.
   after a temporary partition; verify rollback and lost-ack recovery on one ledger.
 - [x] [Test quorum loss and re-election](seed-drill.md#local-quorum-failover)
   with three local etcd voters, blocked peer links and a killed leader.
-- [ ] Repeat across three independent hosts with authenticated peer links and
-  actual authority-host loss. Test continued majority progress during isolation.
+- [x] [Verify progress on a two-host majority](seed-drill.md#three-host-majority-recovery)
+  while the third voter (the initial leader) is isolated. Terminate that host
+  and verify a fresh majority commit and rejection of stale rollback.
+- [ ] Remove the remaining dependency on one supervisor and its local anchor;
+  test loss of that host before recovery without exporting authority to replicas.
 - [ ] Test ciphertext-only replicas and separately authorised private precompute.
 - [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 
