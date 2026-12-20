@@ -29,8 +29,8 @@ def shell_function(name):
         ("missing", ["fence_verified", "stale_source_write_rejected"]),
     ],
 )
-@pytest.mark.parametrize("codec", ["none", "zstd"])
-def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_phases, codec):
+@pytest.mark.parametrize("codec,reuse", [("none", "0"), ("zstd", "0"), ("zstd", "1")])
+def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_phases, codec, reuse):
     trusted = b"trusted checkpoint\n" * 128
     corrupt = b"corrupt checkpoint\n" * 128
     (tmp_path / "trusted.json").write_bytes(trusted)
@@ -63,7 +63,13 @@ def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_
         json_get() {
             python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$@"
         }
+        ssh_target() {
+            [[ "$1" == 'cat -- /home/ubuntu/recovery-authority/checkpoint.zst' ]] || return 1
+            cat "$RUN_DIR/trusted.zst"
+            [[ "$CASE" != missing ]]
+        }
         scp_from_target() {
+            [[ "$PERMEANT_RECOVERY_SSH_REUSE" == 0 ]] || return 1
             if [[ "$CASE" == missing ]]; then
                 touch "$2" # A failed transfer may leave a partial file.
                 return 1
@@ -85,6 +91,7 @@ def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_
             "CASE": case,
             "ROOT_DIR": str(ROOT),
             "PERMEANT_RECOVERY_CHECKPOINT_CODEC": codec,
+            "PERMEANT_RECOVERY_SSH_REUSE": reuse,
             "CHECKPOINT_SHA": hashlib.sha256(trusted).hexdigest(),
             "CHECKPOINT_PLAINTEXT_BYTES": str(len(trusted)),
             "CHECKPOINT_ARTIFACT_BYTES": str(len(artifact)),

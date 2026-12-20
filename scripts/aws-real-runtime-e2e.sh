@@ -1019,6 +1019,10 @@ for attempt in 1 2 3; do
 done
 python3 -m venv .venv
 . .venv/bin/activate
+if [[ -w /opt/dlami/nvme ]]; then
+  PIP_CACHE_DIR="$(mktemp -d /opt/dlami/nvme/permeant-pip.XXXXXXXX)"
+  export PIP_CACHE_DIR
+fi
 pip install -U pip setuptools wheel
 pip install ninja
 pip install vllm==0.23.0
@@ -1232,7 +1236,18 @@ restore_trusted_checkpoint() {
   local remote_path="$1" destination="$2"
   local download="$destination.download"
   [[ ! -e "$destination" && ! -e "$download" ]] || return 1
-  scp_from_target "$remote_path" "$download" || { rm -f -- "$download"; return 1; }
+  if [[ "${PERMEANT_RECOVERY_SSH_REUSE:-0}" == 1 &&
+        "$remote_path" == /home/ubuntu/recovery-authority/checkpoint.zst ]]; then
+    # Stream over the existing authenticated connection without starting SFTP.
+    # Read one extra byte to reject oversized archives rather than truncating.
+    if ! ssh_target 'cat -- /home/ubuntu/recovery-authority/checkpoint.zst' |
+      head -c "$((CHECKPOINT_ARTIFACT_BYTES + 1))" > "$download"; then
+      rm -f -- "$download"
+      return 1
+    fi
+  else
+    scp_from_target "$remote_path" "$download" || { rm -f -- "$download"; return 1; }
+  fi
   if [[ "$destination" == "$RUN_DIR/checkpoint.restore.json" ]]; then
     record_recovery_phase checkpoint_downloaded || return 1
   fi
@@ -2110,6 +2125,7 @@ print(json.dumps({
     "cross_host_clock_uncertainty_ms": (high - low) / 2_000_000,
     "recovery_ssh_reuse_enabled": sys.argv[7] == "1",
     "checkpoint_restore_codec": sys.argv[8],
+    "checkpoint_transport": "ssh-stream" if sys.argv[7:9] == ["1", "zstd"] else "scp",
     "checkpoint_artifact_bytes": int(sys.argv[9]),
     "checkpoint_plaintext_bytes": int(sys.argv[10]),
     "checkpoint_artifact_sha256": sys.argv[11],
