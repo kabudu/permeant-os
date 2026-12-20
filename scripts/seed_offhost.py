@@ -102,8 +102,8 @@ def fence(path):
     require(confirm(path, b"source") == "fenced", "stale lease survived")
 
 
-def restore(root, codec):
-    anchor = json.loads((root / "anchor").read_bytes())
+def restore(root, codec, *, anchor_bytes=None):
+    anchor = json.loads((root / "anchor").read_bytes() if anchor_bytes is None else anchor_bytes)
     pins = anchor["pins"]
     require(len(pins) == 2, "incomplete trusted chain")
     session = anchor["session"]

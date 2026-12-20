@@ -8,6 +8,7 @@ Usage:
   scripts/aws-real-runtime-e2e.sh seed-recovery   # provisions one g4dn.xlarge
   scripts/aws-real-runtime-e2e.sh seed-pair       # provisions two g4dn.xlarge
   scripts/aws-real-runtime-e2e.sh seed-ha         # adds one t3.small voter to a T4 pair
+  scripts/aws-real-runtime-e2e.sh seed-independent # terminate CPU supervisor before recovery
   scripts/aws-real-runtime-e2e.sh preflight
   scripts/aws-real-runtime-e2e.sh status [STATE_FILE]
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
@@ -2461,10 +2462,10 @@ seed_ha_setup() {
   provision
   ssh_target 'mkdir -m 700 seed seed/private && sudo -n iptables -V' </dev/null
   if [[ "$1" == c ]]; then
-    git -C "$ROOT_DIR" archive "$tree" scripts/seed_{ha_controller,mlx}.py |
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_{ha_controller,mlx,ha,independent,offhost,quorum,cross,drill,vllm}.py |
       ssh_target 'tar -xf - -C seed'
   else
-    git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,_quorum.py,_ha.py,_ha_controller.py,-target-setup.sh} |
+    git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,_quorum.py,_ha.py,_ha_controller.py,_independent.py,-target-setup.sh} |
       ssh_target 'tar -xf - -C seed'
   fi
   ssh_target 'cd seed && python3 -B scripts/seed_ha_controller.py install' </dev/null
@@ -2475,11 +2476,31 @@ seed_ha_setup() {
 }
 
 seed_ha_ingress() {
-  local group
+  local group clients="{CidrIp=$a/32}"
+  if [[ "$COMMAND" == seed-independent ]]; then
+    clients="$clients,{CidrIp=$b/32},{CidrIp=$c/32}"
+  fi
   group="$(json_get "$1" security_group_id)"
   aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$group" \
     --ip-permissions "IpProtocol=tcp,FromPort=2380,ToPort=2380,IpRanges=[{CidrIp=$2/32},{CidrIp=$3/32}]" \
-      "IpProtocol=tcp,FromPort=2379,ToPort=2379,IpRanges=[{CidrIp=$a/32}]" >/dev/null
+      "IpProtocol=tcp,FromPort=2379,ToPort=2379,IpRanges=[$clients]" >/dev/null
+}
+
+seed_independent() {
+  local target controller="$ROOT_DIR/scripts/seed_independent_controller.py"
+  for target in "$PAIR_A" "$PAIR_B"; do
+    aws ec2 authorize-security-group-ingress --region "$AWS_REGION" \
+      --group-id "$(json_get "$target" security_group_id)" \
+      --ip-permissions "IpProtocol=tcp,FromPort=19444,ToPort=19444,IpRanges=[{CidrIp=$c/32}]" >/dev/null
+  done
+  # Both AMIs are x86_64 Ubuntu; only C runs the publication supervisor.
+  ssh_target 'cd seed && tar -cf - target/release/examples/seed_codec' |
+    ( load_state "$HA_C"; ssh_target 'tar -xf - -C seed' )
+  "$python" -B "$ROOT_DIR/scripts/seed_ha_controller.py" independent "${cluster_args[@]}"
+  "$python" -B "$controller" publish "$snapshot" "${cluster_args[@]}"
+  log "terminating publication supervisor and leader before recovery"
+  ( cleanup_cmd "$HA_C" )
+  "$python" -B "$controller" recover "$snapshot" "${cluster_args[@]}"
 }
 
 seed_ha() {
@@ -2526,6 +2547,12 @@ seed_ha() {
     --ip-permissions "IpProtocol=tcp,FromPort=19443,ToPort=19443,IpRanges=[{CidrIp=$b/32}]" >/dev/null
   local controller="$ROOT_DIR/scripts/seed_ha_controller.py"
   local cluster_args=("$PAIR_A" "$PAIR_B" "$HA_C" "$a" "$b" "$c")
+  if [[ "$COMMAND" == seed-independent ]]; then
+    seed_independent
+    trap - EXIT
+    seed_pair_cleanup
+    return
+  fi
   log "configuring authenticated voters and transferring leadership"
   "$python" -B "$controller" configure "${cluster_args[@]}"
   "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
@@ -2542,7 +2569,7 @@ seed_ha() {
 }
 
 case "$COMMAND" in
-  seed-ha)
+  seed-ha|seed-independent)
     apply_validation_profile_cache_spec
     seed_ha
     ;;

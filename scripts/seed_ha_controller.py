@@ -20,7 +20,7 @@ def run(*argv, **kwargs):
     return subprocess.run(argv, check=True, timeout=kwargs.pop("timeout", 90), **kwargs)
 
 
-def certificates(root, addresses):
+def certificates(root, addresses, *, independent=False):
     def openssl(*args):
         run("openssl", *args, cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
@@ -32,7 +32,7 @@ def certificates(root, addresses):
         folder = root/str(i)
         folder.mkdir()
         for role in ("peer", "server", "client"):
-            if role == "client" and i != 0:
+            if role == "client" and i != 0 and not independent:
                 continue
             ca = "peer" if role == "peer" else "client"
             name = f"{i}/{role}"
@@ -66,10 +66,10 @@ def ssh(state, cmd):
             "-i", state["pem_file"], "ubuntu@"+state["public_ip"], "cd seed && "+cmd]
 
 
-def configure(states, addresses):
+def configure(states, addresses, *, independent=False):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        certificates(root, addresses)
+        certificates(root, addresses, independent=independent)
 
         def start(i):
             payload = run("tar", "-C", root/str(i), "-cf", "-", ".", stdout=subprocess.PIPE,
@@ -81,7 +81,8 @@ def configure(states, addresses):
 
         with ThreadPoolExecutor(3) as pool:
             list(pool.map(start, range(3)))
-    run(*ssh(states[0], ".venv/bin/python -B scripts/seed_ha.py setup "+" ".join(addresses)))
+    supervisor = states[2] if independent else states[0]
+    run(*ssh(supervisor, "python3 -B scripts/seed_ha.py setup "+" ".join(addresses)))
 
 
 def install():
@@ -130,8 +131,8 @@ if __name__ == "__main__":
         addresses = [str(ipaddress.IPv4Address(ip)) for ip in ips]
         require(len(addresses) == len(set(addresses)) == 3 and
                 all(ipaddress.ip_address(ip).is_private for ip in addresses), "wrong addresses")
-        if action == "configure":
-            configure(states, addresses)
+        if action in ("configure", "independent"):
+            configure(states, addresses, independent=action == "independent")
         elif action == "run":
             drill(states, addresses, Path(a).parent)
         else:

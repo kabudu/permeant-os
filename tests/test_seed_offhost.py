@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import seed_offhost as s
 import seed_cross as cross
+import seed_independent as independent
 import seed_vllm as worker
 from seed_vllm import first_token_s
 
@@ -209,6 +210,57 @@ def test_cross_host_timing_bounds_and_fidelity(monkeypatch):
         cross.validate(reply, 2, 4)
     with pytest.raises(ValueError, match="continuation"):
         cross.validate(dict(reply, output="00"), 2, 6)
+
+
+def test_independent_contenders_use_separate_leases(published, monkeypatch, tmp_path):
+    import socket
+    import threading
+    root, path, pins = published
+    with s.transaction(path) as db:
+        db.execute("UPDATE authority SET epoch=1,owner=?", (s.digest(b"source"),))
+    image = path.read_bytes()
+    pieces = independent.split((root/"anchor").read_bytes(), image, 1)
+    revision = [1, image]
+    lock = threading.Lock()
+    thread = threading.local()
+
+    class Store:
+        def read(self):
+            with lock:
+                return tuple(revision)
+
+        def commit(self, rev, proposed):
+            with lock:
+                if rev != revision[0]:
+                    return False
+                revision[:] = [rev+1, proposed]
+                return True
+
+    def decode(raw):
+        time.sleep(.01)
+        return dict(output=bytes(512).hex(), metrics=dict(device="Tesla T4", vllm="0.23.0",
+                    cached_tokens=0, vault_inaccessible=True, first_s=.001, duration_s=.005))
+
+    monkeypatch.setattr(independent, "voters", lambda _: [Store(), Store()])
+    monkeypatch.setattr(independent, "elect", lambda voters: voters[0])
+    monkeypatch.setattr(independent, "VAULT", tmp_path/"missing")
+    monkeypatch.setattr(independent, "SHARE", SimpleNamespace(read_bytes=lambda: thread.part))
+    monkeypatch.setattr(independent, "decode", decode)
+    monkeypatch.setattr(cross, "OUTPUT", independent.sha(bytes(512)))
+    monkeypatch.setattr("seed_drill.OUTPUT", cross.OUTPUT)
+    sockets = socket.socketpair()
+
+    def run(i):
+        thread.part = json.dumps(pieces[i]).encode()
+        with sockets[i] as conn:
+            conn.settimeout(5)
+            return independent.recover("ab"[i], ["a", "b"], conn)
+
+    with ThreadPoolExecutor(2) as pool:
+        a, b = pool.map(run, [0, 1])
+    assert a["pins"] == b["pins"] == pins and revision[0] == 4
+    assert a["granted"] != b["granted"]
+    assert {a["retry"], b["retry"]} == {"duplicate", "fenced"}
 
 
 @pytest.mark.parametrize("outcome", [TimeoutError, ConnectionRefusedError, None])
