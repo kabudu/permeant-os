@@ -7,6 +7,11 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [Unreleased]
 
+- Added continuous witnessed PAS1 publication in the Rust orchestrator and
+  a local `seed-integrity-drill` for automatic divergence detection, durable
+  fencing and verified task resumption. Existing replay and migration
+  commands and the PAS1 wire format are unchanged.
+
 - Added experimental native verification of two linked Agent Seed generations
   to off-host recovery and the read-only `permeant-cli seed-verify` command.
   Rebuild the drill codec alongside the scripts; the new replay request

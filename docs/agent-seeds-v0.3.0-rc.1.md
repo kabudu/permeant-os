@@ -38,6 +38,17 @@ make regeneration opt-in. An unchecked item blocks the candidate.
 
 ## 2. Publish continuously and survive faults (depends on 1)
 
+- [x] [Local native publication and autonomous recovery](seed-drill.md#continuous-native-publication):
+  publish every independently signed greedy cut, sync an immutable PAS1
+  object before replacing the single-writer head, and automatically fence
+  on divergence. Reopen the durable gateway before private replay. Verify
+  exact deterministic continuation, stale lease rejection and one completion.
+- [x] Exercise refusal for invalid witnesses, missing clean history, forks,
+  stale or cross-session cuts, interrupted head publication, damaged storage
+  and failed fencing. A stopped stream cannot publish or fence again.
+- [ ] Connect live MLX/vLLM cut producers and an off-host witness to the
+  native supervisor. Detect silence separately from changed IDs and prove
+  isolation of the source, gateway and signing authority during faults.
 - [ ] Extract actual IDs, evaluated vs pending positions, masks, sampler/RNG,
   model/tokenizer, adapters, modality inputs and runtime inventory at a
   consistent cut. Bind policy, objective, workflow cursor, observations,

@@ -138,9 +138,11 @@ impl ReplayPair {
     }
 }
 
-impl AgentSeedV1 {
-    fn encode(&self) -> Result<Vec<u8>> {
-        let b = &self.boundary;
+impl Boundary {
+    /// Check bounded PAS1 metadata before serializing or verifying a witness.
+    /// Token count, dependencies and authority still need separate checks.
+    pub fn validate_metadata(&self) -> Result<()> {
+        let b = self;
         for id in [&b.agent, &b.session, &b.operation, &b.objective] {
             ensure!(
                 (1..=128).contains(&id.len())
@@ -164,11 +166,23 @@ impl AgentSeedV1 {
             },
             "invalid generation chain"
         );
-        let count = u32::try_from(self.tokens.len())?;
         ensure!(
             b.input_count > 0
                 && b.input_count <= b.evaluated_count
-                && b.evaluated_count <= count
+                && b.evaluated_count as usize <= MAX_SEED_BYTES / 4,
+            "invalid causal cursor"
+        );
+        Ok(())
+    }
+}
+
+impl AgentSeedV1 {
+    fn encode(&self) -> Result<Vec<u8>> {
+        let b = &self.boundary;
+        b.validate_metadata()?;
+        let count = u32::try_from(self.tokens.len())?;
+        ensure!(
+            b.evaluated_count <= count
                 && count - b.evaluated_count <= 1
                 && self.tokens.len() <= MAX_SEED_BYTES / 4,
             "invalid causal cursor"

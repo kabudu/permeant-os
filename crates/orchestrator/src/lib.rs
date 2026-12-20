@@ -1,5 +1,6 @@
 pub mod decision;
 pub mod policy;
+pub mod seed;
 pub mod state;
 
 pub use decision::{evaluate_migration, MigrationDecision};

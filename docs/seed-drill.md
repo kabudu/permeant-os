@@ -5,6 +5,48 @@ Starting over could reserve the item twice. In this local experiment the
 replacement checks the reservation ledger and sends one confirmation.
 Two replacements try; only one gets permission to write.
 
+## Continuous native publication
+
+Run a local fault injection with a **new** directory under a private parent:
+
+```sh
+cargo run --locked --bin permeant-cli -- seed-integrity-drill --state-dir ./seed-run --fault-at 17
+cargo test --locked -p permeant-cli --test seed_publication
+```
+
+The source adds seven to the previous ID. The witness independently computes
+the sequence by index and signs each expected cut with a separate key.
+The injection changes a token, not an alert flag. On the generation 17 run,
+16 signed and encrypted objects were published. The supervisor detected the
+mismatch, fenced epoch 1, reloaded the inactive gateway at epoch 2 and opened
+generation 16. A replacement computed the missing ID from the restored
+sequence and matched all 18 IDs before activation. Operation 1 stayed
+complete, operation 2 completed once, and duplicate and stale writes failed.
+No model or KV cache participates in this local test.
+
+The [Rust supervisor](../crates/orchestrator/src/seed.rs) is event driven.
+Call `observe` on a trusted blocking worker for every advancing snapshot,
+starting at prefill. Pass the actual IDs separately from the expected PAS1
+boundary and witness signature. Here the witness field is the digest of
+the expected little-endian token history. The witness must track its own
+policy, session, accepted predecessor and clean history. Signing whatever
+the source sends provides no independent check.
+
+One supervisor owns one new directory and one task. Each cut costs a full
+history hash and seal, one immutable object (at most 32 KiB) and a synced
+head replacement on Unix. Strictly growing histories bound the stream to
+at most 8,192 cuts. No background queue, pruning or rotation is implied.
+The live supervisor pins the head in memory. The files are evidence, not
+restart authority; the drill does not export keys. Use a fresh directory
+and session on each run. Do not treat this as distributed compare-and-swap.
+
+Only observed divergence against a valid witness can return private replay
+input. Trust or storage failure stops publication and requests fencing.
+A failed fence does not prove source revocation and never permits replay.
+There is no automatic fallback to an older object. This is a local,
+single-process trust simulation, not a host compromise detector, heartbeat
+monitor or qualification of the distributed MLX/vLLM path.
+
 ## Native replay check
 
 The off-host fixture uses one Rust call for both generations. Python checks

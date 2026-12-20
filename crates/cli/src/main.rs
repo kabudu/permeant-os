@@ -65,6 +65,14 @@ impl TransferCodec {
 enum Commands {
     /// Verify a private PAS1 replay pair from stdin without authorising writes
     SeedVerify,
+    /// Witness a local greedy stream and recover autonomously on corruption
+    SeedIntegrityDrill {
+        #[arg(long)]
+        state_dir: PathBuf,
+        /// Inject a changed token here; no alert is sent to the supervisor
+        #[arg(long, default_value_t = 5, value_parser = clap::value_parser!(u32).range(2..=64))]
+        fault_at: u32,
+    },
     #[command(hide = true)]
     IntegrityToolSigner { state_dir: PathBuf },
     #[command(hide = true)]
@@ -169,6 +177,13 @@ async fn main() -> Result<()> {
 
     match cli.command {
         Commands::SeedVerify => verify_seed()?,
+        Commands::SeedIntegrityDrill {
+            state_dir,
+            fault_at,
+        } => {
+            tokio::task::spawn_blocking(move || integrity_drill::seed::run(&state_dir, fault_at))
+                .await??;
+        }
         Commands::IntegrityToolSigner { state_dir } => {
             integrity_drill::run_tool_signer(&state_dir)?
         }
