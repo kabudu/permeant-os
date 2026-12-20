@@ -11,7 +11,7 @@ Usage:
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
 
 Environment overrides:
-  PERMEANT_SEED_PREWARM             1 keeps an isolated, empty engine ready before seed publication
+  PERMEANT_SEED_PREWARM             0 cold, 1 passive engine, 2 competing passive engines on one T4
   AWS_REGION                         default: us-east-1
   AWS_AZ                             default: us-east-1d
   AWS_INSTANCE_TYPE                  default: g4dn.xlarge
@@ -2186,7 +2186,7 @@ run_isolated_seed() {
   local action="${2:-recover}" vault=vault
   if [[ "$action" == preflight ]]; then
     logs="$RUN_DIR/target-logs/seed-preflight.log"
-  elif [[ "$action" == warm ]]; then
+  elif [[ "$action" == warm || "$action" == race ]]; then
     vault=private/vault
   elif [[ "$action" != recover ]]; then
     return 2
@@ -2210,18 +2210,19 @@ run_isolated_seed() {
 }
 
 start_seed_standby() {
-  local revision="$1"
-  ssh_target "sudo systemd-run --collect --unit=permeant-standby --uid=ubuntu \
+  local revision="$1" suffix="${2:-}"
+  case "$suffix" in ""|-a|-b) ;; *) return 2 ;; esac
+  ssh_target "sudo systemd-run --collect --unit=permeant-standby$suffix --uid=ubuntu \
     -p PrivateNetwork=yes -p RuntimeMaxSec=960 -p UMask=0077 -p NoNewPrivileges=yes \
     -p InaccessiblePaths=/home/ubuntu/seed/private \
     --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
     -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
     -E PATH=/home/ubuntu/seed/.venv/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin \
-    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_vllm.py $revision standby.sock" </dev/null || return 1
-  ssh_target 'bash -se' <<'WAIT_STANDBY'
+    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_vllm.py $revision standby$suffix.sock" </dev/null || return 1
+  ssh_target "bash -se -- '$suffix'" <<'WAIT_STANDBY'
 for attempt in {1..360}; do
-  systemctl is-active --quiet permeant-standby.service || exit 1
-  if [[ -S /home/ubuntu/seed/standby.sock ]]; then exit 0; fi
+  systemctl is-active --quiet "permeant-standby$1.service" || exit 1
+  if [[ -S "/home/ubuntu/seed/standby$1.sock" ]]; then exit 0; fi
   sleep 2
 done
 exit 1
@@ -2229,7 +2230,7 @@ WAIT_STANDBY
 }
 
 seed_standby_log() {
-  ssh_target 'sudo journalctl --no-pager -o cat -n 300 -u permeant-standby.service' \
+  ssh_target "sudo journalctl --no-pager -o cat -n 600 -u 'permeant-standby*.service'" \
     > "$RUN_DIR/target-logs/seed-standby.log" || log "standby journal unavailable"
 }
 
@@ -2255,7 +2256,8 @@ seed_recovery() {
   case "${PERMEANT_SEED_PREWARM:-0}" in
     0) ;;
     1) mode=warm; vault=private/vault ;;
-    *) die "PERMEANT_SEED_PREWARM must be 0 or 1" ;;
+    2) mode=race; vault=private/vault ;;
+    *) die "PERMEANT_SEED_PREWARM must be 0, 1 or 2" ;;
   esac
   umask 077
   local revision=7ae557604adf67be50417f59c2c2f167def9a775
@@ -2281,16 +2283,26 @@ seed_recovery() {
     ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
   ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh'
   log "checking isolated vLLM startup before publication"
-  if [[ "$mode" == warm ]]; then
+  if [[ "$mode" != recover ]]; then
     ssh_target 'mkdir -m 700 /home/ubuntu/seed/private'
-    if ! start_seed_standby "$revision"; then
+    local suffix engines=("")
+    if [[ "$mode" == race ]]; then engines=(-a -b); fi
+    # Stagger memory profiling and compilation, not the recovery requests.
+    for suffix in "${engines[@]}"; do
+      if start_seed_standby "$revision" "$suffix"; then
+        log "standby$suffix ready without source input"
+        continue
+      fi
       seed_standby_log
       [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]] || die "passive engine startup failed"
       log "Standby failed. Type retry within 300 seconds to retry startup on this worker."
       local answer
       read -r -t 300 answer || return 1
       [[ "$answer" == retry ]] || return 1
-      start_seed_standby "$revision" || { seed_standby_log; return 1; }
+      start_seed_standby "$revision" "$suffix" || { seed_standby_log; return 1; }
+    done
+    if [[ "$mode" == race ]]; then
+      ssh_target 'test -S /home/ubuntu/seed/standby-a.sock && test -S /home/ubuntu/seed/standby-b.sock'
     fi
     log "passive engine ready with no source input"
   else
@@ -2303,14 +2315,14 @@ seed_recovery() {
     | tee "$RUN_DIR/publication.json"
   log "source terminated; starting loopback-only recovery"
   if ! run_isolated_seed "$revision" "$mode"; then
-    if [[ "$mode" == warm ]]; then seed_standby_log; fi
+    if [[ "$mode" != recover ]]; then seed_standby_log; fi
     if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
       log "Recovery failed. Holding the isolated worker for diagnostics for up to 300 seconds; press Enter to clean up."
       read -r -t 300 _ || true
     fi
     return 1
   fi
-  if [[ "$mode" == warm ]]; then seed_standby_log; fi
+  if [[ "$mode" != recover ]]; then seed_standby_log; fi
   scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
   python3 - "$RUN_DIR" <<'PY'
 import json, sys

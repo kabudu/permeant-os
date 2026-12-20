@@ -83,7 +83,7 @@ def receive(conn, limit):
     return data
 
 
-def serve(snapshot, endpoint):
+def serve(snapshot, endpoint, *, ready_timeout=240):
     """One empty engine, one verified cursor. No authority or vault access."""
     require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
     try:
@@ -94,10 +94,14 @@ def serve(snapshot, endpoint):
         raise ValueError("standby can access the authority directory")
     engine, setup = load_engine(snapshot)
     with socket.socket(socket.AF_UNIX) as listener:
-        listener.bind(str(endpoint))
+        # The runner uses the socket name as readiness. bind() alone is too early.
+        pending = endpoint.with_suffix(".pending")
+        require(not endpoint.exists(), "existing standby endpoint")
+        listener.bind(str(pending))
         try:
             listener.listen(1)
-            listener.settimeout(240)
+            listener.settimeout(ready_timeout)
+            pending.rename(endpoint)
             ready = time.monotonic()
             print("seed: passive engine ready", flush=True)
             conn, _ = listener.accept()
@@ -110,6 +114,7 @@ def serve(snapshot, endpoint):
                 conn.sendall(output + json.dumps(dict(metrics, prewarm_s=setup,
                     standby_idle_s=requested-ready, vault_inaccessible=True)).encode())
         finally:
+            pending.unlink(missing_ok=True)
             endpoint.unlink(missing_ok=True)
 
 
@@ -119,11 +124,17 @@ def request_standby(endpoint, ids):
     with socket.socket(socket.AF_UNIX) as conn:
         conn.settimeout(90)
         conn.connect(str(endpoint))
+        peer_pid = None
+        if sys.platform == "linux":
+            credentials = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+            peer_pid, uid, _ = struct.unpack("3i", credentials)
+            require(uid == os.getuid(), "unexpected standby user")
         conn.sendall(raw)
         conn.shutdown(socket.SHUT_WR)
         response = receive(conn, 4096)
     require(len(response) > 512, "missing standby output")
     metrics = json.loads(response[512:])
+    metrics["peer_pid"] = peer_pid
     require(metrics["cached_tokens"] == 0 and metrics["vault_inaccessible"] is True
             and metrics["device"] == "Tesla T4" and metrics["vllm"] == "0.23.0",
             "unexpected standby profile")

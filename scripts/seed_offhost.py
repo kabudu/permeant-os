@@ -1,5 +1,7 @@
 """Off-origin supervisor for the fixed, two-generation Qwen reservation experiment."""
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import json
 import os
 from pathlib import Path
@@ -132,7 +134,71 @@ def restore(root, codec):
     return b, pins, ids, sizes, receipt
 
 
-def recover(root, codec, snapshot, *, standby=None):
+def compete(path, boundary, head, ids, receipt, started):
+    """Run two inference requests and race their claims through separate transactions."""
+    from seed_vllm import request_standby
+    names = ("a", "b")
+    leases = {name: secrets.token_bytes(32) for name in names}
+
+    def decode(name):
+        sent = time.monotonic()
+        output, metrics = request_standby(Path(f"standby-{name}.sock"), ids)
+        finished = time.monotonic()
+        first = metrics.pop("first_token_monotonic")
+        require(sent <= first <= finished, "first token outside request")
+        require(hashlib.sha256(output).hexdigest() == OUTPUT, "replica continuation mismatch")
+        require(metrics["cached_tokens"] == 0 and metrics["vault_inaccessible"] is True,
+                "replica isolation mismatch")
+        return output, dict(metrics, fence_to_first_token_s=first-started,
+                            request_s=sent-started, response_s=finished-started,
+                            continuation_sha256=OUTPUT, exact_new_tokens=112)
+
+    gate = Barrier(2, timeout=10)
+
+    def claim(name):
+        gate.wait()
+        attempt = time.monotonic()
+        granted = activate(path, boundary, head, decoded[name][0], leases[name],
+                           expected_receipt=receipt)
+        return dict(granted=granted, attempt_s=attempt-started,
+                    decision_s=time.monotonic()-started)
+
+    def write(name):
+        status = confirm(path, leases[name])
+        return status, time.monotonic()-started
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        # The drill requires both proofs. Never activate a partial or divergent pair.
+        decoded = dict(zip(names, pool.map(decode, names)))
+        reports = {name: decoded[name][1] for name in names}
+        peers = {m["peer_pid"] for m in reports.values()}
+        require(len(peers) == 2 and all(peers), "expected distinct engine processes")
+        require(max(m["request_s"] for m in reports.values()) <
+                min(m["response_s"] for m in reports.values()), "requests did not overlap")
+        require(all(confirm(path, token) == "fenced" for token in leases.values()),
+                "premature activation")
+        claims = dict(zip(names, pool.map(claim, names)))
+        winners = [name for name in names if claims[name]["granted"]]
+        require(len(winners) == 1, "expected exactly one authorisation")
+        winner = winners[0]
+        loser = next(name for name in names if name != winner)
+        with transaction(path) as db:
+            require(owns(db, 2, leases[winner]) and not owns(db, 2, leases[loser]),
+                    "durable owner mismatch")
+        writes = dict(zip(names, pool.map(write, names)))
+    require(writes[winner][0] == "confirmed" and writes[loser][0] == "fenced",
+            "loser escaped fence or winner failed")
+    require(not activate(path, boundary, head, decoded[loser][0], leases[loser],
+                         expected_receipt=receipt), "loser reclaimed authority")
+    for name in names:
+        reports[name].update(claims[name], write=writes[name][0])
+    return leases[winner], writes[winner][1], dict(
+        winner=winner, replicas=reports, authorised_writers=len(winners),
+        cached_tokens=0, loser_retry_rejected=True,
+        fence_to_first_token_s=reports[winner]["fence_to_first_token_s"])
+
+
+def recover(root, codec, snapshot, *, standby=None, race=False):
     require({name for _, name in socket.if_nameindex()} == {"lo"}, "network not isolated")
     path = root / "authority.db"
     passive = secrets.token_bytes(32)
@@ -144,20 +210,22 @@ def recover(root, codec, snapshot, *, standby=None):
     verified = time.monotonic()
     print(json.dumps(dict(stage="verified", pins=pins, sizes=sizes, epoch=2,
                           network="loopback-only", elapsed_s=verified-started)), flush=True)
-    from seed_vllm import regenerate, request_standby
-    requested = time.monotonic()
-    if standby is None:
-        output, metrics = regenerate(snapshot, ids)
+    if race:
+        lease, elapsed, metrics = compete(path, b, pins[-1], ids, receipt, started)
     else:
-        output, metrics = request_standby(standby, ids)
-    first = metrics.pop("first_token_monotonic")
-    require(requested <= first <= time.monotonic(), "first token outside recovery request")
-    metrics["fence_to_first_token_s"] = first - started
-    print(json.dumps(dict(stage="generated", **metrics)), flush=True)
-    lease = secrets.token_bytes(32)
-    require(activate(path, b, pins[-1], output, lease, expected_receipt=receipt), "activation refused")
-    require(confirm(path, lease) == "confirmed", "confirmation failed")
-    elapsed = time.monotonic() - started
+        from seed_vllm import regenerate, request_standby
+        requested = time.monotonic()
+        if standby is None:
+            output, metrics = regenerate(snapshot, ids)
+        else:
+            output, metrics = request_standby(standby, ids)
+        first = metrics.pop("first_token_monotonic")
+        require(requested <= first <= time.monotonic(), "first token outside recovery request")
+        metrics["fence_to_first_token_s"] = first - started
+        lease = secrets.token_bytes(32)
+        require(activate(path, b, pins[-1], output, lease, expected_receipt=receipt), "activation refused")
+        require(confirm(path, lease) == "confirmed", "confirmation failed")
+        elapsed = time.monotonic() - started
     require(confirm(path, lease) == "duplicate" and confirm(path, b"source") == "fenced"
             and confirm(path, passive) == "fenced",
             "replay or stale write")
@@ -166,7 +234,7 @@ def recover(root, codec, snapshot, *, standby=None):
         require(db.execute("SELECT result FROM effects WHERE id='confirm-1'").fetchone() == (receipt,),
                 "confirmation mismatch")
     return dict(profile=b["profile"], seed_pins=pins, seed_sizes=sizes, memory_bytes=len(MEMORY),
-                prewarmed=standby is not None, passive_write_rejected=True,
+                prewarmed=race or standby is not None, passive_write_rejected=True,
                 kv_bytes=0, verified_generation=2, exact_new_tokens=112, continuation_sha256=OUTPUT,
                 stale_write_rejected=True, duplicate_rejected=True, reservations=1, confirmations=1,
                 network="loopback-only", fence_to_verified_s=verified-started,
@@ -182,8 +250,9 @@ if __name__ == "__main__":
         regenerate(Path(args[0]))
     elif action == "publish":
         print(json.dumps(publish(Path(directory), executable, sys.stdin.buffer)))
-    elif action in ("recover", "warm"):
+    elif action in ("recover", "warm", "race"):
         report = recover(Path(directory), executable, Path(args[0]),
+                         race=action == "race",
                          standby=Path("standby.sock") if action == "warm" else None)
         with Path(args[1]).open("x") as file:
             json.dump(report, file, indent=2)

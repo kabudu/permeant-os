@@ -1,6 +1,7 @@
 import io
 import json
 from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import time
 from pathlib import Path
 import sys
@@ -45,7 +46,7 @@ def test_standby_consumes_one_cursor_without_prefix_reuse(tmp_path, monkeypatch,
 
     monkeypatch.setattr(worker, "generate", generate)
     with ThreadPoolExecutor(1) as pool:
-        job = pool.submit(worker.serve, None, endpoint)
+        job = pool.submit(worker.serve, None, endpoint, ready_timeout=5)
         for _ in range(200):
             if endpoint.is_socket() or job.done():
                 break
@@ -129,3 +130,44 @@ def test_reconcile_again_at_activation(published, monkeypatch):
     assert s.confirm(path, b"target") == "fenced"
     with pytest.raises(ValueError):
         s.fence(path)
+
+
+@pytest.mark.parametrize("fault", [None, "same_worker", "corruption", "reuse", "missing"])
+def test_two_claimants_share_one_durable_lease(published, monkeypatch, fault):
+    root, path, pins = published
+    b, _, ids, _, receipt = s.restore(root, None)
+    both = Barrier(2, timeout=5)
+    output = bytes(512)
+    expected = s.hashlib.sha256(output).hexdigest()
+    monkeypatch.setattr(s, "OUTPUT", expected)
+    monkeypatch.setattr("seed_drill.OUTPUT", expected)
+
+    def reply(endpoint, history):
+        assert history == ids
+        second = endpoint.name == "standby-b.sock"
+        both.wait()
+        if second and fault == "missing":
+            raise ConnectionError("worker disconnected")
+        data = b"invalid" if second and fault == "corruption" else output
+        return data, dict(first_token_monotonic=time.monotonic(), vault_inaccessible=True,
+                          cached_tokens=int(second and fault == "reuse"),
+                          peer_pid=2 if second and fault != "same_worker" else 1)
+
+    monkeypatch.setattr(worker, "request_standby", reply)
+    args = (path, b, pins[-1], ids, receipt, time.monotonic())
+    if fault:
+        with pytest.raises((ValueError, ConnectionError)):
+            s.compete(*args)
+        with s.transaction(path) as db:
+            assert db.execute("SELECT epoch,owner FROM authority").fetchone() == (2, None)
+            assert db.execute("SELECT id FROM effects").fetchall() == [("reserve-1",)]
+    else:
+        lease, elapsed, report = s.compete(*args)
+        assert report["authorised_writers"] == 1
+        assert report["replicas"][report["winner"]]["write"] == "confirmed"
+        assert sorted(r["write"] for r in report["replicas"].values()) == ["confirmed", "fenced"]
+        assert 0 < report["fence_to_first_token_s"] < elapsed
+        assert s.confirm(path, lease) == "duplicate"
+        with s.transaction(path) as db:
+            assert s.owns(db, 2, lease)
+            assert db.execute("SELECT count(*) FROM effects").fetchone() == (2,)
