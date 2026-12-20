@@ -209,3 +209,29 @@ def test_cross_host_timing_bounds_and_fidelity(monkeypatch):
         cross.validate(reply, 2, 4)
     with pytest.raises(ValueError, match="continuation"):
         cross.validate(dict(reply, output="00"), 2, 6)
+
+
+@pytest.mark.parametrize("outcome", [TimeoutError, ConnectionRefusedError, None])
+def test_partition_restores_exact_rule_and_requires_timeout(monkeypatch, outcome):
+    from contextlib import nullcontext
+
+    address = "192.0.2.7"
+    commands = []
+    monkeypatch.setattr(cross.subprocess, "run", lambda cmd, **kwargs: commands.append(cmd))
+
+    def connect(endpoint, timeout):
+        assert endpoint == (address, cross.PORT)
+        if outcome:
+            raise outcome()
+        return nullcontext()
+
+    monkeypatch.setattr(cross.socket, "create_connection", connect)
+    if outcome is TimeoutError:
+        cross.partition(address)
+    else:
+        with pytest.raises(outcome or ValueError):
+            cross.partition(address)
+    insert, delete = commands
+    assert insert[5] == "-I" and delete[5] == "-D"
+    assert insert[6:] == delete[6:] == [
+        "OUTPUT", "-p", "tcp", "-d", address, "--dport", str(cross.PORT), "-j", "DROP"]

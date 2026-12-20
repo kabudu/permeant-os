@@ -20,6 +20,24 @@ def shell_function(name):
     return script[start : script.index("\n}", start) + 2]
 
 
+@pytest.mark.parametrize("failed", ["", "a", "b"])
+def test_seed_pair_cleanup_always_attempts_both_hosts(tmp_path, failed):
+    for name in ("a", "b"):
+        (tmp_path / name).touch()
+    setup = """
+        PAIR_A=a
+        PAIR_B=b
+        cleanup_cmd() { echo "$1"; [[ "$1" != "$FAILED" ]]; }
+    """
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", setup + shell_function("seed_pair_cleanup")
+         + "\nseed_pair_cleanup"], cwd=tmp_path, env={**os.environ, "FAILED": failed},
+        capture_output=True, text=True, timeout=5,
+    )
+    assert sorted(result.stdout.splitlines()) == ["a", "b"]
+    assert result.returncode == int(bool(failed))
+
+
 @pytest.mark.parametrize("status", [0, 1, 42])
 @pytest.mark.parametrize("action", ["preflight", "recover"])
 def test_isolated_seed_collects_journal_before_exit(tmp_path, status, action):
