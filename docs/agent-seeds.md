@@ -6,6 +6,13 @@ v0.3.0. This is not a release commitment or an implemented protocol.
 **Research question:** What is the minimum information that must survive for
 an agent to continue being the same agent?
 
+**Engineering direction:** Keep all four reconstruction strategies, passive
+replication, cross-runtime continuation and independent certification in one
+design. The checklist orders experiments, not releases. A seed-only demo
+is a milestone, not completion. The goal is to prove which information is
+indispensable for a particular task, then recover with the least time or
+traffic that the requested guarantee permits.
+
 ## From migration to regeneration
 
 Migration moves execution state between machines. Integrity recovery resumes
@@ -60,6 +67,25 @@ Capture real token IDs at the runtime boundary. Do not use the simulation
 header's placeholder IDs, assume re-tokenised text is equivalent, or replay
 external actions to regenerate their outputs. Record the distinction between
 tokens already represented in KV and tokens still awaiting evaluation.
+
+### Evidence required before a seed can activate
+
+Keep the following records independently durable. Bind their immutable
+references and cursors into the signed envelope, not a growing copy of the
+whole journal. Charge any records fetched during recovery to that run.
+
+| Record | Required check |
+| --- | --- |
+| Witnessed inputs and observations | Bind authenticated user decisions and gateway receipts to session, operation, request and result digests. Cross-check the seed cursor against the independent journal. A source signature alone cannot validate an observation. |
+| Last trusted boundary | Record the latest independently accepted cursor and any subsequent exclusion interval. If the onset of compromise is unknown, do not assume the previous generation was clean. |
+| Pending effects | Before dispatch, durably record the operation ID, request digest, idempotency key and destination's reconciliation capability. After a lost acknowledgement, consult the destination or its authoritative ledger. Unknown outcomes stay blocked, even on a deadline. |
+| Recovery policy | Bind required guarantees and permitted plans to the session. Record model, tokenizer, runtime build, device, kernel, dtype and sampling profile. Permit explicitly validated cross-runtime pairs; refuse an untested equivalence claim. |
+| Replica permissions | Separate ciphertext replication, private computation and external writes. Ordinary standbys can check encrypted objects without plaintext keys. Only independently approved compute targets may decrypt or precompute, and neither permission grants a write lease. |
+
+Witnesses establish what was observed, not that every observed decision was
+safe. Check policy separately. A newly fenced gateway cannot retract an
+already dispatched request. Do not claim exactly-once effects for destinations
+that cannot deduplicate or reconcile them.
 
 ## Recovery guarantees
 
@@ -129,6 +155,57 @@ valid plan for the requested latency or byte budget. If an optional cache
 fails verification, discard it and try a permitted seed-only plan. If
 essential evidence is missing, refuse activation.
 
+### Compute the minimum before a fault
+
+At each committed cursor, build a dependency graph for each authorised
+guarantee. Mark which objects must survive, which can be derived, and which
+verified objects are already present at each approved destination. Produce
+a **recovery plan** containing a required object list, ordered reconstruction
+steps, expected checks and explicit refusal conditions. Invalidate the plan
+when its evidence, target inventory or policy changes. Recheck all three at
+activation; a cached plan is never authority.
+
+For example, a target with a verified prefix can restore that prefix, apply
+compatible QATQ deltas and prefill the remaining token suffix. A target with
+no cache can prefill the whole sequence. Both must account for the same
+committed cursor and pending operations. Neither may select semantic recovery
+just because it would finish faster.
+
+Measure the trade-off between retained bytes, replication traffic and
+recovery time for each guarantee. Remove dependencies and rerun the checks
+to find smaller valid plans. Report the smallest passing plan observed,
+not a universal minimum. Compare against both full checkpoint restore and
+a durable token/tool journal with a prewarmed prefix-cached replica, under
+the same fault, trust and resource constraints.
+
+## Signature experiment: one interrupted task, four recovery paths
+
+Use an isolated task that reserves one item and then issues a confirmation.
+The fixture commits the reservation but drops the acknowledgement. Introduce
+a fabricated receipt into the newest candidate, cut off the source and
+start two competing recovery targets. Repeat from the same pre-fault state
+with a different set of surviving objects in each trial:
+
+| Surviving state | Required result |
+| --- | --- |
+| Trusted history, no KV anywhere | Recompute across MLX and vLLM on a validated profile; measure continuation with zero KV transfer. |
+| Trusted history and a verified partial base | Apply exact deltas, recompute missing suffix if needed, and account for every transferred tile. |
+| Trusted history and a sealed cache | Verify exact restored bytes before any approved placement conversion; measure time saved over prefill. |
+| Missing token history, intact independent contract and receipts | With explicit functional authorisation, use Anasemble-style reconstruction to complete the task. Repeat with continuation required and verify refusal. |
+
+Each successful trial must reject the fabricated receipt, resolve the
+original reservation without reissuing it, grant one writer, reject the
+returning source and produce exactly one confirmation. Remove the authoritative
+reservation record as a negative control: if the outcome can no longer be
+determined, neither target may act. Report safe refusals separately from
+successful recoveries and timeouts.
+
+Emit a verifiable recovery report showing the selected cursor, rejected
+generations, actual dependencies and bytes, execution profile, achieved
+guarantees, effect reconciliation, lease decision and timings. Keep secrets
+and plaintext prompts out of the report. An independent checker must be
+able to explain why activation was allowed or refused.
+
 ## How the three projects fit together
 
 **PermeantOS** owns the seed, placement, scheduling, trust decisions, graph
@@ -173,6 +250,8 @@ effect, even when equivalent inputs are presented differently.
 - [ ] Define AgentSeedV1 schema, versioning, canonical encoding, limits,
   validation, dependency closure and negative fixtures.
 - [ ] Publish coherent signed generations to independent storage.
+- [ ] Bind witnessed inputs and pending effects to the seed and test fabricated
+  observations, lost acknowledgements and unknown compromise boundaries.
 - [ ] Restore into a fresh runtime with no KV available anywhere.
 - [ ] Verify deterministic continuation, memory, task cursor and tool receipts.
 
@@ -182,6 +261,8 @@ effect, even when equivalent inputs are presented differently.
 - [ ] Implement compatible delta and sealed-cache restore with corruption tests.
 - [ ] Benchmark recompute versus transfer and select plans under explicit budgets.
 - [ ] Prove a passive replica cannot write or race another target to activation.
+- [ ] Test ciphertext-only replicas and separately authorised private precompute.
+- [ ] Compare hybrid prefix, delta and suffix plans against both baselines.
 
 ### 3. Behavioural certification
 
@@ -196,6 +277,8 @@ effect, even when equivalent inputs are presented differently.
 - [ ] Exercise unavailable targets, simultaneous restores, stale leases, lost
   acknowledgements, ambiguous effects and interrupted activation.
 - [ ] Confirm fencing and exactly one committed fixture effect across retries.
+- [ ] Run the four-path signature experiment and independently verify its
+  recovery reports, including the mandatory refusal cases.
 - [ ] Compare all valid plans on a single low-cost g4dn.xlarge; verify cleanup.
 
 ## Original benchmark targets, not promises
