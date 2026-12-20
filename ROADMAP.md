@@ -12,6 +12,16 @@ seed-only recovery, optional QATQ acceleration, and Anasemble-style verification
 before a replacement receives write authority. This is a research proposal,
 not a shipped recovery guarantee.
 
+The [local reservation experiment](docs/seed-drill.md) shows how two fresh
+processes can resume one interrupted task without copying the model's cache.
+
+### After Agent Seeds: website and documentation
+
+Rework the website and README together. Start with the problem, a short
+before-and-after example and a reproducible demo. Clearly separate what
+works today from experiments and future plans. Explain trade-offs in plain
+language and link to protocol details, security assumptions and measurements.
+
 ## Current baseline
 
 Implemented and validated:

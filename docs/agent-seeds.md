@@ -1,7 +1,8 @@
 # PermeantOS Agent Seeds
 
-**Status:** Research proposal for Agent Regeneration, originally proposed for
-v0.3.0. This is not a release commitment or an implemented protocol.
+**Status:** The [local AgentSeedV1 experiment](seed-drill.md) demonstrates
+one recovery path. The broader design below remains research, originally
+proposed for v0.3.0, not a release commitment.
 
 **Research question:** What is the minimum information that must survive for
 an agent to continue being the same agent?
@@ -247,15 +248,18 @@ effect, even when equivalent inputs are presented differently.
 - [x] Pin QATQ 0.9.0 and demonstrate native binary KV transfer locally.
 - [x] Complete the [one-host native precision comparison](native-kv-aws-2026-12-20.md).
 - [x] Replace placeholder token history for [native MLX prefill](native-kv.md#runtime-token-history-pkc2).
-- [ ] Extend capture beyond prefill to the committed generation cursor, including
-  unevaluated IDs, positions, decoding settings and sampler state.
-- [ ] Define AgentSeedV1 schema, versioning, canonical encoding, limits,
-  validation, dependency closure and negative fixtures.
+- [x] Capture a greedy causal cursor with one unevaluated token and implicit
+  zero-based positions. No sampler state is needed for this profile.
+- [ ] Extend to nontrivial positions, decoding settings and sampler state.
+- [x] Define the experimental AgentSeedV1 greedy schema, versioning, canonical
+  encoding, limits and negative fixtures.
+- [ ] Validate arbitrary graph dependency closure beyond the single-object fixture.
 - [ ] Publish coherent signed generations to independent storage.
 - [ ] Bind witnessed inputs and pending effects to the seed and test fabricated
   observations, lost acknowledgements and unknown compromise boundaries.
 - [ ] Restore into a fresh runtime with no KV available anywhere.
-- [ ] Verify deterministic continuation, memory, task cursor and tool receipts.
+- [x] Verify deterministic continuation, memory, task cursor and tool receipts
+  in the local interrupted-reservation fixture.
 
 ### 2. Incremental regeneration
 
