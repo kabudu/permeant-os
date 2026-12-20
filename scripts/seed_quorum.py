@@ -1,4 +1,4 @@
-"""Local-only quorum drill: immutable SQLite images committed by etcd revision CAS."""
+"""Quorum adapter and local drill: immutable SQLite images committed by etcd revision CAS."""
 import base64
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -29,12 +29,18 @@ class Unavailable(Exception):
 
 
 class Voter:
-    def __init__(self, port, key):
+    def __init__(self, port, key, *, host="127.0.0.1", context=None):
+        require(context is not None or host == "127.0.0.1", "remote voter needs TLS")
+        self.host, self.context = host, context
         self.port = port
         self.key = encode(key)
 
     def post(self, method, body, timeout=2):
-        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=timeout)
+        if self.context is None:
+            conn = http.client.HTTPConnection(self.host, self.port, timeout=timeout)
+        else:
+            conn = http.client.HTTPSConnection(self.host, self.port, timeout=timeout,
+                                               context=self.context)
         try:
             conn.request("POST", "/v3/" + method, json.dumps(body),
                          {"Content-Type": "application/json"})

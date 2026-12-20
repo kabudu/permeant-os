@@ -7,6 +7,7 @@ Usage:
   scripts/aws-real-runtime-e2e.sh run
   scripts/aws-real-runtime-e2e.sh seed-recovery   # provisions one g4dn.xlarge
   scripts/aws-real-runtime-e2e.sh seed-pair       # provisions two g4dn.xlarge
+  scripts/aws-real-runtime-e2e.sh seed-ha         # adds one t3.small voter to a T4 pair
   scripts/aws-real-runtime-e2e.sh preflight
   scripts/aws-real-runtime-e2e.sh status [STATE_FILE]
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
@@ -2435,7 +2436,116 @@ PY
   seed_pair_cleanup
 }
 
+seed_ha_cleanup() {
+  local witness failed=0
+  if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
+    log "failure: up to 180s for diagnostics on this cluster; Enter cleans up now"
+    read -r -t 180 _ || true
+  fi
+  ( if [[ -f "$HA_C" ]]; then cleanup_cmd "$HA_C"; fi ) &
+  witness=$!
+  seed_pair_cleanup || failed=1
+  wait "$witness" || failed=1
+  return "$failed"
+}
+
+seed_ha_setup() {
+  RUN_ID="$PAIR_ID-$1"
+  if [[ "$1" == c ]]; then
+    AWS_INSTANCE_TYPE=t3.small
+    AWS_AMI_ID="$witness_ami"
+  fi
+  create_state
+  json_set "$STATE_FILE" target_git_tree "$tree"
+  discover_network
+  provision
+  ssh_target 'mkdir -m 700 seed seed/private && sudo -n iptables -V' </dev/null
+  if [[ "$1" == c ]]; then
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_{ha_controller,mlx}.py |
+      ssh_target 'tar -xf - -C seed'
+  else
+    git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,_quorum.py,_ha.py,_ha_controller.py,-target-setup.sh} |
+      ssh_target 'tar -xf - -C seed'
+  fi
+  ssh_target 'cd seed && python3 -B scripts/seed_ha_controller.py install' </dev/null
+  if [[ "$1" != c ]]; then
+    ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh' </dev/null
+    start_seed_standby "$revision" || { seed_standby_log; return 1; }
+  fi
+}
+
+seed_ha_ingress() {
+  local group
+  group="$(json_get "$1" security_group_id)"
+  aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$group" \
+    --ip-permissions "IpProtocol=tcp,FromPort=2380,ToPort=2380,IpRanges=[{CidrIp=$2/32},{CidrIp=$3/32}]" \
+      "IpProtocol=tcp,FromPort=2379,ToPort=2379,IpRanges=[{CidrIp=$a/32}]" >/dev/null
+}
+
+seed_ha() {
+  [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge && "$AWS_REGION" == us-east-1 ]] || die "requires us-east-1 T4 pair"
+  umask 077
+  local revision=7ae557604adf67be50417f59c2c2f167def9a775
+  local snapshot="$ROOT_DIR/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/$revision"
+  local python="$ROOT_DIR/.venv-mlx/bin/python" tree left right witness failed=0 a b c
+  local witness_ami=ami-0bc61800db4b2b4d5
+  PYTHONPATH="$ROOT_DIR/scripts" "$python" -B -c 'import seed_mlx,sys,pathlib; seed_mlx.verify(pathlib.Path(sys.argv[1]))' "$snapshot"
+  tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+  git -C "$ROOT_DIR" diff --quiet HEAD -- scripts crates Cargo.toml Cargo.lock adapters || die "commit the drill first"
+  PERMEANT_MIGRATION_TRANSPORT=ssh-tunnel
+  PERMEANT_SEQ_LEN=1936
+  PERMEANT_CONTINUATION_MAX_TOKENS=112
+  PERMEANT_VLLM_MODEL_REVISION="$revision"
+  PERMEANT_BUILD_PROFILE=release
+  PAIR_ID="$(date -u '+%Y%m%d-%H%M%S')"
+  PAIR_A="$PERMEANT_STATE_DIR/$PAIR_ID-a/state.json"
+  PAIR_B="$PERMEANT_STATE_DIR/$PAIR_ID-b/state.json"
+  HA_C="$PERMEANT_STATE_DIR/$PAIR_ID-c/state.json"
+  [[ ! -e "$PAIR_A" && ! -e "$PAIR_B" && ! -e "$HA_C" ]] || die "existing cluster"
+  trap 'seed_ha_cleanup || log "check cleanup for $PAIR_ID"' EXIT
+  log "cluster $PAIR_ID: starting two T4 engines and a CPU voter"
+  seed_ha_setup a &
+  left=$!
+  seed_ha_setup b &
+  right=$!
+  seed_ha_setup c &
+  witness=$!
+  wait "$left" || failed=1
+  wait "$right" || failed=1
+  wait "$witness" || failed=1
+  [[ "$failed" == 0 ]] || die "cluster setup failed"
+  load_state "$PAIR_A"
+  a="$(seed_pair_ip "$PAIR_A")"
+  b="$(seed_pair_ip "$PAIR_B")"
+  c="$(seed_pair_ip "$HA_C")"
+  [[ "$a" != "$b" && "$b" != "$c" && "$a" != "$c" ]] || die "duplicate addresses"
+  seed_ha_ingress "$PAIR_A" "$b" "$c"
+  seed_ha_ingress "$PAIR_B" "$a" "$c"
+  seed_ha_ingress "$HA_C" "$a" "$b"
+  aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$(security_group_id)" \
+    --ip-permissions "IpProtocol=tcp,FromPort=19443,ToPort=19443,IpRanges=[{CidrIp=$b/32}]" >/dev/null
+  local controller="$ROOT_DIR/scripts/seed_ha_controller.py"
+  local cluster_args=("$PAIR_A" "$PAIR_B" "$HA_C" "$a" "$b" "$c")
+  log "configuring authenticated voters and transferring leadership"
+  "$python" -B "$controller" configure "${cluster_args[@]}"
+  "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$(public_ip)" \
+    "cd seed && .venv/bin/python -B scripts/seed_ha.py publish $a $b $c" \
+    | tee "$RUN_DIR/publication.json"
+  log "source terminated; starting quorum recovery"
+  "$python" -B "$controller" run "${cluster_args[@]}"
+  log "terminating isolated witness before final majority transaction"
+  ( cleanup_cmd "$HA_C" )
+  ssh_target "cd seed && .venv/bin/python -B scripts/seed_ha.py audit $a $b" | tee "$RUN_DIR/audit.json"
+  trap - EXIT
+  seed_pair_cleanup
+}
+
 case "$COMMAND" in
+  seed-ha)
+    apply_validation_profile_cache_spec
+    seed_ha
+    ;;
   seed-pair)
     apply_validation_profile_cache_spec
     seed_pair
