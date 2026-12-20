@@ -346,6 +346,36 @@ def test_required_fidelity_collection_does_not_collect_diagnostics(tmp_path, pro
     assert transfers.read_text().splitlines() == ["/tmp/permeant-vllm-runtime-probe.json"]
 
 
+@pytest.mark.parametrize("case", ["valid", "empty", "truncated", "ssh_failure"])
+def test_streamed_probe_is_atomic_and_complete(tmp_path, case):
+    import gzip
+
+    raw = b"" if case == "empty" else b'{"events":[]}\n'
+    archive = gzip.compress(raw)
+    setup = """
+        ssh_target() {
+            [[ "$1" == 'gzip -1c -- /tmp/permeant-vllm-runtime-probe.json' ]] || return 1
+            cat
+            [[ "$CASE" != ssh_failure ]]
+        }
+    """
+    target = tmp_path / "probe.json"
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c",
+         f"{setup}\n{shell_function('collect_fidelity_probe')}\ncollect_fidelity_probe"],
+        env={**os.environ, "CASE": case, "TARGET_PROBE_LOCAL": str(target),
+             "PERMEANT_RECOVERY_DEFER_DIAGNOSTICS": "1"},
+        input=archive[:-1] if case == "truncated" else archive,
+        capture_output=True, timeout=10,
+    )
+    if case == "valid":
+        assert result.returncode == 0, result.stderr
+        assert target.read_bytes() == raw
+    else:
+        assert result.returncode != 0
+        assert not list(tmp_path.iterdir())
+
+
 def test_deferred_diagnostics_follow_fidelity_and_exactly_once_task_gates():
     run_body = shell_function("run_cmd")
     checkpoint = run_body.index("trigger_trusted_recovery")

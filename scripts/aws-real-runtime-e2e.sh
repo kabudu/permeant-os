@@ -1416,6 +1416,26 @@ run_migration() {
 }
 
 collect_fidelity_probe() {
+  if [[ "${PERMEANT_RECOVERY_DEFER_DIAGNOSTICS:-0}" == 1 ]]; then
+    # Keep the complete probe and all local checks. Publish only after SSH
+    # succeeds and the decompressor has checked the gzip trailer.
+    local partial
+    partial="$(mktemp "$TARGET_PROBE_LOCAL.XXXXXXXX")" || return 1
+    if ssh_target 'gzip -1c -- /tmp/permeant-vllm-runtime-probe.json' |
+      python3 -c '
+import gzip, sys
+limit = 64 * 1024 * 1024
+with gzip.GzipFile(fileobj=sys.stdin.buffer, mode="rb") as stream:
+    data = stream.read(limit + 1)
+if not 0 < len(data) <= limit:
+    raise SystemExit("invalid fidelity probe size")
+sys.stdout.buffer.write(data)
+' > "$partial" && mv -- "$partial" "$TARGET_PROBE_LOCAL"; then
+      return 0
+    fi
+    rm -f -- "$partial"
+    return 1
+  fi
   scp_from_target /tmp/permeant-vllm-runtime-probe.json "$TARGET_PROBE_LOCAL" || return 1
   [[ -s "$TARGET_PROBE_LOCAL" ]] || { log "target fidelity probe is empty"; return 1; }
 }

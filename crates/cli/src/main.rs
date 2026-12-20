@@ -4,7 +4,7 @@ mod native;
 use anyhow::{bail, Context, Result};
 use chrono::Utc;
 use clap::{Parser, Subcommand, ValueEnum};
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use tokio::net::{TcpListener, TcpStream};
@@ -768,30 +768,60 @@ fn elapsed_ms(start: std::time::Instant) -> f64 {
     start.elapsed().as_secs_f64() * 1000.0
 }
 
-async fn drain_chunk_acks(socket: &mut TcpStream, pending: &mut Vec<u32>) -> Result<()> {
-    for expected in pending.drain(..) {
+#[derive(Default)]
+struct PendingChunks {
+    queue: VecDeque<(u32, usize)>,
+    bytes: usize,
+}
+
+impl PendingChunks {
+    fn push(&mut self, index: u32, bytes: usize) -> Result<()> {
+        self.bytes = self
+            .bytes
+            .checked_add(bytes)
+            .context("unacknowledged payload byte count overflow")?;
+        self.queue.push_back((index, bytes));
+        Ok(())
+    }
+
+    async fn acknowledge(&mut self, socket: &mut TcpStream) -> Result<()> {
+        let &(expected, bytes) = self.queue.front().context("empty ACK queue")?;
         match timeout(Duration::from_secs(30), recv_message(socket)).await?? {
             MigrationMessage::ChunkAck { chunk_index } if chunk_index == expected => {}
             other => bail!("Unexpected response for chunk {expected}: {other:?}"),
         }
+        self.queue.pop_front();
+        self.bytes -= bytes;
+        Ok(())
     }
-    Ok(())
-}
 
-async fn drain_stream_batch(
-    socket: &mut TcpStream,
-    pending: &mut Vec<u32>,
-    pending_bytes: &mut usize,
-    profile: &mut StreamingProfile,
-) -> Result<()> {
-    if !pending.is_empty() {
+    // Legacy batches drain completely. Wide windows keep the remaining
+    // chunks in flight while the sender fills newly acknowledged slots.
+    async fn make_room(
+        &mut self,
+        socket: &mut TcpStream,
+        profile: &mut StreamingProfile,
+        next: Option<usize>,
+    ) -> Result<()> {
         let started = std::time::Instant::now();
-        drain_chunk_acks(socket, pending).await?;
-        profile.ack_wait_ms += elapsed_ms(started);
-        profile.ack_batches += 1;
-        *pending_bytes = 0;
+        let before = self.queue.len();
+        let window = profile.window_chunks;
+        if let Some(bytes) = next {
+            while wide_window_needs_drain(window, self.bytes, bytes)? || self.queue.len() >= window
+            {
+                self.acknowledge(socket).await?;
+            }
+        } else {
+            while !self.queue.is_empty() {
+                self.acknowledge(socket).await?;
+            }
+        }
+        if before != self.queue.len() {
+            profile.ack_wait_ms += elapsed_ms(started);
+            profile.ack_batches += 1;
+        }
+        Ok(())
     }
-    Ok(())
 }
 
 #[derive(serde::Serialize)]
@@ -1944,8 +1974,7 @@ async fn run_sim_migrate(
         window_chunks: window,
         ..Default::default()
     };
-    let mut pending = Vec::with_capacity(window);
-    let mut pending_bytes = 0usize;
+    let mut pending = PendingChunks::default();
     let transfer_start = std::time::Instant::now();
 
     for layer_idx in 0..n_layers {
@@ -2028,14 +2057,10 @@ async fn run_sim_migrate(
 
             for (name, payload) in [(&key_name, k_payload), (&value_name, v_payload)] {
                 let payload_bytes = payload.data.len();
-                if wide_window_needs_drain(window, pending_bytes, payload_bytes)? {
-                    drain_stream_batch(
-                        &mut socket,
-                        &mut pending,
-                        &mut pending_bytes,
-                        &mut streaming_profile,
-                    )
-                    .await?;
+                if window > LEGACY_STREAM_WINDOW {
+                    pending
+                        .make_room(&mut socket, &mut streaming_profile, Some(payload_bytes))
+                        .await?;
                 }
                 let send_start = std::time::Instant::now();
                 let chunk_index = block_idx as u32;
@@ -2054,32 +2079,21 @@ async fn run_sim_migrate(
                 .await?;
                 streaming_profile.send_ms += elapsed_ms(send_start);
                 chunks_sent += 1;
-                pending.push(chunk_index);
-                pending_bytes = pending_bytes
-                    .checked_add(payload_bytes)
-                    .context("unacknowledged payload byte count overflow")?;
+                pending.push(chunk_index, payload_bytes)?;
                 streaming_profile.peak_unacknowledged_payload_bytes = streaming_profile
                     .peak_unacknowledged_payload_bytes
-                    .max(pending_bytes);
-                if pending.len() == window {
-                    drain_stream_batch(
-                        &mut socket,
-                        &mut pending,
-                        &mut pending_bytes,
-                        &mut streaming_profile,
-                    )
-                    .await?;
+                    .max(pending.bytes);
+                if window <= LEGACY_STREAM_WINDOW && pending.queue.len() == window {
+                    pending
+                        .make_room(&mut socket, &mut streaming_profile, None)
+                        .await?;
                 }
             }
         }
     }
-    drain_stream_batch(
-        &mut socket,
-        &mut pending,
-        &mut pending_bytes,
-        &mut streaming_profile,
-    )
-    .await?;
+    pending
+        .make_room(&mut socket, &mut streaming_profile, None)
+        .await?;
     let transfer_time = elapsed_ms(transfer_start);
 
     let uncompressed_bytes =
@@ -2346,19 +2360,38 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn drain_stream_batch_counts_only_successful_nonempty_batches() -> Result<()> {
+    async fn rolling_window_releases_only_required_slots_then_drains() -> Result<()> {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let addr = listener.local_addr()?;
         let client = async {
             let mut socket = TcpStream::connect(addr).await?;
-            let mut profile = StreamingProfile::default();
-            let mut pending = (0..32).collect();
-            let mut pending_bytes = 32 * 4096;
-            drain_stream_batch(&mut socket, &mut pending, &mut pending_bytes, &mut profile).await?;
-            assert!(pending.is_empty());
-            assert_eq!(pending_bytes, 0);
-            drain_stream_batch(&mut socket, &mut pending, &mut pending_bytes, &mut profile).await?;
-            assert_eq!(profile.ack_batches, 1);
+            let mut profile = StreamingProfile {
+                window_chunks: 32,
+                ..Default::default()
+            };
+            let mut pending = PendingChunks::default();
+            for i in 0..32 {
+                pending.push(i, 4096)?;
+            }
+            pending
+                .make_room(&mut socket, &mut profile, Some(1))
+                .await?;
+            assert_eq!(pending.queue.len(), 31);
+            assert_eq!(pending.bytes, 31 * 4096);
+            pending
+                .make_room(
+                    &mut socket,
+                    &mut profile,
+                    Some(MAX_WIDE_WINDOW_PAYLOAD_BYTES - 29 * 4096),
+                )
+                .await?;
+            assert_eq!(pending.queue.front(), Some(&(3, 4096)));
+            assert_eq!(pending.bytes, 29 * 4096);
+            pending.make_room(&mut socket, &mut profile, None).await?;
+            assert!(pending.queue.is_empty());
+            assert_eq!(pending.bytes, 0);
+            pending.make_room(&mut socket, &mut profile, None).await?;
+            assert_eq!(profile.ack_batches, 3);
             Ok::<_, anyhow::Error>(())
         };
         let server = async {
@@ -2378,10 +2411,14 @@ mod tests {
         let addr = listener.local_addr()?;
         let client = async {
             let mut socket = TcpStream::connect(addr).await?;
-            let mut pending = vec![0, 1];
-            let error = drain_chunk_acks(&mut socket, &mut pending)
+            let mut pending = PendingChunks::default();
+            pending.push(0, 1)?;
+            pending.push(1, 2)?;
+            let error = pending
+                .make_room(&mut socket, &mut StreamingProfile::default(), None)
                 .await
                 .unwrap_err();
+            assert_eq!(pending.bytes, 2);
             assert!(error
                 .to_string()
                 .contains("Unexpected response for chunk 1"));

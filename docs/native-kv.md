@@ -93,3 +93,15 @@ in the AWS runner. It derives the F32 control from one BF16 capture, checks
 both hashes, randomizes order and resets the worker and authority between
 arms. Only the comparison permits exactly widened BF16 in F32 storage to
 take the explicit BF16 → FP16 route. Ordinary F32 narrowing stays disabled.
+
+### Changes after the paired baseline
+
+Windows of 9–32 now refill as individual ACKs arrive, retaining the 4 MiB
+payload limit and checking each ACK before commit. Smaller windows still
+drain a batch at a time. For rolling windows, `ack_batches` counts nonempty
+drain calls, not network round trips. Compare ACK wait and total stream time.
+
+With deferred diagnostics, the runner streams the complete gzip-compressed
+probe over SSH and caps decoded data at 64 MiB. It still validates locally
+before activation. These changes were not present in the linked AWS run.
+Keep post-fence downloads separate from any future pre-positioned results.
