@@ -110,7 +110,7 @@ def exchange(conn, message):
     send(conn, message)
     return receive(conn)
 
-def recover(role, addresses, conn, *, release=None):
+def recover(role, addresses, conn, *, release=None, resume=False):
     require(not VAULT.exists(), "unexpected supervisor vault")
     piece = json.loads(SHARE.read_bytes())
     require(piece["role"] == role, "wrong share")
@@ -131,20 +131,29 @@ def recover(role, addresses, conn, *, release=None):
 
     leader = elect(nodes)
     revision, image = local.read()
+    if resume:
+        import base64
+        require(release is not None and revision == piece["revision"]+1,
+                "not an interrupted initial fence")
+        row, = local.post("kv/range", {"key": local.key,
+                                       "revision": str(piece["revision"])})["kvs"]
+        revision, image = int(row["mod_revision"]), base64.b64decode(row["value"], validate=True)
     require(revision == piece["revision"] and sha(image) == piece["image_sha256"],
             "publication changed")
     _, staged = evaluate(image, b"", fence)
     require(exchange(conn, sha(staged)) == sha(staged), "inconsistent proposed fence")
-    fenced_by_me = local.commit(revision, staged)
-    other_fenced = exchange(conn, fenced_by_me)
-    require(other_fenced is (not fenced_by_me), "ambiguous fence")
+    fenced_by_me = None
+    if not resume:
+        fenced_by_me = local.commit(revision, staged)
+        other_fenced = exchange(conn, fenced_by_me)
+        require(other_fenced is (not fenced_by_me), "ambiguous fence")
     rev, fenced = local.read()
     require(rev > revision and fenced == staged, "missing durable fence")
     evidence = {}
     if release is None:
         anchor = combine(piece, exchange(conn, piece))
     else:
-        anchor, evidence = release(conn, piece, rev, fenced)
+        anchor, evidence = release(conn, piece, rev, fenced, image)
         require(local.read() == (rev, fenced), "fence changed during release")
         evidence["release_s"] = elapsed()
     with staging(fenced, b"") as (root, _):
@@ -192,7 +201,8 @@ def recover(role, addresses, conn, *, release=None):
                 retry=retry, effect=result, reservations=1, confirmations=1,
                 kv_bytes=0, exact_new_tokens=112, preexisting_vault=False,
                 start_bound_s=skew_bound, verified_s=verified, attempt_s=attempt,
-                completed_s=completed, checked_s=elapsed(), metrics=metrics, **evidence)
+                completed_s=completed, checked_s=elapsed(), metrics=metrics,
+                resumed_fence=resume, **evidence)
 
 
 if __name__ == "__main__":

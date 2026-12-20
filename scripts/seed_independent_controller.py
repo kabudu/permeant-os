@@ -76,7 +76,7 @@ def check_loss(state):
     require(status == "terminated", "supervisor is not terminated")
     return now()
 
-def recover(states, ips, root):
+def recover(states, ips, root, *, resume=False):
     pub = json.loads((root/"publication.json").read_text())
     require(pub["source_terminated"], "source still active")
     terminated = check_loss(states[2])
@@ -85,6 +85,8 @@ def recover(states, ips, root):
     four = len(states) == 4
     addresses = " ".join(ips[:2]+ips[3:])
     command = GPU if four else CMD
+    mode = "resume" if resume else "recover"
+    require(not resume or four, "resume requires threshold mode")
     with ExitStack() as stack:
         faults = []
         if four:
@@ -94,9 +96,9 @@ def recover(states, ips, root):
                 require(job.stdout.readline() == b"ready\n", "fault service unavailable")
                 faults.append(job)
         a = stack.enter_context(subprocess.Popen(
-            ssh(states[0], command+"recover a "+addresses), stdout=subprocess.PIPE))
+            ssh(states[0], command+mode+" a "+addresses), stdout=subprocess.PIPE))
         require(a.stdout.readline() == b"ready\n", "listener failed")
-        b = run(*ssh(states[1], command+"recover b "+addresses), stdout=subprocess.PIPE)
+        b = run(*ssh(states[1], command+mode+" b "+addresses), stdout=subprocess.PIPE)
         data, _ = a.communicate(timeout=30)
         require(a.returncode == 0, "A failed")
         reports = [json.loads(data), json.loads(b.stdout)]
@@ -110,7 +112,8 @@ def recover(states, ips, root):
     left, right = reports
     require(left["ledger_sha256"] == right["ledger_sha256"]
             and left["pins"] == right["pins"] == pub["pins"]
-            and left["fence_won"] != right["fence_won"]
+            and ((resume and all(r["resumed_fence"] and r["fence_won"] is None for r in reports))
+                 or (not resume and left["fence_won"] != right["fence_won"]))
             and left["granted"] != right["granted"]
             and [r["role"] for r in reports] == ["a", "b"], "inconsistent evidence")
     winner = next(r for r in reports if r["granted"])
@@ -143,7 +146,7 @@ if __name__ == "__main__":
         release_links(states, ips)
     elif action == "publish":
         publication(states, ips, snapshot, root)
-    elif action == "recover":
-        recover(states, ips, root)
+    elif action in ("recover", "resume"):
+        recover(states, ips, root, resume=action == "resume")
     else:
         raise ValueError("unexpected command")

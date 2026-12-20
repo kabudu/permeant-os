@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import sqlite3
 import sys
 import time
 
@@ -15,7 +16,7 @@ from seed_ha import voters
 from seed_independent import HANDOFF, RACE, SHARE, channel, exchange, recover
 from seed_mlx import require
 from seed_offhost import fence, publish
-from seed_quorum import elect, evaluate
+from seed_quorum import elect, evaluate, staging
 from seed_threshold import Approval, Envelope, Request, approve, sha, unlock, wrap
 
 BAD_PORT = 19445
@@ -129,10 +130,29 @@ def check_release(env, request, own, other, bad):
                         corrupt_signature_valid=True, insufficient_batches_rejected=3)
 
 
-def release(addresses, conn, piece, rev, fenced):
+def publication_fence(image):
+    # Reproduce C's SQLite secure-delete build in an isolated staging copy.
+    # Bytes 96:100 record the last writing SQLite version, not the epoch.
+    with staging(image, b"") as (_, path):
+        db = sqlite3.connect(path)
+        try:
+            db.execute("PRAGMA secure_delete=ON")
+            with db:
+                from seed_drill import owns
+                require(owns(db, 1, b"source"), "invalid publication owner")
+                db.execute("UPDATE authority SET epoch=2,owner=NULL WHERE epoch=1")
+        finally:
+            db.close()
+        result = path.read_bytes()
+    return result[:96]+image[96:100]+result[100:]
+
+
+def release(addresses, conn, piece, rev, fenced, image):
     i = "ab".index(piece["role"])
     env = unpack(piece["envelope"])
-    require(sha(fenced) == env.binding, "wrong fenced state")
+    # recover() already proved that the live image exactly matches a fresh
+    # local fence of this pinned publication. Check C's representation too.
+    require(sha(publication_fence(image)) == env.binding, "wrong fenced state")
     if i == 0:
         request = Request(rev, env.binding, secrets.token_hex(32), int(time.time())+30)
         send(conn, vars(request))
@@ -156,10 +176,11 @@ if __name__ == "__main__":
         store(role, ips)
     elif action == "fault":
         fault(role, ips)
-    elif action == "recover":
+    elif action in ("recover", "resume"):
         i = "ab".index(role)
         with channel(ips[i], ips[1-i], RACE, i == 0) as peer:
-            report = recover(role, ips[:2], peer, release=lambda *args: release(ips, *args))
+            report = recover(role, ips[:2], peer, release=lambda *args: release(ips, *args),
+                             resume=action == "resume")
         print(json.dumps(report))
     else:
         raise ValueError("unknown action")
