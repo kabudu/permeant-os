@@ -1,6 +1,6 @@
 [package]
 name = "permeant-transport"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "PermeantOS secure migration transport frames and negotiation"
 license.workspace = true
@@ -12,10 +12,9 @@ readme.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
-thiserror.workspace = true
-tokio = { workspace = true, features = ["full"] }
+tokio.workspace = true
 crc32fast.workspace = true
-usxf-core = { version = "0.2.0", path = "../usxf-core" }
+usxf-core = { version = "0.3.0", path = "../usxf-core" }
 ed25519-dalek.workspace = true
 
 [dev-dependencies]

@@ -42,7 +42,7 @@ PermeantOS is a **state-fluid hypervisor** enabling long-running AI agents to mi
 │  └── Integrity (encrypt-then-sign, per-chunk CRC32, signatures)      │
 ├─────────────────────────────────────────────────────────────────────┤
 │  Backend Modules                                                     │
-│  ├── Extractor: candle-llama (Metal) — safe copy + optional unsafe   │
+│  ├── Extractor: candle-llama (Metal) - safe copy + optional unsafe   │
 │  │             zero-copy Metal path                                  │
 │  ├── Transpiler: layout reshape, quant/precision conversion          │
 │  └── Injector: Custom KVConnectorBase_V1 plugin (preferred)          │
@@ -117,13 +117,13 @@ PermeantOS is a **state-fluid hypervisor** enabling long-running AI agents to mi
 **Rust crates** remain similar, with new emphasis:
 
 - `kvconnector-plugin/`: Implementation of `KVConnectorBase_V1` (or LMCache MP writer).
-- `transpiler/`: Critical component — converts canonical USXF layout to vLLM’s `[num_blocks, num_kv_heads, head_dim, block_size]` (K and V separate).
+- `transpiler/`: Critical component - converts canonical USXF layout to vLLM’s `[num_blocks, num_kv_heads, head_dim, block_size]` (K and V separate).
 
 **Primary Reference Implementation**: Study **PegaFlow** (Rust core + vLLM `PegaKVConnector`) in detail during Phase 0.
 
 **Python SDK**: Elevated `attach_agent_memory()` for future first-class Agent Memory Graph support.
 
-### 5. Migration Pipeline (v1.1 — KVConnector-Centric)
+### 5. Migration Pipeline (v1.1 - KVConnector-Centric)
 
 1. **Trigger** + **CapabilityExchange** (source/target negotiate model identity, attention type, precision, seq_len limits, block size).
 2. **Warm-Start Decision** (new): If `estimated_transfer_time > estimated_prefill_time × 0.7`, recommend re-prefill instead.
@@ -165,11 +165,11 @@ PermeantOS is a **state-fluid hypervisor** enabling long-running AI agents to mi
 
 **Production Systems Referenced**:
 
-- **LMCache** + `KVConnectorBase_V1` — tiered storage, 256-token chunks, CacheGen compression.
-- **PegaFlow** — closest architectural analog (Rust core, sidecar, vLLM connector). Primary reference for injector design.
-- **NVIDIA NIXL** — production-ready RDMA/UCX transport (use directly instead of custom gRPC where possible).
-- **llm-d**, **Mooncake**, **MemServe** — KV-aware routing and disaggregation.
-- **CacheGen** (integrated in LMCache), **CacheBlend** — compression and non-exact prefix reuse.
+- **LMCache** + `KVConnectorBase_V1` - tiered storage, 256-token chunks, CacheGen compression.
+- **PegaFlow** - closest architectural analog (Rust core, sidecar, vLLM connector). Primary reference for injector design.
+- **NVIDIA NIXL** - production-ready RDMA/UCX transport (use directly instead of custom gRPC where possible).
+- **llm-d**, **Mooncake**, **MemServe** - KV-aware routing and disaggregation.
+- **CacheGen** (integrated in LMCache), **CacheBlend** - compression and non-exact prefix reuse.
 
 **PermeantOS Differentiation** (emphasized):
 
@@ -247,7 +247,7 @@ Would you like me to also produce:
 
 I’m ready to move into code or further documentation as soon as you give the word. This project is now on a much stronger footing.
 
-**USXF v1.1 — Detailed JSON Schema + Rust Struct Definitions**
+**USXF v1.1 - Detailed JSON Schema + Rust Struct Definitions**
 
 Below is the complete, production-ready specification for the **USXF v1.1 metadata header**.
 

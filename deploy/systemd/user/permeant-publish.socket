@@ -1,0 +1,12 @@
+[Unit]
+Description=PermeantOS protected job intake
+
+[Socket]
+ListenStream=%t/permeant.sock
+SocketMode=0600
+Accept=yes
+MaxConnections=1
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

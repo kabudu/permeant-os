@@ -1,3 +1,4 @@
+pub mod agent_seed;
 pub mod crypto;
 pub mod header;
 pub mod validation;

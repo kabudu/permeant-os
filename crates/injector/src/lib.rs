@@ -113,6 +113,64 @@ impl KVConnectorBase_V1 {
         }
     }
 
+    /// Inject validated little-endian tensors without converting to host floats.
+    pub fn inject_native(
+        &self,
+        hash: &str,
+        block_size: usize,
+        dtype: &str,
+        tensors: &[(String, Vec<usize>, Vec<u8>)],
+    ) -> Result<()> {
+        let InjectorBackend::JsonCommand {
+            command,
+            binary_blocks: true,
+        } = &self.backend
+        else {
+            bail!("native tensors require a binary_command injector")
+        };
+        let width = match dtype {
+            "float32" => 4,
+            "float16" | "bfloat16" => 2,
+            _ => bail!("invalid native dtype"),
+        };
+        let mut size = 0usize;
+        let mut descriptors = Vec::new();
+        for (name, shape, data) in tensors {
+            if shape.len() != 4
+                || shape.contains(&0)
+                || shape
+                    .iter()
+                    .try_fold(width, |n: usize, d| n.checked_mul(*d))
+                    != Some(data.len())
+            {
+                bail!("invalid native tensor shape");
+            }
+            size = size
+                .checked_add(data.len())
+                .context("native block overflow")?;
+            descriptors.push(BinaryTensor { name, shape });
+        }
+        let header = serde_json::to_vec(
+            &serde_json::json!({"block_hash":hash,"block_size":block_size,"dtype":dtype,"tensors":descriptors}),
+        )?;
+        if command.trim().is_empty()
+            || tensors.is_empty()
+            || header.len() > MAX_BINARY_HEADER
+            || size > MAX_BINARY_BLOCK - header.len() - 8
+        {
+            bail!("invalid native injector block");
+        }
+        let start = std::time::Instant::now();
+        let mut frame = Vec::with_capacity(8 + header.len() + size);
+        frame.extend_from_slice(b"PKV2");
+        frame.extend_from_slice(&(header.len() as u32).to_le_bytes());
+        frame.extend(header);
+        for (_, _, data) in tensors {
+            frame.extend_from_slice(data);
+        }
+        run_request(command, frame, true, true, start)
+    }
+
     pub fn verify_continuation(&self, expected_hashes: &[String]) -> Result<()> {
         match &self.backend {
             InjectorBackend::Mock { physical_cache } => {
@@ -234,6 +292,16 @@ fn run_injector_command(
         } if binary_blocks => (encode_binary_block(block_hash, *block_size, tensors)?, true),
         _ => (serde_json::to_vec(request)?, false),
     };
+    run_request(command, request_bytes, binary_request, binary_blocks, start)
+}
+
+fn run_request(
+    command: &str,
+    request_bytes: Vec<u8>,
+    binary_request: bool,
+    binary_blocks: bool,
+    start: std::time::Instant,
+) -> Result<()> {
     let encoded_at = std::time::Instant::now();
 
     let mut child = Command::new("sh")

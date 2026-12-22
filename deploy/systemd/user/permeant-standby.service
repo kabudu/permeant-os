@@ -1,0 +1,15 @@
+[Unit]
+Description=PermeantOS warm recovery standby
+
+[Service]
+WorkingDirectory=%h/.config/permeant
+UMask=0077
+NoNewPrivileges=yes
+StandardOutput=null
+StandardError=journal
+ExecStart=%h/.local/bin/permeant-cli seed-recover --config recovery.json --watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

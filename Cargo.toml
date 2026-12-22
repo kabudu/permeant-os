@@ -8,6 +8,7 @@ members = [
     "crates/extractor",
     "crates/injector",
     "crates/qatq-migration",
+    "crates/ember",
     "crates/cli"
 ]
 
@@ -22,17 +23,17 @@ rand = "0.8"
 sha2 = "0.10"
 crc32fast = "1.4"
 chrono = { version = "0.4", features = ["serde"] }
-tokio = { version = "1.35", features = ["full"] }
+tokio = { version = "1.35", features = ["io-util", "net", "rt", "macros"] }
 clap = { version = "4.4", features = ["derive"] }
 anyhow = "1.0"
 thiserror = "1.0"
-tonic = "0.10"
-prost = "0.12"
-prost-build = "0.12"
-qatq = "0.4.5"
+qatq = { version = "=0.9.2", default-features = false }
 
 [workspace.package]
 license = "Apache-2.0"
 repository = "https://github.com/kabudu/permeant-os"
 homepage = "https://www.permeantos.org"
 readme = "README.md"
+
+[profile.release.package.permeant-cli]
+strip = "symbols"

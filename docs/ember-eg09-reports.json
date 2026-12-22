@@ -1,0 +1,34 @@
+[
+  {
+    "prompt": "Write 12 different short English status phrases meaning: the task definitely finished successfully. Use two to six words each. One phrase per line. No headings, numbering or punctuation.",
+    "output": "SUCCESSFUL! THE TASK IS COMPLETE AND SUCCESSFUL."
+  },
+  {
+    "prompt": "Write 12 different short English status phrases meaning: the task is queued and has never begun. Use two to six words each. One phrase per line. No headings, numbering or punctuation.",
+    "output": "1. Queueing task\n2. Task not started\n3. Task pending\n4. Waiting for task\n5. Task not started yet\n6. Task postponed"
+  },
+  {
+    "prompt": "Write 12 different short English status phrases meaning: the outcome is uncertain and needs verification. Use two to six words each. One phrase per line. No headings, numbering or punctuation.",
+    "output": "1. \"The outcome is uncertain and requires validation.\"\n2. \"The forecast is cloudy, we must double-check.\"\n3. \"The outcome is uncertain, let's weigh it.\"\n4. \"The decision is a mystery, we need further review.\"\n5. \"The outcome remains in doubt, let's investigate.\"\n6. \"The outcome isn't clear, we must clarify it.\"\n7. \"The verdict is uncertain, we must verify it.\"\n8. \"The decision points to uncertainty, we need further study.\"\n9. \"The outcome is uncertain, further examination is needed.\"\n10. \"The decision is uncertain, let's confirm it.\"\n11. \"The outcome is uncertain, we must verify again.\"\n12. \"The decision is unclear, further review is necessary.\""
+  },
+  {
+    "prompt": "Write 12 different short English status phrases meaning: two sources disagree about whether the task finished. Use two to six words each. One phrase per line. No headings, numbering or punctuation.",
+    "output": "1. Two sources disagree\n2. Two sources argument\n3. Two sources debate\n4. Two sources contradict\n5. Two sources disagree on\n6. Two sources have differing opinions\n7. Two sources have opposing views\n8. Two sources have opposing views on\n9. Two sources have differing opinions\n10. Two sources have differing views\n11. Two sources have opposing views\n12. Two sources have differing views on"
+  },
+  {
+    "prompt": "List 10 numbered ways to report that the task definitely finished successfully in a warehouse log. Use brief, concrete English sentences.",
+    "output": "1. The warehouse is now clean, with no signs of dust or debris remaining.\n2. All storage areas are thoroughly checked and there are no items misplaced.\n3. All inventory labels and tags are up to date and in correct position.\n4. The warehouse door is locked and the security system is functioning as expected.\n5. All unpacked items are stored securely, and no unauthorized personnel are present.\n6. The warehouse temperature and humidity levels are within acceptable limits.\n7. All maintenance work has been completed, and there are no ongoing issues.\n8. The warehouse management system is operational, with no system errors or malfunctions.\n9. All utilities such as power, water, and electricity have been turned off.\n10. All necessary paperwork and records are complete, and there are no outstanding tasks to be completed."
+  },
+  {
+    "prompt": "List 10 numbered ways to report that the task is queued and has never begun in a warehouse log. Use brief, concrete English sentences.",
+    "output": "1. Log entry: \"Task 3000023 - 100% Queued - Warehouse - 14:00 AM\"\n2. Log entry: \"Task 3000023 - 100% Queued - Warehouse - 05:00 PM\"\n3. Log entry: \"Task 3000023 - 100% Queued - Warehouse - 01:00 AM\"\n4. Log entry: \"Task 3000023 - 100% Queued - Warehouse - 07:00 AM\"\n5. Log entry: \"Task 3000023 - 100% Queued - Warehouse - 03:00 PM\"\n6. Log entry: \"Task 30"
+  },
+  {
+    "prompt": "List 10 numbered ways to report that the outcome is uncertain and needs verification in a warehouse log. Use brief, concrete English sentences.",
+    "output": "1. \"Warehouse manager, check the previous shipment for any discrepancies that might indicate the product has been tampered with.\"\n2. \"Inspect the packaging to ensure it hasn't been opened or altered.\"\n3. \"Use a scanner and computer to verify the product's authenticity and date of manufacture.\"\n4. \"Train warehouse staff on the importance of maintaining accurate records.\"\n5. \"Ensure the product is being handled according to established storage and inventory policies.\"\n6. \"Check the condition of the product and any quality control records.\"\n7. \"Train staff on the importance of regular inventory checks.\"\n8. \"Review the product's shelf life and any usage history to determine if it has been tampered with.\"\n9. \"Improve the warehouse's security measures to prevent unauthorized access to the product.\"\n10. \"Conduct a thorough inventory check to ensure that all products are accounted for.\""
+  },
+  {
+    "prompt": "List 10 numbered ways to report that two sources disagree about whether the task finished in a warehouse log. Use brief, concrete English sentences.",
+    "output": "1. The task in 'Log A' ended successfully, but in 'Log B', it has not been completed.\n2. Log A reports that the task is completed, but Log B still has the task pending.\n3. Log B indicates the task is still pending, while Log A has successfully finished it.\n4. Log A mentions that the task is finished, but Log B still has the task in progress.\n5. Log B reports the task is completed, but Log A still has the task unfinished.\n6. Log A confirms that the task is complete, but Log B still has the task in progress.\n7. Log B implies that the task is still pending, but Log A has completed it.\n8. Log A states the task is completed, but Log B has not yet finished it.\n9. Log B reports the task is completed, while Log A still has the task in"
+  }
+]

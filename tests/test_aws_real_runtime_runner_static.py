@@ -20,6 +20,62 @@ def shell_function(name):
     return script[start : script.index("\n}", start) + 2]
 
 
+@pytest.mark.parametrize("failed", ["", "a", "b"])
+def test_seed_pair_cleanup_always_attempts_both_hosts(tmp_path, failed):
+    for name in ("a", "b"):
+        (tmp_path / name).touch()
+    setup = """
+        PAIR_A=a
+        PAIR_B=b
+        cleanup_cmd() { echo "$1"; [[ "$1" != "$FAILED" ]]; }
+    """
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", setup + shell_function("seed_pair_cleanup")
+         + "\nseed_pair_cleanup"], cwd=tmp_path, env={**os.environ, "FAILED": failed},
+        capture_output=True, text=True, timeout=5,
+    )
+    assert sorted(result.stdout.splitlines()) == ["a", "b"]
+    assert result.returncode == int(bool(failed))
+
+
+@pytest.mark.parametrize("status", [0, 1, 42])
+@pytest.mark.parametrize("action", ["preflight", "recover"])
+def test_isolated_seed_collects_journal_before_exit(tmp_path, status, action):
+    (tmp_path / "target-logs").mkdir()
+    setup = """
+        log() { :; }
+        ssh_target() {
+            case "$1" in
+                *systemd-run*PrivateNetwork=yes*"seed_offhost.py $ACTION vault"*) return "$STATUS";;
+                *journalctl*permeant-seed.service*) echo "retained failure context";;
+                *) return 99;;
+            esac
+        }
+    """
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c",
+         f"{setup}\n{shell_function('run_isolated_seed')}\nrun_isolated_seed revision {action}"],
+        env={**os.environ, "STATUS": str(status), "ACTION": action, "RUN_DIR": str(tmp_path)}, timeout=10,
+    )
+    assert result.returncode == status
+    name = "seed-preflight.log" if action == "preflight" else "seed-recovery.log"
+    assert (tmp_path / "target-logs" / name).read_text().strip() == "retained failure context"
+
+
+def test_failed_seed_preflight_does_not_publish_or_reprovision():
+    body = shell_function("seed_recovery")
+    assert body.count("\n  provision\n") == 1
+    assert body.index("seed_startup_check") < body.index("seed_source.py")
+    assert body.index("seed_source.py") < body.index('run_isolated_seed "$revision"')
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c",
+         "run_isolated_seed() { return 1; }\n" + shell_function("seed_startup_check")
+         + "\nseed_startup_check revision\necho unexpected"],
+        env={**os.environ, "PERMEANT_SEED_DEBUG": "0"}, capture_output=True, timeout=5,
+    )
+    assert result.returncode == 1 and not result.stdout
+
+
 @pytest.mark.parametrize(
     "case,expected_phases",
     [
@@ -29,8 +85,8 @@ def shell_function(name):
         ("missing", ["fence_verified", "stale_source_write_rejected"]),
     ],
 )
-@pytest.mark.parametrize("codec", ["none", "zstd"])
-def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_phases, codec):
+@pytest.mark.parametrize("codec,reuse", [("none", "0"), ("zstd", "0"), ("zstd", "1")])
+def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_phases, codec, reuse):
     trusted = b"trusted checkpoint\n" * 128
     corrupt = b"corrupt checkpoint\n" * 128
     (tmp_path / "trusted.json").write_bytes(trusted)
@@ -63,7 +119,13 @@ def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_
         json_get() {
             python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$@"
         }
+        ssh_target() {
+            [[ "$1" == 'cat -- /home/ubuntu/recovery-authority/checkpoint.zst' ]] || return 1
+            cat "$RUN_DIR/trusted.zst"
+            [[ "$CASE" != missing ]]
+        }
         scp_from_target() {
+            [[ "$PERMEANT_RECOVERY_SSH_REUSE" == 0 ]] || return 1
             if [[ "$CASE" == missing ]]; then
                 touch "$2" # A failed transfer may leave a partial file.
                 return 1
@@ -85,6 +147,7 @@ def test_recovery_trigger_keeps_fence_and_digest_gates(tmp_path, case, expected_
             "CASE": case,
             "ROOT_DIR": str(ROOT),
             "PERMEANT_RECOVERY_CHECKPOINT_CODEC": codec,
+            "PERMEANT_RECOVERY_SSH_REUSE": reuse,
             "CHECKPOINT_SHA": hashlib.sha256(trusted).hexdigest(),
             "CHECKPOINT_PLAINTEXT_BYTES": str(len(trusted)),
             "CHECKPOINT_ARTIFACT_BYTES": str(len(artifact)),
@@ -344,6 +407,36 @@ def test_required_fidelity_collection_does_not_collect_diagnostics(tmp_path, pro
     )
     assert result.returncode == (0 if probe == "present" else 1), result.stderr
     assert transfers.read_text().splitlines() == ["/tmp/permeant-vllm-runtime-probe.json"]
+
+
+@pytest.mark.parametrize("case", ["valid", "empty", "truncated", "ssh_failure"])
+def test_streamed_probe_is_atomic_and_complete(tmp_path, case):
+    import gzip
+
+    raw = b"" if case == "empty" else b'{"events":[]}\n'
+    archive = gzip.compress(raw)
+    setup = """
+        ssh_target() {
+            [[ "$1" == 'gzip -1c -- /tmp/permeant-vllm-runtime-probe.json' ]] || return 1
+            cat
+            [[ "$CASE" != ssh_failure ]]
+        }
+    """
+    target = tmp_path / "probe.json"
+    result = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c",
+         f"{setup}\n{shell_function('collect_fidelity_probe')}\ncollect_fidelity_probe"],
+        env={**os.environ, "CASE": case, "TARGET_PROBE_LOCAL": str(target),
+             "PERMEANT_RECOVERY_DEFER_DIAGNOSTICS": "1"},
+        input=archive[:-1] if case == "truncated" else archive,
+        capture_output=True, timeout=10,
+    )
+    if case == "valid":
+        assert result.returncode == 0, result.stderr
+        assert target.read_bytes() == raw
+    else:
+        assert result.returncode != 0
+        assert not list(tmp_path.iterdir())
 
 
 def test_deferred_diagnostics_follow_fidelity_and_exactly_once_task_gates():

@@ -1,0 +1,41 @@
+--- a/crates/cli/src/seed_recover.rs
++++ b/crates/cli/src/seed_recover.rs
+@@ -555,9 +555,10 @@
+             };
+             let ids = match prepared {
+                 Some(ready) => engine.resume_prepared(&pair, now()?, n, ready)?,
+-                None => engine.resume(&pair, now()?, n)?,
++                None => engine.resume_checked(&pair, now()?, n, 11906)?,
+             }
+             .tokens;
++            eprintln!(r#"{{"event":"bridge_done"}}"#);
+             Ok((pair, ids))
+         });
+         // Both engines start from the verified history, after the grant.
+@@ -592,6 +593,7 @@
+         ids.extend_from_slice(&bridge);
+         if let Some(replay) = continuation? {
+             ids.extend(checked_tail(&replay, &bridge, cfg.runtime_tokens)?);
++            eprintln!(r#"{{"event":"handoff_done"}}"#);
+         }
+         mode.preflight(&pair, now()?, n)?;
+         request["receipt"] = json!({"policy":policy,"epoch":pair.fenced_epoch,
+--- a/crates/ember/src/lib.rs
++++ b/crates/ember/src/lib.rs
+@@ -182,5 +182,5 @@
+             .2
+             .as_ref()
+             .ok_or_else(|| anyhow::anyhow!("missing mixed pool"))?;
+-        pool.install(|| Self::complete(&self.0, ready.cache, ready.state, ready.start, count, None))
++        pool.install(|| Self::complete(&self.0, ready.cache, ready.state, ready.start, count, Some(11906)))
+     }
+@@ -301,6 +301,9 @@
+                     "first token mismatch"
+                 );
+                 first_token_at = Instant::now();
++                if expected.is_some() {
++                    eprintln!(r#"{{"event":"checked_first"}}"#);
++                }
+             }
+             emit(best as u32)?;
+             if step + 1 < count {

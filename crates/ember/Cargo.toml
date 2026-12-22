@@ -1,0 +1,23 @@
+[package]
+name = "permeant-ember"
+version = "0.3.0"
+edition = "2021"
+description = "Offline CPU inference for PermeantOS Agent Seed recovery"
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+usxf-core = { version = "0.3.0", path = "../usxf-core" }
+ndarray = "0.17"
+memmap2 = "0.9"
+tempfile = "3"
+sha2 = "0.11"
+rayon = "1.11"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+ndarray = { version = "0.17", features = ["blas"] }
+accelerate-src = "0.3"

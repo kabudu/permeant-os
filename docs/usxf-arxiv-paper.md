@@ -17,7 +17,7 @@ Long-running autonomous AI agents require the ability to migrate dynamically acr
 ## 1. Introduction
 The rise of autonomous agent architectures requires continuous, multi-turn reasoning loops. In these workflows, the agent's context window acts as a persistent working memory. As conversation histories expand to $32k$–$128k+$ tokens, the memory footprint of the Key-Value (KV) cache grows into gigabytes. 
 
-When an agent must migrate—due to node eviction, scheduling optimization, or transitioning between edge devices (such as an Apple Silicon MacBook running macOS Metal) and cloud servers (such as NVIDIA CUDA clusters)—re-establishing the context requires recalculating the prompt's attention states. This process, known as **re-prefilling**, incurs quadratic computational costs:
+When an agent must migrate-due to node eviction, scheduling optimization, or transitioning between edge devices (such as an Apple Silicon MacBook running macOS Metal) and cloud servers (such as NVIDIA CUDA clusters)-re-establishing the context requires recalculating the prompt's attention states. This process, known as **re-prefilling**, incurs quadratic computational costs:
 \[T_{\text{prefill}} \propto \mathcal{O}(L \cdot S^2 \cdot D)\]
 where $L$ is the number of layers, $S$ is the sequence length, and $D$ is the hidden dimensionality. For long contexts, re-prefilling introduces multiple seconds of latency, interrupting the agent's real-time interaction loop.
 

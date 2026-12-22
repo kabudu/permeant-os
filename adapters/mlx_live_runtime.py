@@ -317,13 +317,55 @@ def get_live_runtime() -> LiveRuntime:
     return _ensure_runtime(_target_seq_len())
 
 
-def provider(request: dict[str, Any]) -> dict[str, Any]:
+def native_checkpoint(caches, tokens: int, *, token_ids=None) -> bytes:
+    """PKC2 inserts the exact prefill IDs between the PKC1 fields and KV."""
+    import struct
+    import mlx.core as mx
+    import numpy as np
+
+    if not caches or tokens <= 0:
+        raise AdapterError("invalid native checkpoint geometry")
+    first = caches[0].keys
+    formats = {mx.bfloat16: (1, mx.uint16, "<u2"), mx.float16: (2, mx.uint16, "<u2"),
+               mx.float32: (3, mx.uint32, "<u4")}
+    if first.dtype not in formats or first.ndim != 4:
+        raise AdapterError("unsupported MLX KV type or rank")
+    tag, word, le = formats[first.dtype]
+    _, heads, _, dim = first.shape
+    size = 24 + len(caches) * 2 * tokens * heads * dim * np.dtype(le).itemsize
+    if token_ids is not None:
+        size += 4 * tokens
+        if len(token_ids) != tokens or any(type(t) is not int or not 0 <= t < 2**32 for t in token_ids):
+            raise AdapterError("invalid prefill token history")
+    if size > 512 * 1024**2 or min(heads, dim) <= 0:
+        raise AdapterError("native checkpoint outside size limits")
+    magic = b"PKC1" if token_ids is None else b"PKC2"
+    buf = bytearray(struct.pack("<4s5I", magic, tag, len(caches), tokens, heads, dim))
+    if token_ids is not None:
+        buf.extend(np.asarray(token_ids, dtype="<u4").tobytes())
+    for layer in caches:
+        for t in (layer.keys, layer.values):
+            if (t.dtype != first.dtype or t.ndim != 4 or t.shape[0] != 1
+                    or t.shape[1] != heads or t.shape[2] < tokens or t.shape[3] != dim
+                    or layer.offset < tokens):
+                raise AdapterError("inconsistent MLX cache dtype or geometry")
+            words = np.asarray(t.view(word))[0, :, :tokens, :].transpose(1, 0, 2)
+            buf.extend(words.astype(le, copy=False).tobytes())
+    return bytes(buf)
+
+
+def provider(request: dict[str, Any]) -> dict[str, Any] | bytes:
     if request.get("action") == "import_reverse_runtime_state":
         return _materialize_reverse_runtime_state(request)
 
     minimum_tokens = int(request.get("seq_len") or _target_seq_len())
     runtime = _ensure_runtime(minimum_tokens)
     _maybe_write_source_continuation(runtime)
+    if request.get("tensor_format") == "PKC2":
+        return native_checkpoint(runtime.caches, minimum_tokens,
+                                 token_ids=runtime.prompt_tokens[:minimum_tokens])
+    if request.get("tensor_format") == "PKC1":
+        return native_checkpoint(runtime.caches, minimum_tokens)
     response = build_extractor_response_from_cache(
         runtime.caches,
         seq_len=minimum_tokens,

@@ -539,6 +539,7 @@ def _layer_block_views(layer: dict[str, Any]) -> tuple[Any, Any, int, int, int, 
 
     key_shape = key_tensor.get("shape")
     value_shape = value_tensor.get("shape")
+    from vllm_binary_blocks import NativeWords
     key_data = key_tensor.get("data")
     value_data = value_tensor.get("data")
     if (
@@ -546,8 +547,8 @@ def _layer_block_views(layer: dict[str, Any]) -> tuple[Any, Any, int, int, int, 
         or len(key_shape) != 4
         or not isinstance(value_shape, list)
         or len(value_shape) != 4
-        or not isinstance(key_data, list)
-        or not isinstance(value_data, list)
+        or not isinstance(key_data, (list, NativeWords))
+        or not isinstance(value_data, (list, NativeWords))
     ):
         raise RuntimeError("prepared key/value tensor payloads must include flat data with 4D shapes")
 
@@ -624,10 +625,41 @@ def _write_combined_tensor(
         raise RuntimeError("invalid vLLM target block allocation")
     if value["shape"] != [blocks, heads, tokens, dims]:
         raise RuntimeError("incompatible key/value block shapes")
-    # The scalar path assigns Python floats to the target dtype. Float32 is
-    # the incoming tensor dtype, so preserve that conversion before transfer.
-    keys = torch.tensor(key["data"], dtype=torch.float32).reshape(key["shape"]).transpose(-1, -2)
-    values = torch.tensor(value["data"], dtype=torch.float32).reshape(value["shape"])
+    from vllm_binary_blocks import NativeWords
+    comparison = os.getenv("PERMEANT_PRECISION_ARM", "")
+    rounded = 0
+
+    def unpack(tensor):
+        nonlocal rounded
+        data = tensor["data"]
+        if comparison and (
+            not isinstance(data, NativeWords) or comparison not in ("float32", "bfloat16")
+            or data.dtype != comparison or cache.dtype != torch.float16
+            or not os.getenv("PERMEANT_RECOVERY_CHECKPOINT_SHA")
+        ):
+            raise RuntimeError("invalid precision comparison profile")
+        if isinstance(data, NativeWords):
+            source = torch.frombuffer(data.raw, dtype=getattr(torch, data.dtype))
+            if source.dtype != cache.dtype:
+                if comparison == "float32":
+                    if torch.any(source.view(torch.int32) & 0xffff):
+                        raise RuntimeError("comparison requires exactly widened BF16")
+                    source = source.to(torch.bfloat16)
+                if os.getenv("PERMEANT_ALLOW_BF16_TO_FP16") != "1" or (
+                    source.dtype != torch.bfloat16 or cache.dtype != torch.float16
+                ):
+                    raise RuntimeError("native KV dtype differs from destination cache")
+                half = source.to(torch.float16)
+                if not torch.isfinite(half).all():
+                    raise RuntimeError("BF16 values not representable as finite FP16")
+                if comparison:
+                    rounded += int((half.bfloat16().view(torch.int16) != source.view(torch.int16)).sum())
+        else:
+            source = torch.tensor(data, dtype=torch.float32)
+        return source.reshape(tensor["shape"])
+
+    keys = unpack(key).transpose(-1, -2)
+    values = unpack(value)
 
     def split(tensor):
         tensor = tensor.reshape(blocks, heads, tiles_per_block, tile, dims)
@@ -639,10 +671,17 @@ def _write_combined_tensor(
     indices = torch.tensor(ids, dtype=torch.long, device=cache.device)
     packed = packed.to(device=cache.device, dtype=cache.dtype)
     cache.index_copy_(0, indices, packed)
-    if os.getenv("PERMEANT_RECOVERY_CHECKPOINT_SHA") and not torch.equal(
-        cache.index_select(0, indices), packed
-    ):
-        raise RuntimeError("vLLM recovery tensor readback does not match the staged values")
+    native = isinstance(key["data"], NativeWords)
+    if native or os.getenv("PERMEANT_RECOVERY_CHECKPOINT_SHA"):
+        readback = cache.index_select(0, indices).contiguous().view(torch.uint8)
+        if not torch.equal(readback, packed.contiguous().view(torch.uint8)):
+            raise RuntimeError("vLLM recovery tensor readback does not match the staged values")
+        if comparison:
+            import hashlib
+            key["placement"] = {
+                "source": comparison, "destination": "float16", "rounded": rounded,
+                "sha256": hashlib.sha256(readback.cpu().numpy()).hexdigest(),
+            }
 
 
 def _write_combined_cache(cache: Any, layer: dict[str, Any], target_block_ids: list[int] | None = None) -> str:
@@ -653,7 +692,10 @@ def _write_combined_cache(cache: Any, layer: dict[str, Any], target_block_ids: l
     if len(shape) != 5 or shape[1] != 2:
         raise RuntimeError(f"unsupported combined kv_cache shape {shape}")
 
-    if is_flat and os.getenv("PERMEANT_VLLM_BATCH_KV_WRITES") == "1" and hasattr(cache, "index_copy_"):
+    native = is_flat and not isinstance(key_source["data"], list)
+    if native and not hasattr(cache, "index_copy_"):
+        raise RuntimeError("native tensors require batched cache writes")
+    if is_flat and (native or os.getenv("PERMEANT_VLLM_BATCH_KV_WRITES") == "1") and hasattr(cache, "index_copy_"):
         layout = _combined_layout(shape, block_size, kv_heads, head_dim)
         if layout["kind"] == "unsupported":
             raise RuntimeError(f"unsupported combined kv_cache shape {shape}")
@@ -748,6 +790,8 @@ def _write_separate_cache(cache_pair: Any, layer: dict[str, Any]) -> None:
 
     key_source, value_source, block_size, kv_heads, head_dim, is_flat = _layer_block_views(layer)
 
+    if is_flat and not isinstance(key_source["data"], list):
+        raise RuntimeError("native tensors require combined cache storage")
     key_shape = _shape_of_storage(key_cache)
     value_shape = _shape_of_storage(value_cache)
 
@@ -847,6 +891,8 @@ def _direct_register_into_kv_caches(runtime: Any, payload: dict[str, Any]) -> di
                 "layer_index": layer_index,
                 "layer_name": layer_name,
                 "source": _prepared_layer_summary(layer),
+                **({"placement": layer["key_tensor"]["placement"]}
+                   if "placement" in layer.get("key_tensor", {}) else {}),
                 "target": target_summary,
                 "slot_probe": slot_probe,
                 "full_tensor_verified": full_restore,
