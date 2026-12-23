@@ -1,0 +1,20 @@
+{"runner": "df520f088e0a985070b47b002b2514d99b39b3ecb698aeff4a549b4f79c122ae", "binary": "b7827350d88ce50d1b5418f4572021598a369f9012c74300df54c42cb706bed6", "inputs": "0b88b33523367411258edfb47c565832741762fbdeb8026c9a0930aa27e6717b"}
+{"phase": "cold", "i": 4, "label": 33, "rule": true, "engine": "cpu", "s": 14.33138012420386, "token": 32, "rss": 1453572096}
+{"phase": "cold", "i": 4, "label": 33, "rule": true, "engine": "ember", "s": 3.5970355421304703, "token": 32, "rss": 1205469184}
+{"phase": "cold", "i": 4, "label": 33, "rule": true, "engine": "gpu", "s": 3.0271107079461217, "token": 32, "rss": 1258684416}
+{"phase": "cold", "i": 2, "label": 34, "rule": true, "engine": "cpu", "s": 18.077919707633555, "token": 34, "rss": 1087356928}
+{"phase": "cold", "i": 2, "label": 34, "rule": true, "engine": "gpu", "s": 3.391068416647613, "token": 32, "rss": 1230913536}
+{"phase": "cold", "i": 2, "label": 34, "rule": true, "engine": "ember", "s": 7.382999707944691, "token": 32, "rss": 1183662080}
+{"phase": "cold", "i": 0, "label": 32, "rule": true, "engine": "cpu", "s": 23.275895041413605, "token": 32, "rss": 1027571712}
+{"phase": "cold", "i": 0, "label": 32, "rule": true, "engine": "gpu", "s": 2.4987268755212426, "token": 32, "rss": 1256259584}
+{"phase": "cold", "i": 0, "label": 32, "rule": true, "engine": "ember", "s": 2.95570629183203, "token": 32, "rss": 1207926784}
+{"phase": "cold", "i": 3, "label": 32, "rule": false, "engine": "ember", "s": 2.9791897078976035, "token": 32, "rss": 1208385536}
+{"phase": "cold", "i": 3, "label": 32, "rule": false, "engine": "cpu", "s": 11.532164665870368, "token": 32, "rss": 1464123392}
+{"phase": "cold", "i": 3, "label": 32, "rule": false, "engine": "gpu", "s": 2.717391749843955, "token": 32, "rss": 1259143168}
+{"phase": "cold", "i": 1, "label": 33, "rule": true, "engine": "gpu", "s": 2.233793582767248, "token": 32, "rss": 1259470848}
+{"phase": "cold", "i": 1, "label": 33, "rule": true, "engine": "ember", "s": 2.8676650002598763, "token": 32, "rss": 1205305344}
+{"phase": "cold", "i": 1, "label": 33, "rule": true, "engine": "cpu", "s": 11.29476008284837, "token": 32, "rss": 1460666368}
+{"phase": "cold", "i": 5, "label": 34, "rule": false, "engine": "cpu", "s": 17.724947249516845, "token": 32, "rss": 1205665792}
+{"phase": "cold", "i": 5, "label": 34, "rule": false, "engine": "ember", "s": 4.222829832695425, "token": 32, "rss": 1184956416}
+{"phase": "cold", "i": 5, "label": 34, "rule": false, "engine": "gpu", "s": 3.0836095828562975, "token": 32, "rss": 1202503680}
+{"resident": "ember", "rss": 1021886464}

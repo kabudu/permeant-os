@@ -1,5 +1,8 @@
 # Deliberium Ember: embedded inference for recovery
 
+[Qualification result](EMBER-RESULTS.md): cold restart gate failed.
+Keep the engine embedded in PermeantOS. No independent release.
+
 **Working name:** Deliberium Ember. Pitch: *Keep useful work going when
 the model server goes down.* Use `deliberium-ember` as the proposed Cargo
 name and `deliberium_ember` as the Rust import. Keep the existing
