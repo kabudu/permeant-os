@@ -22,11 +22,11 @@ impl RaftNetworkFactory<Kind> for Network {
 }
 type Rpc<E> = RPCError<u64, BasicNode, RaftError<u64, E>>;
 impl Peer {
-    async fn send<O: DeserializeOwned, E: std::error::Error>(
+    async fn send<O: DeserializeOwned>(
         &self,
         path: &str,
         data: impl Serialize,
-    ) -> Result<O, Rpc<E>> {
+    ) -> Result<O, Unreachable> {
         let run = async {
             let addr = self
                 .0
@@ -50,9 +50,8 @@ impl Peer {
             }
             Ok::<_, anyhow::Error>(serde_json::from_slice(&bytes)?)
         };
-        run.await.map_err(|e| {
-            RPCError::Unreachable(Unreachable::new(&std::io::Error::other(e.to_string())))
-        })
+        run.await
+            .map_err(|e| Unreachable::new(&std::io::Error::other(e.to_string())))
     }
 }
 impl RaftNetwork<Kind> for Peer {
@@ -61,20 +60,24 @@ impl RaftNetwork<Kind> for Peer {
         rpc: AppendEntriesRequest<Kind>,
         _: RPCOption,
     ) -> Result<AppendEntriesResponse<u64>, Rpc<openraft::error::Infallible>> {
-        self.send("append", rpc).await
+        self.send("append", rpc)
+            .await
+            .map_err(RPCError::Unreachable)
     }
     async fn vote(
         &mut self,
         rpc: VoteRequest<u64>,
         _: RPCOption,
     ) -> Result<VoteResponse<u64>, Rpc<openraft::error::Infallible>> {
-        self.send("vote", rpc).await
+        self.send("vote", rpc).await.map_err(RPCError::Unreachable)
     }
     async fn install_snapshot(
         &mut self,
         rpc: InstallSnapshotRequest<Kind>,
         _: RPCOption,
     ) -> Result<InstallSnapshotResponse<u64>, Rpc<InstallSnapshotError>> {
-        self.send("snapshot", rpc).await
+        self.send("snapshot", rpc)
+            .await
+            .map_err(RPCError::Unreachable)
     }
 }

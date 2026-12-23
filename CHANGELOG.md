@@ -7,7 +7,7 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-22
+## [0.3.0] - 2026-12-23
 
 PermeantOS can now resume supported text jobs on a standby after the original machine disappears. Agent Seeds ships as an opt-in preview in the standard Linux and Apple silicon binaries.
 

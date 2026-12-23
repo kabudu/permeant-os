@@ -73,8 +73,11 @@ pub fn load(path: &Path) -> Result<Weights> {
     let weights = Weights::build(|_, rows, cols| {
         let n = if rows == 1 { cols } else { rows };
         let values = map[pos..pos + 4 * n]
-            .chunks_exact(4)
-            .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .copied()
+            .map(f32::from_le_bytes)
             .collect();
         pos += 4 * n;
         if rows == 1 {
@@ -209,8 +212,11 @@ mod tests {
         let mut map = memmap2::MmapMut::map_anon(buf.len()).unwrap();
         map.copy_from_slice(&buf);
         let scales = buf[..12]
-            .chunks_exact(4)
-            .map(|s| f32::from_le_bytes(s.try_into().unwrap()))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .copied()
+            .map(f32::from_le_bytes)
             .collect();
         let packed = Tensor::Packed {
             map: Arc::new(map.make_read_only().unwrap()),

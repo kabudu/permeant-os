@@ -201,8 +201,11 @@ impl Generator {
             "untrusted EG03 checkpoint"
         );
         let mut values = bytes[4..]
-            .chunks_exact(4)
-            .map(|v| f32::from_le_bytes(v.try_into().unwrap()));
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .copied()
+            .map(f32::from_le_bytes);
         let mut matrix = |rows, cols| {
             Matrix::from_shape_vec((rows, cols), values.by_ref().take(rows * cols).collect())
         };

@@ -135,7 +135,9 @@ impl Weights {
                 }));
             }
             let values = raw
-                .chunks_exact(2)
+                .as_chunks::<2>()
+                .0
+                .iter()
                 .map(|p| f32::from_le_bytes([0, 0, p[0], p[1]]))
                 .collect();
             visit(Matrix::from_shape_vec((rows, cols), values)?)

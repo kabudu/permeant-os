@@ -118,12 +118,17 @@ impl Reader {
         );
         let end = 4 + 16 * WORDS;
         let words = bytes[4..end]
-            .chunks_exact(16)
+            .as_chunks::<16>()
+            .0
+            .iter()
             .map(|s| std::str::from_utf8(s).map(|s| s.trim_end_matches('\0').to_owned()))
             .collect::<std::result::Result<_, _>>()?;
         let mut data = bytes[end..]
-            .chunks_exact(4)
-            .map(|b| f32::from_le_bytes(b.try_into().unwrap()));
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .copied()
+            .map(f32::from_le_bytes);
         let mut take = |n| data.by_ref().take(n).collect::<Vec<_>>();
         Ok(Self {
             words,
@@ -143,7 +148,7 @@ impl Reader {
         let mut input = Array1::zeros(4 * WIDTH);
         for (range, dst) in [0..23, 23..29, 29..39, 39..WORDS]
             .into_iter()
-            .zip(input.as_slice_mut().unwrap().chunks_exact_mut(WIDTH))
+            .zip(input.as_slice_mut().unwrap().as_chunks_mut::<WIDTH>().0)
         {
             let Some(word) = fields.next() else {
                 return State::Unknown;

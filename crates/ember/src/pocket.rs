@@ -99,7 +99,7 @@ pub fn pack(source: &Path, destination: &Path, layout: Layout) -> Result<()> {
                         out.write_all(&v.to_le_bytes())?;
                     }
                 } else {
-                    for group in matrix.as_slice().unwrap().chunks_exact(GROUP) {
+                    for group in matrix.as_slice().unwrap().as_chunks::<GROUP>().0 {
                         out.write_all(&encode(group))?;
                     }
                 }
@@ -188,8 +188,11 @@ impl Pocket {
             if rows == 1 {
                 pos += cols * 4;
                 let vector = map[start..pos]
-                    .chunks_exact(4)
-                    .map(|v| f32::from_le_bytes(v.try_into().unwrap()))
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .copied()
+                    .map(f32::from_le_bytes)
                     .collect();
                 return Ok(Tensor::Dense(Matrix::from_shape_vec((1, cols), vector)?));
             }

@@ -65,7 +65,7 @@ impl Store {
     async fn db<T: Send + 'static>(
         &self,
         f: impl FnOnce(&mut Connection) -> Result<T> + Send + 'static,
-    ) -> Res<T> {
+    ) -> Result<T> {
         let db = self.0.clone();
         tokio::task::spawn_blocking(move || {
             let mut c = db
@@ -73,14 +73,12 @@ impl Store {
                 .map_err(|_| anyhow::anyhow!("voter storage lock poisoned"))?;
             f(&mut c)
         })
-        .await
-        .map_err(error)?
-        .map_err(error)
+        .await?
     }
     pub async fn inspect<T: Send + 'static>(
         &self,
         f: impl FnOnce(State) -> Result<T> + Send + 'static,
-    ) -> Res<T> {
+    ) -> Result<T> {
         self.db(move |db| f(state(db)?)).await
     }
 }
@@ -111,6 +109,7 @@ impl RaftLogReader<Kind> for Store {
             Ok(out)
         })
         .await
+        .map_err(error)
     }
 }
 fn snapshot(meta: Meta, data: Vec<u8>) -> Snapshot<Kind> {
@@ -137,6 +136,7 @@ impl RaftSnapshotBuilder<Kind> for Store {
             Ok(snapshot(meta, data))
         })
         .await
+        .map_err(error)
     }
 }
 impl RaftStorage<Kind> for Store {
@@ -144,16 +144,20 @@ impl RaftStorage<Kind> for Store {
     type SnapshotBuilder = Self;
     async fn save_vote(&mut self, vote: &Vote<u64>) -> Res<()> {
         let v = *vote;
-        self.db(move |db| save(db, "vote", &v)).await
+        self.db(move |db| save(db, "vote", &v)).await.map_err(error)
     }
     async fn read_vote(&mut self) -> Res<Option<Vote<u64>>> {
-        self.db(|db| read(db, "vote")).await
+        self.db(|db| read(db, "vote")).await.map_err(error)
     }
     async fn save_committed(&mut self, v: Option<LogId<u64>>) -> Res<()> {
-        self.db(move |db| save(db, "commit", &v)).await
+        self.db(move |db| save(db, "commit", &v))
+            .await
+            .map_err(error)
     }
     async fn read_committed(&mut self) -> Res<Option<LogId<u64>>> {
-        self.db(|db| Ok(read(db, "commit")?.flatten())).await
+        self.db(|db| Ok(read(db, "commit")?.flatten()))
+            .await
+            .map_err(error)
     }
     async fn get_log_state(&mut self) -> Res<LogState<Kind>> {
         self.db(|db| {
@@ -173,6 +177,7 @@ impl RaftStorage<Kind> for Store {
             })
         })
         .await
+        .map_err(error)
     }
     async fn get_log_reader(&mut self) -> Self {
         self.clone()
@@ -194,6 +199,7 @@ impl RaftStorage<Kind> for Store {
             Ok(())
         })
         .await
+        .map_err(error)
     }
     async fn delete_conflict_logs_since(&mut self, id: LogId<u64>) -> Res<()> {
         self.db(move |db| {
@@ -201,6 +207,7 @@ impl RaftStorage<Kind> for Store {
             Ok(())
         })
         .await
+        .map_err(error)
     }
     async fn purge_logs_upto(&mut self, id: LogId<u64>) -> Res<()> {
         self.db(move |db| {
@@ -211,11 +218,14 @@ impl RaftStorage<Kind> for Store {
             Ok(())
         })
         .await
+        .map_err(error)
     }
     async fn last_applied_state(
         &mut self,
     ) -> Res<(Option<LogId<u64>>, StoredMembership<u64, BasicNode>)> {
-        self.inspect(|s| Ok((s.last, s.membership))).await
+        self.inspect(|s| Ok((s.last, s.membership)))
+            .await
+            .map_err(error)
     }
     async fn apply_to_state_machine(&mut self, entries: &[Entry<Kind>]) -> Res<Vec<V>> {
         let entries = entries.to_vec();
@@ -245,6 +255,7 @@ impl RaftStorage<Kind> for Store {
             Ok(replies)
         })
         .await
+        .map_err(error)
     }
     async fn get_snapshot_builder(&mut self) -> Self {
         self.clone()
@@ -269,6 +280,7 @@ impl RaftStorage<Kind> for Store {
             Ok(())
         })
         .await
+        .map_err(error)
     }
     async fn get_current_snapshot(&mut self) -> Res<Option<Snapshot<Kind>>> {
         self.db(|db| {
@@ -278,5 +290,6 @@ impl RaftStorage<Kind> for Store {
             Ok(Some(snapshot(meta, serde_json::to_vec(&s)?)))
         })
         .await
+        .map_err(error)
     }
 }
