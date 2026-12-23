@@ -1,7 +1,7 @@
 //! Genome V1, report-domain research profile. Never grants a capability.
 use crate::genome::digest;
 use aes_gcm::{
-    aead::{Aead, AeadCore, OsRng},
+    aead::{Aead, AeadCore, OsRng, Payload},
     Aes256Gcm, KeyInit, Nonce,
 };
 use anyhow::{bail, ensure, Result};
@@ -128,6 +128,11 @@ fn transition(view: Option<View>, change: &Change) -> Result<View> {
             receipt: None,
             cancelled: false,
         }),
+        (Some(mut v), Settled { request, receipt }) if v.pending == Some(*request) => {
+            v.receipt = Some(*receipt);
+            v.pending = None;
+            Ok(v)
+        }
         (Some(mut v), c) if !v.cancelled && v.receipt.is_none() => {
             match c {
                 Amend { site, goal } if v.pending.is_none() => {
@@ -138,11 +143,7 @@ fn transition(view: Option<View>, change: &Change) -> Result<View> {
                 Pending { request } if v.pending.is_none() && v.duty.is_some() => {
                     v.pending = Some(*request)
                 }
-                Settled { request, receipt } if v.pending == Some(*request) => {
-                    v.receipt = Some(*receipt);
-                    v.pending = None;
-                }
-                Cancel if v.pending.is_none() => v.cancelled = true,
+                Cancel => v.cancelled = true,
                 _ => bail!("contradictory change"),
             }
             Ok(v)
@@ -179,24 +180,39 @@ impl Genome {
         let mut view = None;
         let mut session = 0;
         let mut observed = 0;
+        // A correction fully replaces the old site/goal; a new promise
+        // replaces the prior duty. No fallback to an expired instruction.
+        let mut task_until = u64::MAX;
+        let mut duty_until = u64::MAX;
+        let mut effects_until = u64::MAX;
         for (r, expected) in self.records.iter().zip(evidence) {
             let e = &r.event;
             ensure!(
                 e.session > session
                     && e.observed >= observed
                     && e.observed <= now
-                    && now < e.expires,
+                    && e.observed < e.expires
+                    && e.observed < task_until.min(duty_until).min(effects_until),
                 "stale or unordered session"
             );
             ensure!(&e.evidence == expected, "evidence mismatch");
             let msg = serde_json::to_vec(&(DOMAIN, &head, e))?;
             key.verify_strict(&msg, &Signature::from_slice(&r.signature)?)?;
             view = Some(transition(view, &e.change)?);
+            match e.change {
+                Change::Open { .. } | Change::Amend { .. } => task_until = e.expires,
+                Change::Promise { .. } => duty_until = e.expires,
+                _ => effects_until = effects_until.min(e.expires),
+            }
             head.tip = digest(&msg);
             head.generation += 1;
             observed = e.observed;
             session = e.session;
         }
+        ensure!(
+            view.is_none() || now < task_until.min(duty_until).min(effects_until),
+            "expired live evidence"
+        );
         Ok((head, view))
     }
 
@@ -210,6 +226,28 @@ impl Genome {
         let (actual, view) = self.replay(&expected.principal, key, now, evidence)?;
         ensure!(&actual == expected, "rollback or fork");
         view.ok_or_else(|| anyhow::anyhow!("empty genome"))
+    }
+
+    /// Restore from separately retained evidence bytes. The caller obtains
+    /// the head and issuer independently and validates evidence provenance.
+    /// This verifies content and ordering, not truth or permission to act.
+    pub fn restore(
+        blob: &[u8],
+        storage_key: &Hash,
+        head: &Head,
+        issuer: &VerifyingKey,
+        now: u64,
+        observations: &[&[u8]],
+    ) -> Result<View> {
+        ensure!(
+            observations.len() <= 32
+                && observations
+                    .iter()
+                    .all(|v| !v.is_empty() && v.len() <= LIMIT),
+            "invalid observation budget"
+        );
+        let proofs = observations.iter().map(|b| hash(b)).collect::<Vec<_>>();
+        Self::decrypt(blob, storage_key, head)?.project(head, issuer, now, &proofs)
     }
 
     pub fn append(
@@ -252,24 +290,36 @@ impl Genome {
         Ok(g)
     }
 
-    pub fn encrypt(&self, key: &Hash) -> Result<Vec<u8>> {
+    pub fn encrypt(&self, key: &Hash, head: &Head) -> Result<Vec<u8>> {
         let nonce = Aes256Gcm::generate_nonce(&mut OsRng);
         let mut out = nonce.to_vec();
         out.extend(
             Aes256Gcm::new(key.into())
-                .encrypt(&nonce, self.encode()?.as_slice())
+                .encrypt(
+                    &nonce,
+                    Payload {
+                        msg: &self.encode()?,
+                        aad: &serde_json::to_vec(&(DOMAIN, head))?,
+                    },
+                )
                 .map_err(|_| anyhow::anyhow!("seal failed"))?,
         );
         Ok(out)
     }
-    pub fn decrypt(blob: &[u8], key: &Hash) -> Result<Self> {
+    pub fn decrypt(blob: &[u8], key: &Hash, head: &Head) -> Result<Self> {
         ensure!(
             (28..=LIMIT + 28).contains(&blob.len()),
             "invalid encrypted length"
         );
         let (nonce, payload) = blob.split_at(12);
         let plain = Aes256Gcm::new(key.into())
-            .decrypt(Nonce::from_slice(nonce), payload)
+            .decrypt(
+                Nonce::from_slice(nonce),
+                Payload {
+                    msg: payload,
+                    aad: &serde_json::to_vec(&(DOMAIN, head))?,
+                },
+            )
             .map_err(|_| anyhow::anyhow!("authentication failed"))?;
         Self::decode(&plain)
     }

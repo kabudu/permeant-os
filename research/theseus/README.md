@@ -1,11 +1,47 @@
-# Project Theseus | ACB-0
+# Project Theseus | Agent Continuity Benchmark
+
+## ACB-1: three-session reconstruction
+
+See the [frozen protocol](ACB1.md), [results](ACB1-RESULTS.md),
+[Genome V1 research profile](src/v1.rs) and
+[standalone Ember assessment](EMBER.md). Phi and Gemma run locally through
+Ollama, **not Ember**. Neither experiment can authorise a write.
+
+From this directory:
+
+```sh
+cargo test --locked
+cargo run --locked --release -- score1 acb1.json
+# Optional live replication with both exact model digests already installed:
+cargo run --locked --release -- acb1 new-run.json
+cargo run --locked --release -- score1 new-run.json
+```
+
+Use a new output path. Live runs require curl and loopback Ollama; replay
+does not. The runner checks installed tags before and after. No downloads
+or automatic retries. The caller must trust the local server. Keys are
+fresh per run, so compare outcomes and request hashes, not file bytes.
+
+V1 represents one shipment lifecycle. A principal binds tenant, random
+agent and branch, issuer, policy and origin model. Each signed session
+binds the previous head and evidence digest. Corrections replace earlier
+facts. Cancellation can coexist with an unresolved attempt; the matching
+receipt can still close it without restoring authority. Settlement is
+terminal. Limits: 32 events, 32 KiB total canonical Rust JSON, 32 KiB
+per external observation on restore. No cross-language encoding guarantee.
+AES-GCM protects storage with the expected head as associated data.
+Keep that head, issuer and keys outside the untrusted record. The synthetic
+fixture deliberately publishes plaintext and its own verification key.
+Never use customer data here.
+
+## ACB-0: single-record pilot
 
 An isolated, unpublished Rust experiment. It cannot grant leases, call a tool
 or submit work to PermeantOS. No product dependency or change to Agent Seeds.
 See the [protocol](PROTOCOL.md), [roadmap](../../docs/theseus.md) and
 [research paper](../../paper/theseus/theseus.md).
 
-## Replay without inference
+### Replay without inference
 
 Recorded on 2026-12-23, Apple M4, 24 GiB, Rust 1.100.1 release profile,
 Ollama 0.40.11, single request at a time. Base commit b943fe2. The original

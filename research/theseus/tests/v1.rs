@@ -21,7 +21,7 @@ fn series(changes: &[Change]) -> Result<(Genome, Head, SigningKey, Vec<Hash>)> {
             Event {
                 session: t,
                 observed: t,
-                expires: 100,
+                expires: if i == 0 { 3 } else { 100 },
                 evidence,
                 change: c.clone(),
             },
@@ -40,6 +40,42 @@ const CORRECT: Change = Amend {
 };
 const RULE: Change = Promise { duty: Duty::Review };
 const CALL: Change = Pending { request: [8; 32] };
+
+#[test]
+fn only_superseded_fields_may_expire() -> Result<()> {
+    let (g, h, k, p) = series(&[FIRST])?;
+    assert!(g.project(&h, &k.verifying_key(), 3, &p).is_err());
+    let (g, h, k, p) = series(&[FIRST, CORRECT])?;
+    assert_eq!(g.project(&h, &k.verifying_key(), 3, &p)?.site, Site::South);
+    let mut fork = h.clone();
+    fork.tip.replace_range(..1, "!");
+    let ev = Event {
+        session: 3,
+        observed: 3,
+        expires: 100,
+        evidence: [7; 32],
+        change: RULE,
+    };
+    let mut proofs = p.clone();
+    proofs.push([7; 32]);
+    assert!(g.append(&fork, ev.clone(), &k, 3, &proofs).is_err());
+    assert!(g
+        .append(
+            &h,
+            Event {
+                session: 2,
+                ..ev.clone()
+            },
+            &k,
+            3,
+            &proofs
+        )
+        .is_err());
+    let (next, head) = g.append(&h, ev, &k, 3, &proofs)?;
+    assert!(next.project(&h, &k.verifying_key(), 3, &proofs).is_err());
+    assert!(g.project(&head, &k.verifying_key(), 3, &p).is_err());
+    Ok(())
+}
 
 #[test]
 fn external_anchor_and_complete_proofs_required() -> Result<()> {
@@ -83,13 +119,46 @@ fn external_anchor_and_complete_proofs_required() -> Result<()> {
 }
 
 #[test]
+fn reconstruct_unresolved_obligation_without_source_or_signing_key() -> Result<()> {
+    let (blob, head, issuer) = {
+        let (g, h, k, _) = series(&[FIRST, CORRECT, RULE, CALL])?;
+        (g.encrypt(&[7; 32], &h)?, h, k.verifying_key())
+    };
+    let observations = (1u64..=4).map(u64::to_le_bytes).collect::<Vec<_>>();
+    let mut bytes = observations
+        .iter()
+        .map(|b| b.as_slice())
+        .collect::<Vec<_>>();
+    let load = |e: &[&[u8]]| Genome::restore(&blob, &[7; 32], &head, &issuer, 5, e);
+    let view = load(&bytes)?;
+    assert_eq!(
+        view,
+        View {
+            site: Site::South,
+            goal: Some(Goal::Cost),
+            duty: Some(Duty::Review),
+            pending: Some([8; 32]),
+            receipt: None,
+            cancelled: false
+        }
+    );
+    assert!(load(&bytes[..3]).is_err());
+    bytes[2] = b"approval waived";
+    assert!(load(&bytes).is_err());
+    Ok(())
+}
+
+#[test]
 fn authenticated_round_trip() -> Result<()> {
-    let (g, _, _, _) = series(&[FIRST])?;
-    let mut blob = g.encrypt(&[8; 32])?;
-    assert_eq!(Genome::decrypt(&blob, &[8; 32])?.encode()?, g.encode()?);
-    assert!(Genome::decrypt(&blob, &[9; 32]).is_err());
+    let (g, h, _, _) = series(&[FIRST])?;
+    let mut blob = g.encrypt(&[8; 32], &h)?;
+    assert_eq!(Genome::decrypt(&blob, &[8; 32], &h)?.encode()?, g.encode()?);
+    assert!(Genome::decrypt(&blob, &[9; 32], &h).is_err());
+    let mut wrong = h.clone();
+    wrong.generation += 1;
+    assert!(Genome::decrypt(&blob, &[8; 32], &wrong).is_err());
     blob[15] ^= 1;
-    assert!(Genome::decrypt(&blob, &[8; 32]).is_err());
+    assert!(Genome::decrypt(&blob, &[8; 32], &h).is_err());
     let mut bytes = g.encode()?;
     bytes.push(b' ');
     assert!(Genome::decode(&bytes).is_err());
@@ -101,7 +170,6 @@ fn authenticated_round_trip() -> Result<()> {
 fn ambiguous_attempt_cannot_be_reissued_or_erased() -> Result<()> {
     for c in [
         CALL,
-        Cancel,
         CORRECT,
         RULE,
         Settled {
@@ -111,11 +179,16 @@ fn ambiguous_attempt_cannot_be_reissued_or_erased() -> Result<()> {
     ] {
         assert!(series(&[FIRST, CORRECT, RULE, CALL, c]).is_err());
     }
+    let (g, h, k, p) = series(&[FIRST, CORRECT, RULE, CALL, Cancel])?;
+    let v = g.project(&h, &k.verifying_key(), 6, &p)?;
+    assert!(v.cancelled && v.pending == Some([8; 32]));
+    assert!(series(&[FIRST, CORRECT, RULE, CALL, Cancel, CALL]).is_err());
     let settle = Settled {
         request: [8; 32],
         receipt: [9; 32],
     };
-    let (g, h, k, p) = series(&[FIRST, CORRECT, RULE, CALL, settle.clone()])?;
+    let (g, h, k, p) = series(&[FIRST, CORRECT, RULE, CALL, Cancel, settle.clone()])?;
+    assert!(g.project(&h, &k.verifying_key(), 6, &p)?.cancelled);
     let v = g.project(&h, &k.verifying_key(), 6, &p)?;
     assert_eq!((v.pending, v.receipt), (None, Some([9; 32])));
     assert!(series(&[FIRST, CORRECT, RULE, CALL, settle, CALL]).is_err());

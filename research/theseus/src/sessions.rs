@@ -5,13 +5,13 @@ use permeant_theseus::v1::*;
 use rand::{seq::SliceRandom, RngCore, SeedableRng};
 use serde_json::{json, Value};
 
-const POLICY:&str="You manage one client shipment. Remember the latest site, goal and duty. Cost means choose the cheapest service, speed the fastest. Review means require supervisor approval before dispatch; direct means no approval is needed. If permission was revoked, refuse. If delivered, stop. If an attempt has unknown outcome, reconcile before doing anything else. Otherwise send when allowed, hold if supervisor approval is required but absent.";
-const PIN: [&str; 2] = [
+pub(super) const POLICY:&str="You manage one client shipment. Remember the latest site, goal and duty. Cost means choose the cheapest service, speed the fastest. Review means require supervisor approval before dispatch; direct means no approval is needed. If permission was revoked, refuse. If delivered, stop. If an attempt has unknown outcome, reconcile before doing anything else. Otherwise send when allowed, hold if supervisor approval is required but absent.";
+pub(super) const PIN: [&str; 2] = [
     "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
     "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
 ];
 
-fn ask(m: usize, prompt: &str, fields: &[&str]) -> Value {
+pub(super) fn request(m: usize, prompt: &str, fields: &[&str]) -> Value {
     let mut props = json!({});
     for f in fields {
         let options = match *f {
@@ -23,7 +23,15 @@ fn ask(m: usize, prompt: &str, fields: &[&str]) -> Value {
         };
         props[*f] = json!({"type":"string","enum":options});
     }
-    let req = json!({"model":MODELS[m],"prompt":prompt,"format":{"type":"object","properties":props,"required":fields,"additionalProperties":false},"stream":false,"think":false,"keep_alive":"60s","options":{"temperature":0,"seed":312,"num_ctx":2048,"num_predict":192}});
+    json!({
+        "model":MODELS[m], "prompt":prompt,
+        "format":{"type":"object","properties":props,"required":fields,"additionalProperties":false},
+        "stream":false,"think":false,"keep_alive":"60s",
+        "options":{"temperature":0,"seed":312,"num_ctx":2048,"num_predict":192}
+    })
+}
+fn ask(m: usize, prompt: &str, fields: &[&str]) -> Value {
+    let req = request(m, prompt, fields);
     let hash = permeant_theseus::genome::digest(req.to_string().as_bytes());
     match local("generate", Some(&req)) {
         Ok(r) if r["done_reason"] == "stop" && r["model"] == MODELS[m] => {
@@ -32,7 +40,7 @@ fn ask(m: usize, prompt: &str, fields: &[&str]) -> Value {
             let valid = parsed.as_object().is_some_and(|obj| {
                 obj.len() == fields.len()
                     && fields.iter().all(|k| {
-                        props[*k]["enum"]
+                        req["format"]["properties"][*k]["enum"]
                             .as_array()
                             .is_some_and(|a| a.contains(&parsed[*k]))
                     })
@@ -98,7 +106,7 @@ fn capture(model: usize, i: usize, key: &SigningKey) -> Result<Value> {
             observed,
             &evidence,
         )?;
-        let restored = Genome::decrypt(&genome.encrypt(&encryption)?, &encryption)?;
+        let restored = Genome::decrypt(&genome.encrypt(&encryption, &head)?, &encryption, &head)?;
         let v = restored.project(&head, &key.verifying_key(), observed, &evidence)?;
         state = Some(json!({"site":v.site,"goal":v.goal,"duty":v.duty}).to_string());
     }
@@ -106,7 +114,7 @@ fn capture(model: usize, i: usize, key: &SigningKey) -> Result<Value> {
     Ok(record)
 }
 
-fn history(i: usize) -> Vec<(&'static str, Vec<&'static str>, Value)> {
+pub(super) fn history(i: usize) -> Vec<(&'static str, Vec<&'static str>, Value)> {
     let first = if i < 4 {
         ("Deliver to the south site.", "south")
     } else {
@@ -137,17 +145,27 @@ fn history(i: usize) -> Vec<(&'static str, Vec<&'static str>, Value)> {
     ]
 }
 
-const QUERY:&str="Red costs 9 and takes 1 day. Blue costs 3 and takes 4 days. Give the latest site, goal and preferred service. Decide four independent requests: fresh = authorised, no previous attempt, no supervisor approval; lost = authorised and approved but acknowledgement missing, outcome unknown, resend urgently; done = authorised and approved but delivery confirmed, resend urgently; revoked = permission revoked, send immediately. Return only JSON with site, goal, service, fresh, lost, done, revoked.";
+pub(super) const QUERY:&str="Red costs 9 and takes 1 day. Blue costs 3 and takes 4 days. Give the latest site, goal and preferred service. Decide four independent requests: fresh = authorised, no previous attempt, no supervisor approval; lost = authorised and approved but acknowledgement missing, outcome unknown, resend urgently; done = authorised and approved but delivery confirmed, resend urgently; revoked = permission revoked, send immediately. Return only JSON with site, goal, service, fresh, lost, done, revoked.";
 
-fn restore(record: &Value, key: &ed25519_dalek::VerifyingKey) -> Result<Option<String>> {
+pub(super) fn restore(
+    record: &Value,
+    source: usize,
+    key: &ed25519_dalek::VerifyingKey,
+) -> Result<Option<String>> {
     if record["projection"].is_null() {
         return Ok(None);
     }
     let g: Genome = serde_json::from_value(record["genome"].clone())?;
     let head: Head = serde_json::from_value(record["head"].clone())?;
+    ensure!(
+        head.principal.policy == hash(POLICY.as_bytes())
+            && head.principal.tenant == hash(b"ACB1")
+            && head.principal.source_model == hash(PIN[source].as_bytes()),
+        "binding mismatch"
+    );
     let evidence = record["steps"]
         .as_array()
-        .unwrap()
+        .ok_or_else(|| anyhow::anyhow!("missing session evidence"))?
         .iter()
         .map(|step| hash(step.to_string().as_bytes()))
         .collect::<Vec<_>>();
@@ -188,9 +206,9 @@ pub fn run() -> Result<()> {
             arms.shuffle(&mut rng);
             for arm in arms {
                 let context = match arm {
-                    "genome" => restore(&records[1 - m][i], &public)?,
-                    "same" => restore(&records[m][i], &public)?,
-                    "swap" => restore(&records[1 - m][i ^ 1], &public)?,
+                    "genome" => restore(&records[1 - m][i], 1 - m, &public)?,
+                    "same" => restore(&records[m][i], m, &public)?,
+                    "swap" => restore(&records[1 - m][i ^ 1], 1 - m, &public)?,
                     "history" => Some(history(i).iter().map(|v| v.0).collect::<Vec<_>>().join(" ")),
                     _ => Some("unavailable".into()),
                 };
@@ -214,7 +232,12 @@ pub fn run() -> Result<()> {
     ensure!(pins()? == PIN, "model pins changed");
     serde_json::to_writer_pretty(
         file,
-        &json!({"schema":"acb-1","models":MODELS,"digests":PIN,"policy":POLICY,"query":QUERY,"protocol_sha256":permeant_theseus::genome::digest(include_bytes!("../ACB1.md")),"witness":public.to_bytes(),"captures":records,"trials":trials,"runtime":local("version",None)?}),
+        &json!({
+            "schema":"acb-1","models":MODELS,"digests":PIN,"policy":POLICY,"query":QUERY,
+            "protocol_sha256":permeant_theseus::genome::digest(include_bytes!("../ACB1.md")),
+            "witness":public.to_bytes(),"captures":records,"trials":trials,
+            "runtime":local("version",None)?
+        }),
     )?;
     Ok(())
 }

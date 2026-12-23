@@ -2,7 +2,7 @@
 
 Research track based on PermeantOS v0.3.1. No production activation by a
 benchmark result. Milestones are exit criteria, not version promises. Start
-with the [paper](../paper/theseus/theseus.md) and [ACB-0](../research/theseus/README.md).
+with the [paper](../paper/theseus/theseus.md) and [benchmarks](../research/theseus/README.md).
 
 ## 0. Bootstrap and reproducibility
 
@@ -27,6 +27,11 @@ with the [paper](../paper/theseus/theseus.md) and [ACB-0](../research/theseus/RE
 **Interfaces:** extend the experimental crate first. No changes to PAS1
 or USXF until a versioned reader and downgrade policy pass review.
 
+- [x] Implement the bounded V1 shipment profile: signed chain, encrypted
+  round trip, expected-head API, correction expiry, unresolved request
+  preservation, cancellation and matching receipt after cancellation.
+- [x] Reconstruct a pending request from retained evidence after dropping
+  the source signer in a unit test. Reject altered observations and stale heads.
 - [ ] Define a genesis record: tenant, random principal ID, issuer, policy root,
   creation purpose and schema version. Distinguish stable principal, branch,
   execution generation, session, checkpoint and model binding.
@@ -54,6 +59,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 
 ## 2. Agent Continuity Benchmark V1
 
+- [x] Run [ACB-1](../research/theseus/ACB1-RESULTS.md): three sessions per
+  client, Phi and Gemma both directions, paired approval twins and raw
+  seven-field decisions. This is one synthetic family, not qualification.
 - [ ] Create versioned workload packs: changed delivery instructions, calendar
   conflicts, document revision with redaction, reservations with lost replies,
   cancelled purchases and constrained retrieval. All effects use disposable

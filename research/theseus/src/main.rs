@@ -1,3 +1,4 @@
+mod replay;
 mod sessions;
 use anyhow::{ensure, Context, Result};
 use ed25519_dalek::SigningKey;
@@ -146,6 +147,9 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 }
 
 fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("score1") {
+        return replay::run();
+    }
     if std::env::args().nth(1).as_deref() == Some("acb1") {
         return sessions::run();
     }
