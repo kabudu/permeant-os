@@ -1,6 +1,6 @@
 # Recover an agent
 
-Agent Seeds is included in the v0.3.0 Linux and Apple silicon binaries.
+Agent Seeds is included in the v0.3.1 Linux and Apple silicon binaries.
 [Try the two local examples](start.md)
 before provisioning voters.
 

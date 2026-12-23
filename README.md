@@ -12,7 +12,7 @@ the updated work back to the Mac.
 
 ## Try a local move
 
-With [v0.3.0](https://github.com/kabudu/permeant-os/releases/tag/v0.3.0) installed:
+With [v0.3.1](https://github.com/kabudu/permeant-os/releases/tag/v0.3.1) installed:
 
 ```sh
 permeant-cli demo --seq-len 128
@@ -35,7 +35,7 @@ stop, a prepared standby can rebuild the working context without the original
 machine or its model cache. A majority of three voters must block the old
 writer and authorise the replacement before it can commit a result.
 
-The v0.3.0 Linux and Apple silicon binaries include Ember, the CPU engine.
+The v0.3.1 Linux and Apple silicon binaries include Ember, the CPU engine.
 To enable protection, set up a separate standby with approved model weights,
 private credentials and three voters. Protection starts at the first approved
 checkpoint. The seed contains neither the model nor a copy of the machine.

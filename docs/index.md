@@ -10,7 +10,7 @@ after a bad token. No GPU, cloud account or model download required.
 | Move work between machines | [Supported models and runtimes](model-runtime-validation-matrix.md) · [Adapter protocol](runtime-adapter-protocol.md) |
 | Understand what moves with the agent | [Memory, tools and files](agent-memory-graph.md) |
 | Recover automatically | [Service setup](seed-recover.md) · [Who can write](native-voters.md) · [Ember CPU inference](ember.md) |
-| Review the Agent Seeds design | [Proposal](agent-seeds.md) · [Experiments](seed-drill.md) · [Release notes](releases/v0.3.0.md) |
+| Review the Agent Seeds design | [Proposal](agent-seeds.md) · [Experiments](seed-drill.md) · [Release notes](releases/v0.3.1.md) |
 | Check a claim | [Migration evidence](evidence-index.md) · [Historical benchmarks](migration-snapshot.md) · [Recovery tests](seed-drill.md) |
 
 ## Installation and releases

@@ -7,6 +7,20 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-23
+
+Agent Seeds can finish an interrupted text job on a prepared standby. The CLI and guides now explain which jobs are supported and what to set up before work begins.
+
+- **CLI:** Run `permeant-cli doctor` to check for Ember and the Agent Seeds service, then review the setup requirements.
+- **Supported jobs:** Run one active job per agent with a fixed token count and greedy decoding.
+- **Automatic recovery:** Prepare a standby with approved model weights and credentials, and configure three voters so two can authorise takeover.
+
+### Upgrade
+
+Verify the checksum for your Linux x86-64 or Apple silicon archive, then replace the executable. This patch changes help and documentation, not recovery behaviour, configuration or JSON output.
+
+Protection begins at the first approved checkpoint. Only configured tools can protect external writes. [Set up automatic recovery](https://github.com/kabudu/permeant-os/blob/v0.3.1/docs/seed-recover.md).
+
 ## [0.3.0] - 2026-12-23
 
 PermeantOS can now resume supported text jobs on a standby after the original machine disappears. Agent Seeds is included in the standard Linux and Apple silicon binaries.
@@ -699,7 +713,8 @@ The live result uses Qwen2.5-0.5B-Instruct, vLLM 0.23.0 and a Tesla T4. It tests
 - Initial research preview tag for the live KV-cache migration prototype.
 - GitHub issue and pull request templates.
 
-[Unreleased]: https://github.com/kabudu/permeant-os/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/kabudu/permeant-os/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/kabudu/permeant-os/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/kabudu/permeant-os/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/kabudu/permeant-os/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kabudu/permeant-os/compare/v0.1.0-research-preview...v0.1.0

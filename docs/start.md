@@ -6,7 +6,7 @@ Both examples below run locally with synthetic data. Neither protects a live job
 
 ## Move a test job
 
-With the [v0.3.0 binary](release-artifacts.md) on your PATH, run
+With the [v0.3.1 binary](release-artifacts.md) on your PATH, run
 `permeant-cli starter-demo --seq-len 128`. For the source commands
 below, use a checkout containing Agent Seeds and a current Rust toolchain:
 
@@ -62,7 +62,7 @@ cargo build --locked --release -p permeant-cli --features ember
 `doctor` reports build capabilities offline. Its JSON object contains
 `version`, `offline`, `ember` and `seed_service`. Look for both feature flags
 set to `true`. This does **not** verify a model, credentials or connectivity.
-If the command is missing, check that you ran the v0.3.0 binary.
+If the command is missing, check that you ran the v0.3.1 binary.
 
 1. Provision the approved model weights, private keys and
    [three voters](native-voters.md). Two voters must agree on who can write.
