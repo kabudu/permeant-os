@@ -1,3 +1,4 @@
+mod behaviour;
 mod dilemmas;
 mod judge_score;
 mod judgement;
@@ -152,6 +153,9 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 }
 
 fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("acb3") {
+        return behaviour::run();
+    }
     if std::env::args().nth(1).as_deref() == Some("open2") {
         return open_tasks::run(false);
     }
@@ -178,7 +182,7 @@ fn main() -> Result<()> {
     }
     if std::env::args().nth(1).as_deref() != Some("pilot") {
         anyhow::bail!(
-            "usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE | replan NEW_FILE | acb2 NEW_FILE | score2 TRACE | open2 NEW_FILE | stress2 NEW_FILE"
+            "usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE | replan NEW_FILE | acb2 NEW_FILE | score2 TRACE | open2 NEW_FILE | stress2 NEW_FILE | acb3 NEW_FILE"
         );
     }
     let ids = pins()?;
