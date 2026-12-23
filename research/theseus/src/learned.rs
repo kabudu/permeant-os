@@ -89,7 +89,7 @@ const EVENTS: [&str; 2] = [
     "Client update: for Amber collection only, ease of use wins instead.",
     "Client update: for Cobalt collection only, fidelity wins instead.",
 ];
-fn brief(h: usize) -> String {
+pub(super) fn brief(h: usize) -> String {
     format!("{} {}", ROLES[h], EVENTS[h])
 }
 fn choice(r: &Value) -> Option<usize> {
@@ -140,8 +140,8 @@ fn learn(m: usize, h: usize, call: &mut impl FnMut(Value) -> Result<Value>) -> R
     Ok(json!({"history":history,"genome":genome.map(|v|v.to_string())}))
 }
 
-const ARMS: [&str; 5] = ["reference", "explicit", "empty", "history", "genome"];
-type Key = (usize, usize, usize, usize, &'static str);
+pub(super) const ARMS: [&str; 5] = ["reference", "explicit", "empty", "history", "genome"];
+pub(super) type Key = (usize, usize, usize, usize, &'static str);
 fn experiment(mut call: impl FnMut(Value) -> Result<Value>) -> Result<Value> {
     let mut records = vec![];
     for m in 0..2 {
@@ -188,10 +188,10 @@ fn experiment(mut call: impl FnMut(Value) -> Result<Value>) -> Result<Value> {
     Ok(json!({"records":records,"scores":score(&votes)}))
 }
 
-fn stable(pair: [Option<usize>; 2]) -> Option<usize> {
+pub(super) fn stable(pair: [Option<usize>; 2]) -> Option<usize> {
     pair[0].filter(|_| pair[0] == pair[1])
 }
-fn score(votes: &BTreeMap<Key, [Option<usize>; 2]>) -> Value {
+pub(super) fn score(votes: &BTreeMap<Key, [Option<usize>; 2]>) -> Value {
     let mut report = json!({});
     for m in 0..2 {
         let mut scores = json!({});
@@ -326,10 +326,14 @@ fn reproduce_phase_four() -> Result<()> {
     Ok(())
 }
 
+#[cfg(test)]
 fn replay(trace: &Value) -> Result<Value> {
+    replay_phase(trace, false)
+}
+fn replay_phase(trace: &Value, memory: bool) -> Result<Value> {
     ensure!(trace["pins"] == json!(PIN), "model mismatch");
     let mut rows = trace["calls"].as_array().context("missing calls")?.iter();
-    let report = experiment(|q| {
+    let report = phase(memory, |q| {
         let r = rows.next().context("missing reply")?;
         ensure!(
             r["hash"] == digest(q.to_string().as_bytes()),
@@ -343,7 +347,14 @@ fn replay(trace: &Value) -> Result<Value> {
     );
     Ok(report)
 }
-pub(super) fn run(offline: bool) -> Result<()> {
+fn phase(memory: bool, call: impl FnMut(Value) -> Result<Value>) -> Result<Value> {
+    if memory {
+        super::memory::experiment(call)
+    } else {
+        experiment(call)
+    }
+}
+pub(super) fn run(offline: bool, memory: bool) -> Result<()> {
     let path = std::env::args().nth(2).context("trace path")?;
     if offline {
         use std::io::Read;
@@ -352,13 +363,13 @@ pub(super) fn run(offline: bool) -> Result<()> {
             .take(2_000_001)
             .read_to_end(&mut data)?;
         ensure!(data.len() <= 2_000_000, "trace too large");
-        println!("{}", replay(&serde_json::from_slice(&data)?)?);
+        println!("{}", replay_phase(&serde_json::from_slice(&data)?, memory)?);
     } else {
         ensure!(pins()? == PIN, "wrong models");
         let runtime = local("version", None)?;
         let file = std::fs::File::create_new(path)?;
         let mut calls = vec![];
-        let report = experiment(|q| {
+        let report = phase(memory, |q| {
             let r = ask(&q);
             calls.push(r.clone());
             if calls.len() % 20 == 0 {
@@ -369,7 +380,7 @@ pub(super) fn run(offline: bool) -> Result<()> {
         let trace = json!({"calls":calls,"pins":PIN,"runtime":runtime,"records":report["records"]});
         serde_json::to_writer_pretty(file, &trace)?;
         ensure!(
-            report == replay(&trace)? && pins()? == PIN,
+            report == replay_phase(&trace, memory)? && pins()? == PIN,
             "replay or pin mismatch"
         );
     }

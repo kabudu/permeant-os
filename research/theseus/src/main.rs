@@ -4,6 +4,7 @@ mod dilemmas;
 mod judge_score;
 mod judgement;
 mod learned;
+mod memory;
 mod open_tasks;
 mod paired;
 mod replay;
@@ -156,8 +157,10 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 
 fn main() -> Result<()> {
     match std::env::args().nth(1).as_deref(){
-        Some("acb4")=>return learned::run(false),
-        Some("score4")=>return learned::run(true),
+        Some("acb4")=>return learned::run(false,false),
+        Some("score4")=>return learned::run(true,false),
+        Some("acb5")=>return learned::run(false,true),
+        Some("score5")=>return learned::run(true,true),
         Some("acb3")=>return behaviour::run(),
         Some("blind3")=>return behaviour_score::run(true),
         Some("score3")=>return behaviour_score::run(false),
