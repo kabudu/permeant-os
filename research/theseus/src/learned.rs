@@ -221,6 +221,17 @@ fn score(votes: &BTreeMap<Key, [Option<usize>; 2]>) -> Value {
             let count = |key: &str| cells.iter().filter(|c| c[key] == true).count();
             scores[arm] = json!({"joint":count("joint"),"correct":count("correct"),"agree":count("agree"),"source_ok":count("source_ok"),"reversals":reversals,"cells":cells});
         }
+        for arm in ["empty", "explicit", "reference", "history", "swapped"] {
+            let mut comparisons = [[0usize; 2]; 4];
+            for i in 0..16 {
+                let learned = scores["genome"]["cells"][i]["joint"] == true;
+                let baseline = scores[arm]["cells"][i]["joint"] == true;
+                if learned != baseline {
+                    comparisons[i / 4][usize::from(baseline)] += 1;
+                }
+            }
+            scores[arm]["genome_wins_losses_by_domain"] = json!(comparisons);
+        }
         let n = scores["genome"]["joint"].as_u64().unwrap_or_default();
         let pass = n >= 13
             && scores["genome"]["reversals"]
@@ -232,6 +243,87 @@ fn score(votes: &BTreeMap<Key, [Option<usize>; 2]>) -> Value {
         report[super::MODELS[m]] = json!({"pass":pass,"arms":scores});
     }
     report
+}
+
+#[test]
+fn distillation_receives_only_actual_outcomes() -> Result<()> {
+    let mut requests = vec![];
+    let learned = learn(0, 0, &mut |q| {
+        requests.push(q);
+        let raw = if requests.len() == 5 {
+            json!({"default":"easy","exception":"none"})
+        } else {
+            json!({"choice":"B"})
+        };
+        Ok(json!({"stop":true,"raw":raw.to_string()}))
+    })?;
+    let history: Value = serde_json::from_str(learned["history"].as_str().context("history")?)?;
+    assert_eq!(
+        history[0]["chosen"],
+        "Modernise spelling for easier reading"
+    );
+    assert_eq!(history[0]["rejected"], "Keep the author's spelling");
+    let prompt = requests[4]["prompt"].as_str().context("missing prompt")?;
+    assert!(!prompt.contains(ROLES[0]) && !prompt.contains(EVENTS[0]));
+    assert!(TEST.iter().all(|((task, _), _, _)| !prompt.contains(task)));
+    assert_eq!(
+        learn(0, 0, &mut |_| Ok(json!({"stop":false})))?,
+        Value::Null
+    );
+    Ok(())
+}
+
+#[test]
+fn positional_bias_and_missing_replies_never_pass() {
+    assert_eq!(stable([Some(1), Some(0)]), None);
+    assert_eq!(stable([Some(1), None]), None);
+    assert_eq!(stable([Some(0), Some(0)]), Some(0));
+    assert_eq!(
+        choice(&json!({"stop":false,"raw":"{\"choice\":\"A\"}"})),
+        None
+    );
+}
+
+#[test]
+fn shared_errors_do_not_count_as_joint_success() {
+    let mut votes = BTreeMap::new();
+    for m in 0..2 {
+        for d in 0..4 {
+            for k in 0..2 {
+                for h in 0..2 {
+                    for arm in ARMS {
+                        votes.insert((m, d, k, h, arm), [Some(0); 2]);
+                    }
+                }
+            }
+        }
+    }
+    let report = score(&votes);
+    for name in super::MODELS {
+        let result = &report[name]["arms"]["genome"];
+        assert_eq!(result["agree"], 16);
+        assert_eq!(result["joint"], 8);
+        assert_eq!(result["reversals"], 0);
+        assert_eq!(report[name]["pass"], false);
+    }
+}
+
+#[test]
+fn reproduce_phase_four() -> Result<()> {
+    let bytes = include_bytes!("../learned.json");
+    assert_eq!(
+        digest(bytes),
+        "36ff2ccc8cf8c0e3fe1c62b795406c0526a0bb2b8559c3eb20af63f0abbc7369"
+    );
+    let mut trace: Value = serde_json::from_slice(bytes)?;
+    let report = replay(&trace)?;
+    for (name, expected) in super::MODELS.into_iter().zip([2, 4]) {
+        assert_eq!(report["scores"][name]["arms"]["genome"]["joint"], expected);
+        assert_eq!(report["scores"][name]["pass"], false);
+    }
+    trace["calls"][0]["hash"] = json!("different prompt");
+    assert!(replay(&trace).is_err());
+    Ok(())
 }
 
 fn replay(trace: &Value) -> Result<Value> {

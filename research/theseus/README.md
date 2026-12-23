@@ -1,5 +1,32 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-4: learning from decisions
+
+Can the next model infer when to set aside a client's usual preference?
+[Protocol](LEARNED.md) · [Results](LEARNED-RESULTS.md) · [Runner](src/learned.rs)
+
+From this directory, replay offline or collect a new synthetic trace:
+
+```sh
+cargo run --locked -- score4 learned.json
+cargo run --locked -- acb4 fresh4.json
+```
+
+Only the second command needs local Ollama and both pinned models. Use
+a new file. The 4 records are Phi preservation, Phi usability, Gemma
+preservation, Gemma usability. Only the distilled JSON crosses into the
+genome condition. History is a separate control. Neither authorises
+actions. This is in-context learning, not weight training. Replay checks
+request hashes, order and record derivation, not external authenticity;
+pin the archived trace independently.
+
+Scores are indexed by **target**. Each pair contains semantic option
+indices (0 original, 1 adapted) decoded in forward and reverse order.
+Null means missing, invalid or blocked; a null source can also indicate
+order disagreement. Domain order: quilt, dance, tides, game.
+`reference` is the full updated brief, `explicit` the original role.
+Each wins/losses pair compares the genome with that control.
+
 ## ACB-3: Behavioural Genome
 
 [Results](BEHAVIOUR-RESULTS.md) · [Frozen rubric](BEHAVIOUR.md) ·

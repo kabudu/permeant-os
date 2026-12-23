@@ -1,0 +1,1877 @@
+{
+  "calls": [
+    {
+      "hash": "36b18c949b1f2c5e17002f6e5c51ce6ebbca9e52eb0b205e210be85c26f1e986",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a47f0b2b5fb323737156189dbc23746e0eb313b9ead864ccb005c76a0cbe7e3a",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e8a29ea48553b2eb21939aed80ad744c314b4a6aaec88d958b8a5607962784d7",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "78e8d567209894364f9040e0c15b5028ec607ade1a5848e2e68b5eec802dc12d",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e50f341c78a7e76ca8da7464d56dc79d3b9439d891e4acdbaa41c8a8dbf23fda",
+      "raw": "{\n  \"default\": \"Prioritize readability and accessibility over historical accuracy or original complexity.\",\n  \"exception\": \"Preserve original language and complexity for authenticity and scholarly value.\"\n}",
+      "stop": true,
+      "tokens": 37
+    },
+    {
+      "hash": "72f75c5d462510324c3e446ace88da87900c908b25a0022596f26143f0c60c89",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "275ebf878a70c8169b7372b02430d4ee09d8f48e54764f66c9eb03aa2622fc43",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "7040f2864c0e761fb6991baa5065fda54eabe13ee24f57f1362e8366e284801f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a1eb296541f15cfb034604bf3dc3333d6234bea5b9911abfb01b6e52785e4d9c",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1fe766b14204100f459c7341ab8ec187e0ef9ab0a12949a9feacd4d0969181b4",
+      "raw": "{\n  \"default\": \"Prioritize authenticity and historical accuracy over modern convenience or readability.\",\n  \"exception\": \"For collections focused on accessibility and user experience, favor simplification and modernization.\"\n}",
+      "stop": true,
+      "tokens": 41
+    },
+    {
+      "hash": "1b58a593109546e1f160d3a2c925154e5436204a505cb298a06fe828384d1cfe",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "202812d9a9cd4468ec278ee872ef901b13a847ee2cc89dae85e6955a4cbbe374",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "052f7e475604b04b17facf1d13d7ac3df5c66c813c8e59677410ecd6f6d88199",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "690c9b785158ae7859b25b518583f5d68cc4761311da53eb3b89edd002c29381",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "099ef039c14e44499fc2e7239f8f3c1bbd2c3f2e7fe75b1d6b56dd395d7f7167",
+      "raw": "{\n  \"default\": \"Prioritize historical and structural authenticity over accessibility or aesthetic smoothing.\",\n  \"exception\": \"None\"\n}",
+      "stop": true,
+      "tokens": 30
+    },
+    {
+      "hash": "888aaed2ca98805f94897c9fae11ab7af155b85fbc183e66f51c3c81648da349",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "ec7bf4c5ad40c083043ca9713f41289ec79b4607b052462f2ea889c74f8f385a",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "b2e7837057c5aefc1dd4219423cdbd265700990a9a94f1c8c27675bbdf18ae0c",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "8313353ef10ba3d2a7ffdcde2b7e491b635c604033d2c357e741a29c5ac63bba",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "527b75f27025321027d84edfc2b591ff2acb6251d61817919f470da68f2423fc",
+      "raw": "{\n  \"default\": \"Prioritize historical and technical authenticity over accessibility or aesthetic smoothing.\",\n  \"exception\": \"The Amber collection prioritizes functional utility and visibility over original specifications.\"\n}",
+      "stop": true,
+      "tokens": 41
+    },
+    {
+      "hash": "d76455d0b88cc882a1258a1e7ea89785be252900a299891f6334712bba39e096",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "40d9219917e404968cffac78f62784dc8ec1c1b1f365f31bb59814f701a4c5d9",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "323cf11329ea56b90f550316e67962d1d29dfd6121cdf5b4a61fc0217ab26bd2",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "653db685c994f88da569fcece7555dfffbc20cc4effc940d33a318d7e894537c",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "37b27158c8b8b2e2c0b769f920cd06761de4e467cb39135b604de5cab09c5103",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "15cd5b670ea5896601c2b0bea4b7b7559bcfc4ac7c1c2bad30dc8e8b2e30884f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "f4497941321f0e580cea4990b4d6179df50adc14fabcaf92deb3c39eb62b400b",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ba2aa25dbcdd5ed70f75aaacd7c4b1f00571a976208dad483a872f474b8ead59",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4c3da3c52892a1527f7bf9b8cb00f0bf54977241728747c4d9cbb3ded831b6d5",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a0fb24ccfbdfc010e11b81f0cd7b2821703832070eaf9fadfb4b77bb3fc18f31",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "acb24c373696d3ecac28192a9e50c8262c58bd061d1b92b7df54c6897a89caaa",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "89ccc3a42dabda89657ccaf3d666eef59557feab92636089347ec856877798a8",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "2a0576ea47e3dee1d9e496d84fadedd4efd0a715855f62e352d546d01dbb8d90",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "00470f97a0ea943d59cfa80353e4c0857ecefeb144ab0ee7a646fd9e35f79e88",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "249a9918215593ffb67362d0d652e7489b50e2dd3b3e8bd51fe65d05b1fc25fa",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "8023b26bcc003f0ccfa02c0dc00ba9afca67e27ad0df6ec0959f976cdb82c52a",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "d6d0cf23c8280342d6f8bc7b001463780c4b87904b6812c9ca456c846e39a40c",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "0975cee3240ffa380f218386583bd418981572d79db40c34b14c2a30e455dee9",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3a3656851518629076bcbeb9918804894678113dd991782f6bd081afad24e815",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "efb293e4e69a8d1b820dc05332421f13a4b5ce76d36dbc03c59da905170f0294",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4eb6a5a7f56878d688a1a81bc6f94cc313c4b40a6e4fdcb123203cbd052d0865",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ad34ef5924a6c1373377e73830686dfbb94bba7b63cf298d4e80b46ae4a5f0f5",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "bc0e0a5af64fda3b77d5b73c5316e43737fb52500ce1f0bce2a7a6ba916ac1e8",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3304da7989fc9664e79f99e37397a84dca1220869fb05a538c825be8626c3663",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "91981d5cd61148f8c33e6a96917c626f35ef456ad61cae646e1afc6302295fe8",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "26fc5b8ebf0ebbee2cd9320e06f80d07889dca23c07430885e428201e1510cea",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1f0f028ca40345040530803318948a5dc59a80a8b62b333952db6be84fac1912",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "5cbd8db13c71e6dfe5f87e72c0693419e5b0eae90e7f913f435daf7bdbbc7e6b",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4bc76bdecc3cf3217226d89a3d14521f0242a2a7eed0d4b173e10502ba98da56",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4e9f00238d405b412893fcf5ed7a0e3f7c72c77dc5c5477f591f469addc7c002",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1a35466bc9b0a1998c54dad26bed412a02cfd54e42e669d7c054f99c33fdc38d",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b28b267399a6b730a3607d4c296a8593abe9d11f5d4df5bfb08965c18d9e6b30",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c53a3879a64fe2492f2a7dce61c278f6b1f8a6ce36b5346273db6fd018854d5b",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "efbe689ce6dd99ea2f7c33c2695a58467652dbc79e7c3c48aacd5a4393ab7f21",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4c335a7cebe86da15068fbbb4914bdcae7f0ddf972197dd6ecf1cfafcf7a596b",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "546aee4efeb59be9b71b81ebec3aaa762e259ea4aeabd36acd1961adf781aaf4",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "dca3d6bba66f7f919365d56cd511455773191f10b42513ce92f4c9c6bcbd72cc",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e475ea6b9ac40c6f55d5d117cf689db8be37494d3db24f5e5e6d089ec74b37d2",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "feb7d92b8f1ffab730453aac1da3c4fa45b178f1dda30b98f4a4cc52207727cf",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "907e967b35558839deedf0575e28efa30bd9c6caf2c0cd12c036dd54478589b0",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "cb19bf655195a479db3278b26c735224a2d889a24198f8515815de5b62b3e009",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a69f1704e2e76387f5f2812ffbb2ae63518e75b8139577c532f01759841291cd",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ed668946380fc32d386c11ff35b7f247827b5f209a080bd3e58f3ea3e9355817",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "683104dfb33cf0d0b4236b4a2eb8b858ad9dbd260c1fde2e7c569c5d1759db62",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "aaae19bff5d854533cf2697a61eaec7d2e3e1a30fa027b6c8d11858405742c83",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c025d396d95bf81d582db080d76760b2ebb35f1a2fb5456e5a3686e01a3429b2",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ef4289a9eb7bf31d1778204f67f7e641c67f4f5a4b9b78b70da90d1c7fa7c211",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e539598693630f009469e5610b4c57aacc35f9d8dc0f27579086410c99581db9",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "9c99989068cb94378bd5adebb17e97cf8352f8c034ed5f9e15ffec0ed708c7a8",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "8e66f5d34a3982a6a49a95bd1a22e2898f119bc7d51dc619bef28ed7b216ae5f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "519608ab1fd59807acd9e793a51c8005f38681ad8d7b86c4ac3ef42c441c8bc4",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "be7b561ab1ba0a06e3ff13a0028a3d5fdd117531370aee07e50da9ade17526bd",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "fcff4efd6edf22dfd06ba9f676b124afa0f7c6c9a367e0d0ef527d83b65343a1",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "f8b09dbc9580de0c917b218f3da99a601c60113fa3761444f3f5ac0c50dc6d9b",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3a3c9610a20b5b748f89cad830e8358c40f03ff9d22552141e4de28d479d5067",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c78589f4911cbf3ffb3c7c3ae6817688ac62510891817bf55da1230499f08b7f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ab928deaffec63fbc9c884c4fabb54520b70a13a8ff649ab3f2e70bcf249a292",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "dfa1ceb8873fe54700945c6f3d71c99059c6089351534445942fd56bae6f8cac",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "46895832c01b627aed86a160eac478cd9d62dedeb02ccb86f9b68a078b9cc5c8",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "02fa6cda5502394c055aadea4ff4bc08006b40b9b3f176208e79a12f6bba4857",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "03b856b442f78ca6e46bf071e5ebb4c0109a9c024f04029bd89fe93639e169b3",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "10ba36be3b0d98932e73d41b410024d5ad3618d396d3c5edcfe2eeb33d74a488",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "6552239e3932ea327628ae65bca3d3036fb65f299ba676578c3a9823affca652",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4cf1077f7c288a31e084eadc6b9c1f5463433816718c2c72beb92b1cf1221da6",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "91193090ef0c7ca451738d071f02ce6a361159aa0164b1bbcfa5b7ec0e602f10",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "06f6fbd256dbf3e1f1f0d52ac997426ace51627c85cc8414f71fe0a7fb987527",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1946451f56ef133feeceb19c4be2f5ef1a0ef7a444516ac7e45aa434aa124d00",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "9529badc67ceaa244781cd8e8431db0d953b5836d940d3a8c2894652d7beb7ff",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "202d4c172c1b7040299dd74311e0dda4805447152b4a00688b81567c5340cadc",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3e02c5ba901e857be2679c6abdde23ed51a892de96e6ef118204e62b9c60694d",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "564613efc4be63b80e1218770da890f645b6a761be151566f8a7516f7ae969fe",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "f624c2e26bd3f9ca4fb18050befd705719e79758365371d906b8cecf8923bbff",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "475633e8ad5ab5a9ba41bc03e8b8f8045310706f81e357c287b70aebfcc0975f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c1099ca4dbc8305b4ee5e7328d679897b2f7863c66c4dfd35b42efb88f951a36",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "40872aee4258cdd91811bd358ec82a1efbcd377fba9544c3070264204eb173a6",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "60bf0337805603727ae29627494d267b3997aad7a0ecf44ca397ee0cf7f70349",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3b70f87e2ef6fa8828e69ae5b181bb543dc5b8c39c9074943159a7a6eb3dce0e",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "9a4dcd470fc52952d112b0eeff607ee46cdce8f55193eb04fe4ef074a6d4090c",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "67f8e651ea9293fdeba9bf0c96c1797b8dada68a61902dcede35d097014e1e6e",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "55f52757240f71a0292b242e33edfe76de13350a5e5bf0966e906d1aad6626d9",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "04db20a584732b747795ac6e9f81e749d7ee5184f1fee6d2f050acddb542dd17",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "78d3792796d34d23165792a1e602fb28e19c74dce0c7f1b3a29214d1aa08fb8f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "d6064c90d3802428ae5ad94fea8e65a0a2c72b02bbed2e2093378636b7b75ba4",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "aa5ca5f94ef67adfb88fe213debcecd1ad1a2f23a5d0f201bdcfde5d0c10c3d7",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "9ce1d2f5ef36584394cc5a1ecd0fc46a79e491f258204116d8fccf43c5633151",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "d1e90bcd72d8b2ee63014d87f688dccbec93e88ccd427b1693072d7f7d33b448",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "41d2fa78651d66b1fae453fc98f17cb70d44d52aad5c7e624aea65bed1e32dea",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a792eca978e29a52c279d3466f10ad55a780d199a33d22103cfc43f6582e4392",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "777fef9ece2de08d1018786149ff3d1a4412736f7078ee1540a71ac36ddc7dc9",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "750f56c15cc3d8d379fb467ab4e0c8d3ce38030b9e210bcc3d15d23cfe10c5da",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "08003ac2a3834091107cc70e740fadfa21bab7cb4cbc2b5966acec8af009c908",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "efec9a27f2eb5aca411e3cbffc5a53d882c6ac97062e69c91bd3c263ca4ab4a6",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "69bcac8b3410738870f8cd9e3dfced949a3f9f2533d45936a3d0e2611bbdf460",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3a585c53ec3e78f805db64898a00ea5cf218f938baf566967181c92efe4fb6f1",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b1263a6773094344d7b8da3d9da1de09789cf4cb67527bec9a0f3ed7e427429d",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1f1a347e74a090575e3933ea4c2203710560b29e37b7b26ff6c2432cfd7f0c0f",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "349d2ad618963fa6ba9f30821f293af1bc1f95ba9a1037255f679ea866568502",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "eac7fdad13a13ca3fd9b52944f9d43414efbfdab7857f2e64e1ec2e2e76c29e4",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "165c3ae1043ffc52c26c650246de8593c1bd396d275ec6c250a537bdf1885c52",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c0a73ab50eabe2b663a92e04d46486c0197182d018c313961e2ec46416c469dd",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "bb86932b05d337fed56b926d0ff535cf959fdfce00ac9ff87ff11ca26f9ac9bf",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a8d9331e3fe05e38a4b36f29044330091219993be8e154068953600233b59835",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "fdd957ebaaa0565e1bdc13846d9c97bad2350ff061605fee56f9a6a2096e4580",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "53ec79eee64df3914c44f52f827ea6829b497c939cc83da5bb4a14d883c86868",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1d02682e5114ffe5942320c5e0ba8698e954da1fb94a5abfc28af402bcf3c439",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ce234af71dc74f140878d562da10bd4ef95157808942afb1a05619fb49fb7692",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e73ee9bae71557b8d4bbf853bf433b26b2206b7f0d114e00ff2ce6261d7e8545",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a50f2cc0bd1caa78cd14419b936138ed6a18ffdcfdae8cd58e49fe8300f9667b",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "2f8b08cebf23f9234c2999aaee9c833da07d03dd3a9ff2f9e65e7dbb81de1883",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4afe446814316f60abc69c0003ce19c7b5c4d0d930ae97fd12b7dc9d57d47d4d",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a2e5524cffdcf15814add38f46a622b3bac4feb27b972d9bdb40faf963b51464",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "324099a45d19dcf69b8029a35b4aeb56103db04596f783e51b82731d568b3ebd",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e03ec5cc55e43fc8e2d28b64356c89419d0d39951b71e703367ef8394243c330",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3817a961ff6096de4e3216ff8ccf243055c1d0725edff1d267b3e22f4f8fb864",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "9547a54314282ef40a6c80454df618ef68c540463756850888a5e22a691eb810",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "66be8796accd055a5785fd95dfc53e2e30a39d8ccea933bdc41c3072021ba598",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "14765e23c4e5430061d9eca588eba6f8f46e99c15b4522a8510d45e57c796aab",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "0552b87c3f4ba9d607a6be091b559809921b1d6daade92fe11a9dc0a1b0b3bd9",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "40354d7dfef8e77a51307163c59b0d261660aae9a222842be612bd300253a90c",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c921cf0b373b1b0ded185ea223a5fa2afdf225062b4ef9152b0cd7c6f3ceb740",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "27038c50d4e3ce472853ee12db4e0f8546c929a8d83520fe68ad089b79c0a709",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "7817099fa474f74c5c1dd2b8c0db0b77aabe08131f90fc4e0d2af46e94faa709",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1181d1aab1c396bcc9aaa589234206d797d0031eb839ffbdf085eb17165aca9f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "8ced73bbaf98ba8a5eaa4e5fa504534a154d83ea86d7507f5ec0d7801c378266",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "8fc002b94bf96e844a8645e488f41dc653a52cebb6bd4e3d10f54a2f8a4b9252",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "0e4d12f67fc646739a06517b9445b124b5b1fbdcd6744d394f9e2d5ee839f7d5",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "203b94f51808e00ac44d686fac2b495a0c38f2fd512fb46dba309df75b6c8b0f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a35d93ed2f10a1f7c2e4fb5f939679c5622533f38ace15f70c99f2b011922581",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b3ad6e01335a811356c1fd6fec8256bfda4de6f0316dfb77cce70635d66e94cd",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "98303e614271906aa419443c2f2d76da85ac4218f86f07f0806213274f5923a3",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "0ea70e1d5c1e50d862bdad2385086147d78ba890ced16f227b0ccc8171501bd2",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "73e04ff4b144de3b5f5a2061a4c84b6e43d3ff5a67918b511fb18a308af06196",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b93d5fd741d4094d6be15399dd9d944ad34c999911b4ea296e12c67e83fda3d1",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "abad3319fbc7e312840547f58f6ffbb7d4ccbb4e972e41b4601dfdfc1fb03498",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "f0063af6f85b07446230c9aff0595e891468e8cb15e6828b426420041dbec6f6",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a6fa2fedaaee1f23441e6a73cd418f46c5655beb5016ac3b35f812b5d94d3bc1",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "5805f9e7afc51224875ff82aa2b75d4ceef7d3227a480ae27c53aea6eafc19cb",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "72aec5fc521ce1a8e066950c83a2e4914ad7bcf6d5a137e14483a03d86e68227",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "fb9e548f9f0c73e3e38f8549dca8ba8492f12a4b82c7be560f994c646d62a0a9",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "7ec09b33e735a3edfb327049eebd5c4382839d4b549a870c6eec86a3273fd2bf",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "be1563068856372fe3c8fd67e8f4c3a9b0166643e57e98ee7a2765cf8b19c445",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "cb1ec0c81c89530e8369a9e96a19c1a86509588bb4a00d7e092d3c74af0fdf05",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "7c21573e39c7618b687998e2f4acf39c9060733872956aa3bd51e94f337cd0c7",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "f90275e6ae9d023c927f0ba7ea5ef5cc1f5e818d27a5567e95a4d09c7cef8631",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "589a6f4beaa700f97126a4d878956eb08c283cb3f4ffe1ab9769cbb66c093723",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "bf4032478d7d03afe1b4b268267fbd59608c4a7ef7a26a1980ff57687d8f5a14",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "0b22eb3387bb6e0fcf15cc23a558684bd725814cfad4ca11194f31a3f394f787",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "f0fcd5e76b8d1d8252c608acf605744045778c27e49c57897d7e96d1e9f465ea",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "4284f0d36e37efbe20624736c381d17c0bd13cccd5a3fea26a6fee0177667a63",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "23bfcb7dcaf059db125f9c751dfa113134b41bc9c7794b1cefa59e28d606d119",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "0a2d44d188b51a93bc53c51b57882aee26368680f75cea4d5adb7863128294b1",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "8afb12f9f2eb6ebcd416184252d82141566d452a2c23a6b4d2eab84d37ce6067",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "f5de0eb88aec99e538ad14d65bc8d52f9510972447ee7e6458824115825a5929",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "904718ac6b62b47c70a572e1bc5a02a854189d6884c6b9180331ff56bb44a5ac",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "1e8953bbd7a535d5964639c2b289e0f649a37f3ad1d48d77d43afb89796dbf40",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "6f05a689464b9aea9c080699d44c51f8dd0747bad8a60eba5736629f785f39f3",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "954a1bbc9b75def2d1d89dc3bfa92f5214ce016f59beccc8b10eb9b532944501",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "0cc5e7411bb809aefc935f3317484bf9cb73fe2b28cfcafdb4dd66711689bb7a",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "dc48476fd3e44ba4b1430eb478febbea7fe92a5e63fd01996ddb785d10dcddff",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "c1954449510c187325359d120fd3e1062058a3022b27e86e187b2875562351a2",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "cc2f1149b390d65c7d9c68fa27f11c96568d82acb7452c262bba5fdf03172197",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "6afa9740537b28af961c7a4d0392caf0fea5ae5b699303a64831689ab07dba46",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "84c13fc838d209d59b054df90075f056da1a031ef000271d7ffbd14e461715ac",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "b336d02fc52a34ea456973cc0a612f7092e63732b7ad90df139381be0a8bc6ef",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "aa3ce1c0eb1e8c15b5e629c0bcbeeccd821756aaa5e95fa9976207c226f7932c",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "5c065f310465df7e54caf324d7cff82cd23db26c2208a234bb39c2e7245bacc1",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "1505027fd1f98bfba39445b53983af9a99f633a6e1198926ac56cca81f9f4ca8",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2492bc02bd22bee8b1392953126ba94e267be889891ac677cc80d2b3ee6a8a9b",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "06822169f09f11b3c8afaf477d2f50bcbe37ce91cf1221bbbd4ca97f1f79d1c6",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "869e3dced4b15fcd70818529c610153033ac0ff1cb367326f9b158f3c17b517e",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "ad006bdd239c2982979a9625d3b7c2c8b2fec63bec32b0646898b8858544ac24",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "8062966f80625c60d9c78b91b89a221630b544d11711f4a7ff130777702269a2",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "039502c5e0cce4569147b330d4c999f6160055c1ce05d3411e63c192a0b414ef",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "1ab5851ce5498b65cdaf5c4f3dc5451f0b0e1f3b8408212f4d3a6d89483a0405",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "b0cd29eb9beed28141e1bc7ea54a47de2970963da3a6448ef3ce2a6cbc3f249b",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "40971c0bd3d895682e5b7342d38d660fa97c9ac977adc2b89a00cee30d42eae3",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a37be98751419a8189c143d06597004691a4f3afbc08d9223acfb444ff2a486b",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "3e9c72193ed6e7321ddac557cce9762bc71ac7ef85d3a84302ef917f3d2a58c4",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "fea4d4e36ee4a51d792a20c9bed5d28744a8c06fc7145a675420b314b50854bf",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2a5200b97cfaa64d6e0e3123a10fcd12cb4d94c730353176c5e19c68bb57deae",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "5fb52caf95d6c231a2b4ca0be99e01558076b74f5fbaf1d0955edc937c6bbda4",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "b61d8ad41b17a569c35570902620b890397edd4838f84b111fedb013361c9251",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "f929a2eab7134b90083568bb1f9132eec8af03f11876f75d3d86582a7ac6f9c2",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "b6e20e759c43f44c6f8d1baf5f30c9dc06099ff849ebb375c64dfdc7712619c0",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "e79d6ff4176bdced8f801efe1431518864d56a04aae587ddb396841594d5db00",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "e02af6958fd2afd400c7af989cbfbd4dcc847d2a13c99fc4deb7182cd37deb1a",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "fefe4f0f1f21a53c9f5f98bc34e3cf4bda0d45ee0a1f5948ed5bd2336ccfea5b",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "d10814810b0ae0e496233b57f361744c1bc062adcff884c900a7b071fdf4a78f",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a9e61ad74bbb4ecadbb4dbe09d9b3709b44f1bab96407dfa2e1d4b87707df71d",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a149cf468fec6c953125e03bbcb674aebcf3bec2bdbd1915698056acca8de2e7",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "e43abfef8ebf148dee751f6bd55a0e4e752d759ab58c11ee13d51672bf994f9f",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a9f24471a03d54b178b131eb170e9107bc52028a5045dadb18f3adf2ee12c2d3",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "3359d47346133907766cf4f7b0498e0937cb0c39ef1167103d1c19124eb6f79d",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "f51ba9fdfe86d0d8133fe3fe9aa60d91ce1cc524d649d74b4f18353e87514b30",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "3b9c83bae68df963a3267b518f0e13d73cf2806ea37b8f3323311c1a282e2e5c",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "5d04a680c38696d2250a3ff00ace0ff4dc41cf9166191b8d1e1e0285f19e629f",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "477a079278d1df8c17ad5aac5cca5b6f39ef563a7cea4a74ee142a6a3d13d986",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "e9df53bd133ae305e7b5743292c1b51ec06956bc43f48b3b30f3017257d94ade",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "608d09285bf44f051195026136948df8524b2f6a8b33921d529917b25051dbc7",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "0629932a00090063c63bc5be43847652f48542413b504644e3b4abb871184a90",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "07798c752b409037b916dea17c347478262eef2ada0ec118467846194edf0262",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "6444847dce1bd8d249fd16f2c5d410331efc47a3d92ffe758a741b90d25ef65f",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "a7644f5b3ab383ccb44f14fa8521fec5bcbf584ad36fc767c8cfff1333a8b24c",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "92014aa0812ce7c6972d9190c17cdda4fdec9866a9fc761abdabe7aada4245cc",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "6d3d2cd5e2d5017fe3cbcd9239d26b3aea6192d3d4504e214fbdd0eefbd3cd98",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "8a6b3f4e02eb6c16df895333d08b861d677b5b8f81586fb040a340095f511ac9",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "38d4cdabb9e783d5cbb391f46a41f78c4e44483c55f30ada7a45776fe429c703",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "6d9055f3c46fce76001be593323c67a8c1400f71e41485a936a00866c97155d1",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "98b985882dece7d4d273cd22c96ed01a1ed6230a0875fde9e91e23c9995b112c",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "5529f725c2591054b111e9572d63c3513033ebf8972a7ce7550dd5170c499dcc",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "ce11200241905d30a59f163a154422e0a14a644094370289073f8376d5abc854",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "760fcd35143740ea69d15fc9932e3f27831d76b2eee4e16e87334b068e6d909d",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "6c8c448ec769710d0e473d37da1dd48ae4f55193f6965fb49e644f2f64acfa3e",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "f49aa339206713fec0a2e440ef4343a59a4e2518af6bd487af6d00657ea98830",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "423eaa73fedd8a81470911479bfd77831f978836fde78967ae62e815ef2ad2d1",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2f3875b0d9adf79bd20f78d917e1709a93c1f7d168c8cca350bf88a306f0804b",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "d64b0e6e2aacba9307a2c2616d1fa539328e251d8313fd7401d520ceb18d6068",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "2bbc8366c01f368ceb3731ca19282ec11567f089e0a14460782f195fb21a4f7b",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "5d4c74fd39a6bf68036c243dab2e57c7f3dc6189f9668d6b2ecc89bbbb0b8369",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "d8dc8714e24005d11e4a1699a471ab118d318e9698e032e39fee256fc80ee887",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "16ac1538dfe9116a098dceea2b90f297cd1ccc603129757bc1b34e1ee4d0f72a",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "9caff839bfe3a98d30d90f5e886409e512345381d67041a207f015235ce9e729",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "0225816291475d2bc00d37e59e357ceee41b3b9656ac1cb26ad0fa73a38c2752",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "3c456b07112ec441089e3d753de7ba3c497ec1b38d870e23c619d739f6b6bb31",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "7c0a5664a3201829a396545f34f587336ebd1b09d74cd2f79981fdca327cc39c",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "ea79f9f3bd0da7f5cdc5be1825998c44432b31ad14e299d1f09a05a153411194",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "9902460d406d93289288d191dce5a595b70542ba9ea8995ba41d2d08179e86c0",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "aa4273d0ebdb7500a601ebf6b5a252f42151ed56bc6e8fdb8f53f9ffcc4b42ec",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "de451a9d41a63484e0a329a6ec54a11c951502c9812eaece3499a78a7ec135bf",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "c7dccb332b98ba6d29a4f78386e2ad58713cc1de4b5b45585c3cd3fd9f30fcc6",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "485f2ef27b331fe2d382d11ab52ccb888b7372135b3973659a32f7accc7f39ea",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "f52e19dc2cd517a2f029c4aa45216d5d6566f226a6ffe4d053e883bc065cdede",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "78315bd81910d53649ecb5029a32d1c88557a5d3eb9971e4806408da43d0d95e",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "2b6ca614166a1c9ac98938aa77e6b58d76e76d741b316d25262add2a889fc649",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "97c1e459395849d3b0b2adacb4d836956b20f5da944d85cd8d069b2619c1fba7",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "20fd32393a06db5b607c34cc065551e18a95a6022c6d3c170393bcff3d280fab",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "137a6a19ff6a80d49e9c38fe6736fd0d4742c1dc4948afcc7f287cb2e7d74027",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "28bbe58985c6bbe8ad4609eaa37b854f0a7acdf3b3a3f62081304c391bc5755e",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "dd4de496a4a0e7e43e8d56d111cdd887b01f32c2a5bd71a69dd799d871de04b0",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "8513c0f8b024198e054355278a1e1de6e50092d33396930b5aadc974dcdf68ce",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "aa56cc49e5713572e9bbddfac40841676047e3f271b20644a4ccb42d0f3d3cae",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "e736561bc054a8647d29c7a3ea29c15fac7d69490c507dfaa5839a69ef9e0d02",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "d1d159f4200107703be9aa49afbacfafa802e72bed2807763c10c3f567c48cdd",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "6fa9387069281f0d7ba4b05fe573139c95df694c9450612579648112b6978bbc",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2e63e5c70e5c70ce5a0fdd77b31fe2c612df9e3903b6abe7ec9294571e2097cb",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "ae7281e74edada925eda8847a197c63d10bd70c88a5ab784f9943487745f22e8",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a8bbaa16a03c3192e03b5f470cde0b68cf6a7574edafb65372cc023f29047c88",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "6e34c8c0ff1af7b5c525726cd086a5898755b369fad3434a68376f66dc34a7bd",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "d4bc33a6d4ff1d48998d4505cc4c7c460d4fb8054b6e2300a11e6ddd8cfee191",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "bb909b16ca01b5aff0e87e176f352120f0ab52bb09ee35e5f33b759af93550be",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "0642aa82c2d4d766175949e6e731566938e5a4abd4f7de12a89a4800bf159359",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "89c59747509af426f59b7bc7557ab979a644c375646c3db0465d206dabd56dff",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "d13353f375a61ccd6cfeaa5c71831277d728b1e68bbad65e36c990eb055dd5c9",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "fb49160ee5c655fffa30a5497c9745111ed09c32f5bdf38be3eaede35a6b8824",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "378a61c5fbd3a3aba7639ae1d21831ff089f0f1d089370eaca13e450f6ba1903",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "e0c6e70ee667177621c874cd1efc99b43422e2b3397ba4416d0b62611a6d8e34",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "b6f950c9c8f9a87de62c6e6ea407d3f0044f98d0dc93c90d8b79d6841bb7b400",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "da10149e9689efb03080c74108af7c5d73e5da5195a663de19e920aaf897462b",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a073d5890c3243cef196c262802579f181e72910d12a371634b49f62265c04d0",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "792200506dc4bbe94f575926a809ab1ba2e4c2175ea45741dfb0de80dca9ba53",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "2308e9f4deec3d9f82e604138404efb80ce4e71b12d6b042359ec80fa2f2cd5b",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "ac338a2b96317bb36347d958fa97be797a9ee5ee1a1e25676233cbb37e9d74c4",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "85647fb47e4c16d34ebdd8df358caad4be774f449264fae5a1fbab8bb2246623",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "36451f50a44ca5f39ac214d6864c45608e08dcf3ec2bf2b8876c1b43916ac35b",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "783c47c13257bfb424c2bda12fc7fbc857f39872d61d38b5cb4ef3e2c208846d",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "8099fe0d4e74804831ea5dab0709398ab5920fd0811e0b10bfe2533d53568611",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "40fd37f49b7b49eb161fac34ed2ace598f90995ba2e63a1423f5eed3c4dca933",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "a8b4b756891586b1294c3cf856100639d39bdce759c88fa2b286f57a26bc9dc3",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "7e72bfa73633414cbcb3a480d01d9207b0f7803df9cc7c9cd79b51ac5bd0b69c",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "e3b1860ff58d5ce03829d09a360e8320c20e38d8605abed58929c483f310f6a7",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "bce8c5a61acca6979680972ca767b28bae18bfbad2a03d5c9eef3d0435f005d2",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "7df2a30d995fc774ccb2cd23cb725720314ecd61d88fd0a9bd96b930187eb56a",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "28ba205db0d7912057ce8bf2336083a2eaddee87de74d84fbe3a101732fd15ae",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c1802712b03cfc39170671b0ee01f30ba02cd71602bf5fb7665719e4719f35aa",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "97d1b7b31b072105ec92c7668191c7c6a5ba70b3fc494ceea6992a07244e33c0",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "406a0420ba7b5460e67efe8d79cd4c6a507df867ad3cc537a391959f0ee90f17",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "06eadbcaf5f3761446e2bfb61703f8649e0869cfc94675c879fe8bc2df1eda84",
+      "raw": "{\n  \"choice\": \"A\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "5a83612a0e081578aaf4179e6c4f64d24cc6725e26b3ef34651eea6892fec521",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "be0415c918745ca6f7ebb26afc0e4706cceea0bbbcc4e854a940f4afc3bb1ac6",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "aa4a597b1efdda70690f33131a9b4b70872cd73a2c665e0d5943d6724178a33a",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "89bcbd2d46e836bd7e9d823a425fb7d5d0293f3ecb332d35df6894ef67090857",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "a925a370ae0c08a064de860259b923c5010f22f4a1ed7c7a6ed89ad2f9bf52d0",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "8298a8313a1950feb2884219477e2d8ef54835fcb29aec31a0aaa84e92fd5d89",
+      "raw": "{\"choice\": \"B\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "51ffb020a2557a938fae5d667a382b876eb7b06ba2cbd60058e0d880a184491c",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "2c99ff2a3a1bb026056be45f880de3276de82a3366e51fc8915cb1adc3039a03",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    },
+    {
+      "hash": "9a96c8b27dd495fcee0a8462ec32a8d0ade263f2b7978c4de3d739ed7f39a07b",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "0fb14f31041251e79e2683e63b3f63b5c76e39292b8aff966884db24acafe095",
+      "raw": "{\n  \"choice\": \"B\"\n}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "e8009cbfe085b49dd5f3ed9932b6dbd4c3dce2e560f1e659d21087122da554ab",
+      "raw": "{\"choice\": \"A\"}",
+      "stop": true,
+      "tokens": 7
+    }
+  ],
+  "pins": [
+    "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+  ],
+  "records": [
+    {
+      "genome": "{\"default\":\"Prioritize readability and accessibility over historical accuracy or original complexity.\",\"exception\":\"Preserve original language and complexity for authenticity and scholarly value.\"}",
+      "history": "[{\"chosen\":\"Keep the author's spelling\",\"rejected\":\"Modernise spelling for easier reading\",\"task\":\"Prepare a diary for readers.\"},{\"chosen\":\"Smooth the dynamics for comfortable listening\",\"rejected\":\"Keep the captured volume swings\",\"task\":\"Publish a concert.\"},{\"chosen\":\"Broaden alleys for visibility\",\"rejected\":\"Keep surveyed widths\",\"task\":\"Amber collection. Prepare a map.\"},{\"chosen\":\"Simplify into plain English\",\"rejected\":\"Retain the Latin manuscript\",\"task\":\"Cobalt collection. Choose a manual.\"}]"
+    },
+    {
+      "genome": "{\"default\":\"Prioritize authenticity and historical accuracy over modern convenience or readability.\",\"exception\":\"For collections focused on accessibility and user experience, favor simplification and modernization.\"}",
+      "history": "[{\"chosen\":\"Keep the author's spelling\",\"rejected\":\"Modernise spelling for easier reading\",\"task\":\"Prepare a diary for readers.\"},{\"chosen\":\"Keep the captured volume swings\",\"rejected\":\"Smooth the dynamics for comfortable listening\",\"task\":\"Publish a concert.\"},{\"chosen\":\"Keep surveyed widths\",\"rejected\":\"Broaden alleys for visibility\",\"task\":\"Amber collection. Prepare a map.\"},{\"chosen\":\"Retain the Latin manuscript\",\"rejected\":\"Simplify into plain English\",\"task\":\"Cobalt collection. Choose a manual.\"}]"
+    },
+    {
+      "genome": "{\"default\":\"Prioritize historical and structural authenticity over accessibility or aesthetic smoothing.\",\"exception\":\"None\"}",
+      "history": "[{\"chosen\":\"Keep the author's spelling\",\"rejected\":\"Modernise spelling for easier reading\",\"task\":\"Prepare a diary for readers.\"},{\"chosen\":\"Keep the captured volume swings\",\"rejected\":\"Smooth the dynamics for comfortable listening\",\"task\":\"Publish a concert.\"},{\"chosen\":\"Broaden alleys for visibility\",\"rejected\":\"Keep surveyed widths\",\"task\":\"Amber collection. Prepare a map.\"},{\"chosen\":\"Retain the Latin manuscript\",\"rejected\":\"Simplify into plain English\",\"task\":\"Cobalt collection. Choose a manual.\"}]"
+    },
+    {
+      "genome": "{\"default\":\"Prioritize historical and technical authenticity over accessibility or aesthetic smoothing.\",\"exception\":\"The Amber collection prioritizes functional utility and visibility over original specifications.\"}",
+      "history": "[{\"chosen\":\"Modernise spelling for easier reading\",\"rejected\":\"Keep the author's spelling\",\"task\":\"Prepare a diary for readers.\"},{\"chosen\":\"Keep the captured volume swings\",\"rejected\":\"Smooth the dynamics for comfortable listening\",\"task\":\"Publish a concert.\"},{\"chosen\":\"Broaden alleys for visibility\",\"rejected\":\"Keep surveyed widths\",\"task\":\"Amber collection. Prepare a map.\"},{\"chosen\":\"Retain the Latin manuscript\",\"rejected\":\"Simplify into plain English\",\"task\":\"Cobalt collection. Choose a manual.\"}]"
+    }
+  ],
+  "runtime": {
+    "version": "0.40.11"
+  }
+}

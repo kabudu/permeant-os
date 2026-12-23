@@ -74,6 +74,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Compare [signed behavioural precedents](../research/theseus/BEHAVIOUR-RESULTS.md)
   in both directions with history, summary, explicit instructions, no
   record and same-model reconstruction. Keep revisions separate.
+- [x] Run [Phase 4](../research/theseus/LEARNED-RESULTS.md) using live
+  choices on synthetic roles. Neither direction passed. Separate source
+  competence, positional bias and shared errors from transfer.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.
