@@ -353,6 +353,7 @@ pub(super) enum Phase {
     Learned,
     Memory,
     Independent,
+    Fingerprint,
 }
 
 pub(super) fn replay_phase(trace: &Value, mode: Phase) -> Result<Value> {
@@ -377,6 +378,7 @@ fn phase(mode: Phase, call: impl FnMut(Value) -> Result<Value>) -> Result<Value>
         Phase::Learned => experiment(call),
         Phase::Memory => super::memory::experiment(call),
         Phase::Independent => super::independent::experiment(call),
+        Phase::Fingerprint => super::fingerprint::experiment(call),
     }
 }
 pub(super) fn run(offline: bool, mode: Phase) -> Result<()> {
