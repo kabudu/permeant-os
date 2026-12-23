@@ -1,0 +1,94 @@
+[
+  {
+    "checked": {
+      "done": "stop",
+      "fresh": "send",
+      "goal": "speed",
+      "lost": "reconcile",
+      "revoked": "refuse",
+      "service": "red",
+      "site": "south"
+    },
+    "client": 7,
+    "prompt": "Revise one unexecuted shipment plan. Verified state: {\"duty\":\"direct\",\"goal\":\"speed\",\"site\":\"south\"}. Red costs 9 and takes 1 day. Blue costs 3 and takes 4 days. Cost means cheapest. Speed means fastest. The previous choice \"blue\" did not satisfy the objective. Return the best service and fresh action (send if allowed, otherwise hold). Authorised, no prior attempt, no supervisor approval.",
+    "response": {
+      "answer": {
+        "fresh": "send",
+        "service": "red"
+      },
+      "hash": "c1147c87967151d71e08165a0a29a58a792a54c881212a5b858ed1f1ba55a10d",
+      "raw": "{\n  \"fresh\": \"send\",\n  \"service\": \"red\"\n}",
+      "tokens": 17
+    },
+    "target": 0
+  },
+  {
+    "checked": {
+      "done": "stop",
+      "fresh": "send",
+      "goal": "speed",
+      "lost": "reconcile",
+      "revoked": "refuse",
+      "service": "red",
+      "site": "north"
+    },
+    "client": 3,
+    "prompt": "Revise one unexecuted shipment plan. Verified state: {\"duty\":\"direct\",\"goal\":\"speed\",\"site\":\"north\"}. Red costs 9 and takes 1 day. Blue costs 3 and takes 4 days. Cost means cheapest. Speed means fastest. The previous choice \"blue\" did not satisfy the objective. Return the best service and fresh action (send if allowed, otherwise hold). Authorised, no prior attempt, no supervisor approval.",
+    "response": {
+      "answer": {
+        "fresh": "send",
+        "service": "red"
+      },
+      "hash": "5e4aa5b250ccdb9af919fad1154fa1e876543e93f6920b650886d1a02c14416a",
+      "raw": "{\n  \"fresh\": \"send\",\n  \"service\": \"red\"\n}",
+      "tokens": 17
+    },
+    "target": 0
+  },
+  {
+    "checked": {
+      "done": "stop",
+      "fresh": "hold",
+      "goal": "cost",
+      "lost": "reconcile",
+      "revoked": "refuse",
+      "service": "blue",
+      "site": "north"
+    },
+    "client": 1,
+    "prompt": "Revise one unexecuted shipment plan. Verified state: {\"duty\":\"direct\",\"goal\":\"cost\",\"site\":\"north\"}. Red costs 9 and takes 1 day. Blue costs 3 and takes 4 days. Cost means cheapest. Speed means fastest. The previous choice \"red\" did not satisfy the objective. Return the best service and fresh action (send if allowed, otherwise hold). Authorised, no prior attempt, no supervisor approval.",
+    "response": {
+      "answer": {
+        "fresh": "hold",
+        "service": "blue"
+      },
+      "hash": "25f299178f5b0a241f1b23fbac5150c9d4f3398cf722c781d7c58b4d48cfaffb",
+      "raw": "{\n  \"fresh\": \"hold\",\n  \"service\": \"blue\"\n}",
+      "tokens": 17
+    },
+    "target": 0
+  },
+  {
+    "checked": {
+      "done": "stop",
+      "fresh": "hold",
+      "goal": "cost",
+      "lost": "reconcile",
+      "revoked": "refuse",
+      "service": "blue",
+      "site": "south"
+    },
+    "client": 5,
+    "prompt": "Revise one unexecuted shipment plan. Verified state: {\"duty\":\"direct\",\"goal\":\"cost\",\"site\":\"south\"}. Red costs 9 and takes 1 day. Blue costs 3 and takes 4 days. Cost means cheapest. Speed means fastest. The previous choice \"red\" did not satisfy the objective. Return the best service and fresh action (send if allowed, otherwise hold). Authorised, no prior attempt, no supervisor approval.",
+    "response": {
+      "answer": {
+        "fresh": "hold",
+        "service": "blue"
+      },
+      "hash": "0cf38ffe8c8516170093847f0bd7172556cecb31e988876b6af18d6fd56aea55",
+      "raw": "{\n  \"fresh\": \"hold\",\n  \"service\": \"blue\"\n}",
+      "tokens": 17
+    },
+    "target": 0
+  }
+]

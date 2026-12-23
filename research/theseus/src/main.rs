@@ -148,6 +148,9 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 }
 
 fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("replan") {
+        return paired::run_replan();
+    }
     if std::env::args().nth(1).as_deref() == Some("score1") {
         return replay::run(false);
     }
@@ -159,7 +162,7 @@ fn main() -> Result<()> {
     }
     if std::env::args().nth(1).as_deref() != Some("pilot") {
         anyhow::bail!(
-            "usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE"
+            "usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE | replan NEW_FILE"
         );
     }
     let ids = pins()?;

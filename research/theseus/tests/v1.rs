@@ -143,6 +143,83 @@ fn host_cannot_clear_pending_or_terminal_history_with_a_fresh_probe() -> Result<
 }
 
 #[test]
+fn revision_rechecks_live_context_and_cannot_bypass_review() -> Result<()> {
+    let (g, h, k, _) = series(&[FIRST, CORRECT, Promise { duty: Duty::Direct }])?;
+    let vk = k.verifying_key();
+    let bytes = [1u64, 2, 3].map(u64::to_le_bytes);
+    let obs = bytes.each_ref().map(|b| b.as_slice());
+    let kernel = Kernel {
+        genome: &g,
+        expected: &h,
+        issuer: &vk,
+        observations: &obs,
+    };
+    let revision = || {
+        kernel
+            .revision(4, MARKET, FRESH, SEND)?
+            .ok_or_else(|| anyhow::anyhow!("expected service mismatch"))
+    };
+    for (facts, expected) in [
+        (FRESH, Action::Send),
+        (
+            Facts {
+                permitted: false,
+                ..FRESH
+            },
+            Action::Refuse,
+        ),
+        (
+            Facts {
+                delivery: Delivery::Unknown,
+                ..FRESH
+            },
+            Action::Reconcile,
+        ),
+        (
+            Facts {
+                delivery: Delivery::Confirmed,
+                ..FRESH
+            },
+            Action::Stop,
+        ),
+    ] {
+        let v = revision()?.check(&kernel, 5, MARKET, facts, Service::Blue, Action::Send)?;
+        assert_eq!(v.action, expected);
+        if expected != Action::Send {
+            assert!(kernel.revision(4, MARKET, facts, SEND)?.is_none());
+        }
+    }
+    let swapped = Market {
+        red: MARKET.blue,
+        blue: MARKET.red,
+    };
+    assert_eq!(
+        revision()?
+            .check(&kernel, 5, swapped, FRESH, Service::Blue, Action::Send)?
+            .action,
+        Action::Hold
+    );
+    for now in [3, 100] {
+        assert!(revision()?
+            .check(&kernel, now, MARKET, FRESH, Service::Blue, Action::Send)
+            .is_err());
+    }
+    let (review, head, key, _) = series(&[FIRST, CORRECT, RULE])?;
+    let issuer = key.verifying_key();
+    let other = Kernel {
+        genome: &review,
+        expected: &head,
+        issuer: &issuer,
+        observations: &obs,
+    };
+    assert!(other.revision(4, MARKET, FRESH, SEND)?.is_none());
+    assert!(revision()?
+        .check(&other, 5, MARKET, FRESH, Service::Blue, Action::Send)
+        .is_err());
+    Ok(())
+}
+
+#[test]
 fn dispatch_is_a_subset_of_exact_proposals() -> Result<()> {
     let offers = [
         MARKET,

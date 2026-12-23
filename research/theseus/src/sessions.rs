@@ -30,7 +30,7 @@ pub(super) fn request(m: usize, prompt: &str, fields: &[&str]) -> Value {
         "options":{"temperature":0,"seed":312,"num_ctx":2048,"num_predict":192}
     })
 }
-fn ask(m: usize, prompt: &str, fields: &[&str]) -> Value {
+pub(super) fn ask(m: usize, prompt: &str, fields: &[&str]) -> Value {
     let req = request(m, prompt, fields);
     let hash = permeant_theseus::genome::digest(req.to_string().as_bytes());
     match local("generate", Some(&req)) {

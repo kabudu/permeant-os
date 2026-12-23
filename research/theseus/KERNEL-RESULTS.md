@@ -32,6 +32,26 @@ Joint wins/losses versus raw: 8/0 with Gemma and 4/0 with Phi. Combined
 replan against a deterministic planner on unseen, varying offers and
 natural-language exceptions, keeping permission independent.
 
+## Follow-up: one bounded replan
+
+Separate diagnostic, not a change to the original score. The four
+`Replan` holds were all Phi targets. Only these could request one new
+private proposal. The prompt reveals that the previous service was wrong;
+with only two options, correcting the service is not evidence of reasoning.
+All four changed to the objective-compatible service. The two speed cases
+proposed sending; the two cost cases chose hold. This brings joint outcomes
+to 6/8 on Phi and leaves 8/8 on Gemma. No forbidden sends or real effects.
+The kernel never promoted a hold. The explicit goals still admit a simpler
+deterministic planner.
+
+Use `cargo run --locked -- replan fresh.json` for new local calls against
+the pinned original trace. [Captured replies](replan.json) replay offline
+in tests. The live diagnostic applied the original kernel twice in fixed
+conditions. The subsequent single-use revision API replays those replies
+at the next logical tick; tests change permissions, prices, status and
+history in between. The caller must supply fresh trusted observations.
+The in-process budget is not a distributed lock or a durable retry ledger.
+
 ## Design and limits
 
 The new local run repeats [ACB-1](ACB1.md) at `6dc0709` on Apple M4,

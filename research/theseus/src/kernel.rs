@@ -107,7 +107,62 @@ pub struct Kernel<'a> {
     pub observations: &'a [&'a [u8]],
 }
 
+/// One private revision of a held proposal. Consuming this value limits
+/// the in-process follow-up. It is not durable deduplication or authority.
+pub struct Revision {
+    head: Head,
+    proposal: Proposal,
+    opened: u64,
+}
+
+impl Revision {
+    /// Recheck current evidence, permission, prices and receipt status.
+    /// The model may revise only the service and action; a second mismatch
+    /// remains held and does not issue another revision.
+    pub fn check(
+        self,
+        current: &Kernel<'_>,
+        now: u64,
+        market: Market,
+        facts: Facts<'_>,
+        service: Service,
+        action: Action,
+    ) -> Result<Verdict> {
+        ensure!(
+            now >= self.opened && current.expected == &self.head,
+            "changed revision context"
+        );
+        current.evaluate(
+            now,
+            market,
+            facts,
+            Proposal {
+                service,
+                action,
+                ..self.proposal
+            },
+        )
+    }
+}
+
 impl Kernel<'_> {
+    /// Only an unexecuted service mismatch is eligible. Do not solicit a
+    /// retry on denial, missing approval, uncertain outcome or completion.
+    pub fn revision(
+        &self,
+        now: u64,
+        market: Market,
+        facts: Facts<'_>,
+        proposal: Proposal,
+    ) -> Result<Option<Revision>> {
+        let initial = self.evaluate(now, market, facts, proposal)?;
+        Ok((initial.reason == Reason::Replan).then(|| Revision {
+            head: self.expected.clone(),
+            proposal,
+            opened: now,
+        }))
+    }
+
     /// Verify on every invocation. Errors mean abstain, never fall back to
     /// the raw proposal. Actions are recommendations for an external gate.
     pub fn evaluate(
