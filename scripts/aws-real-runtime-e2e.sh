@@ -5,11 +5,17 @@ usage() {
   cat <<'USAGE'
 Usage:
   scripts/aws-real-runtime-e2e.sh run
+  scripts/aws-real-runtime-e2e.sh seed-recovery   # provisions one g4dn.xlarge
+  scripts/aws-real-runtime-e2e.sh seed-pair       # provisions two g4dn.xlarge
+  scripts/aws-real-runtime-e2e.sh seed-ha         # adds one t3.small voter to a T4 pair
+  scripts/aws-real-runtime-e2e.sh seed-independent # terminate CPU supervisor before recovery
+  scripts/aws-real-runtime-e2e.sh seed-threshold # two T4s, CPU supervisor and faulty CPU holder
   scripts/aws-real-runtime-e2e.sh preflight
   scripts/aws-real-runtime-e2e.sh status [STATE_FILE]
   scripts/aws-real-runtime-e2e.sh cleanup [STATE_FILE]
 
 Environment overrides:
+  PERMEANT_SEED_PREWARM             0 cold, 1 passive engine, 2 competing passive engines on one T4
   AWS_REGION                         default: us-east-1
   AWS_AZ                             default: us-east-1d
   AWS_INSTANCE_TYPE                  default: g4dn.xlarge
@@ -40,6 +46,10 @@ Environment overrides:
   PERMEANT_STREAM_WINDOW_CHUNKS      default in fast recovery: 8; allowed 1–32
   PERMEANT_FULL_KV_RESTORE           default: 0; require all checkpoint positions and imported prefix reuse
   PERMEANT_BINARY_INJECTOR          default: 0; use bounded binary tensor handoff within the target host
+  PERMEANT_NATIVE_KV                default: binary injector + qatq; 0 replays legacy JSON pins
+  PERMEANT_CHECKPOINT_FORMAT        PKC1 (legacy pins) or PKC2 (native KV + prefill IDs)
+  PERMEANT_ALLOW_BF16_TO_FP16       default: 0; explicitly allow finite BF16 conversion on FP16 targets
+  PERMEANT_PRECISION_PAIR          default: 0; pinned Qwen BF16 and widened F32 on one T4
   PERMEANT_RECOVERY_SSH_REUSE        default: 0; reuse one authenticated SSH connection during the recovery drill
   PERMEANT_RECOVERY_CHECKPOINT_CODEC default: none; use zstd for the off-host recovery artifact (not the migration payload)
   PERMEANT_RECOVERY_DEFER_DIAGNOSTICS default: 0; fetch non-gating diagnostics after recovery task verification
@@ -97,6 +107,13 @@ esac
 PERMEANT_RECOVERY_FAST_PATH="${PERMEANT_RECOVERY_FAST_PATH:-0}"
 PERMEANT_FULL_KV_RESTORE="${PERMEANT_FULL_KV_RESTORE:-0}"
 PERMEANT_BINARY_INJECTOR="${PERMEANT_BINARY_INJECTOR:-0}"
+native_default=0
+if [[ "$PERMEANT_BINARY_INJECTOR:$PERMEANT_TRANSFER_QUANTIZATION" == "1:qatq" ]]; then native_default=1; fi
+PERMEANT_NATIVE_KV="${PERMEANT_NATIVE_KV:-$native_default}"
+export PERMEANT_CHECKPOINT_FORMAT="${PERMEANT_CHECKPOINT_FORMAT:-PKC1}"
+PERMEANT_ALLOW_BF16_TO_FP16="${PERMEANT_ALLOW_BF16_TO_FP16:-0}"
+PERMEANT_PRECISION_PAIR="${PERMEANT_PRECISION_PAIR:-0}"
+PRECISION_ARM=""
 PERMEANT_RECOVERY_SSH_REUSE="${PERMEANT_RECOVERY_SSH_REUSE:-0}"
 PERMEANT_RECOVERY_CHECKPOINT_CODEC="${PERMEANT_RECOVERY_CHECKPOINT_CODEC:-none}"
 PERMEANT_RECOVERY_DEFER_DIAGNOSTICS="${PERMEANT_RECOVERY_DEFER_DIAGNOSTICS:-0}"
@@ -254,16 +271,32 @@ PY
 
 refresh_source_continuation() {
   log "refreshing source continuation from live exporter"
-  local capture=/dev/null
+  local capture=/dev/null format=""
+  if [[ "$PERMEANT_NATIVE_KV" == "1" ]]; then
+    format=",\"tensor_format\":\"$PERMEANT_CHECKPOINT_FORMAT\""
+  fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     capture="$RUN_DIR/checkpoint.capture.json"
   fi
   curl -fsS \
     --max-time 900 \
     -H 'Content-Type: application/json' \
-    --data "{\"seq_len\":$PERMEANT_SEQ_LEN}" \
+    --data "{\"seq_len\":$PERMEANT_SEQ_LEN$format}" \
     "$(source_extract_url)" >"$capture"
   validate_source_continuation_file
+  if [[ "$PERMEANT_CHECKPOINT_FORMAT" == PKC2 ]]; then
+    python3 - "$capture" "$PERMEANT_SOURCE_CONTINUATION_FILE" "$PERMEANT_SEQ_LEN" <<'PY'
+import json, struct, sys
+count = int(sys.argv[3])
+with open(sys.argv[1], "rb") as frame, open(sys.argv[2]) as reference:
+    magic, _, _, tokens, _, _ = struct.unpack("<4s5I", frame.read(24))
+    ids = json.load(reference)["prompt_token_ids"]
+    if (magic != b"PKC2" or tokens != count or len(ids) != count
+            or any(type(i) is not int for i in ids)
+            or frame.read(4 * count) != struct.pack(f"<{count}I", *ids)):
+        raise SystemExit("checkpoint history differs from the prefill reference")
+PY
+  fi
 }
 
 load_state() {
@@ -926,7 +959,7 @@ generate_production_transport_certs() {
     -in "$PRODUCTION_TRANSPORT_CERT_DIR/server.csr" \
     -CA "$PRODUCTION_TRANSPORT_CERT_DIR/ca.crt" \
     -CAkey "$PRODUCTION_TRANSPORT_CERT_DIR/ca.key" \
-    -CAcreateserial \
+    -CAserial "$PRODUCTION_TRANSPORT_CERT_DIR/ca.srl" -CAcreateserial \
     -out "$PRODUCTION_TRANSPORT_CERT_DIR/server.crt" \
     -days 1 \
     -sha256 \
@@ -948,7 +981,7 @@ generate_production_transport_certs() {
     -in "$PRODUCTION_TRANSPORT_CERT_DIR/client.csr" \
     -CA "$PRODUCTION_TRANSPORT_CERT_DIR/ca.crt" \
     -CAkey "$PRODUCTION_TRANSPORT_CERT_DIR/ca.key" \
-    -CAcreateserial \
+    -CAserial "$PRODUCTION_TRANSPORT_CERT_DIR/ca.srl" -CAcreateserial \
     -out "$PRODUCTION_TRANSPORT_CERT_DIR/client.crt" \
     -days 1 \
     -sha256 \
@@ -1009,6 +1042,10 @@ for attempt in 1 2 3; do
 done
 python3 -m venv .venv
 . .venv/bin/activate
+if [[ -w /opt/dlami/nvme ]]; then
+  PIP_CACHE_DIR="$(mktemp -d /opt/dlami/nvme/permeant-pip.XXXXXXXX)"
+  export PIP_CACHE_DIR
+fi
 pip install -U pip setuptools wheel
 pip install ninja
 pip install vllm==0.23.0
@@ -1047,6 +1084,10 @@ if [[ '$PERMEANT_INTEGRITY_RECOVERY_DRILL' == '1' ]]; then
   export PERMEANT_VLLM_RUNTIME_TARGET=vllm_real_runtime_target:get_runtime
   export PERMEANT_VLLM_RECOVERY_METRICS=1
   export PERMEANT_VLLM_BATCH_KV_WRITES='$PERMEANT_RECOVERY_FAST_PATH'
+  export PERMEANT_ALLOW_BF16_TO_FP16='$PERMEANT_ALLOW_BF16_TO_FP16'
+  export PERMEANT_NATIVE_KV='$PERMEANT_NATIVE_KV'
+  export PERMEANT_CHECKPOINT_FORMAT='$PERMEANT_CHECKPOINT_FORMAT'
+  export PERMEANT_PRECISION_ARM='$PRECISION_ARM'
   if [[ '$PERMEANT_FULL_KV_RESTORE' == '1' ]]; then
     export PERMEANT_RECOVERY_CHECKPOINT_SHA='${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}'
   fi
@@ -1069,7 +1110,7 @@ export PERMEANT_VLLM_RUNTIME_HOOK=/home/ubuntu/permeant-os/adapters/vllm_http_ru
 export PERMEANT_VLLM_RUNTIME_URL=http://127.0.0.1:29100
 if [[ "\${1:-}" != receiver-only ]]; then
 nohup /home/ubuntu/permeant-os/target/$PERMEANT_BUILD_PROFILE/permeant-cli daemon --addr 127.0.0.1:29099 >/tmp/permeant-logs/daemon.log 2>&1 &
-if [[ '$PERMEANT_MIGRATION_TRANSPORT' == 'production-wss' ]]; then
+if [[ '$PERMEANT_MIGRATION_TRANSPORT' == 'production-wss' && "\${1:-}" != next-arm ]]; then
   nohup /home/ubuntu/permeant-os/.venv/bin/python /home/ubuntu/permeant-os/adapters/production_transport_proxy.py server \
     --listen-host 0.0.0.0 \
     --listen-port '$PERMEANT_PRODUCTION_TRANSPORT_PORT' \
@@ -1219,7 +1260,18 @@ restore_trusted_checkpoint() {
   local remote_path="$1" destination="$2"
   local download="$destination.download"
   [[ ! -e "$destination" && ! -e "$download" ]] || return 1
-  scp_from_target "$remote_path" "$download" || { rm -f -- "$download"; return 1; }
+  if [[ "${PERMEANT_RECOVERY_SSH_REUSE:-0}" == 1 &&
+        "$remote_path" == /home/ubuntu/recovery-authority/checkpoint.zst ]]; then
+    # Stream over the existing authenticated connection without starting SFTP.
+    # Read one extra byte to reject oversized archives rather than truncating.
+    if ! ssh_target 'cat -- /home/ubuntu/recovery-authority/checkpoint.zst' |
+      head -c "$((CHECKPOINT_ARTIFACT_BYTES + 1))" > "$download"; then
+      rm -f -- "$download"
+      return 1
+    fi
+  else
+    scp_from_target "$remote_path" "$download" || { rm -f -- "$download"; return 1; }
+  fi
   if [[ "$destination" == "$RUN_DIR/checkpoint.restore.json" ]]; then
     record_recovery_phase checkpoint_downloaded || return 1
   fi
@@ -1360,6 +1412,7 @@ run_migration() {
       die "unsupported PERMEANT_TRANSFER_QUANTIZATION: $PERMEANT_TRANSFER_QUANTIZATION"
     fi
     export PERMEANT_EXTRACTOR_MODE=json_command
+    if [[ "$PERMEANT_NATIVE_KV" == "1" ]]; then export PERMEANT_EXTRACTOR_MODE=binary_command; fi
     export PERMEANT_EXTRACTOR_CMD="python3 $ROOT_DIR/adapters/mlx_extractor.py"
     export PERMEANT_EXTRACTOR_HOOK="$ROOT_DIR/adapters/mlx_http_cache_provider.py:get_live_cache"
     export PERMEANT_MLX_RUNTIME_URL="$PERMEANT_SOURCE_URL"
@@ -1402,6 +1455,26 @@ run_migration() {
 }
 
 collect_fidelity_probe() {
+  if [[ "${PERMEANT_RECOVERY_DEFER_DIAGNOSTICS:-0}" == 1 ]]; then
+    # Keep the complete probe and all local checks. Publish only after SSH
+    # succeeds and the decompressor has checked the gzip trailer.
+    local partial
+    partial="$(mktemp "$TARGET_PROBE_LOCAL.XXXXXXXX")" || return 1
+    if ssh_target 'gzip -1c -- /tmp/permeant-vllm-runtime-probe.json' |
+      python3 -c '
+import gzip, sys
+limit = 64 * 1024 * 1024
+with gzip.GzipFile(fileobj=sys.stdin.buffer, mode="rb") as stream:
+    data = stream.read(limit + 1)
+if not 0 < len(data) <= limit:
+    raise SystemExit("invalid fidelity probe size")
+sys.stdout.buffer.write(data)
+' > "$partial" && mv -- "$partial" "$TARGET_PROBE_LOCAL"; then
+      return 0
+    fi
+    rm -f -- "$partial"
+    return 1
+  fi
   scp_from_target /tmp/permeant-vllm-runtime-probe.json "$TARGET_PROBE_LOCAL" || return 1
   [[ -s "$TARGET_PROBE_LOCAL" ]] || { log "target fidelity probe is empty"; return 1; }
 }
@@ -1489,17 +1562,17 @@ manifest_path = Path(sys.argv[1])
 out_path = Path(sys.argv[2])
 manifest = json.loads(manifest_path.read_text())
 
-raw = int(manifest.get("raw_f32le_baseline_bytes") or manifest.get("uncompressed_bytes") or 0)
+raw = int(manifest.get("raw_tensor_bytes") or manifest.get("raw_f32le_baseline_bytes") or manifest.get("uncompressed_bytes") or 0)
 transferred = int(manifest.get("transferred_bytes") or 0)
-zstd_bytes = int(manifest.get("zstd_raw_f32le_bytes") or 0)
-lz4_bytes = int(manifest.get("lz4_raw_f32le_bytes") or 0)
+zstd_bytes = int(manifest.get("zstd_tensor_bytes") or manifest.get("zstd_raw_f32le_bytes") or 0)
+lz4_bytes = int(manifest.get("lz4_tensor_bytes") or manifest.get("lz4_raw_f32le_bytes") or 0)
 pass_through = int(manifest.get("qatq_pass_through_chunks") or 0)
 compressed_chunks = int(manifest.get("qatq_compressed_chunks") or 0)
 strategies = manifest.get("qatq_strategies") or {}
 
 checks = {
     "migration_success": manifest.get("success") is True,
-    "uses_qatq_exact": strategies.get("qatq-exact", 0) > 0,
+    "uses_qatq_exact": strategies.get("qatq-exact", 0) == compressed_chunks > 0,
     "no_qatq_pass_through": pass_through == 0,
     "qatq_lte_raw": transferred <= raw if raw else False,
     "qatq_lte_zstd": transferred <= zstd_bytes if zstd_bytes else False,
@@ -1513,10 +1586,11 @@ report = {
     "status": "pass" if passed else "fail",
     "manifest": str(manifest_path),
     "checks": checks,
-    "raw_f32le_baseline_bytes": raw,
+    "dtype": manifest.get("dtype"),
+    "raw_tensor_bytes": raw,
     "qatq_transferred_bytes": transferred,
-    "zstd_raw_f32le_bytes": zstd_bytes,
-    "lz4_raw_f32le_bytes": lz4_bytes,
+    "zstd_tensor_bytes": zstd_bytes,
+    "lz4_tensor_bytes": lz4_bytes,
     "qatq_ratio_vs_raw": ratio(transferred, raw),
     "zstd_ratio_vs_raw": ratio(zstd_bytes, raw),
     "lz4_ratio_vs_raw": ratio(lz4_bytes, raw),
@@ -1737,6 +1811,13 @@ cleanup_cmd() {
     [[ "$count" == 0 ]] || die "could not verify network interface deletion: $eni"
   fi
   if [[ -n "$RUN_DIR" && "$RUN_DIR" == */"$RUN_ID" ]]; then
+    local arm
+    for arm in bfloat16 float32; do
+      if [[ -d "$RUN_DIR/$arm" && ! -L "$RUN_DIR/$arm" ]]; then
+        rm -f -- "$RUN_DIR/$arm/checkpoint.capture.json" "$RUN_DIR/$arm/checkpoint.capture.zst" \
+          "$RUN_DIR/$arm/checkpoint.restore.json" "$RUN_DIR/$arm/checkpoint.restore.json.download" || return 1
+      fi
+    done
     rm -f -- "$RUN_DIR/checkpoint.capture.json" "$RUN_DIR/checkpoint.capture.zst" \
       "$RUN_DIR/checkpoint.restore.json" "$RUN_DIR/checkpoint.restore.json.download" \
       "$RUN_DIR/checkpoint.rejected.json.download" || return 1
@@ -1748,6 +1829,30 @@ cleanup_cmd() {
   rm -f "$PEM_FILE" || return 1
   json_set "$STATE_FILE" cleanup_verified_at "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" || return 1
   log "cleanup complete"
+}
+
+reset_precision_target() {
+  stop_tunnel
+  stop_recovery_ssh_master
+  # This isolated worker owns one disposable transaction. Retain the first
+  # arm's evidence on the host until termination; never share its ledger.
+  ssh_target 'bash -se' <<'RESET'
+set -eu
+pid=$(cat /tmp/permeant-logs/receiver.pid)
+[[ "$pid" =~ ^[1-9][0-9]*$ ]]
+grep -aq vllm_runtime_receiver.py "/proc/$pid/cmdline"
+kill "$pid"
+for attempt in {1..60}; do
+  kill -0 "$pid" 2>/dev/null || break
+  sleep 1
+done
+if kill -0 "$pid" 2>/dev/null; then exit 1; fi
+mkdir -m 700 /tmp/permeant-first-arm
+mv /home/ubuntu/recovery-authority /tmp/permeant-vllm-state /tmp/permeant-vllm-runtime-probe.json /tmp/permeant-first-arm/
+for f in /tmp/permeant-vllm-runtime-state.json /tmp/permeant-vllm-reverse-runtime-state.json; do
+  if [[ -f "$f" ]]; then mv "$f" /tmp/permeant-first-arm/; fi
+done
+RESET
 }
 
 run_cmd() {
@@ -1785,6 +1890,11 @@ run_cmd() {
     *) die "PERMEANT_FULL_KV_RESTORE must be 0 or enabled with the fast recovery path" ;;
   esac
 
+  case "$PERMEANT_NATIVE_KV:$PERMEANT_BINARY_INJECTOR:$PERMEANT_TRANSFER_QUANTIZATION" in
+    0:*|1:1:qatq) ;;
+    *) die "native KV requires binary injector and qatq" ;;
+  esac
+  [[ "$PERMEANT_ALLOW_BF16_TO_FP16" =~ ^[01]$ ]] || die "invalid BF16 conversion flag"
   case "$PERMEANT_BINARY_INJECTOR:$PERMEANT_FULL_KV_RESTORE" in
     0:*|1:1) ;;
     *) die "PERMEANT_BINARY_INJECTOR requires the full KV restore drill" ;;
@@ -1807,27 +1917,74 @@ run_cmd() {
     *) die "PERMEANT_RECOVERY_FAILURE_PROBES requires the integrity recovery drill" ;;
   esac
 
+  case "$PERMEANT_CHECKPOINT_FORMAT:$PERMEANT_NATIVE_KV:$PERMEANT_PRECISION_PAIR" in
+    PKC1:*|PKC2:1:0) ;;
+    *) die "PKC2 requires single-arm native recovery; precision pairs require PKC1" ;;
+  esac
+  local arms=(single)
+  if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
+    [[ "$AWS_INSTANCE_TYPE:$PERMEANT_NATIVE_KV:$PERMEANT_FULL_KV_RESTORE:$PERMEANT_ALLOW_BF16_TO_FP16" == g4dn.xlarge:1:1:1 &&
+       "$PERMEANT_BUILD_PROFILE:$PERMEANT_SEQ_LEN:$PERMEANT_CONTINUATION_MAX_TOKENS:$PERMEANT_RECOVERY_FAILURE_PROBES" == release:1920:128:0 &&
+       "$PERMEANT_VLLM_MODEL_REVISION" == 7ae557604adf67be50417f59c2c2f167def9a775 &&
+       "${PERMEANT_STREAM_WINDOW_CHUNKS:-8}" == 32 ]] || die "paired comparison requires pinned full Qwen recovery profile"
+    arms=(bfloat16 float32)
+    if (( RANDOM % 2 )); then arms=(float32 bfloat16); fi
+  elif [[ "$PERMEANT_PRECISION_PAIR" != 0 ]]; then
+    die "invalid precision pair flag"
+  fi
+  if production_transport_enabled; then
+    local verify_help
+    verify_help="$(openssl verify -help 2>&1 || true)"
+    if [[ "$verify_help" != *-verify_hostname* && -x /opt/homebrew/opt/openssl@3/bin/openssl ]]; then
+      openssl() { /opt/homebrew/opt/openssl@3/bin/openssl "$@"; }
+      verify_help="$(openssl verify -help 2>&1 || true)"
+    fi
+    [[ "$verify_help" == *-verify_hostname* && "$verify_help" == *-x509_strict* ]] ||
+      die "production WSS requires OpenSSL with hostname and strict certificate verification"
+  fi
   create_state
   rm -f "$PERMEANT_STATE_DIR/latest"
   ln -s "$RUN_DIR" "$PERMEANT_STATE_DIR/latest"
   log "state file: $STATE_FILE"
   trap '( if [[ -n "$(public_ip)" ]]; then collect_artifacts; fi ) || true; cleanup_cmd "$STATE_FILE" || true' EXIT
   refresh_source_continuation
+  local root_run="$RUN_DIR" arm restart=""
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     CHECKPOINT_SHA="$(shasum -a 256 "$RUN_DIR/checkpoint.capture.json" | cut -d ' ' -f 1)"
     [[ -z "${PERMEANT_EXPECTED_CHECKPOINT_SHA:-}" || "$CHECKPOINT_SHA" == "$PERMEANT_EXPECTED_CHECKPOINT_SHA" ]] || die "checkpoint differs from expected baseline"
+  fi
+  if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
+    python3 "$ROOT_DIR/scripts/precision-pair.py" prepare "$root_run"
+    json_set "$STATE_FILE" precision_order "${arms[*]}"
   fi
   discover_network
   write_remote_scripts
   provision
   generate_production_transport_certs
   copy_repo_and_setup
+  copy_production_transport_certs_to_target
+  copy_agent_graph_package_to_target
+  for arm in "${arms[@]}"; do
+  if [[ "$arm" != single ]]; then
+    if [[ -n "$PRECISION_ARM" ]]; then
+      reset_precision_target
+      restart=next-arm
+    fi
+    PRECISION_ARM="$arm"
+    RUN_DIR="$root_run/$arm"
+    TARGET_LOG_DIR="$RUN_DIR/target-logs"
+    TARGET_PROBE_LOCAL="$RUN_DIR/vllm-runtime-probe.json"
+    TARGET_REVERSE_RUNTIME_STATE_LOCAL="$RUN_DIR/vllm-reverse-runtime-state.json"
+    PERMEANT_EXPECTED_CHECKPOINT_SHA="$(head -1 "$ROOT_DIR/docs/native-kv-samples.jsonl" | python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$arm")"
+    CHECKPOINT_SHA="$(shasum -a 256 "$RUN_DIR/checkpoint.capture.json" | cut -d ' ' -f 1)"
+    [[ "$CHECKPOINT_SHA" == "$PERMEANT_EXPECTED_CHECKPOINT_SHA" ]] || die "arm checkpoint changed"
+    write_remote_scripts
+    log "starting paired recovery: $arm"
+  fi
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     prepare_trusted_recovery
   fi
-  copy_production_transport_certs_to_target
-  copy_agent_graph_package_to_target
-  start_target
+  start_target "$restart"
   start_tunnel
   if [[ "$PERMEANT_INTEGRITY_RECOVERY_DRILL" == "1" ]]; then
     if [[ "$PERMEANT_RECOVERY_SSH_REUSE" == "1" ]]; then
@@ -1996,6 +2153,7 @@ print(json.dumps({
     "cross_host_clock_uncertainty_ms": (high - low) / 2_000_000,
     "recovery_ssh_reuse_enabled": sys.argv[7] == "1",
     "checkpoint_restore_codec": sys.argv[8],
+    "checkpoint_transport": "ssh-stream" if sys.argv[7:9] == ["1", "zstd"] else "scp",
     "checkpoint_artifact_bytes": int(sys.argv[9]),
     "checkpoint_plaintext_bytes": int(sys.argv[10]),
     "checkpoint_artifact_sha256": sys.argv[11],
@@ -2014,12 +2172,466 @@ print(json.dumps({
 PY
   fi
   run_agent_activity_return_home
+  if [[ "$arm" != single ]]; then
+    cp "$ROOT_DIR/$(json_get "$STATE_FILE" manifest)" "$RUN_DIR/manifest.json"
+  fi
+  done
+  RUN_DIR="$root_run"
+  if [[ "$PERMEANT_PRECISION_PAIR" == 1 ]]; then
+    python3 "$ROOT_DIR/scripts/precision-pair.py" compare "$RUN_DIR" | tee "$RUN_DIR/precision-comparison.json"
+  fi
   cleanup_cmd "$STATE_FILE"
   trap - EXIT
   log "run complete: $RUN_DIR"
 }
 
+run_isolated_seed() {
+  local revision="$1" status=0 logs="$RUN_DIR/target-logs/seed-recovery.log"
+  local action="${2:-recover}" vault=vault
+  if [[ "$action" == preflight ]]; then
+    logs="$RUN_DIR/target-logs/seed-preflight.log"
+  elif [[ "$action" == warm || "$action" == race ]]; then
+    vault=private/vault
+  elif [[ "$action" != recover && "$action" != adaptive ]]; then
+    return 2
+  fi
+  # Keep the workload disconnected. Only the outer provisioning shell reads
+  # the unit journal, including on failure, before EXIT terminates the worker.
+  ssh_target "sudo systemd-run --wait --collect --unit=permeant-seed --uid=ubuntu \
+    -p PrivateNetwork=yes -p RuntimeMaxSec=720 -p UMask=0077 \
+    --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
+    -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
+    -E PATH=/home/ubuntu/seed/.venv/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin \
+    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_offhost.py $action $vault \
+    target/release/examples/seed_codec $revision result.json" </dev/null || status=$?
+  if ! ssh_target 'sudo journalctl --no-pager -o cat -n 300 -u permeant-seed.service' > "$logs"; then
+    log "could not retrieve complete seed recovery journal"
+  fi
+  if [[ "$status" != 0 ]]; then
+    log "isolated recovery failed ($status); private diagnostics: $logs"
+    return "$status"
+  fi
+}
+
+start_seed_standby() {
+  local revision="$1" suffix="${2:-}"
+  case "$suffix" in ""|-a|-b) ;; *) return 2 ;; esac
+  ssh_target "sudo systemd-run --collect --unit=permeant-standby$suffix --uid=ubuntu \
+    -p PrivateNetwork=yes -p RuntimeMaxSec=960 -p UMask=0077 -p NoNewPrivileges=yes \
+    -p InaccessiblePaths=/home/ubuntu/seed/private \
+    --working-directory=/home/ubuntu/seed -E HF_HUB_OFFLINE=1 -E VLLM_HOST_IP=127.0.0.1 \
+    -E VLLM_ENABLE_V1_MULTIPROCESSING=0 -E HOME=/home/ubuntu \
+    -E PATH=/home/ubuntu/seed/.venv/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin \
+    /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_vllm.py $revision standby$suffix.sock" </dev/null || return 1
+  ssh_target "bash -se -- '$suffix'" <<'WAIT_STANDBY'
+for attempt in {1..360}; do
+  systemctl is-active --quiet "permeant-standby$1.service" || exit 1
+  if [[ -S "/home/ubuntu/seed/standby$1.sock" ]]; then exit 0; fi
+  sleep 2
+done
+exit 1
+WAIT_STANDBY
+}
+
+seed_standby_log() {
+  ssh_target "sudo journalctl --no-pager -o cat -n 600 -u 'permeant-standby*.service'" \
+    > "$RUN_DIR/target-logs/seed-standby.log" || log "standby journal unavailable"
+}
+
+seed_startup_check() {
+  local revision="$1" attempt=1 answer tree
+  until run_isolated_seed "$revision" preflight; do
+    [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 && "$attempt" -lt 4 ]] || return 1
+    mv "$RUN_DIR/target-logs/seed-preflight.log" "$RUN_DIR/target-logs/seed-preflight-$attempt.log" || return 1
+    log "Preflight failed. Type retry within 300 seconds to retest the committed engine adapter on this worker."
+    read -r -t 300 answer || return 1
+    [[ "$answer" == retry ]] || return 1
+    tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')" || return 1
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_vllm.py |
+      ssh_target 'tar -xf - -C /home/ubuntu/seed' || return 1
+    json_set "$STATE_FILE" seed_adapter_tree "$tree" || return 1
+    attempt=$((attempt+1))
+  done
+}
+
+seed_recovery() {
+  [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge ]] || die "seed recovery requires one g4dn.xlarge"
+  local mode=recover vault=vault publish_action=publish
+  case "${PERMEANT_SEED_PREWARM:-0}" in
+    0) ;;
+    1) mode=warm; vault=private/vault ;;
+    2) mode=race; vault=private/vault ;;
+    native) mode=native; vault=private/vault ;;
+    adaptive) mode=adaptive; publish_action=adaptive-publish ;;
+    *) die "PERMEANT_SEED_PREWARM must be 0, 1, 2, native or adaptive" ;;
+  esac
+  umask 077
+  local revision=7ae557604adf67be50417f59c2c2f167def9a775
+  local snapshot="$ROOT_DIR/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/$revision"
+  local python="$ROOT_DIR/.venv-mlx/bin/python" tree ip
+  [[ -x "$python" && -d "$snapshot" ]] || die "missing offline MLX fixture"
+  PYTHONPATH="$ROOT_DIR/scripts" "$python" -B -c 'import seed_mlx,sys,pathlib; seed_mlx.verify(pathlib.Path(sys.argv[1]))' "$snapshot"
+  tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+  git -C "$ROOT_DIR" diff --quiet HEAD -- scripts crates Cargo.toml Cargo.lock adapters || die "commit the drill first"
+  PERMEANT_MIGRATION_TRANSPORT=ssh-tunnel
+  PERMEANT_SEQ_LEN=1936
+  PERMEANT_CONTINUATION_MAX_TOKENS=112
+  PERMEANT_VLLM_MODEL_REVISION="$revision"
+  PERMEANT_BUILD_PROFILE=release
+  create_state
+  trap 'cleanup_cmd "$STATE_FILE" || log "cleanup failed: $STATE_FILE"' EXIT
+  log "seed state: $STATE_FILE"
+  json_set "$STATE_FILE" target_git_tree "$tree"
+  discover_network
+  provision
+  ip="$(public_ip)"
+  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates adapters/vllm_real_runtime_target.py scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_live.py,_adaptive.py,-target-setup.sh} |
+    ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
+  ssh_target "bash /home/ubuntu/seed/scripts/seed-target-setup.sh $mode"
+  if [[ "$mode" == adaptive ]]; then
+    log "adaptive benchmark will prewarm once inside the isolated service"
+  elif [[ "$mode" != recover ]]; then
+    ssh_target 'mkdir -m 700 /home/ubuntu/seed/private'
+    local suffix engines=("")
+    if [[ "$mode" == race ]]; then engines=(-a -b); fi
+    # Stagger memory profiling and compilation, not the recovery requests.
+    for suffix in "${engines[@]}"; do
+      if start_seed_standby "$revision" "$suffix"; then
+        log "standby$suffix ready without source input"
+        continue
+      fi
+      seed_standby_log
+      [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]] || die "passive engine startup failed"
+      log "Standby failed. Type retry within 300 seconds to retry startup on this worker."
+      local answer
+      read -r -t 300 answer || return 1
+      [[ "$answer" == retry ]] || return 1
+      start_seed_standby "$revision" "$suffix" || { seed_standby_log; return 1; }
+    done
+    if [[ "$mode" == race ]]; then
+      ssh_target 'test -S /home/ubuntu/seed/standby-a.sock && test -S /home/ubuntu/seed/standby-b.sock'
+    fi
+    log "passive engine ready with no source input"
+  else
+    seed_startup_check "$revision"
+  fi
+  log "publishing witnessed generations"
+  if [[ "$mode" == native ]]; then
+    "$python" -B "$ROOT_DIR/scripts/seed_live.py" source "$snapshot" ssh -T -o BatchMode=yes \
+      -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
+      "sudo -n systemd-run --quiet --pipe --wait --collect --unit=permeant-native --uid=ubuntu \
+       -p PrivateNetwork=yes -p RuntimeMaxSec=190 -p UMask=0077 \
+       --working-directory=/home/ubuntu/seed /home/ubuntu/seed/.venv/bin/python -u -B scripts/seed_live.py target" \
+      | tee "$RUN_DIR/publication.json" || { seed_standby_log; return 1; }
+  else
+    "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+      -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$ip" \
+      "cd /home/ubuntu/seed && .venv/bin/python -B scripts/seed_offhost.py $publish_action $vault target/release/examples/seed_codec" \
+      | tee "$RUN_DIR/publication.json"
+    log "source terminated; starting loopback-only recovery"
+    if ! run_isolated_seed "$revision" "$mode"; then
+      if [[ "$mode" != recover && "$mode" != adaptive ]]; then seed_standby_log; fi
+      if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
+        log "Recovery failed. Holding the isolated worker for diagnostics for up to 300 seconds; press Enter to clean up."
+        read -r -t 300 _ || true
+      fi
+      return 1
+    fi
+  fi
+  if [[ "$mode" != recover && "$mode" != adaptive ]]; then seed_standby_log; fi
+  scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
+  python3 - "$RUN_DIR" <<'PY'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+report = json.loads((root/"result.json").read_text())
+if report["seed_pins"] != json.loads((root/"publication.json").read_text())["pins"]:
+    raise SystemExit("recovered generation differs from publication")
+print(json.dumps(report, indent=2))
+PY
+  cleanup_cmd "$STATE_FILE"
+  trap - EXIT
+}
+
+seed_pair_cleanup() {
+  local left right failed=0
+  ( if [[ -f "$PAIR_A" ]]; then cleanup_cmd "$PAIR_A"; fi ) &
+  left=$!
+  ( if [[ -f "$PAIR_B" ]]; then cleanup_cmd "$PAIR_B"; fi ) &
+  right=$!
+  wait "$left" || failed=1
+  wait "$right" || failed=1
+  return "$failed"
+}
+
+seed_pair_setup() {
+  RUN_ID="$PAIR_ID-$1"
+  create_state
+  json_set "$STATE_FILE" target_git_tree "$tree"
+  discover_network
+  provision
+  git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,-target-setup.sh} |
+    ssh_target 'mkdir -m 700 /home/ubuntu/seed && tar -xf - -C /home/ubuntu/seed'
+  ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh' </dev/null
+  ssh_target 'mkdir -m 700 /home/ubuntu/seed/private && sudo -n iptables -V' </dev/null
+  start_seed_standby "$revision" || { seed_standby_log; return 1; }
+}
+
+seed_pair_ip() {
+  aws ec2 describe-instances --region "$AWS_REGION" --instance-ids "$(json_get "$1" instance_id)" \
+    --query 'Reservations[0].Instances[0].PrivateIpAddress' --output text
+}
+
+seed_pair() {
+  [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge ]] || die "seed pair requires two g4dn.xlarge"
+  umask 077
+  local revision=7ae557604adf67be50417f59c2c2f167def9a775
+  local snapshot="$ROOT_DIR/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/$revision"
+  local python="$ROOT_DIR/.venv-mlx/bin/python" tree left right failed=0 a b server
+  PYTHONPATH="$ROOT_DIR/scripts" "$python" -B -c 'import seed_mlx,sys,pathlib; seed_mlx.verify(pathlib.Path(sys.argv[1]))' "$snapshot"
+  tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+  git -C "$ROOT_DIR" diff --quiet HEAD -- scripts crates Cargo.toml Cargo.lock adapters || die "commit the drill first"
+  PERMEANT_MIGRATION_TRANSPORT=ssh-tunnel
+  PERMEANT_SEQ_LEN=1936
+  PERMEANT_CONTINUATION_MAX_TOKENS=112
+  PERMEANT_VLLM_MODEL_REVISION="$revision"
+  PERMEANT_BUILD_PROFILE=release
+  PAIR_ID="$(date -u '+%Y%m%d-%H%M%S')"
+  PAIR_A="$PERMEANT_STATE_DIR/$PAIR_ID-a/state.json"
+  PAIR_B="$PERMEANT_STATE_DIR/$PAIR_ID-b/state.json"
+  [[ ! -e "$PAIR_A" && ! -e "$PAIR_B" ]] || die "existing pair"
+  trap 'seed_pair_cleanup || log "check cleanup for $PAIR_ID"' EXIT
+  log "pair $PAIR_ID: starting two independent T4 engines"
+  seed_pair_setup a &
+  left=$!
+  seed_pair_setup b &
+  right=$!
+  wait "$left" || failed=1
+  wait "$right" || failed=1
+  [[ "$failed" == 0 ]] || die "pair setup failed"
+  load_state "$PAIR_A"
+  a="$(seed_pair_ip "$PAIR_A")"
+  b="$(seed_pair_ip "$PAIR_B")"
+  [[ "$a" != "$b" && "$a" =~ ^[0-9.]+$ && "$b" =~ ^[0-9.]+$ ]] || die "expected distinct hosts"
+  aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$(security_group_id)" \
+    --ip-permissions "IpProtocol=tcp,FromPort=19443,ToPort=19443,IpRanges=[{CidrIp=$b/32,Description=seed-peer}]" >/dev/null
+  log "preparing private peer link"
+  ssh_target 'cd seed/private && umask 077 && openssl rand -out link.secret 32 && openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=seed-authority -addext subjectAltName=DNS:seed-authority -keyout link.key -out link.crt 2>/dev/null && tar -cf - link.secret link.crt' |
+    ( load_state "$PAIR_B"; ssh_target 'tar -xf - -C seed/private' )
+  ( load_state "$PAIR_B"; ssh_target 'test -S seed/standby.sock' )
+  ssh_target 'test -S seed/standby.sock'
+  "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$(public_ip)" \
+    "cd seed && .venv/bin/python -B scripts/seed_offhost.py publish private/vault target/release/examples/seed_codec" \
+    | tee "$RUN_DIR/publication.json"
+  log "source terminated; starting partition and crash drill"
+  ssh_target "cd seed && .venv/bin/python -B scripts/seed_cross.py serve $b $a" > "$RUN_DIR/server.log" &
+  server=$!
+  for _ in {1..100}; do
+    if grep -qx ready "$RUN_DIR/server.log"; then break; fi
+    sleep 0.1
+  done
+  grep -qx ready "$RUN_DIR/server.log" || die "authority not ready"
+  ( load_state "$PAIR_B"; ssh_target "cd seed && .venv/bin/python -B scripts/seed_cross.py peer $a" ) | tee "$RUN_DIR/peer.json"
+  wait "$server"
+  scp_from_target /home/ubuntu/seed/result.json "$RUN_DIR/result.json"
+  "$python" -B - "$RUN_DIR" <<'PY'
+import json, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+report = json.loads((root/"result.json").read_text())
+pub = json.loads((root/"publication.json").read_text())
+peer = json.loads((root/"peer.json").read_text())
+if not pub["source_terminated"] or report["seed_pins"] != pub["pins"] or peer["retry"] != report["remote_retry"]:
+    raise SystemExit("inconsistent evidence")
+print(json.dumps(report, indent=2))
+PY
+  trap - EXIT
+  seed_pair_cleanup
+}
+
+seed_ha_cleanup() {
+  local witness failed=0
+  if [[ "${PERMEANT_SEED_DEBUG:-0}" == 1 && -t 0 ]]; then
+    log "failure: up to 180s for diagnostics on this cluster; Enter cleans up now"
+    read -r -t 180 _ || true
+  fi
+  ( if [[ -f "$HA_C" ]]; then cleanup_cmd "$HA_C"; fi ) &
+  witness=$!
+  seed_survivor_cleanup || failed=1
+  wait "$witness" || failed=1
+  return "$failed"
+}
+
+seed_survivor_cleanup() {
+  local extra failed=0
+  if [[ "$COMMAND" == seed-threshold && -f "$HA_D" ]]; then
+    ( cleanup_cmd "$HA_D" ) &
+    extra=$!
+  fi
+  seed_pair_cleanup || failed=1
+  if [[ -n "${extra:-}" ]]; then wait "$extra" || failed=1; fi
+  return "$failed"
+}
+
+seed_ha_setup() {
+  RUN_ID="$PAIR_ID-$1"
+  if [[ "$1" == c || "$1" == d ]]; then
+    AWS_INSTANCE_TYPE=t3.small
+    AWS_AMI_ID="$witness_ami"
+  fi
+  create_state
+  json_set "$STATE_FILE" target_git_tree "$tree"
+  discover_network
+  provision
+  ssh_target 'mkdir -m 700 seed seed/private && sudo -n iptables -V' </dev/null
+  if [[ "$1" == c || "$1" == d ]]; then
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_{ha_controller,mlx,ha,independent,offhost,quorum,cross,drill,vllm}.py |
+      ssh_target 'tar -xf - -C seed'
+  else
+    git -C "$ROOT_DIR" archive "$tree" Cargo.toml Cargo.lock crates scripts/seed{_drill.py,_mlx.py,_vllm.py,_offhost.py,_cross.py,_quorum.py,_ha.py,_ha_controller.py,_independent.py,-target-setup.sh} |
+      ssh_target 'tar -xf - -C seed'
+  fi
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    git -C "$ROOT_DIR" archive "$tree" scripts/seed_{threshold,four}.py scripts/seed-threshold-setup.sh |
+      ssh_target 'tar -xf - -C seed'
+    ssh_target 'bash seed/scripts/seed-threshold-setup.sh' </dev/null
+    if [[ "$1" == d ]]; then return 0; fi
+  fi
+  ssh_target 'cd seed && python3 -B scripts/seed_ha_controller.py install' </dev/null
+  if [[ "$1" != c ]]; then
+    ssh_target 'bash /home/ubuntu/seed/scripts/seed-target-setup.sh' </dev/null
+    start_seed_standby "$revision" || { seed_standby_log; return 1; }
+  fi
+}
+
+seed_ha_ingress() {
+  local group clients="{CidrIp=$a/32}"
+  if [[ "$COMMAND" == seed-independent || "$COMMAND" == seed-threshold ]]; then
+    clients="$clients,{CidrIp=$b/32},{CidrIp=$c/32}"
+  fi
+  group="$(json_get "$1" security_group_id)"
+  aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$group" \
+    --ip-permissions "IpProtocol=tcp,FromPort=2380,ToPort=2380,IpRanges=[{CidrIp=$2/32},{CidrIp=$3/32}]" \
+      "IpProtocol=tcp,FromPort=2379,ToPort=2379,IpRanges=[$clients]" >/dev/null
+}
+
+seed_independent() {
+  local target controller="$ROOT_DIR/scripts/seed_independent_controller.py"
+  local holders=("$PAIR_A" "$PAIR_B")
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    holders+=("$HA_D")
+    aws ec2 authorize-security-group-ingress --region "$AWS_REGION" \
+      --group-id "$(json_get "$HA_D" security_group_id)" --ip-permissions \
+      "IpProtocol=tcp,FromPort=19445,ToPort=19445,IpRanges=[{CidrIp=$a/32}]" \
+      "IpProtocol=tcp,FromPort=19446,ToPort=19446,IpRanges=[{CidrIp=$b/32}]" >/dev/null
+  fi
+  for target in "${holders[@]}"; do
+    aws ec2 authorize-security-group-ingress --region "$AWS_REGION" \
+      --group-id "$(json_get "$target" security_group_id)" \
+      --ip-permissions "IpProtocol=tcp,FromPort=19444,ToPort=19444,IpRanges=[{CidrIp=$c/32}]" >/dev/null
+  done
+  # Both AMIs are x86_64 Ubuntu; only C runs the publication supervisor.
+  ssh_target 'cd seed && tar -cf - target/release/examples/seed_codec' |
+    ( load_state "$HA_C"; ssh_target 'tar -xf - -C seed' )
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    cluster_args=("$PAIR_A" "$PAIR_B" "$HA_C" "$HA_D" "$a" "$b" "$c" "$(seed_pair_ip "$HA_D")")
+    "$python" -B "$controller" configure "$snapshot" "${cluster_args[@]}"
+  else
+    "$python" -B "$ROOT_DIR/scripts/seed_ha_controller.py" independent "${cluster_args[@]}"
+  fi
+  "$python" -B "$controller" publish "$snapshot" "${cluster_args[@]}"
+  log "terminating publication supervisor and leader before recovery"
+  ( cleanup_cmd "$HA_C" )
+  "$python" -B "$controller" recover "$snapshot" "${cluster_args[@]}"
+}
+
+seed_ha() {
+  [[ "$AWS_INSTANCE_TYPE" == g4dn.xlarge && "$AWS_REGION" == us-east-1 ]] || die "requires us-east-1 T4 pair"
+  umask 077
+  local revision=7ae557604adf67be50417f59c2c2f167def9a775
+  local snapshot="$ROOT_DIR/.hf-cache/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/$revision"
+  local python="$ROOT_DIR/.venv-mlx/bin/python" tree left right witness failed=0 a b c
+  local witness_ami=ami-0bc61800db4b2b4d5
+  PYTHONPATH="$ROOT_DIR/scripts" "$python" -B -c 'import seed_mlx,sys,pathlib; seed_mlx.verify(pathlib.Path(sys.argv[1]))' "$snapshot"
+  tree="$(git -C "$ROOT_DIR" rev-parse 'HEAD^{tree}')"
+  git -C "$ROOT_DIR" diff --quiet HEAD -- scripts crates Cargo.toml Cargo.lock adapters || die "commit the drill first"
+  PERMEANT_MIGRATION_TRANSPORT=ssh-tunnel
+  PERMEANT_SEQ_LEN=1936
+  PERMEANT_CONTINUATION_MAX_TOKENS=112
+  PERMEANT_VLLM_MODEL_REVISION="$revision"
+  PERMEANT_BUILD_PROFILE=release
+  PAIR_ID="$(date -u '+%Y%m%d-%H%M%S')"
+  PAIR_A="$PERMEANT_STATE_DIR/$PAIR_ID-a/state.json"
+  PAIR_B="$PERMEANT_STATE_DIR/$PAIR_ID-b/state.json"
+  HA_C="$PERMEANT_STATE_DIR/$PAIR_ID-c/state.json"
+  HA_D="$PERMEANT_STATE_DIR/$PAIR_ID-d/state.json"
+  [[ ! -e "$PAIR_A" && ! -e "$PAIR_B" && ! -e "$HA_C" && ! -e "$HA_D" ]] || die "existing cluster"
+  trap 'seed_ha_cleanup || log "check cleanup for $PAIR_ID"' EXIT
+  log "cluster $PAIR_ID: starting two T4 engines and a CPU voter"
+  seed_ha_setup a &
+  left=$!
+  seed_ha_setup b &
+  right=$!
+  seed_ha_setup c &
+  witness=$!
+  local fourth=""
+  if [[ "$COMMAND" == seed-threshold ]]; then
+    log "starting separate CPU share holder for signed corruption test"
+    seed_ha_setup d &
+    fourth=$!
+  fi
+  wait "$left" || failed=1
+  wait "$right" || failed=1
+  wait "$witness" || failed=1
+  if [[ -n "$fourth" ]]; then wait "$fourth" || failed=1; fi
+  [[ "$failed" == 0 ]] || die "cluster setup failed"
+  load_state "$PAIR_A"
+  a="$(seed_pair_ip "$PAIR_A")"
+  b="$(seed_pair_ip "$PAIR_B")"
+  c="$(seed_pair_ip "$HA_C")"
+  [[ "$a" != "$b" && "$b" != "$c" && "$a" != "$c" ]] || die "duplicate addresses"
+  seed_ha_ingress "$PAIR_A" "$b" "$c"
+  seed_ha_ingress "$PAIR_B" "$a" "$c"
+  seed_ha_ingress "$HA_C" "$a" "$b"
+  aws ec2 authorize-security-group-ingress --region "$AWS_REGION" --group-id "$(security_group_id)" \
+    --ip-permissions "IpProtocol=tcp,FromPort=19443,ToPort=19443,IpRanges=[{CidrIp=$b/32}]" >/dev/null
+  local controller="$ROOT_DIR/scripts/seed_ha_controller.py"
+  local cluster_args=("$PAIR_A" "$PAIR_B" "$HA_C" "$a" "$b" "$c")
+  if [[ "$COMMAND" == seed-independent || "$COMMAND" == seed-threshold ]]; then
+    seed_independent
+    trap - EXIT
+    seed_survivor_cleanup
+    return
+  fi
+  log "configuring authenticated voters and transferring leadership"
+  "$python" -B "$controller" configure "${cluster_args[@]}"
+  "$python" -B "$ROOT_DIR/scripts/seed_source.py" "$snapshot" ssh -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" -i "$PEM_FILE" "ubuntu@$(public_ip)" \
+    "cd seed && .venv/bin/python -B scripts/seed_ha.py publish $a $b $c" \
+    | tee "$RUN_DIR/publication.json"
+  log "source terminated; starting quorum recovery"
+  "$python" -B "$controller" run "${cluster_args[@]}"
+  log "terminating isolated witness before final majority transaction"
+  ( cleanup_cmd "$HA_C" )
+  ssh_target "cd seed && .venv/bin/python -B scripts/seed_ha.py audit $a $b" | tee "$RUN_DIR/audit.json"
+  trap - EXIT
+  seed_pair_cleanup
+}
+
 case "$COMMAND" in
+  seed-ha|seed-independent|seed-threshold)
+    apply_validation_profile_cache_spec
+    seed_ha
+    ;;
+  seed-pair)
+    apply_validation_profile_cache_spec
+    seed_pair
+    ;;
+  seed-recovery)
+    apply_validation_profile_cache_spec
+    seed_recovery
+    ;;
   preflight)
     apply_validation_profile_cache_spec
     preflight_cmd

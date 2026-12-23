@@ -25,6 +25,18 @@ def main() -> int:
         request = load_json_stdin()
 
         fixture_path = os.environ.get("PERMEANT_EXTRACTOR_FIXTURE")
+        fmt = request.get("tensor_format")
+        if fmt in ("PKC1", "PKC2"):
+            limit = 512 * 1024**2
+            if fixture_path:
+                with open(fixture_path, "rb") as f:
+                    body = f.read(limit + 1)
+            else:
+                body = load_hook(os.environ["PERMEANT_EXTRACTOR_HOOK"])(request)
+            if not isinstance(body, bytes) or not body.startswith(fmt.encode()) or len(body) > limit:
+                raise AdapterError(f"expected bounded {fmt} checkpoint")
+            sys.stdout.buffer.write(body)
+            return 0
         if fixture_path:
             dump_json_stdout(normalize_extractor_payload(load_json_file(fixture_path)))
             return 0

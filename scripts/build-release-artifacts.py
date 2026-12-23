@@ -79,7 +79,7 @@ def run(command: list[str]) -> None:
 def binary_path_for_target(target: str, *, explicit_binary: Path | None) -> Path:
     if explicit_binary is not None:
         return explicit_binary
-    target_dir = ROOT / "target"
+    target_dir = ROOT / os.environ.get("CARGO_TARGET_DIR", "target")
     if target == host_target():
         return target_dir / "release" / BIN_NAME
     return target_dir / target / "release" / BIN_NAME
@@ -87,7 +87,10 @@ def binary_path_for_target(target: str, *, explicit_binary: Path | None) -> Path
 
 def build_target(target: str, *, skip_build: bool, explicit_binary: Path | None) -> Path:
     if not skip_build:
-        command = ["cargo", "build", "--locked", "--release", "-p", PACKAGE]
+        # Optimize the distributed executable without slowing ordinary workspace builds.
+        command = ["cargo", "build", "--locked", "--release", "-p", PACKAGE,
+                   "--bin", BIN_NAME, "--features", "ember",
+                   "--config", 'profile.release.lto="fat"']
         if target != host_target():
             command.extend(["--target", target])
         run(command)
@@ -95,6 +98,9 @@ def build_target(target: str, *, skip_build: bool, explicit_binary: Path | None)
     binary = binary_path_for_target(target, explicit_binary=explicit_binary)
     if not binary.is_file():
         raise SystemExit(f"built binary not found for {target}: {binary}")
+    if not skip_build and target == host_target():
+        for command in ("ember-resume", "seed-recover", "seed-archive", "voter"):
+            subprocess.run([binary, command, "--help"], check=True, stdout=subprocess.DEVNULL)
     return binary
 
 
@@ -138,6 +144,15 @@ def stage_artifact(version: str, target: str, binary: Path, out_dir: Path) -> Pa
     shutil.copy2(binary, stage / "bin" / BIN_NAME)
     copy_if_exists(ROOT / "LICENSE", stage / "LICENSE")
     copy_if_exists(ROOT / "README.md", stage / "README.md")
+    for relative in ("docs/seed-recover.md", "docs/native-voters.md", "docs/start.md", "docs/ember.md",
+                     "deploy/systemd/user/permeant-voter.service",
+                     "deploy/systemd/user/permeant-archive.service",
+                     "deploy/systemd/user/permeant-standby.service",
+                     "deploy/systemd/user/permeant-publish.socket",
+                     "deploy/systemd/user/permeant-publish@.service"):
+        destination = stage / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, destination)
 
     install = stage / "INSTALL.md"
     install.write_text(
@@ -150,7 +165,12 @@ def stage_artifact(version: str, target: str, binary: Path, out_dir: Path) -> Pa
                 "",
                 "Add the bundled `bin` directory to your `PATH`, or copy `bin/permeant-cli` to a directory already on your `PATH`.",
                 "",
-                "Verify the downloaded archive against `checksums.txt` before installing.",
+                "Verify the archive against the matching platform checksum list before installing.",
+                "",
+                "Ember is compiled into the executable. Model weights are separate.",
+                "For supervised recovery, run `permeant-cli seed-recover --config recovery.json --watch`.",
+                "Provision the quorum and service credentials first; see docs/seed-recover.md.",
+                "Run permeant-cli seed-archive --config archive.json to deliver service effects.",
                 "",
                 "Run the starter migration demo:",
                 "",

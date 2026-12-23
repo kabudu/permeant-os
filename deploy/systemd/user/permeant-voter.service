@@ -1,0 +1,13 @@
+[Unit]
+Description=PermeantOS native recovery voter
+
+[Service]
+WorkingDirectory=%h/.config/permeant
+UMask=0077
+NoNewPrivileges=yes
+ExecStart=%h/.local/bin/permeant-cli voter --config voter.json
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

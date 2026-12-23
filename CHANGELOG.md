@@ -7,6 +7,26 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
+PermeantOS can now resume supported text jobs on a standby after the original machine disappears. Agent Seeds ships as an opt-in preview in the standard Linux and Apple silicon binaries.
+
+### Highlights
+
+- **Automatic recovery:** A publisher saves signed, encrypted checkpoints and a standby can resume from the last approved one without transferring the model cache.
+- **Ember:** The built-in Rust CPU engine uses local weights without a GPU, Python or an inference server for CPU recovery.
+- **Single writer:** Three native voters coordinate ownership so a stale publisher cannot commit through the protected path.
+- **Migration:** Binary buffers preserve native tensor precision, with QATQ 0.9.2 available for compression.
+- **Simpler CLI:** Start with `permeant-cli demo`, inspect build capabilities with `permeant-cli doctor`, or list tests with `permeant-cli drills`.
+
+### Install and upgrade
+
+Verify your platform archive against its checksum list, extract it and put the executable on your PATH. Existing `starter-demo` commands still work. Rust users building the preview from source should enable `--features ember`. Weights, credentials and voter databases are separate.
+
+### Preview scope
+
+Completed recovery tests reproduced all 128 reference tokens, rejected stale writes and recorded one SQLite report across two consumers. Cross-host drills also exercised leadership changes with delayed writes. These tests cover specific configurations, not arbitrary agents or external effects. Real recovery requires an approved model, an independent standby and a voting majority. [Read the setup guide](https://github.com/kabudu/permeant-os/blob/v0.3.0/docs/seed-recover.md).
+
 ## [0.2.0] - 2026-11-25
 
 PermeantOS adds an opt-in integrity-recovery preview. On a pinned MLX-to-vLLM setup, a controlled integrity alert fences the source, restores a verified off-host checkpoint, and resumes with exact continuation before enabling target writes.
@@ -677,7 +697,8 @@ The live result uses Qwen2.5-0.5B-Instruct, vLLM 0.23.0 and a Tesla T4. It tests
 - Initial research preview tag for the live KV-cache migration prototype.
 - GitHub issue and pull request templates.
 
-[Unreleased]: https://github.com/kabudu/permeant-os/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/kabudu/permeant-os/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/kabudu/permeant-os/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/kabudu/permeant-os/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kabudu/permeant-os/compare/v0.1.0-research-preview...v0.1.0
 [0.1.32-real-release-plan-gate]: https://github.com/kabudu/permeant-os/compare/v0.1.31-signed-release-workflow...v0.1.32-real-release-plan-gate

@@ -1,3 +1,7 @@
+#[cfg(feature = "ember")]
+pub(super) mod ember;
+pub(super) mod seed;
+
 use anyhow::{ensure, Context, Result};
 use permeant_transpiler::{
     decode_qatq_phase2_transfer, encode_qatq_exact_f32le_transfer, QATQ_EXACT_F32LE_STORAGE,

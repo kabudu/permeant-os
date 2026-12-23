@@ -48,6 +48,26 @@ jobs:
 
       - name: Test workspace
         run: cargo test --locked
+      - name: Test optional Ember CLI without model weights
+        run: cargo test --locked -p permeant-cli --features ember --test ember --test command_surface
+
+      - name: Verify off-host recovery with the native seed codec
+        run: |
+          cargo build --locked -p usxf-core --example seed_codec
+          cargo build --locked -p permeant-cli --example seed_live --example seed_adaptive
+          python3 -m venv "$RUNNER_TEMP/seed-tests"
+          "$RUNNER_TEMP/seed-tests/bin/python" -m pip install pytest
+          PERMEANT_TEST_SEED_CODEC="$PWD/target/debug/examples/seed_codec" \
+            PERMEANT_TEST_SEED_LIVE="$PWD/target/debug/examples/seed_live" \
+            PERMEANT_TEST_SEED_ADAPTIVE="$PWD/target/debug/examples/seed_adaptive" \
+            "$RUNNER_TEMP/seed-tests/bin/python" -m pytest -q tests/test_seed_offhost.py tests/test_seed_live.py tests/test_seed_adaptive.py
+
+      - name: Verify native voter majority, restart and cluster isolation
+        run: |
+          cargo test --locked -p permeant-cli --features ember --bin permeant-cli
+          cargo build --locked -p permeant-cli --features ember --bin permeant-cli
+          EMBER_TEST_BIN_DIR="$PWD/target/debug" \
+            "$RUNNER_TEMP/seed-tests/bin/python" -m pytest -q tests/test_native_voter.py
 
       - name: Run starter migration demo
         run: cargo run --locked --bin permeant-cli -- starter-demo --seq-len 128 --out-dir /tmp/permeantos-starter-demo --timeout-seconds 30
@@ -93,6 +113,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest jsonschema requests numpy
+
+      - name: Enable native KV placement and readback tests on CPU
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -c "import torch"
 
       - name: Run Python tests
         run: python -m pytest tests

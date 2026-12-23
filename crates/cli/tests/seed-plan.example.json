@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "path": "seed",
+      "permitted": true,
+      "cache_verified": false,
+      "base_verified": false,
+      "fetch_bytes": 0,
+      "working_bytes": 0,
+      "local_us": 2900000
+    },
+    {
+      "path": "delta",
+      "permitted": true,
+      "cache_verified": true,
+      "base_verified": true,
+      "fetch_bytes": 1500000,
+      "working_bytes": 23592960,
+      "local_us": 2700000
+    },
+    {
+      "path": "full",
+      "permitted": true,
+      "cache_verified": true,
+      "base_verified": false,
+      "fetch_bytes": 21000000,
+      "working_bytes": 23592960,
+      "local_us": 2800000
+    }
+  ],
+  "budget": {
+    "bytes_per_second": 20000000,
+    "max_fetch_bytes": 25000000,
+    "max_working_bytes": 33554432,
+    "deadline_us": 10000000,
+    "require_exact_cache": false
+  }
+}

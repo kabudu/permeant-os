@@ -15,6 +15,7 @@ EXPECTED_PACKAGES = {
     "permeant-injector",
     "permeant-orchestrator",
     "permeant-qatq-migration",
+    "permeant-ember",
     "permeant-transpiler",
     "permeant-transport",
     "permeantos",

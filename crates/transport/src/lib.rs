@@ -606,10 +606,7 @@ pub async fn recv_message(stream: &mut TcpStream) -> Result<MigrationMessage> {
 /// Verifies if a payload chunk has the matching CRC32 checksum.
 pub fn verify_chunk_crc32(chunk: &MigrationMessage) -> Result<bool> {
     if let MigrationMessage::PayloadChunk { data, crc32, .. } = chunk {
-        let mut hasher = crc32fast::Hasher::new();
-        hasher.update(data);
-        let computed = hasher.finalize();
-        Ok(computed == *crc32)
+        Ok(compute_crc32(data) == *crc32)
     } else {
         bail!("Message is not a payload chunk");
     }
@@ -617,9 +614,7 @@ pub fn verify_chunk_crc32(chunk: &MigrationMessage) -> Result<bool> {
 
 /// Computes CRC32 checksum of data.
 pub fn compute_crc32(data: &[u8]) -> u32 {
-    let mut hasher = crc32fast::Hasher::new();
-    hasher.update(data);
-    hasher.finalize()
+    crc32fast::hash(data)
 }
 
 fn encode_message(msg: &MigrationMessage) -> Result<Vec<u8>> {
@@ -653,10 +648,9 @@ fn encode_message(msg: &MigrationMessage) -> Result<Vec<u8>> {
             Ok(out)
         }
         _ => {
-            let json = serde_json::to_vec(msg)?;
-            let mut out = Vec::with_capacity(1 + json.len());
+            let mut out = Vec::with_capacity(128);
             out.push(FRAME_KIND_JSON);
-            out.extend_from_slice(&json);
+            serde_json::to_writer(&mut out, msg)?;
             Ok(out)
         }
     }

@@ -66,6 +66,11 @@ def test_release_artifact_builder_emits_manifest_checksums_and_archive():
         root = "permeantos-v0.1.99-test-test-target"
         assert len(raw_names) == len(names)
         assert f"{root}/bin/permeant-cli" in names
+        assert f"{root}/docs/seed-recover.md" in names
+        assert f"{root}/docs/native-voters.md" in names
+        assert f"{root}/deploy/systemd/user/permeant-voter.service" in names
+        assert f"{root}/deploy/systemd/user/permeant-standby.service" in names
+        assert not any(name.endswith(".py") for name in names)
         assert f"{root}/INSTALL.md" in names
         assert f"{root}/LICENSE" in names
         with tarfile.open(archive, "r:gz") as tar:

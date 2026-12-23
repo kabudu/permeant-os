@@ -106,6 +106,7 @@ The first publishable crate set should be split by API stability:
 | `permeant-injector` | Target runtime adapter boundary | Metadata complete, publishable through real-release workflow |
 | `permeant-orchestrator` | Migration orchestration and commit coordination | Metadata complete, publishable through real-release workflow |
 | `permeant-qatq-migration` | Exact typed QATQ migration artifact manifests and restore validation | Metadata complete, publishable through real-release workflow |
+| `permeant-ember` | Optional offline Agent Seed decoder | Publish before the CLI; weights excluded |
 | `permeant-cli` | Binary CLI package | Metadata complete, publishable through real-release workflow |
 | external `qatq` | QATQ exact transfer-compression codec | Consumed from crates.io as `qatq = "0.1.1"` |
 

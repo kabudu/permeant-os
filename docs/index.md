@@ -1,11 +1,19 @@
-# PermeantOS Documentation Hub
+# PermeantOS documentation
 
-PermeantOS is a validated early platform for live AI agent state migration.
-This hub maps the repository documentation by task so new users and
-contributors can get from installation to evidence to adapter work without
-reading the whole history.
+[Start with two local examples](start.md): move a test job, then recover one
+after a bad token. No GPU, cloud account or model download required.
 
-## Start Here
+## Choose a task
+
+| I want to… | Start here |
+| --- | --- |
+| Move work between machines | [Supported models and runtimes](model-runtime-validation-matrix.md) · [Adapter protocol](runtime-adapter-protocol.md) |
+| Understand what moves with the agent | [Memory, tools and files](agent-memory-graph.md) |
+| Recover automatically (preview) | [Service setup](seed-recover.md) · [Who can write](native-voters.md) · [Ember CPU inference](ember.md) |
+| Review the Agent Seeds design | [Proposal](agent-seeds.md) · [Experiments](seed-drill.md) · [Release notes](releases/v0.3.0.md) |
+| Check a claim | [Migration evidence](evidence-index.md) · [Historical benchmarks](migration-snapshot.md) · [Recovery tests](seed-drill.md) |
+
+## Installation and releases
 
 - [README](../README.md): project status, supported paths, and quick start.
 - [Deployment and testing guide](deployment-and-testing-guide.md): local daemon,
@@ -103,5 +111,5 @@ reading the whole history.
 - GitHub Release publishing, Rust crate publishing, and signed macOS assets are
   enabled only through the guarded manual `Real Release` workflow and protected
   environments. Python package publishing remains deferred.
-- QATQ is being matured separately before it is folded back into PermeantOS as
-  a production codec.
+- Agent Seeds is a development preview. A successful simulation does not
+  qualify a model for live migration or a service for automatic recovery.

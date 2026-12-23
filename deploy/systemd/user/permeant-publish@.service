@@ -1,0 +1,14 @@
+[Unit]
+Description=PermeantOS trusted seed publisher
+
+[Service]
+WorkingDirectory=%h/.config/permeant
+UMask=0077
+NoNewPrivileges=yes
+StandardOutput=null
+StandardError=journal
+RuntimeDirectory=permeant-%i
+RuntimeDirectoryMode=0700
+RuntimeMaxSec=610
+StandardInput=socket
+ExecStart=%h/.local/bin/permeant-cli seed-publish --config recovery.json --job - --state-dir %t/permeant-%i/pairs

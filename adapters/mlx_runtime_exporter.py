@@ -26,6 +26,11 @@ def _provider_hook():
 
 def _call_provider(hook, request: dict):
     result = hook(request)
+    fmt = request.get("tensor_format")
+    if fmt in ("PKC1", "PKC2"):
+        if not isinstance(result, bytes) or not result.startswith(fmt.encode()):
+            raise AdapterError(f"provider does not support {fmt}")
+        return result
     return normalize_extractor_payload(result)
 
 
@@ -92,9 +97,12 @@ class Exporter(BaseHTTPRequestHandler):
                 request.setdefault("action", "import_reverse_runtime_state")
                 payload = _call_import_provider(self.provider, request)
             self.send_response(200)
-            self.send_header("Content-Type", "application/json")
+            binary = isinstance(payload, bytes)
+            body = payload if binary else json.dumps(payload).encode("utf-8")
+            self.send_header("Content-Type", "application/octet-stream" if binary else "application/json")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(json.dumps(payload).encode("utf-8"))
+            self.wfile.write(body)
         except AdapterError as exc:
             self._reject(400, {"error": str(exc)})
         except json.JSONDecodeError as exc:

@@ -1,9 +1,17 @@
+#[cfg(all(feature = "ember", unix))]
+mod ember_failover;
 mod integrity_drill;
+mod native;
+mod seed_plan;
+#[cfg(feature = "ember")]
+mod seed_recover;
+#[cfg(all(feature = "ember", unix))]
+mod voter;
 
 use anyhow::{bail, Context, Result};
 use chrono::Utc;
-use clap::{Parser, Subcommand, ValueEnum};
-use std::collections::{HashMap, HashSet};
+use clap::{CommandFactory, FromArgMatches, Parser, Subcommand, ValueEnum};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use tokio::net::{TcpListener, TcpStream};
@@ -28,8 +36,7 @@ use usxf_core::{
 };
 
 #[derive(Parser, Debug)]
-#[command(name = "permeantos-cli")]
-#[command(about = "PermeantOS State-Fluid Hypervisor Control CLI", long_about = None)]
+#[command(name = "permeant-cli", version, about = "Move and recover AI agents")]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -62,6 +69,146 @@ impl TransferCodec {
 
 #[derive(Subcommand, Debug)]
 enum Commands {
+    /// Show built-in capabilities offline, without reading credentials
+    Doctor {
+        /// Print a single JSON object for scripts
+        #[arg(long)]
+        json: bool,
+    },
+    /// List recovery tests without starting one
+    Drills,
+    /// Serve one member of a fixed three-host native recovery quorum
+    #[cfg(all(feature = "ember", unix))]
+    Voter {
+        /// Private voter settings, TLS directory and persistent database path
+        #[arg(long)]
+        config: PathBuf,
+        /// First start only: create a new database (voter 1 bootstraps the roster)
+        #[arg(long)]
+        init: bool,
+    },
+    /// Deliver confirmed service effects to operator-approved destinations
+    #[cfg(all(unix, feature = "ember"))]
+    SeedArchive {
+        /// Operator settings and mTLS paths
+        #[arg(long)]
+        config: PathBuf,
+        /// Validate configuration and voting membership without delivering
+        #[arg(long, conflicts_with = "once")]
+        check: bool,
+        /// Process at most one pending effect and exit
+        #[arg(long)]
+        once: bool,
+    },
+    /// Verify a live token stream and publish signed checkpoints
+    #[cfg(all(unix, feature = "ember"))]
+    SeedPublish(seed_recover::publish::Args),
+    /// Recover a verified seed, fence the source and commit a continuation
+    #[cfg(feature = "ember")]
+    #[command(
+        display_order = 1,
+        after_help = "Standby:      permeant-cli seed-recover --config recovery.json --watch > receipt.json\nCheck first:  permeant-cli seed-recover --config recovery.json --check < pair.json\nRecover:      permeant-cli seed-recover --config recovery.json < pair.json > receipt.json\n\nRequires three native voters and local Ember (MLX only for runtime handoff). Writes one token result to the quorum.\nWorkflow jobs can queue a durable archive write. See docs/seed-recover.md for setup."
+    )]
+    SeedRecover {
+        /// Trusted operator settings; never take configuration from the seed
+        #[arg(long)]
+        config: PathBuf,
+        /// Check approval and local runtime without fencing or writing
+        #[arg(long)]
+        check: bool,
+        /// Recover after publication stops; service mode watches successive jobs
+        #[arg(long, conflicts_with = "check")]
+        watch: bool,
+    },
+    /// Test losing the source and its first replacement
+    #[cfg(all(feature = "ember", unix))]
+    EmberFailoverDrill(ember_failover::Bundle),
+    /// Test a write in flight when the authority fails
+    #[cfg(all(feature = "ember", unix))]
+    EmberQuorumDrill {
+        #[command(flatten)]
+        bundle: ember_failover::Bundle,
+        #[command(flatten)]
+        quorum: ember_failover::Quorum,
+    },
+    /// Generate tokens locally without permission to write
+    #[cfg(feature = "ember")]
+    EmberResume {
+        /// Require the original F32 profile
+        #[arg(long, conflicts_with_all = ["mixed","int8"])]
+        f32: bool,
+        /// Native BF16 weights and F32 accumulation; requires a continuation pin
+        #[arg(long, conflicts_with = "int8")]
+        mixed: bool,
+        #[arg(long)]
+        int8: bool,
+        #[arg(long)]
+        weights: PathBuf,
+        #[arg(long, value_parser=clap::value_parser!(u8).range(1..=128))]
+        tokens: u8,
+    },
+    /// Test offline recovery on CPU
+    #[cfg(feature = "ember")]
+    EmberDrill {
+        /// Use the F32 baseline instead of the preferred recovery profile
+        #[arg(long, conflicts_with_all = ["mixed","int8"])]
+        f32: bool,
+        #[arg(long, conflicts_with = "int8")]
+        mixed: bool,
+        #[arg(long)]
+        int8: bool,
+        #[arg(long)]
+        weights: PathBuf,
+    },
+    /// Test switching from Ember to MLX
+    #[cfg(feature = "ember")]
+    EmberHandoffDrill {
+        #[arg(long, required_unless_present = "artifact_origin")]
+        snapshot: Option<PathBuf>,
+        /// Operator-approved HTTPS mirror for a fresh model and runtime
+        #[arg(
+            long,
+            group = "runtime_source",
+            conflicts_with = "snapshot",
+            requires = "runtime_sha256"
+        )]
+        artifact_origin: Option<String>,
+        /// Trusted PEM CA for the mirror (defaults to system roots)
+        #[arg(long, requires = "artifact_origin")]
+        artifact_ca: Option<PathBuf>,
+        /// Start speculative Ember replay on verified weights before MLX staging finishes
+        #[arg(long, requires = "artifact_origin")]
+        weights_first: bool,
+        /// Authenticate and prefill the first two layers during weight transfer
+        #[arg(long, requires = "artifact_origin", conflicts_with = "weights_first")]
+        progressive: bool,
+        /// Retrieve losslessly compressed model and runtime blocks
+        #[arg(long, requires = "progressive")]
+        compact: bool,
+        #[arg(long)]
+        mlx_python: PathBuf,
+        /// Operator-approved seed_mlx.py (never supplied by a seed)
+        #[arg(long)]
+        mlx_script: PathBuf,
+        /// Provision an offline site-packages bundle and retain the worker across requests
+        #[arg(long, group = "runtime_source", requires = "runtime_sha256")]
+        runtime_bundle: Option<PathBuf>,
+        /// Independently trusted bundle digest, not a value supplied by the seed
+        #[arg(long, requires = "runtime_source")]
+        runtime_sha256: Option<String>,
+    },
+    /// Compare approved recovery options without running them
+    SeedPlan,
+    /// Check a seed without taking ownership
+    SeedVerify,
+    /// Test recovery after a corrupted token
+    SeedIntegrityDrill {
+        #[arg(long)]
+        state_dir: PathBuf,
+        /// Inject a changed token here; no alert is sent to the supervisor
+        #[arg(long, default_value_t = 5, value_parser = clap::value_parser!(u32).range(2..=64))]
+        fault_at: u32,
+    },
     #[command(hide = true)]
     IntegrityToolSigner { state_dir: PathBuf },
     #[command(hide = true)]
@@ -80,7 +227,7 @@ enum Commands {
         #[arg(long, conflicts_with_all = ["completed", "interrupt_activation", "interrupt_completion", "contend"])]
         file_effect: bool,
     },
-    /// Exercise integrity-triggered recovery and compare exact codecs locally
+    /// Test fault detection and compare compression methods
     IntegrityDrill {
         #[arg(long, default_value_t = 5, value_parser = clap::value_parser!(u8).range(1..=20))]
         trials: u8,
@@ -112,7 +259,11 @@ enum Commands {
         #[arg(long)]
         agent_graph_manifest: Option<String>,
     },
-    /// Run a one-command local starter migration demo on loopback
+    /// Simulate a local migration and save a report (no model or GPU)
+    #[command(
+        visible_alias = "demo",
+        after_help = "Try: permeant-cli demo --seq-len 128\nLook for success: true in .permeant-demo/starter-demo-report.json."
+    )]
     StarterDemo {
         #[arg(short, long, default_value_t = 512)]
         seq_len: usize,
@@ -130,11 +281,304 @@ enum Commands {
     },
 }
 
-#[tokio::main]
-async fn main() -> Result<()> {
-    let cli = Cli::parse();
+fn read_replay<T: serde::de::DeserializeOwned>() -> Result<T> {
+    use std::io::{self, Read};
+    use usxf_core::agent_seed::MAX_REPLAY_REQUEST_BYTES;
 
-    match cli.command {
+    let mut buf = Vec::new();
+    io::stdin()
+        .take((MAX_REPLAY_REQUEST_BYTES + 1) as u64)
+        .read_to_end(&mut buf)?;
+    if buf.len() > MAX_REPLAY_REQUEST_BYTES {
+        bail!("oversized replay request");
+    }
+    serde_json::from_slice(&buf).map_err(|_| anyhow::anyhow!("invalid replay request"))
+}
+
+#[cfg(feature = "ember")]
+fn precision(int8: bool, mixed: bool, f32: bool) -> Option<permeant_ember::Precision> {
+    use permeant_ember::Precision;
+    if mixed {
+        Some(Precision::Mixed)
+    } else if int8 {
+        Some(Precision::Int8)
+    } else if f32 {
+        Some(Precision::F32)
+    } else {
+        None
+    }
+}
+
+#[cfg(feature = "ember")]
+fn ember_resume(
+    path: &Path,
+    count: usize,
+    requested: Option<permeant_ember::Precision>,
+) -> Result<()> {
+    use permeant_ember::Precision;
+    use std::io::{self, IsTerminal, Write};
+    use usxf_core::agent_seed::ReplayPair;
+    if io::stdout().is_terminal() || io::stdin().is_terminal() {
+        bail!("Ember requires private piped input and output");
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct ExactReplay {
+        pair: usxf_core::agent_seed::ReplayPair,
+        expected_sha256: String,
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(untagged)]
+    enum Request {
+        Checked(ExactReplay),
+        Legacy(ReplayPair),
+    }
+    let (pair, expected, mode) = match read_replay::<Request>()? {
+        Request::Checked(checked) => (
+            checked.pair,
+            Some(checked.expected_sha256),
+            requested.unwrap_or_else(Precision::preferred_recovery),
+        ),
+        Request::Legacy(pair) if requested.is_none_or(|m| m == Precision::F32) => {
+            (pair, None, Precision::F32)
+        }
+        Request::Legacy(_) => bail!("Ember replay refused"),
+    };
+    let now = || u64::try_from(Utc::now().timestamp());
+    let run = || -> Result<Vec<u8>> {
+        mode.preflight(&pair, now()?, count)?;
+        let engine = permeant_ember::Ember::load_as(path, mode)?;
+        let generated = engine.resume(&pair, now()?, count)?;
+        mode.preflight(&pair, now()?, count)?;
+        let bytes: Vec<_> = generated
+            .tokens
+            .into_iter()
+            .flat_map(u32::to_le_bytes)
+            .collect();
+        if expected.is_some_and(|pin| pin != compute_sha256(&bytes)) {
+            bail!("continuation differs");
+        }
+        Ok(bytes)
+    };
+    let bytes = run().map_err(|_| anyhow::anyhow!("Ember replay refused"))?;
+    io::stdout().lock().write_all(&bytes)?;
+    Ok(())
+}
+
+fn verify_seed() -> Result<()> {
+    let pair: usxf_core::agent_seed::ReplayPair = read_replay()?;
+    let seed = pair
+        .verify(Utc::now().timestamp().try_into()?)
+        .map_err(|_| anyhow::anyhow!("seed replay refused"))?;
+    println!(
+        "{}",
+        serde_json::json!({
+            "profile": "PAS1-greedy-pair",
+            "generation": seed.boundary.generation,
+            "token_count": seed.tokens.len(),
+            "evaluated_count": seed.boundary.evaluated_count,
+            "envelope_bytes": pair.records.each_ref().map(|record| record.wire.len()),
+            "write_authorised": false,
+        })
+    );
+    Ok(())
+}
+
+fn command() -> clap::Command {
+    use std::fmt::Write;
+    let cmd = Cli::command();
+    let mut help = String::from(
+        "PermeantOS - move an AI agent or recover interrupted work\n\nUsage: permeant-cli <COMMAND> [OPTIONS]\n\nStart here:\n  demo                   Simulate a local move (alias for starter-demo)\n  doctor                 Show what this build supports offline\n",
+    );
+    for (group, names) in [
+        (
+            "Agent Seeds (preview) - operate a standby",
+            &["seed-publish", "seed-recover", "seed-archive", "voter"][..],
+        ),
+        (
+            "Check or replay without taking ownership",
+            &["seed-verify", "seed-plan", "ember-resume"][..],
+        ),
+        ("Migration", &["daemon", "sim-migrate", "inspect"][..]),
+        ("Testing", &["drills"][..]),
+    ] {
+        let mut commands = names
+            .iter()
+            .filter_map(|name| cmd.find_subcommand(name))
+            .peekable();
+        if commands.peek().is_some() {
+            let _ = writeln!(help, "\n{group}:");
+        }
+        for sub in commands {
+            let _ = writeln!(
+                help,
+                "  {:22} {}",
+                sub.get_name(),
+                sub.get_about().cloned().unwrap_or_default()
+            );
+        }
+    }
+    if !cfg!(feature = "ember") {
+        help.push_str("\nFor seed-recover and local inference, build with --features ember.\n");
+    }
+    help.push_str(
+        "\nUse permeant-cli <COMMAND> --help for options or --version for the build version.\n",
+    );
+    cmd.override_help(help)
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::from_arg_matches(&command().get_matches()).unwrap_or_else(|e| e.exit());
+    execute(cli.command)
+}
+
+#[tokio::main]
+async fn execute(command: Commands) -> Result<()> {
+    match command {
+        Commands::Doctor { json } => {
+            let ember = cfg!(feature = "ember");
+            let service = cfg!(all(feature = "ember", unix));
+            if json {
+                println!(
+                    "{}",
+                    serde_json::json!({
+                        "version": env!("CARGO_PKG_VERSION"), "offline": true,
+                        "ember": ember, "seed_service": service
+                    })
+                );
+            } else {
+                println!(
+                    "PermeantOS {} - offline build check",
+                    env!("CARGO_PKG_VERSION")
+                );
+                println!("Local simulation: available (permeant-cli demo)");
+                println!("Ember: {}", if ember { "included" } else { "not included" });
+                if service {
+                    println!("Agent Seeds service: included (preview)");
+                } else {
+                    println!("Agent Seeds service: requires a Unix build with --features ember");
+                }
+                println!("Model files, credentials and voters were not checked.");
+            }
+        }
+        Commands::Drills => {
+            println!("Local and distributed tests. Use disposable infrastructure.");
+            for sub in Cli::command()
+                .get_subcommands()
+                .filter(|s| s.get_name().ends_with("-drill"))
+            {
+                println!(
+                    "  {:24} {}",
+                    sub.get_name(),
+                    sub.get_about().cloned().unwrap_or_default()
+                );
+            }
+            println!("Run permeant-cli <DRILL> --help for requirements.");
+        }
+        #[cfg(all(feature = "ember", unix))]
+        Commands::Voter { config, init } => voter::run(config, init).await?,
+        #[cfg(all(unix, feature = "ember"))]
+        Commands::SeedArchive {
+            config,
+            check,
+            once,
+        } => seed_recover::authority::archive::run(config, check, once).await?,
+        #[cfg(all(unix, feature = "ember"))]
+        Commands::SeedPublish(args) => args.run().await?,
+        #[cfg(feature = "ember")]
+        Commands::SeedRecover {
+            config,
+            check,
+            watch,
+        } => seed_recover::run(config, check, watch).await?,
+        #[cfg(all(feature = "ember", unix))]
+        Commands::EmberFailoverDrill(bundle) => {
+            tokio::task::spawn_blocking(move || bundle.run(None)).await??;
+        }
+        #[cfg(all(feature = "ember", unix))]
+        Commands::EmberQuorumDrill { bundle, quorum } => {
+            tokio::task::spawn_blocking(move || bundle.run(Some(quorum))).await??;
+        }
+        #[cfg(feature = "ember")]
+        Commands::EmberResume {
+            f32,
+            weights,
+            tokens,
+            int8,
+            mixed,
+        } => {
+            tokio::task::spawn_blocking(move || {
+                ember_resume(&weights, tokens.into(), precision(int8, mixed, f32))
+            })
+            .await??;
+        }
+        #[cfg(feature = "ember")]
+        Commands::EmberDrill {
+            f32,
+            weights,
+            int8,
+            mixed,
+        } => {
+            tokio::task::spawn_blocking(move || {
+                integrity_drill::ember::run(
+                    &weights,
+                    precision(int8, mixed, f32)
+                        .unwrap_or_else(permeant_ember::Precision::preferred_recovery),
+                )
+            })
+            .await??;
+        }
+        #[cfg(feature = "ember")]
+        Commands::EmberHandoffDrill {
+            snapshot,
+            artifact_origin,
+            artifact_ca,
+            weights_first,
+            progressive,
+            compact,
+            mlx_python,
+            mlx_script,
+            runtime_bundle,
+            runtime_sha256,
+        } => {
+            tokio::task::spawn_blocking(move || {
+                if let Some(origin) = artifact_origin {
+                    return integrity_drill::ember::fetch_handoff(
+                        &mlx_python,
+                        &mlx_script,
+                        &origin,
+                        artifact_ca.as_deref(),
+                        if compact {
+                            integrity_drill::ember::Retrieval::Compact
+                        } else if progressive {
+                            integrity_drill::ember::Retrieval::Progressive
+                        } else if weights_first {
+                            integrity_drill::ember::Retrieval::WeightsFirst
+                        } else {
+                            integrity_drill::ember::Retrieval::Serial
+                        },
+                        runtime_sha256.as_deref().context("missing runtime pin")?,
+                    );
+                }
+                integrity_drill::ember::handoff(
+                    snapshot.as_deref().context("missing snapshot")?,
+                    &mlx_python,
+                    &mlx_script,
+                    runtime_bundle.as_deref().zip(runtime_sha256.as_deref()),
+                    None,
+                )
+            })
+            .await??;
+        }
+        Commands::SeedPlan => seed_plan::run()?,
+        Commands::SeedVerify => verify_seed()?,
+        Commands::SeedIntegrityDrill {
+            state_dir,
+            fault_at,
+        } => {
+            tokio::task::spawn_blocking(move || integrity_drill::seed::run(&state_dir, fault_at))
+                .await??;
+        }
         Commands::IntegrityToolSigner { state_dir } => {
             integrity_drill::run_tool_signer(&state_dir)?
         }
@@ -304,7 +748,39 @@ async fn handle_migration_connection(
             serde_json::from_slice(&plaintext).context("Failed to deserialize USXF header")?;
 
         validate_header(&header).context("USXF metadata validation failed")?;
+        let is_native = native::is_native(&header);
+        if std::env::var("PERMEANT_CHECKPOINT_FORMAT").as_deref() == Ok("PKC2")
+            && !header
+                .transfer_quantization
+                .as_ref()
+                .is_some_and(|q| q.scheme == native::TOKEN_SCHEME)
+        {
+            bail!("runtime token history required");
+        }
+        if std::env::var("PERMEANT_NATIVE_KV").as_deref() == Ok("1") && !is_native {
+            bail!("native checkpoint required");
+        }
+        if is_native {
+            let spec = &header.model_cache_spec;
+            native::validate_geometry(
+                spec.n_layers,
+                header.block_hashes.len(),
+                spec.n_kv_heads,
+                spec.head_dim,
+                header.block_size,
+                native::format(&header.dtype).2,
+            )?;
+            if header.block_hashes.iter().collect::<HashSet<_>>().len() != header.block_hashes.len()
+            {
+                bail!("duplicate native block identity");
+            }
+        } else if header.dtype != ExchangeDtype::Float32 {
+            bail!("legacy transfer requires float32");
+        }
         if let Some(digest) = recovery_checkpoint_digest()? {
+            if is_native && header.checksum != format!("sha256:{digest}") {
+                bail!("native checkpoint checksum differs from trusted pin");
+            }
             let expected_ids =
                 checkpoint_block_ids(&digest, header.seq_len.div_ceil(header.block_size));
             if header.block_hashes != expected_ids {
@@ -327,6 +803,12 @@ async fn handle_migration_connection(
     println!("[Daemon] Streaming payload chunks starting...");
     let expected_blocks = header.seq_len.div_ceil(header.block_size);
     let mut accumulated_blocks: HashMap<String, HashMap<String, Tensor>> = HashMap::new();
+    let native_mode = native::is_native(&header);
+    let mut native_blocks = if native_mode {
+        vec![Vec::new(); expected_blocks]
+    } else {
+        Vec::new()
+    };
     let mut received_chunks: HashSet<(u32, u32, String)> = HashSet::new();
 
     for _ in 0..(header.model_cache_spec.n_layers * 2 * expected_blocks) {
@@ -351,7 +833,26 @@ async fn handle_migration_connection(
                 &tensor_name,
                 &mut received_chunks,
             )?;
-            let expected_float_count = block_float_count(&header, &tensor_name);
+            let expected_float_count = block_float_count(&header)?;
+            if native_mode {
+                let b = chunk_index as usize;
+                let layer = layer_index as usize;
+                let key = tensor_name.ends_with(".key");
+                let ordinal = (layer * expected_blocks + b) * 2 + usize::from(!key);
+                if ordinal != received_chunks.len() - 1 {
+                    bail!("native chunks out of order");
+                }
+                let raw =
+                    native::decode(&data, codec.as_ref(), &header.dtype, expected_float_count)?;
+                let spec = &header.model_cache_spec;
+                let mut shape = vec![1, spec.n_kv_heads, header.block_size, spec.head_dim];
+                if key {
+                    shape.swap(2, 3);
+                }
+                native_blocks[b].push((tensor_name, shape, raw));
+                send_message(socket, &MigrationMessage::ChunkAck { chunk_index }).await?;
+                continue;
+            }
             let decrypted_data = match header
                 .transfer_quantization
                 .as_ref()
@@ -467,8 +968,18 @@ async fn handle_migration_connection(
         println!("[Daemon] Injecting staged blocks into KVConnectorBase_V1...");
         // The header owns the logical order. Legacy repeated token hashes
         // still register once; recovery IDs have already been checked above.
-        for hash in &header.block_hashes {
-            if let Some(tensors) = accumulated_blocks.remove(hash) {
+        if native_mode {
+            native::verify(&header, &native_blocks)?;
+        }
+        for (idx, hash) in header.block_hashes.iter().enumerate() {
+            if native_mode {
+                injector.inject_native(
+                    hash,
+                    header.block_size,
+                    native::format(&header.dtype).0,
+                    &native_blocks[idx],
+                )?;
+            } else if let Some(tensors) = accumulated_blocks.remove(hash) {
                 injector.inject_block_tensors(hash.clone(), tensors)?;
             }
         }
@@ -627,11 +1138,8 @@ struct MigrationManifest {
     uncompressed_bytes: u64,
     transferred_bytes: u64,
     compression_ratio: f64,
-    raw_f32le_baseline_bytes: u64,
-    zstd_raw_f32le_bytes: u64,
-    zstd_raw_f32le_ratio: f64,
-    lz4_raw_f32le_bytes: u64,
-    lz4_raw_f32le_ratio: f64,
+    #[serde(flatten)]
+    baselines: serde_json::Value,
     qatq_compressed_chunks: u64,
     qatq_pass_through_chunks: u64,
     qatq_compressed_bytes: u64,
@@ -705,30 +1213,60 @@ fn elapsed_ms(start: std::time::Instant) -> f64 {
     start.elapsed().as_secs_f64() * 1000.0
 }
 
-async fn drain_chunk_acks(socket: &mut TcpStream, pending: &mut Vec<u32>) -> Result<()> {
-    for expected in pending.drain(..) {
+#[derive(Default)]
+struct PendingChunks {
+    queue: VecDeque<(u32, usize)>,
+    bytes: usize,
+}
+
+impl PendingChunks {
+    fn push(&mut self, index: u32, bytes: usize) -> Result<()> {
+        self.bytes = self
+            .bytes
+            .checked_add(bytes)
+            .context("unacknowledged payload byte count overflow")?;
+        self.queue.push_back((index, bytes));
+        Ok(())
+    }
+
+    async fn acknowledge(&mut self, socket: &mut TcpStream) -> Result<()> {
+        let &(expected, bytes) = self.queue.front().context("empty ACK queue")?;
         match timeout(Duration::from_secs(30), recv_message(socket)).await?? {
             MigrationMessage::ChunkAck { chunk_index } if chunk_index == expected => {}
             other => bail!("Unexpected response for chunk {expected}: {other:?}"),
         }
+        self.queue.pop_front();
+        self.bytes -= bytes;
+        Ok(())
     }
-    Ok(())
-}
 
-async fn drain_stream_batch(
-    socket: &mut TcpStream,
-    pending: &mut Vec<u32>,
-    pending_bytes: &mut usize,
-    profile: &mut StreamingProfile,
-) -> Result<()> {
-    if !pending.is_empty() {
+    // Legacy batches drain completely. Wide windows keep the remaining
+    // chunks in flight while the sender fills newly acknowledged slots.
+    async fn make_room(
+        &mut self,
+        socket: &mut TcpStream,
+        profile: &mut StreamingProfile,
+        next: Option<usize>,
+    ) -> Result<()> {
         let started = std::time::Instant::now();
-        drain_chunk_acks(socket, pending).await?;
-        profile.ack_wait_ms += elapsed_ms(started);
-        profile.ack_batches += 1;
-        *pending_bytes = 0;
+        let before = self.queue.len();
+        let window = profile.window_chunks;
+        if let Some(bytes) = next {
+            while wide_window_needs_drain(window, self.bytes, bytes)? || self.queue.len() >= window
+            {
+                self.acknowledge(socket).await?;
+            }
+        } else {
+            while !self.queue.is_empty() {
+                self.acknowledge(socket).await?;
+            }
+        }
+        if before != self.queue.len() {
+            profile.ack_wait_ms += elapsed_ms(started);
+            profile.ack_batches += 1;
+        }
+        Ok(())
     }
-    Ok(())
 }
 
 #[derive(serde::Serialize)]
@@ -845,6 +1383,8 @@ struct AgentGraphPackageArtifact {
 
 #[derive(Default)]
 struct TransferCompressionBaselineStats {
+    zstd: zstd::bulk::Compressor<'static>,
+    scratch: Vec<u8>,
     raw_f32le_bytes: u64,
     zstd_raw_f32le_bytes: u64,
     lz4_raw_f32le_bytes: u64,
@@ -861,19 +1401,46 @@ impl TransferCompressionBaselineStats {
         for value in values {
             raw.extend_from_slice(&value.to_le_bytes());
         }
-        self.raw_f32le_bytes += raw.len() as u64;
         detail.comparator_pack_f32le_ms += elapsed_ms(started);
+        self.record_bytes(&raw, detail)
+    }
+
+    fn record_bytes(&mut self, raw: &[u8], detail: &mut StreamingCompressionDetail) -> Result<()> {
+        self.raw_f32le_bytes += raw.len() as u64;
         let started = std::time::Instant::now();
-        self.zstd_raw_f32le_bytes += zstd::bulk::compress(&raw, 3)
-            .context("failed to zstd-compress raw f32 transfer chunk")?
-            .len() as u64;
+        self.scratch.clear();
+        self.scratch
+            .reserve(zstd::zstd_safe::compress_bound(raw.len()));
+        self.zstd_raw_f32le_bytes +=
+            self.zstd
+                .compress_to_buffer(raw, &mut self.scratch)
+                .context("failed to zstd-compress raw transfer chunk")? as u64;
         detail.comparator_zstd_level3_ms += elapsed_ms(started);
         let started = std::time::Instant::now();
-        self.lz4_raw_f32le_bytes += lz4_flex::compress_prepend_size(&raw).len() as u64;
+        self.lz4_raw_f32le_bytes += lz4_flex::compress_prepend_size(raw).len() as u64;
         detail.comparator_lz4_ms += elapsed_ms(started);
         Ok(())
     }
 
+    fn report(&self, native: bool) -> serde_json::Value {
+        if native {
+            serde_json::json!({
+                "raw_tensor_bytes": self.raw_f32le_bytes,
+                "zstd_tensor_bytes": self.zstd_raw_f32le_bytes,
+                "zstd_tensor_ratio": self.zstd_ratio(),
+                "lz4_tensor_bytes": self.lz4_raw_f32le_bytes,
+                "lz4_tensor_ratio": self.lz4_ratio()
+            })
+        } else {
+            serde_json::json!({
+                "raw_f32le_baseline_bytes": self.raw_f32le_bytes,
+                "zstd_raw_f32le_bytes": self.zstd_raw_f32le_bytes,
+                "zstd_raw_f32le_ratio": self.zstd_ratio(),
+                "lz4_raw_f32le_bytes": self.lz4_raw_f32le_bytes,
+                "lz4_raw_f32le_ratio": self.lz4_ratio()
+            })
+        }
+    }
     fn zstd_ratio(&self) -> f64 {
         ratio(self.zstd_raw_f32le_bytes, self.raw_f32le_bytes)
     }
@@ -1461,16 +2028,16 @@ fn configured_model_block_size() -> usize {
         .unwrap_or(256)
 }
 
-fn normalize_canonical_kv_tensor(tensor_name: &str, tensor: &Tensor) -> Result<Tensor> {
+fn take_canonical(cache: &mut HashMap<String, Tensor>, tensor_name: &str) -> Result<Tensor> {
+    let mut tensor = cache
+        .remove(tensor_name)
+        .with_context(|| format!("missing {tensor_name}"))?;
     match tensor.shape.as_slice() {
-        [seq_len, num_kv_heads, head_dim] => Ok(Tensor::new(
-            tensor.data.clone(),
-            vec![*seq_len, *num_kv_heads, *head_dim],
-        )),
-        [1, num_kv_heads, seq_len, head_dim] => Ok(Tensor::new(
-            tensor.data.clone(),
-            vec![*seq_len, *num_kv_heads, *head_dim],
-        )),
+        [_, _, _] => Ok(tensor),
+        [1, heads, seq, dim] => {
+            tensor.shape = vec![*seq, *heads, *dim];
+            Ok(tensor)
+        }
         _ => bail!(
             "Unsupported canonical KV tensor shape for {}: {:?}",
             tensor_name,
@@ -1479,12 +2046,12 @@ fn normalize_canonical_kv_tensor(tensor_name: &str, tensor: &Tensor) -> Result<T
     }
 }
 
-fn block_float_count(header: &UsxfHeader, tensor_name: &str) -> usize {
-    if tensor_name.ends_with(".key") {
-        header.model_cache_spec.n_kv_heads * header.model_cache_spec.head_dim * header.block_size
-    } else {
-        header.model_cache_spec.n_kv_heads * header.block_size * header.model_cache_spec.head_dim
-    }
+fn block_float_count(header: &UsxfHeader) -> Result<usize> {
+    let spec = &header.model_cache_spec;
+    spec.n_kv_heads
+        .checked_mul(spec.head_dim)
+        .and_then(|count| count.checked_mul(header.block_size))
+        .context("tensor block size overflow")
 }
 
 #[derive(Debug)]
@@ -1508,10 +2075,12 @@ impl QatqDecisionStats {
             return;
         };
         match codec.storage.as_str() {
-            QATQ_EXACT_F32LE_STORAGE | QATQ_PHASE2_STORAGE => {
+            native::SCHEME | QATQ_EXACT_F32LE_STORAGE | QATQ_PHASE2_STORAGE => {
                 self.compressed_chunks += 1;
                 self.compressed_bytes += payload.data.len() as u64;
-                if let Some(strategy) = &codec.strategy {
+                if codec.storage == native::SCHEME {
+                    *self.strategies.entry("qatq-exact".into()).or_default() += 1;
+                } else if let Some(strategy) = &codec.strategy {
                     *self.strategies.entry(strategy.clone()).or_default() += 1;
                 }
             }
@@ -1655,10 +2224,37 @@ async fn run_sim_migrate(
     let block_size = configured_model_block_size();
 
     println!("Step 1: Extracting local agent KV cache state...");
-    let extracted_cache = extract_kv_cache(seq_len, n_layers, n_kv_heads, head_dim)?;
-    let integrity = integrity_recovery_drill
-        .then(|| verify_shadow_checkpoint(&extracted_cache))
-        .transpose()?;
+    let binary = std::env::var("PERMEANT_EXTRACTOR_MODE").as_deref() == Ok("binary_command");
+    let (mut native_cache, mut extracted_cache, integrity) = if binary {
+        if transfer_codec != TransferCodec::Qatq {
+            bail!("native migration requires --transfer-codec qatq");
+        }
+        let mut frame =
+            permeant_extractor::extract_binary(seq_len, n_layers, n_kv_heads, head_dim)?;
+        let cache =
+            native::Cache::parse(&frame, n_layers, seq_len, n_kv_heads, head_dim, block_size)?;
+        if let Some(pin) = recovery_checkpoint_digest()? {
+            if cache.digest != format!("sha256:{pin}") {
+                bail!("binary checkpoint differs from recovery pin");
+            }
+        }
+        let evidence = integrity_recovery_drill.then(|| {
+            frame[24] ^= 1;
+            (
+                cache.digest.clone(),
+                compute_sha256(&frame),
+                Utc::now().timestamp_millis(),
+                std::time::Instant::now(),
+            )
+        });
+        (Some(cache), HashMap::new(), evidence)
+    } else {
+        let cache = extract_kv_cache(seq_len, n_layers, n_kv_heads, head_dim)?;
+        let evidence = integrity_recovery_drill
+            .then(|| verify_shadow_checkpoint(&cache))
+            .transpose()?;
+        (None, cache, evidence)
+    };
     let integrity_evidence = || {
         integrity.as_ref().map(
             |(trusted, rejected, wall, alert)| IntegrityRecoveryEvidence {
@@ -1671,7 +2267,7 @@ async fn run_sim_migrate(
     };
     println!(
         "Extracted cache: {} tensors (Layers 0-{} keys/values)",
-        extracted_cache.len(),
+        n_layers * 2,
         n_layers - 1
     );
 
@@ -1720,21 +2316,36 @@ async fn run_sim_migrate(
     // 3. Build USXF Header
     println!("Step 3: Building USXF Header...");
     let header_start = std::time::Instant::now();
-    let dummy_tokens = vec![42u32; seq_len];
+    let history = native_cache.as_mut().and_then(|c| c.token_ids.take());
+    let has_history = history.is_some();
+    let token_ids = history.unwrap_or_else(|| vec![42u32; seq_len]);
     let block_hashes = match recovery_checkpoint_digest()? {
         Some(digest) => checkpoint_block_ids(&digest, seq_len.div_ceil(block_size)),
-        None => compute_token_block_hashes(&dummy_tokens, block_size),
+        None => match &native_cache {
+            Some(c) => checkpoint_block_ids(
+                c.digest.trim_start_matches("sha256:"),
+                seq_len.div_ceil(block_size),
+            ),
+            None => compute_token_block_hashes(&token_ids, block_size),
+        },
     };
     let block_hash_count = block_hashes.len();
 
-    // Compute a dummy checksum of the payload data
-    let checksum =
-        "sha256:0000000000000000000000000000000000000000000000000000000000000000".to_string();
+    let checksum = native_cache
+        .as_ref()
+        .map(|c| c.digest.clone())
+        .unwrap_or_else(|| format!("sha256:{}", "0".repeat(64)));
 
     let transfer_quant = transfer_codec
         .header_scheme()
         .map(|scheme| usxf_core::QuantizationInfo {
-            scheme: scheme.to_string(),
+            scheme: if has_history {
+                native::TOKEN_SCHEME.into()
+            } else if binary {
+                native::SCHEME.into()
+            } else {
+                scheme.to_string()
+            },
             group_size: None,
             scales: None,
         });
@@ -1759,10 +2370,13 @@ async fn run_sim_migrate(
         },
         mla_spec: None,
         chat_state: None,
-        token_ids: dummy_tokens,
+        token_ids,
         seq_len,
         batch_size: 1,
-        dtype: ExchangeDtype::Float32,
+        dtype: native_cache
+            .as_ref()
+            .map(|c| c.dtype.clone())
+            .unwrap_or(ExchangeDtype::Float32),
         source_quantization: None,
         transfer_quantization: transfer_quant,
         block_size,
@@ -1804,7 +2418,10 @@ async fn run_sim_migrate(
     let mut total_transferred_bytes = 0u64;
     let mut chunks_sent = 0u64;
     let mut qatq_decision_stats = QatqDecisionStats::default();
-    let mut baseline_compression_stats = TransferCompressionBaselineStats::default();
+    let mut baseline_compression_stats = TransferCompressionBaselineStats {
+        zstd: zstd::bulk::Compressor::new(3)?,
+        ..Default::default()
+    };
     let window = match std::env::var("PERMEANT_STREAM_WINDOW_CHUNKS") {
         Ok(value) => value.parse::<usize>().context("invalid stream window")?,
         Err(std::env::VarError::NotPresent) => 1,
@@ -1815,58 +2432,68 @@ async fn run_sim_migrate(
         window_chunks: window,
         ..Default::default()
     };
-    let mut pending = Vec::with_capacity(window);
-    let mut pending_bytes = 0usize;
+    let mut pending = PendingChunks::default();
+    let mut encoder = native_cache.map(native::Encoder::new);
     let transfer_start = std::time::Instant::now();
 
     for layer_idx in 0..n_layers {
         let layout_start = std::time::Instant::now();
         let key_name = format!("layer.{}.key", layer_idx);
         let value_name = format!("layer.{}.value", layer_idx);
-        let key_tensor =
-            normalize_canonical_kv_tensor(&key_name, extracted_cache.get(&key_name).unwrap())?;
-        let value_tensor =
-            normalize_canonical_kv_tensor(&value_name, extracted_cache.get(&value_name).unwrap())?;
+        let legacy = if binary {
+            None
+        } else {
+            let key_tensor = take_canonical(&mut extracted_cache, &key_name)?;
+            let value_tensor = take_canonical(&mut extracted_cache, &value_name)?;
 
-        // Transpile to vLLM blocks
-        let vllm_key = canonical_to_vllm_block_key(&key_tensor, block_size)?;
-        let vllm_value = canonical_to_vllm_block_value(&value_tensor, block_size)?;
+            // Transpile to vLLM blocks
+            let vllm_key = canonical_to_vllm_block_key(&key_tensor, block_size)?;
+            let vllm_value = canonical_to_vllm_block_value(&value_tensor, block_size)?;
+            Some((vllm_key, vllm_value))
+        };
         streaming_profile.layout_ms += elapsed_ms(layout_start);
-
-        // Stream each block
         for block_idx in 0..expected_blocks {
-            // Extract single block slice from vLLM key/value tensors
-            // Key shape: [num_blocks, num_kv_heads, head_dim, block_size]
-            // Value shape: [num_blocks, num_kv_heads, block_size, head_dim]
-            let k_block_size = n_kv_heads * head_dim * block_size;
-            let v_block_size = n_kv_heads * block_size * head_dim;
+            let (k_payload, v_payload) = if let Some(encoder) = &mut encoder {
+                let i = (layer_idx * expected_blocks + block_idx) * 2;
+                encoder
+                    .pair(i, &mut baseline_compression_stats, &mut streaming_profile)
+                    .await?
+            } else {
+                let (vllm_key, vllm_value) = legacy.as_ref().context("missing legacy layout")?;
+                // Extract single block slice from vLLM key/value tensors
+                // Key shape: [num_blocks, num_kv_heads, head_dim, block_size]
+                // Value shape: [num_blocks, num_kv_heads, block_size, head_dim]
+                let k_block_size = n_kv_heads * head_dim * block_size;
+                let v_block_size = n_kv_heads * block_size * head_dim;
 
-            let k_start = block_idx * k_block_size;
-            let k_data = &vllm_key.data[k_start..(k_start + k_block_size)];
+                let k_start = block_idx * k_block_size;
+                let k_data = &vllm_key.data[k_start..(k_start + k_block_size)];
 
-            let v_start = block_idx * v_block_size;
-            let v_data = &vllm_value.data[v_start..(v_start + v_block_size)];
+                let v_start = block_idx * v_block_size;
+                let v_data = &vllm_value.data[v_start..(v_start + v_block_size)];
 
-            let baseline_start = std::time::Instant::now();
-            baseline_compression_stats
-                .record_f32_chunk(k_data, &mut streaming_profile.compression_detail)?;
-            baseline_compression_stats
-                .record_f32_chunk(v_data, &mut streaming_profile.compression_detail)?;
-            streaming_profile.baseline_codec_ms += elapsed_ms(baseline_start);
+                let baseline_start = std::time::Instant::now();
+                baseline_compression_stats
+                    .record_f32_chunk(k_data, &mut streaming_profile.compression_detail)?;
+                baseline_compression_stats
+                    .record_f32_chunk(v_data, &mut streaming_profile.compression_detail)?;
+                streaming_profile.baseline_codec_ms += elapsed_ms(baseline_start);
 
-            // Format data payload (with optional quantization)
-            let codec_start = std::time::Instant::now();
-            let k_payload = encode_payload(
-                k_data,
-                transfer_codec,
-                &mut streaming_profile.compression_detail,
-            )?;
-            let v_payload = encode_payload(
-                v_data,
-                transfer_codec,
-                &mut streaming_profile.compression_detail,
-            )?;
-            streaming_profile.payload_codec_ms += elapsed_ms(codec_start);
+                // Format data payload (with optional quantization)
+                let codec_start = std::time::Instant::now();
+                let k_payload = encode_payload(
+                    k_data,
+                    transfer_codec,
+                    &mut streaming_profile.compression_detail,
+                )?;
+                let v_payload = encode_payload(
+                    v_data,
+                    transfer_codec,
+                    &mut streaming_profile.compression_detail,
+                )?;
+                streaming_profile.payload_codec_ms += elapsed_ms(codec_start);
+                (k_payload, v_payload)
+            };
 
             qatq_decision_stats.record(&k_payload);
             qatq_decision_stats.record(&v_payload);
@@ -1875,14 +2502,10 @@ async fn run_sim_migrate(
 
             for (name, payload) in [(&key_name, k_payload), (&value_name, v_payload)] {
                 let payload_bytes = payload.data.len();
-                if wide_window_needs_drain(window, pending_bytes, payload_bytes)? {
-                    drain_stream_batch(
-                        &mut socket,
-                        &mut pending,
-                        &mut pending_bytes,
-                        &mut streaming_profile,
-                    )
-                    .await?;
+                if window > LEGACY_STREAM_WINDOW {
+                    pending
+                        .make_room(&mut socket, &mut streaming_profile, Some(payload_bytes))
+                        .await?;
                 }
                 let send_start = std::time::Instant::now();
                 let chunk_index = block_idx as u32;
@@ -1901,35 +2524,25 @@ async fn run_sim_migrate(
                 .await?;
                 streaming_profile.send_ms += elapsed_ms(send_start);
                 chunks_sent += 1;
-                pending.push(chunk_index);
-                pending_bytes = pending_bytes
-                    .checked_add(payload_bytes)
-                    .context("unacknowledged payload byte count overflow")?;
+                pending.push(chunk_index, payload_bytes)?;
                 streaming_profile.peak_unacknowledged_payload_bytes = streaming_profile
                     .peak_unacknowledged_payload_bytes
-                    .max(pending_bytes);
-                if pending.len() == window {
-                    drain_stream_batch(
-                        &mut socket,
-                        &mut pending,
-                        &mut pending_bytes,
-                        &mut streaming_profile,
-                    )
-                    .await?;
+                    .max(pending.bytes);
+                if window <= LEGACY_STREAM_WINDOW && pending.queue.len() == window {
+                    pending
+                        .make_room(&mut socket, &mut streaming_profile, None)
+                        .await?;
                 }
             }
         }
     }
-    drain_stream_batch(
-        &mut socket,
-        &mut pending,
-        &mut pending_bytes,
-        &mut streaming_profile,
-    )
-    .await?;
+    pending
+        .make_room(&mut socket, &mut streaming_profile, None)
+        .await?;
     let transfer_time = elapsed_ms(transfer_start);
 
-    let uncompressed_bytes = (n_layers * 2 * n_kv_heads * head_dim * seq_len * 4) as u64; // float32 = 4 bytes
+    let uncompressed_bytes =
+        (n_layers * 2 * n_kv_heads * head_dim * seq_len * native::format(&header.dtype).2) as u64;
     let compression_ratio = ratio(total_transferred_bytes, uncompressed_bytes);
     let average_chunk_bytes = if chunks_sent > 0 {
         total_transferred_bytes as f64 / chunks_sent as f64
@@ -1982,17 +2595,13 @@ async fn run_sim_migrate(
                     block_size,
                     expected_blocks,
                     block_hash_count,
-                    dtype: "float32".to_string(),
+                    dtype: native::format(&header.dtype).0.to_owned(),
                     source_quantization: "none".to_string(),
                     transfer_quantization: transfer_codec.manifest_value().to_string(),
                     uncompressed_bytes,
                     transferred_bytes: total_transferred_bytes,
                     compression_ratio,
-                    raw_f32le_baseline_bytes: baseline_compression_stats.raw_f32le_bytes,
-                    zstd_raw_f32le_bytes: baseline_compression_stats.zstd_raw_f32le_bytes,
-                    zstd_raw_f32le_ratio: baseline_compression_stats.zstd_ratio(),
-                    lz4_raw_f32le_bytes: baseline_compression_stats.lz4_raw_f32le_bytes,
-                    lz4_raw_f32le_ratio: baseline_compression_stats.lz4_ratio(),
+                    baselines: baseline_compression_stats.report(binary),
                     qatq_compressed_chunks: qatq_decision_stats.compressed_chunks,
                     qatq_pass_through_chunks: qatq_decision_stats.pass_through_chunks,
                     qatq_compressed_bytes: qatq_decision_stats.compressed_bytes,
@@ -2063,17 +2672,13 @@ async fn run_sim_migrate(
                 block_size,
                 expected_blocks,
                 block_hash_count,
-                dtype: "float32".to_string(),
+                dtype: native::format(&header.dtype).0.to_owned(),
                 source_quantization: "none".to_string(),
                 transfer_quantization: transfer_codec.manifest_value().to_string(),
                 uncompressed_bytes,
                 transferred_bytes: total_transferred_bytes,
                 compression_ratio,
-                raw_f32le_baseline_bytes: baseline_compression_stats.raw_f32le_bytes,
-                zstd_raw_f32le_bytes: baseline_compression_stats.zstd_raw_f32le_bytes,
-                zstd_raw_f32le_ratio: baseline_compression_stats.zstd_ratio(),
-                lz4_raw_f32le_bytes: baseline_compression_stats.lz4_raw_f32le_bytes,
-                lz4_raw_f32le_ratio: baseline_compression_stats.lz4_ratio(),
+                baselines: baseline_compression_stats.report(binary),
                 qatq_compressed_chunks: qatq_decision_stats.compressed_chunks,
                 qatq_pass_through_chunks: qatq_decision_stats.pass_through_chunks,
                 qatq_compressed_bytes: qatq_decision_stats.compressed_bytes,
@@ -2120,17 +2725,13 @@ async fn run_sim_migrate(
                 block_size,
                 expected_blocks,
                 block_hash_count,
-                dtype: "float32".to_string(),
+                dtype: native::format(&header.dtype).0.to_owned(),
                 source_quantization: "none".to_string(),
                 transfer_quantization: transfer_codec.manifest_value().to_string(),
                 uncompressed_bytes,
                 transferred_bytes: total_transferred_bytes,
                 compression_ratio,
-                raw_f32le_baseline_bytes: baseline_compression_stats.raw_f32le_bytes,
-                zstd_raw_f32le_bytes: baseline_compression_stats.zstd_raw_f32le_bytes,
-                zstd_raw_f32le_ratio: baseline_compression_stats.zstd_ratio(),
-                lz4_raw_f32le_bytes: baseline_compression_stats.lz4_raw_f32le_bytes,
-                lz4_raw_f32le_ratio: baseline_compression_stats.lz4_ratio(),
+                baselines: baseline_compression_stats.report(binary),
                 qatq_compressed_chunks: qatq_decision_stats.compressed_chunks,
                 qatq_pass_through_chunks: qatq_decision_stats.pass_through_chunks,
                 qatq_compressed_bytes: qatq_decision_stats.compressed_bytes,
@@ -2190,6 +2791,32 @@ mod tests {
     use std::fs;
 
     #[test]
+    fn canonical_extraction_moves_storage_once() -> Result<()> {
+        let tensor = Tensor::new(vec![1.; 24], vec![1, 2, 3, 4]);
+        let storage = tensor.data.as_ptr();
+        let mut cache = HashMap::from([(String::from("key"), tensor)]);
+        let owned = take_canonical(&mut cache, "key")?;
+        assert_eq!(owned.shape, [3, 2, 4]);
+        assert_eq!(owned.data.as_ptr(), storage);
+        assert!(take_canonical(&mut cache, "key").is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn comparator_reuse_preserves_independent_frame_sizes() -> Result<()> {
+        let mut stats = TransferCompressionBaselineStats::default();
+        let mut detail = StreamingCompressionDetail::default();
+        let mut expected = 0;
+        for len in [1024, 65536, 9, 131072] {
+            let bytes: Vec<_> = (0..len).map(|i| (i % 239) as u8).collect();
+            stats.record_bytes(&bytes, &mut detail)?;
+            expected += zstd::bulk::compress(&bytes, 3)?.len() as u64;
+            assert_eq!(stats.zstd_raw_f32le_bytes, expected);
+        }
+        Ok(())
+    }
+
+    #[test]
     fn wide_windows_bound_total_unacknowledged_payload() -> Result<()> {
         assert!(validate_stream_window(8).is_ok());
         assert!(validate_stream_window(32).is_ok());
@@ -2204,19 +2831,38 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn drain_stream_batch_counts_only_successful_nonempty_batches() -> Result<()> {
+    async fn rolling_window_releases_only_required_slots_then_drains() -> Result<()> {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let addr = listener.local_addr()?;
         let client = async {
             let mut socket = TcpStream::connect(addr).await?;
-            let mut profile = StreamingProfile::default();
-            let mut pending = (0..32).collect();
-            let mut pending_bytes = 32 * 4096;
-            drain_stream_batch(&mut socket, &mut pending, &mut pending_bytes, &mut profile).await?;
-            assert!(pending.is_empty());
-            assert_eq!(pending_bytes, 0);
-            drain_stream_batch(&mut socket, &mut pending, &mut pending_bytes, &mut profile).await?;
-            assert_eq!(profile.ack_batches, 1);
+            let mut profile = StreamingProfile {
+                window_chunks: 32,
+                ..Default::default()
+            };
+            let mut pending = PendingChunks::default();
+            for i in 0..32 {
+                pending.push(i, 4096)?;
+            }
+            pending
+                .make_room(&mut socket, &mut profile, Some(1))
+                .await?;
+            assert_eq!(pending.queue.len(), 31);
+            assert_eq!(pending.bytes, 31 * 4096);
+            pending
+                .make_room(
+                    &mut socket,
+                    &mut profile,
+                    Some(MAX_WIDE_WINDOW_PAYLOAD_BYTES - 29 * 4096),
+                )
+                .await?;
+            assert_eq!(pending.queue.front(), Some(&(3, 4096)));
+            assert_eq!(pending.bytes, 29 * 4096);
+            pending.make_room(&mut socket, &mut profile, None).await?;
+            assert!(pending.queue.is_empty());
+            assert_eq!(pending.bytes, 0);
+            pending.make_room(&mut socket, &mut profile, None).await?;
+            assert_eq!(profile.ack_batches, 3);
             Ok::<_, anyhow::Error>(())
         };
         let server = async {
@@ -2236,10 +2882,14 @@ mod tests {
         let addr = listener.local_addr()?;
         let client = async {
             let mut socket = TcpStream::connect(addr).await?;
-            let mut pending = vec![0, 1];
-            let error = drain_chunk_acks(&mut socket, &mut pending)
+            let mut pending = PendingChunks::default();
+            pending.push(0, 1)?;
+            pending.push(1, 2)?;
+            let error = pending
+                .make_room(&mut socket, &mut StreamingProfile::default(), None)
                 .await
                 .unwrap_err();
+            assert_eq!(pending.bytes, 2);
             assert!(error
                 .to_string()
                 .contains("Unexpected response for chunk 1"));
@@ -2381,6 +3031,69 @@ mod tests {
             }],
             artifacts: vec![],
         }
+    }
+
+    #[test]
+    fn runtime_tokens_are_in_the_checkpoint_pin() -> Result<()> {
+        let mut header = test_header(vec!["block".into()], 1);
+        header.model_cache_spec.n_layers = 1;
+        header.model_cache_spec.n_kv_heads = 1;
+        header.model_cache_spec.head_dim = 1;
+        header.block_size = 2;
+        header.dtype = ExchangeDtype::Bfloat16;
+        header.transfer_quantization = Some(usxf_core::QuantizationInfo {
+            scheme: native::TOKEN_SCHEME.into(),
+            group_size: None,
+            scales: None,
+        });
+        let mut frame = b"PKC2".to_vec();
+        frame.extend([1u32; 5].into_iter().flat_map(u32::to_le_bytes));
+        frame.extend(123456u32.to_le_bytes());
+        frame.extend([1, 2, 3, 4]);
+        let cache = native::Cache::parse(&frame, 1, 1, 1, 1, 2)?;
+        header.token_ids = cache.token_ids.unwrap();
+        assert_eq!(header.token_ids, [123456]);
+        header.checksum = cache.digest;
+        let blocks = vec![cache
+            .chunks
+            .into_iter()
+            .map(|bytes| (String::new(), vec![], bytes))
+            .collect()];
+        native::verify(&header, &blocks)?;
+        header.token_ids[0] ^= 1;
+        assert!(native::verify(&header, &blocks).is_err());
+        header.token_ids.clear();
+        assert!(native::verify(&header, &blocks).is_err());
+        assert!(native::Cache::parse(&frame[..frame.len() - 1], 1, 1, 1, 1, 2).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn native_pin_covers_dtype_content_and_padding() -> Result<()> {
+        let mut header = test_header(vec!["block".into()], 1);
+        header.model_cache_spec.n_layers = 1;
+        header.model_cache_spec.n_kv_heads = 1;
+        header.model_cache_spec.head_dim = 1;
+        header.block_size = 2;
+        header.dtype = ExchangeDtype::Bfloat16;
+        let mut frame = b"PKC1".to_vec();
+        frame.extend([1u32; 5].into_iter().flat_map(u32::to_le_bytes));
+        frame.extend([1, 2, 3, 4]);
+        header.checksum = compute_sha256(&frame);
+        let mut blocks = vec![vec![
+            ("k".into(), vec![], vec![1, 2, 0, 0]),
+            ("v".into(), vec![], vec![3, 4, 0, 0]),
+        ]];
+        native::verify(&header, &blocks)?;
+        blocks[0][0].2[0] ^= 1;
+        assert!(native::verify(&header, &blocks).is_err());
+        blocks[0][0].2[0] ^= 1;
+        blocks[0][1].2[3] = 1;
+        assert!(native::verify(&header, &blocks).is_err());
+        blocks[0][1].2[3] = 0;
+        header.dtype = ExchangeDtype::Float16;
+        assert!(native::verify(&header, &blocks).is_err());
+        Ok(())
     }
 
     #[test]
