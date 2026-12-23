@@ -1,3 +1,5 @@
+mod dilemmas;
+mod judgement;
 mod paired;
 mod replay;
 mod sessions;
@@ -148,6 +150,9 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 }
 
 fn main() -> Result<()> {
+    if std::env::args().nth(1).as_deref() == Some("acb2") {
+        return judgement::run();
+    }
     if std::env::args().nth(1).as_deref() == Some("replan") {
         return paired::run_replan();
     }
