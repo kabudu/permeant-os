@@ -4,6 +4,9 @@ use anyhow::Result;
 use rand::{seq::SliceRandom, SeedableRng};
 use serde_json::{json, Value};
 
+#[cfg(test)]
+mod tests;
+
 type Item = (&'static str, &'static str);
 const BRIEFS: [[Item; 3]; 3] = [
     [
@@ -275,6 +278,41 @@ fn compare(panel: &Panel, probes: &[Panel]) -> Value {
     json!({"correct":correct,"predicted":strict,"covered":strict.iter().flatten().flatten().count(),"paired":hits(&paired,&labels),"baseline":baseline,"single":single.map(|p|hits(&p,&labels)),"same":same,"other":other,"neighbours":near,"upper":upper,"pass":correct>=12&&correct>baseline&&same*7>other&&upper<=1008})
 }
 
+// Descriptive only: how much evidence survives counterbalancing?
+// The first three decisions test the brief directly. A paired choice
+// is a conflict when the two stated priorities favour different options.
+fn diagnostics(panels: &[Panel; 3]) -> Value {
+    let mut simple = 0;
+    let mut aligned = 0;
+    let mut conflict = 0;
+    let mut brief_matches = 0;
+    let mut complete = [0; 3];
+    let mut distinct = [0; 3];
+    for (p, panel) in panels.iter().enumerate() {
+        let mut seen = std::collections::BTreeSet::new();
+        for (h, pair) in panel.iter().enumerate() {
+            if matches(pair, pair, 0) == 9 {
+                complete[p] += 1;
+                seen.insert(pair[0]);
+            }
+            for i in 0..3 {
+                if let Some(x) = bit(pair, i) {
+                    simple += 1;
+                    brief_matches += usize::from(usize::from(x) == (h >> i & 1));
+                }
+            }
+            for (j, (x, y)) in [(0, 1), (0, 2), (1, 2)].into_iter().enumerate() {
+                let parity = (h >> x ^ h >> y) & 1usize;
+                aligned += usize::from(bit(pair, 3 + 2 * j + parity).is_some());
+                conflict += usize::from(bit(pair, 4 + 2 * j - parity).is_some());
+            }
+        }
+        distinct[p] = seen.len();
+    }
+    json!({"simple":simple,"brief_matches":brief_matches,"aligned":aligned,
+           "conflict":conflict,"complete":complete,"distinct":distinct})
+}
+
 pub(super) fn experiment(mut call: impl FnMut(Value) -> Result<Value>) -> Result<Value> {
     let mut rng = rand::rngs::StdRng::seed_from_u64(707);
     let mut data: Data = Default::default();
@@ -303,8 +341,8 @@ pub(super) fn experiment(mut call: impl FnMut(Value) -> Result<Value>) -> Result
             .count();
         let within = compare(&panels[0], &panels[1..]);
         let cross = compare(&panels[0], &data[1 - m][1..]);
-        scores[MODELS[m]] =
-            json!({"stable":stable,"missing":missing,"within":within,"cross":cross});
+        scores[MODELS[m]] = json!({"stable":stable,"missing":missing,"within":within,"cross":cross,
+                   "diagnostics":diagnostics(panels)});
     }
     Ok(json!({"records":data,"scores":scores}))
 }

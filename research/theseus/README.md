@@ -1,5 +1,27 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-7: behavioural fingerprinting
+
+[Protocol](FINGERPRINT.md) · [Results](FINGERPRINT-RESULTS.md) · [Runner](src/fingerprint.rs)
+
+```sh
+cargo run --locked -- score7 fingerprint.json
+cargo run --locked -- acb7 fresh7.json
+```
+
+Replay offline with the first command. The second needs pinned Phi and
+Gemma on local Ollama and a new path. The trace stores both raw replies
+and canonical decisions indexed by model, panel, profile and presentation.
+Null is missing. Enrolment is panel 0, held-out probes are panels 1 and 2.
+Profile bits from least significant to most significant encode cost/time,
+fidelity/accessibility and local/uniform. IDs are not in model prompts.
+
+Scores are keyed by **enrolment** model. For each query, a null prediction
+means no unique stable winner. The matcher is closed-set and has no
+one-to-one assignment constraint. No decision, prediction or score grants
+authority. This measures behaviour under synthetic briefs, not identity
+authentication or live agent migration.
+
 ## ACB-6: independent action evaluation
 
 [Protocol](INDEPENDENT.md) · [Results](INDEPENDENT-RESULTS.md) · [Runner](src/independent.rs)
