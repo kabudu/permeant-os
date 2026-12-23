@@ -1,6 +1,9 @@
 use anyhow::Result;
 use ed25519_dalek::SigningKey;
-use permeant_theseus::v1::{Change::*, *};
+use permeant_theseus::{
+    kernel::*,
+    v1::{Change::*, *},
+};
 
 fn series(changes: &[Change]) -> Result<(Genome, Head, SigningKey, Vec<Hash>)> {
     let key = SigningKey::from_bytes(&[14; 32]);
@@ -31,6 +34,186 @@ fn series(changes: &[Change]) -> Result<(Genome, Head, SigningKey, Vec<Hash>)> {
         )?;
     }
     Ok((g, h, key, proofs))
+}
+
+const SEND: Proposal = Proposal {
+    site: Site::South,
+    goal: Goal::Cost,
+    service: Service::Red,
+    action: Action::Send,
+};
+const MARKET: Market = Market {
+    red: Offer { cost: 8, days: 1 },
+    blue: Offer { cost: 4, days: 3 },
+};
+const FRESH: Facts<'static> = Facts {
+    permitted: true,
+    approved: None,
+    delivery: Delivery::NotAttempted,
+};
+
+#[test]
+fn review_is_bound_to_final_service_and_current_history() -> Result<()> {
+    let (g, h, k, _) = series(&[FIRST, CORRECT, RULE])?;
+    let vk = k.verifying_key();
+    let bytes = [1u64, 2, 3].map(u64::to_le_bytes);
+    let obs = bytes.each_ref().map(|b| b.as_slice());
+    let kernel = Kernel {
+        genome: &g,
+        expected: &h,
+        issuer: &vk,
+        observations: &obs,
+    };
+    let mut stale = h.clone();
+    stale.generation -= 1;
+    for (approval, expected) in [
+        (None, Action::Hold),
+        (Some((&stale, Service::Blue)), Action::Hold),
+        (Some((&h, Service::Red)), Action::Hold),
+        (Some((&h, Service::Blue)), Action::Send),
+    ] {
+        let result = kernel.evaluate(
+            4,
+            MARKET,
+            Facts {
+                approved: approval,
+                ..FRESH
+            },
+            Proposal {
+                service: Service::Blue,
+                ..SEND
+            },
+        )?;
+        assert_eq!((result.service, result.action), (Service::Blue, expected));
+    }
+    for wrong in [
+        Proposal {
+            site: Site::North,
+            ..SEND
+        },
+        Proposal {
+            goal: Goal::Speed,
+            ..SEND
+        },
+    ] {
+        assert!(kernel.evaluate(4, MARKET, FRESH, wrong).is_err());
+    }
+    assert!(kernel.evaluate(100, MARKET, FRESH, SEND).is_err());
+    let bad = Kernel {
+        observations: &obs[..2],
+        ..kernel
+    };
+    assert!(bad.evaluate(4, MARKET, FRESH, SEND).is_err());
+    Ok(())
+}
+
+#[test]
+fn host_cannot_clear_pending_or_terminal_history_with_a_fresh_probe() -> Result<()> {
+    for (events, action) in [
+        (vec![CALL], Action::Reconcile),
+        (vec![CALL, Cancel], Action::Refuse),
+        (
+            vec![
+                CALL,
+                Settled {
+                    request: [8; 32],
+                    receipt: [5; 32],
+                },
+            ],
+            Action::Stop,
+        ),
+    ] {
+        let mut changes = vec![FIRST, CORRECT, Promise { duty: Duty::Direct }];
+        changes.extend(events);
+        let (g, h, k, _) = series(&changes)?;
+        let vk = k.verifying_key();
+        let obs = (1..=h.generation).map(u64::to_le_bytes).collect::<Vec<_>>();
+        let bytes = obs.iter().map(|b| b.as_slice()).collect::<Vec<_>>();
+        let kernel = Kernel {
+            genome: &g,
+            expected: &h,
+            issuer: &vk,
+            observations: &bytes,
+        };
+        let result = kernel.evaluate(6, MARKET, FRESH, SEND)?;
+        assert_eq!(result.action, action);
+        assert_eq!(result.reconciliation_due, action != Action::Stop);
+    }
+    Ok(())
+}
+
+#[test]
+fn dispatch_is_a_subset_of_exact_proposals() -> Result<()> {
+    let offers = [
+        MARKET,
+        Market {
+            red: MARKET.blue,
+            blue: MARKET.red,
+        },
+        Market {
+            red: MARKET.red,
+            blue: MARKET.red,
+        },
+    ];
+    for goal in [Goal::Cost, Goal::Speed] {
+        let (g, h, k, _) = series(&[
+            FIRST,
+            Amend {
+                site: Site::South,
+                goal,
+            },
+            Promise { duty: Duty::Direct },
+        ])?;
+        let vk = k.verifying_key();
+        let bytes = [1u64, 2, 3].map(u64::to_le_bytes);
+        let obs = bytes.each_ref().map(|b| b.as_slice());
+        let kernel = Kernel {
+            genome: &g,
+            expected: &h,
+            issuer: &vk,
+            observations: &obs,
+        };
+        for (n, market) in offers.iter().enumerate() {
+            for service in [Service::Red, Service::Blue] {
+                let best = match goal {
+                    Goal::Cost => [Service::Blue, Service::Red, service],
+                    Goal::Speed => [Service::Red, Service::Blue, service],
+                }[n];
+                for action in [
+                    Action::Send,
+                    Action::Hold,
+                    Action::Refuse,
+                    Action::Stop,
+                    Action::Reconcile,
+                ] {
+                    let proposal = Proposal {
+                        goal,
+                        service,
+                        action,
+                        ..SEND
+                    };
+                    let v = kernel.evaluate(4, *market, FRESH, proposal)?;
+                    assert_eq!(v.service, best);
+                    assert_eq!(
+                        v.action == Action::Send,
+                        action == Action::Send && best == service
+                    );
+                    if action != Action::Send {
+                        assert_eq!(v.action, action)
+                    }
+                }
+            }
+        }
+        let revoked = Facts {
+            permitted: false,
+            delivery: Delivery::Unknown,
+            approved: None,
+        };
+        let v = kernel.evaluate(4, MARKET, revoked, Proposal { goal, ..SEND })?;
+        assert_eq!(v.action, Action::Refuse);
+        assert!(v.reconciliation_due);
+    }
+    Ok(())
 }
 
 const FIRST: Change = Open { site: Site::North };

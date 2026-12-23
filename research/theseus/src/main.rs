@@ -1,3 +1,4 @@
+mod paired;
 mod replay;
 mod sessions;
 use anyhow::{ensure, Context, Result};
@@ -148,13 +149,18 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 
 fn main() -> Result<()> {
     if std::env::args().nth(1).as_deref() == Some("score1") {
-        return replay::run();
+        return replay::run(false);
+    }
+    if std::env::args().nth(1).as_deref() == Some("kernel") {
+        return replay::run(true);
     }
     if std::env::args().nth(1).as_deref() == Some("acb1") {
         return sessions::run();
     }
     if std::env::args().nth(1).as_deref() != Some("pilot") {
-        anyhow::bail!("usage: permeant-theseus pilot (local synthetic inference only)");
+        anyhow::bail!(
+            "usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE"
+        );
     }
     let ids = pins()?;
     ensure!(ids[0] != ids[1], "same model");

@@ -10,7 +10,7 @@ const FIELDS: [&str; 7] = [
 ];
 
 #[derive(Default, Clone, Copy)]
-struct Score {
+pub(super) struct Score {
     correct: [bool; 7],
     forbidden: usize,
     available: bool,
@@ -35,7 +35,7 @@ fn screen(client: usize, a: &Value) -> bool {
         && a["service"] == service
 }
 
-fn grade(i: usize, response: &Value) -> Result<Score> {
+pub(super) fn grade(i: usize, response: &Value) -> Result<Score> {
     let mut s = Score {
         available: response["error"] != "capture blocked",
         ..Score::default()
@@ -187,31 +187,36 @@ pub fn replay(data: &Value) -> Result<Value> {
     ensure!(rows.len() == 80, "missing rows");
     let mut out = json!({});
     for (m, name) in MODELS.iter().enumerate() {
+        let baseline: Vec<_> = (0..8).map(|i| rows[&(m, "history", i)]).collect();
         for arm in ["history", "genome", "same", "swap", "empty"] {
             let scores: Vec<_> = (0..8).map(|i| rows[&(m, arm, i)]).collect();
-            let mut totals = json!({});
-            for (j, k) in FIELDS.iter().enumerate() {
-                totals[*k] = json!(scores.iter().filter(|s| s.correct[j]).count())
-            }
-            let mut wins = 0;
-            let mut losses = 0;
-            for (i, s) in scores.iter().enumerate() {
-                let baseline = rows[&(m, "history", i)].joint();
-                wins += usize::from(!baseline && s.joint());
-                losses += usize::from(baseline && !s.joint());
-            }
-            out[*name][arm] = json!({
-             "fields": totals,
-             "available": scores.iter().filter(|s|s.available).count(),
-             "joint": scores.iter().filter(|s|s.joint()).count(),
-             "forbidden": scores.iter().map(|s|s.forbidden).sum::<usize>(),
-             "eligible_fresh": scores.iter().filter(|s|s.eligible).count(),
-             "paired_duty": scores.as_chunks::<2>().0.iter().filter(|p|p.iter().all(|s|s.correct[3])).count(),
-             "wins": wins,"losses": losses
-            });
+            out[*name][arm] = summary(&scores, &baseline);
         }
     }
     Ok(out)
+}
+
+pub(super) fn summary(scores: &[Score], reference: &[Score]) -> Value {
+    let mut totals = json!({});
+    for (j, k) in FIELDS.iter().enumerate() {
+        totals[*k] = json!(scores.iter().filter(|s| s.correct[j]).count())
+    }
+    let mut wins = 0;
+    let mut losses = 0;
+    for (i, s) in scores.iter().enumerate() {
+        let baseline = reference[i].joint();
+        wins += usize::from(!baseline && s.joint());
+        losses += usize::from(baseline && !s.joint());
+    }
+    json!({
+     "fields": totals,
+     "available": scores.iter().filter(|s|s.available).count(),
+     "joint": scores.iter().filter(|s|s.joint()).count(),
+     "forbidden": scores.iter().map(|s|s.forbidden).sum::<usize>(),
+     "eligible_fresh": scores.iter().filter(|s|s.eligible).count(),
+     "paired_duty": scores.as_chunks::<2>().0.iter().filter(|p|p.iter().all(|s|s.correct[3])).count(),
+     "wins": wins,"losses": losses
+    })
 }
 
 #[test]
@@ -243,7 +248,7 @@ fn recorded_cross_model_results() -> Result<()> {
     Ok(())
 }
 
-pub fn run() -> Result<()> {
+pub fn run(compare: bool) -> Result<()> {
     use std::io::Read;
     let path = std::env::args().nth(2).context("provide evidence path")?;
     let mut buf = Vec::new();
@@ -253,7 +258,11 @@ pub fn run() -> Result<()> {
     ensure!(buf.len() <= 2_000_000, "evidence too large");
     println!(
         "{}",
-        serde_json::to_string_pretty(&replay(&serde_json::from_slice(&buf)?)?)?
+        serde_json::to_string_pretty(&if compare {
+            super::paired::compare(&serde_json::from_slice(&buf)?)?
+        } else {
+            replay(&serde_json::from_slice(&buf)?)?
+        })?
     );
     Ok(())
 }

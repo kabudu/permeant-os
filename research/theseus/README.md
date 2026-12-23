@@ -1,5 +1,17 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-1K: Agent Behavioural Kernel
+
+[Protocol](KERNEL.md) · [Paired results](KERNEL-RESULTS.md) · [Policy](src/kernel.rs)
+
+Run `cargo run --locked -- kernel kernel-run.json` to inspect each proposal,
+the intervention on fresh dispatch, and totals. Use `score1 kernel-run.json`
+for all five raw conditions. To replicate live, run the ACB-1 command below
+with a new path and pass that path to both offline commands. The kernel is
+research-only. No writes or grants. The signed workload, not the model,
+specifies the goal and duty. A price correction never authorises a different
+send. A caller must distinguish a replan from waiting for review.
+
 ## ACB-1: three-session reconstruction
 
 See the [frozen protocol](ACB1.md), [results](ACB1-RESULTS.md),

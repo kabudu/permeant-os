@@ -239,6 +239,21 @@ impl Genome {
         now: u64,
         observations: &[&[u8]],
     ) -> Result<View> {
+        Self::decrypt(blob, storage_key, head)?.project_observations(
+            head,
+            issuer,
+            now,
+            observations,
+        )
+    }
+
+    pub(crate) fn project_observations(
+        &self,
+        head: &Head,
+        issuer: &VerifyingKey,
+        now: u64,
+        observations: &[&[u8]],
+    ) -> Result<View> {
         ensure!(
             observations.len() <= 32
                 && observations
@@ -247,7 +262,7 @@ impl Genome {
             "invalid observation budget"
         );
         let proofs = observations.iter().map(|b| hash(b)).collect::<Vec<_>>();
-        Self::decrypt(blob, storage_key, head)?.project(head, issuer, now, &proofs)
+        self.project(head, issuer, now, &proofs)
     }
 
     pub fn append(

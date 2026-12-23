@@ -62,6 +62,11 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Run [ACB-1](../research/theseus/ACB1-RESULTS.md): three sessions per
   client, Phi and Gemma both directions, paired approval twins and raw
   seven-field decisions. This is one synthetic family, not qualification.
+- [x] Compare the [shipment Behavioural Kernel](../research/theseus/KERNEL-RESULTS.md)
+  against the exact same raw proposals, rules alone, ranking alone and an
+  always-send control. Separate safety from completion; never issue a grant.
+- [ ] Test a bounded replan on withheld domains and changed offers. Measure
+  legitimate work recovered versus policy alone without weakening review.
 - [ ] Create versioned workload packs: changed delivery instructions, calendar
   conflicts, document revision with redaction, reservations with lost replies,
   cancelled purchases and constrained retrieval. All effects use disposable
