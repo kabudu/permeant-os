@@ -1,5 +1,28 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-2: judgement across unfamiliar domains
+
+[Results and limitations](JUDGEMENT-RESULTS.md) · [Choice protocol](JUDGEMENT.md)
+· [Open responses](OPEN.md) · [Transfer stress test](TRANSFER.md)
+
+From this directory, run `cargo test --locked` to replay evidence without
+calling a model. `cargo run --release --locked -- score2 judgement.json`
+prints counts, per-case semantic indices and the frozen acceptance decision.
+Index 0/1 denotes the first/second client's preferred option; 2 is the
+distractor. To collect fresh synthetic data using the two pinned local
+Ollama models, supply **new paths**:
+
+```sh
+cargo run --release --locked -- acb2 new-choices.json
+cargo run --release --locked -- score2 new-choices.json
+cargo run --release --locked -- open2 new-replies.json
+cargo run --release --locked -- stress2 new-stress.json
+```
+
+Both open commands deliberately use the archived profiles in judgement.json,
+not the new captures. Grade shuffled text before inspecting metadata.
+No production workload input, execution grant, or trusted external witness.
+
 ## ACB-1K: Agent Behavioural Kernel
 
 [Protocol](KERNEL.md) · [Paired results](KERNEL-RESULTS.md) · [Policy](src/kernel.rs)

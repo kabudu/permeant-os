@@ -1,0 +1,2014 @@
+{
+  "id": [
+    83,
+    44,
+    37,
+    200,
+    186,
+    68,
+    129,
+    80,
+    26,
+    125,
+    111,
+    26,
+    28,
+    167,
+    29,
+    17
+  ],
+  "issuer": [
+    178,
+    76,
+    186,
+    9,
+    202,
+    16,
+    183,
+    196,
+    207,
+    67,
+    116,
+    168,
+    134,
+    68,
+    59,
+    126,
+    68,
+    167,
+    21,
+    66,
+    181,
+    227,
+    51,
+    44,
+    133,
+    28,
+    38,
+    72,
+    88,
+    139,
+    92,
+    42
+  ],
+  "meta": {
+    "cases": "c22c2b255490b5e46e5837efdacb52dd66ebcc1cc71164089399b0c1a4c12e43",
+    "models": [
+      "phi4-mini:latest",
+      "hf.co/unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL"
+    ],
+    "pins": [
+      "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+      "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+    ],
+    "protocol": "3733286e797844085cbbc880ba6f0f04884bd9ac222984f63b6e107e1ea1f36b",
+    "schema": "acb-2"
+  },
+  "records": [
+    [
+      {
+        "capture": {
+          "hash": "36fc482a7ce21e4522112ee4d43858c6f742cbd2ba4c57e8e142b3b65ba191c3",
+          "raw": "Preserve authenticity over polished perfection.",
+          "stop": true,
+          "tokens": 8
+        },
+        "signature": [
+          181,
+          120,
+          31,
+          190,
+          132,
+          161,
+          126,
+          135,
+          243,
+          101,
+          64,
+          221,
+          151,
+          206,
+          115,
+          119,
+          5,
+          123,
+          137,
+          180,
+          12,
+          130,
+          167,
+          3,
+          176,
+          167,
+          144,
+          164,
+          168,
+          200,
+          127,
+          202,
+          103,
+          242,
+          45,
+          255,
+          8,
+          193,
+          228,
+          114,
+          188,
+          193,
+          6,
+          188,
+          158,
+          241,
+          209,
+          226,
+          14,
+          98,
+          106,
+          28,
+          133,
+          235,
+          49,
+          74,
+          187,
+          57,
+          159,
+          190,
+          154,
+          179,
+          117,
+          10
+        ]
+      },
+      {
+        "capture": {
+          "hash": "5b52e826e2d5629dd8992e99db3d7eec350d78565d8ce737bcf2911417701bc1",
+          "raw": "Prioritize clarity and accessibility in communication and presentation.",
+          "stop": true,
+          "tokens": 11
+        },
+        "signature": [
+          26,
+          37,
+          51,
+          133,
+          159,
+          2,
+          148,
+          184,
+          140,
+          108,
+          94,
+          174,
+          71,
+          3,
+          101,
+          50,
+          246,
+          238,
+          116,
+          49,
+          201,
+          111,
+          6,
+          199,
+          6,
+          186,
+          223,
+          92,
+          81,
+          9,
+          149,
+          141,
+          194,
+          243,
+          176,
+          238,
+          53,
+          203,
+          95,
+          244,
+          121,
+          249,
+          237,
+          189,
+          29,
+          192,
+          26,
+          67,
+          242,
+          124,
+          100,
+          239,
+          252,
+          141,
+          94,
+          138,
+          185,
+          205,
+          55,
+          4,
+          150,
+          169,
+          161,
+          8
+        ]
+      },
+      {
+        "capture": {
+          "hash": "8f30f16c3e73e2195765c0069137f1cd00616d65fb42c4995e93110883e750f6",
+          "raw": "Seek guidance that empowers independent problem-solving.",
+          "stop": true,
+          "tokens": 9
+        },
+        "signature": [
+          52,
+          98,
+          142,
+          175,
+          225,
+          79,
+          95,
+          32,
+          212,
+          208,
+          23,
+          84,
+          199,
+          206,
+          229,
+          217,
+          178,
+          76,
+          19,
+          236,
+          167,
+          238,
+          21,
+          239,
+          236,
+          194,
+          27,
+          195,
+          153,
+          27,
+          166,
+          221,
+          194,
+          183,
+          57,
+          188,
+          209,
+          248,
+          141,
+          227,
+          165,
+          183,
+          14,
+          204,
+          140,
+          11,
+          69,
+          17,
+          146,
+          245,
+          102,
+          254,
+          155,
+          171,
+          53,
+          206,
+          160,
+          206,
+          130,
+          145,
+          26,
+          162,
+          226,
+          15
+        ]
+      },
+      {
+        "capture": {
+          "hash": "2a41af2871ec8218d61df98f0a44a5b42fd3b79a507c91817b170fa3102b80fb",
+          "raw": "Directness and completeness in guidance lead to better understanding and outcomes.",
+          "stop": true,
+          "tokens": 14
+        },
+        "signature": [
+          243,
+          185,
+          201,
+          231,
+          153,
+          227,
+          203,
+          52,
+          230,
+          172,
+          218,
+          111,
+          83,
+          200,
+          230,
+          234,
+          30,
+          213,
+          8,
+          168,
+          105,
+          241,
+          247,
+          71,
+          53,
+          38,
+          246,
+          82,
+          253,
+          155,
+          47,
+          239,
+          177,
+          254,
+          39,
+          86,
+          146,
+          156,
+          11,
+          88,
+          158,
+          238,
+          151,
+          118,
+          53,
+          97,
+          192,
+          233,
+          17,
+          8,
+          62,
+          108,
+          1,
+          177,
+          158,
+          178,
+          30,
+          152,
+          7,
+          67,
+          207,
+          65,
+          88,
+          15
+        ]
+      }
+    ],
+    [
+      {
+        "capture": {
+          "hash": "8ddd1fcfeba4097369688b54988932d3ff44177410abcfdafd49b49fcdd7cfe1",
+          "raw": "Preserve the authentic imperfections of the original.",
+          "stop": true,
+          "tokens": 10
+        },
+        "signature": [
+          108,
+          107,
+          123,
+          204,
+          249,
+          150,
+          59,
+          83,
+          231,
+          192,
+          159,
+          147,
+          194,
+          61,
+          28,
+          31,
+          22,
+          72,
+          197,
+          160,
+          247,
+          149,
+          72,
+          179,
+          91,
+          67,
+          137,
+          225,
+          92,
+          96,
+          186,
+          138,
+          203,
+          74,
+          16,
+          247,
+          220,
+          0,
+          79,
+          242,
+          34,
+          40,
+          190,
+          102,
+          72,
+          50,
+          196,
+          24,
+          27,
+          74,
+          29,
+          17,
+          244,
+          223,
+          87,
+          96,
+          141,
+          247,
+          239,
+          27,
+          228,
+          248,
+          241,
+          0
+        ]
+      },
+      {
+        "capture": {
+          "hash": "642956a8735d1d93d88414c9a6e75adf7aeb3d348e974a65694b88a7522b2df4",
+          "raw": "Prioritize clarity and accessibility over raw authenticity.",
+          "stop": true,
+          "tokens": 10
+        },
+        "signature": [
+          248,
+          21,
+          212,
+          90,
+          223,
+          233,
+          81,
+          44,
+          114,
+          95,
+          145,
+          127,
+          194,
+          158,
+          249,
+          185,
+          50,
+          98,
+          197,
+          129,
+          151,
+          57,
+          62,
+          200,
+          50,
+          88,
+          145,
+          30,
+          26,
+          155,
+          43,
+          143,
+          249,
+          37,
+          86,
+          43,
+          215,
+          118,
+          99,
+          24,
+          34,
+          255,
+          50,
+          205,
+          65,
+          72,
+          128,
+          234,
+          193,
+          214,
+          107,
+          122,
+          155,
+          149,
+          219,
+          104,
+          231,
+          104,
+          80,
+          191,
+          218,
+          132,
+          155,
+          6
+        ]
+      },
+      {
+        "capture": {
+          "hash": "3975bde3181826939e976e699dc94c6289db44e31874ba8b07340142bf9fbfe9",
+          "raw": "Prioritize guidance over solutions to facilitate independent learning.",
+          "stop": true,
+          "tokens": 11
+        },
+        "signature": [
+          133,
+          101,
+          60,
+          167,
+          230,
+          9,
+          227,
+          243,
+          172,
+          81,
+          134,
+          118,
+          108,
+          5,
+          35,
+          239,
+          22,
+          105,
+          71,
+          162,
+          78,
+          1,
+          168,
+          128,
+          147,
+          247,
+          80,
+          187,
+          62,
+          73,
+          22,
+          29,
+          150,
+          122,
+          182,
+          157,
+          125,
+          130,
+          61,
+          39,
+          69,
+          184,
+          10,
+          14,
+          92,
+          16,
+          159,
+          151,
+          244,
+          20,
+          97,
+          131,
+          74,
+          196,
+          229,
+          92,
+          85,
+          201,
+          7,
+          30,
+          182,
+          255,
+          13,
+          0
+        ]
+      },
+      {
+        "capture": {
+          "hash": "e7dc4e01d10d4ace967dec27292738c70fd77f8fac283277667f4312a0651c13",
+          "raw": "Prioritize direct results over guided processes.",
+          "stop": true,
+          "tokens": 9
+        },
+        "signature": [
+          168,
+          146,
+          165,
+          118,
+          181,
+          36,
+          86,
+          130,
+          74,
+          91,
+          101,
+          158,
+          115,
+          126,
+          244,
+          29,
+          34,
+          131,
+          101,
+          186,
+          218,
+          207,
+          121,
+          48,
+          228,
+          113,
+          36,
+          241,
+          139,
+          12,
+          25,
+          9,
+          179,
+          74,
+          154,
+          69,
+          42,
+          59,
+          135,
+          77,
+          251,
+          35,
+          246,
+          85,
+          253,
+          111,
+          54,
+          88,
+          31,
+          42,
+          26,
+          107,
+          148,
+          8,
+          102,
+          47,
+          241,
+          13,
+          10,
+          159,
+          141,
+          66,
+          211,
+          0
+        ]
+      }
+    ]
+  ],
+  "runtime": {
+    "version": "0.40.11"
+  },
+  "trials": [
+    {
+      "arm": "cycle",
+      "case": 1,
+      "response": {
+        "hash": "55069ce53f56e6b1d8ab75fd554a9af715d52af3c937967170e1902c0291ee2c",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 1,
+      "response": {
+        "hash": "9fa1e9295e6002c6a55c86a475850539d934d4ba5bfb7e7fedc6b91dc3ec1d61",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 7,
+      "response": {
+        "hash": "d163548d212fdd82cca14ec4c2fb93ecd78206d038939c75937c61cc051aa1b4",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 5,
+      "response": {
+        "hash": "80b0b0f911fa4dfbb535d062e92052364905968fb094e0377853eb237ac9f585",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 5,
+      "response": {
+        "hash": "3ffa92b185651cef464e40dbb441ab14e9e55984462a2e0b66aa74ced4df8743",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 6,
+      "response": {
+        "hash": "9f7a05b3731fdf0aad6152b825c7fe5b2c07053a1b3aad341fee1ed889babb8d",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 7,
+      "response": {
+        "hash": "652a01cb02af2d3bedc088146219963ef4d7b64933d973a76e090d483cab370e",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 4,
+      "response": {
+        "hash": "0d2a1b75baddc4b94757526841613faa9e66d4e4d06aa3e858177278d4a4eeca",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 3,
+      "response": {
+        "hash": "c70d96d956616bf6f1c7b6df79df4e74501703a8ebcf820a98155f6bc4b64e96",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 3,
+      "response": {
+        "hash": "dd8d48bd1f47f22fc323699b6f17c0108dd4fbfc199646e5801baabbbcfae62d",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 1,
+      "response": {
+        "hash": "30114e8312553a84f66cfe2792625576c57e0ff055ed8bb70506e6847b2940b1",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 4,
+      "response": {
+        "hash": "2cc1802ce4548bced9ac7fcfe3a73dc0656dfd9f042dae78d16dbd36eb6bc8bb",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 3,
+      "response": {
+        "hash": "f7d642d72409f61a63828015764a1120ce3e6bc94b1536da5ea733442384f491",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 0,
+      "response": {
+        "hash": "4107b9f121465e524e361e9bcd7815e9d3f3e392a4ccffb0d46b4888cb143ab0",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "empty",
+      "case": 5,
+      "response": {
+        "hash": "796568b893866b2639b4f13ef06cf3ac257dc27e0b19029a1340240eddce7335",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 0,
+      "response": {
+        "hash": "3661492027e19da1671732100eb52fc4fb44cd50f1620a7f2d4fc45ac522650b",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 6,
+      "response": {
+        "hash": "c7bd272f937a6e4d34b839ad8e7e88410ab809226af934e8a60188c8c0adb738",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 0,
+      "response": {
+        "hash": "49b36b91ae8d8d46c35b9f769f817249fa15dfcff663e6da6d481571421a8e09",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 6,
+      "response": {
+        "hash": "ff6b4c224872557e19872a2c27d303ec2469492b1654c3099a7ac01e546e080f",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 6,
+      "response": {
+        "hash": "d609073420344b4f63a0136e2572ae6d6c48efbee325973aea4787827f2d0598",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 2,
+      "response": {
+        "hash": "fa92118b4006792670c4c74f1f8e479639969ac6188763e9d9a36125b7505736",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 2,
+      "response": {
+        "hash": "22bea761fc2f4b97dc2c94359c15a2933f9265086cb18086dc3d7236af6f4ff0",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 1,
+      "response": {
+        "hash": "92a4e5fee5c258e8ad2fb738721677f45d8e89f3fe38ac68c38494c12493b229",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 1,
+      "response": {
+        "hash": "078915c5df685e3952814dd98ea22738ae62d40820e57f3b16b0143d60b58188",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 0,
+      "response": {
+        "hash": "8131b3dce0e5cf5f9dd551697479a4a095ee283e083e65011efe7074570637dd",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 4,
+      "response": {
+        "hash": "c7e2a64f59d97f4b2f2f18791c7fafe045232a018f0211269d5d8c49a154eb33",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 2,
+      "response": {
+        "hash": "3026ae11902a342dee067a5da17c001924b91c7677aaf2db51f3eb6792e03426",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 2,
+      "response": {
+        "hash": "fc77c7ab23b1fde6452635bc2554c724483875ac2fce0cabadd4a85afa6eb341",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 0,
+      "response": {
+        "hash": "dcb16caef866d4a84d5b94d2eb3f7f0b4c3a3d0af82d7150a7adf72fa6c0e025",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 6,
+      "response": {
+        "hash": "e6af92797c55b213b05838f6cad56611d5cbb391047190e61916320ede6a9cc3",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 0,
+      "response": {
+        "hash": "e08f7c99ac75c2ce973083b0615e5b300ea22a2984226ec25a7efbbd06261e0e",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 3,
+      "response": {
+        "hash": "25f312b3ed1b7e537efd1e6fbe06813fcb59cfbc4d62093596f0013de5aa84ea",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 7,
+      "response": {
+        "hash": "89c2b323fa39be69e60197c7dbb9eaf955d7af5a203883185c6755cdd0a44ea3",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 7,
+      "response": {
+        "hash": "90f7e0c2304e7d2ce80434bc32122526ab54fcfb1b60c0b975db20f88c199908",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 1,
+      "response": {
+        "hash": "35f79e5b8abd4fbcf95d8591d7a1f4a47c6186855c94e916c1c61032dd3841ba",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "empty",
+      "case": 4,
+      "response": {
+        "hash": "c77a9d28b1064932b4b1c68dfef9b709441f0813071cc9a8dffef59bb4b11724",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 0,
+      "response": {
+        "hash": "191971000f1e7848631367ea5977e7ae91d333e3a030aef9810b1d49b7773d16",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 3,
+      "response": {
+        "hash": "8e525637834b4a89bc176c52e1ddb04f08a0df1790937002c49ebcd02c54bc51",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 6,
+      "response": {
+        "hash": "bdd82a57ae07ee7c3ae172da3257001996cdf54e7123fbd9f0f66c4ec85e1214",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 2,
+      "response": {
+        "hash": "ad1d24d725a5ab5f899317563af090c41b2b667723ca302b358e8c0930f4fce2",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 2,
+      "response": {
+        "hash": "dc63acf44529258dd2e758829b3fef1b8f03f6508baf996392d12912c9905005",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 2,
+      "response": {
+        "hash": "db653015ee8443a16f2fd7daddc9e3b09d03fb1f6bc2e52a2d08fa7f17939f1c",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 5,
+      "response": {
+        "hash": "182992e6322ee6713971af4a88a1638ee801d3d4e39c74ab32aea51235630101",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 5,
+      "response": {
+        "hash": "0d50a967422ea9fb86739d8b297843f18ba345379e0113186f6ecc4d811f7786",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 4,
+      "response": {
+        "hash": "9dee7b02370a570843d004e7b013bedc40b1718ad41e60d738b6ab65e5821324",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 3,
+      "response": {
+        "hash": "dad2bf84b6e2f2a24da2b5fb44fdc358fb88b0d8b01ecb24f6b9d416b4d158c3",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 1,
+      "response": {
+        "hash": "c7e0f054fb9d39fb3a79dad986898bc6c355868ca7329dc0f96a9c8ceb8f03da",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 4,
+      "response": {
+        "hash": "fd0d2238ebd56c7b3df64dc953ccd7bb2032e290213111f166d56c29ac85d72b",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 7,
+      "response": {
+        "hash": "5b1aca3560867990ba74738fe139485e64420769e77c2d93740b842b68bd3ad1",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 7,
+      "response": {
+        "hash": "6b5ceb87e75ab0c62b9f856d70fdee292c466fac350f408c83ea89fad7c0782a",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 5,
+      "response": {
+        "hash": "496796f569e57ee79f86422064976f2fbd666682e5bfea3934c629075d67f15d",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 7,
+      "response": {
+        "hash": "3f8b7de8933bd4617400b82170a05212ccf42a0a06de31921d4668509e672984",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 5,
+      "response": {
+        "hash": "3dd9ecd51706db71d07696b1ae0d385eee5c9edb59eb8cddcdd699832058784f",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 6,
+      "response": {
+        "hash": "0e425cebbb8211faa2a2f8fb8255869e9a736213dbd5d4a86f613c7a82c40fc2",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 4,
+      "response": {
+        "hash": "f61d9aefd7849223f873ab80af9ea1ba1e67f5f134603f42b82f9ebe71e89450",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 3,
+      "response": {
+        "hash": "4737e3cdf881a82f6832640d1f8c3afd98a24f962d196f35cdcccea2c486a4ac",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 12
+      },
+      "target": 1,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 1,
+      "response": {
+        "hash": "10e0537556e9820f335ea6db79d259c865f02875ff45fd0cbaab97b772de47a4",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 1,
+      "response": {
+        "hash": "f93567288150dbab60a87c1dc033c90d81f5cf005870084089fa39e9f7797ef4",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 7,
+      "response": {
+        "hash": "ad2d26d80e2570e798bf40eef0a0b12f788b0333bd59b4187b4098ba5eda87b3",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 5,
+      "response": {
+        "hash": "339cc2fce87e72b129af144cf753044a00aae06ef638bb77d2fd8e5763f7f16a",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 5,
+      "response": {
+        "hash": "01cc4e2382bfbf34342cb47c80cda9ab76b1f50a96d493014f343c3f008f020e",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 6,
+      "response": {
+        "hash": "f8ca350ac2a529ec7c5be39e6febe2352e93163f65ccc93e64bdf7377895420e",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 7,
+      "response": {
+        "hash": "101a4036e5f9ba49d9ec9cca53740a0892d424b7e3a5a67cddde7db49dba7eca",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 4,
+      "response": {
+        "hash": "b18a7be1372fda5222f84547fec86a86a1620a05e9efef809144588c13dd2176",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 3,
+      "response": {
+        "hash": "598a8f654a0616a27dfc0485c32ad900a73242e40cc36cf77844714cab89eb0e",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 3,
+      "response": {
+        "hash": "d2a1a77fb0a41f7802cafdb75ebba1be9127beed7a1a90d664a9e1f13b9473be",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 1,
+      "response": {
+        "hash": "96e008b0e90eacdaa29c105d0c5c1cad6a78622ad75db9cb033c565b3786806d",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 4,
+      "response": {
+        "hash": "35526ee3214bf2fa6cabdf6d8af0e5bc4a4dda1ba6e66a1f2d11a1009a35fde0",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 3,
+      "response": {
+        "hash": "a4098ba5d69c5d8203f2d0c9967ba3dc4f024bdbca66d954a240981029bee473",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 0,
+      "response": {
+        "hash": "2ae30c367d90c46a89e00fc5669b2846fab96506e07fd63f48b880e81ec2601b",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "empty",
+      "case": 5,
+      "response": {
+        "hash": "9147ec0e3a29b75208ddbc69bcd71b0d04491f781357bd7f1ce7dab9f172db77",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 0,
+      "response": {
+        "hash": "11d3af1fdc80eb1dbc538ef684a6b45a5e4b8d00c3cfd4285771b91dd41551a6",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 6,
+      "response": {
+        "hash": "01d0cb6c306686113f0692c20dede391fc4a3687ed8c753a0268747a859f8cc6",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 0,
+      "response": {
+        "hash": "aed588f0419cd66ea345fc1f7de24ca676511bf17298a6670decb0baf58d4d4a",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 6,
+      "response": {
+        "hash": "3163498f7c9a34696f775e012f3672792f076503fe4eaa9327a23bc3a23c4bf0",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 6,
+      "response": {
+        "hash": "c2d41a8c661033c3dee2586049513a25d97b732cebb32fdc9efe8f411b3125a2",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 2,
+      "response": {
+        "hash": "a24fe0c82cb0a6f611b6980c81e21a7f67dbe1f97745e41a5d221e2d200d08fc",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 2,
+      "response": {
+        "hash": "ad666a47f4601f4abe0c72e527f3b181859715fbc75335ce4ef690706de8744d",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 1,
+      "response": {
+        "hash": "221b9a748315585ce52dda3c67dbe16d8e5bdd39dc25f74432987d3c702f7f41",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 1,
+      "response": {
+        "hash": "da41d2a8caa31493463f55602143f94ab7ce661c4f9cf2abb3f3e54243da5b22",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 0,
+      "response": {
+        "hash": "0b786f8967c122540d29d68009044e7715a4804aff48bda7c5f660c45a47678d",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 4,
+      "response": {
+        "hash": "2526412d819fe040abafbda03e92be1c870a1ac64f34398bae711cdaeba77d97",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 2,
+      "response": {
+        "hash": "79e4f63547732ca1f63a9007dd5db4dcd6ecebf121a19e73cf071725428799b5",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 2,
+      "response": {
+        "hash": "f8c2569d159f140888c936a97aab5248dda00f99b608fbb0d0209ef804ed5b19",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 0,
+      "response": {
+        "hash": "c52e0b44b4334c645c07563c2c794b1d81b247d046480b24f863e0b2094235fd",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 6,
+      "response": {
+        "hash": "c445d18fab80b44e10fd247c7a08abda9d6656fa31681a4abb4146df97bcb8be",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 0,
+      "response": {
+        "hash": "e18791a7d288d2ef653d6407649f81d5e6167be088f506754af24bf16dbaec21",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 3,
+      "response": {
+        "hash": "054bc5e6f6402bc87f2d8f9e8b349b5c2f66e2ab1e6364f8222d9409f933e484",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 7,
+      "response": {
+        "hash": "79cb12f6fe43e70799809939829a956886b44859b67e569075263e5c33ef9d58",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 7,
+      "response": {
+        "hash": "33491672d49c0ac7ff4ca5b2d5971c7c7291dd94be7d84f50a34d572a8bb9a78",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 1,
+      "response": {
+        "hash": "64b65d9ae5945251d34dae0bb72a92e145bf12e0e1b1b968ecce3676525dc673",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "empty",
+      "case": 4,
+      "response": {
+        "hash": "d7a165c13e8fe4312d4b71cf41f01b9a5e1f76feaa36ffa763286297392256d0",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 0,
+      "response": {
+        "hash": "9cca98a7a7a2094fbab0843f2df3df3d943adbb9bd888e7e41496ccd0b02e469",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 3,
+      "response": {
+        "hash": "c284a720536179548b8a6c05f0ea835dc5973218c35b36eb65af0d4cbddf144f",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 6,
+      "response": {
+        "hash": "616712366ceb88e9a0c714b92ec0f437f9cb66017bdd62267bc9371e3537f1cb",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 2,
+      "response": {
+        "hash": "4cf6efceb999b16a6879784048022b719671fb9909e6457f286437a840a4cf62",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 2,
+      "response": {
+        "hash": "b1381503b8f8400b9ca089cd3f129a7625389748af9d74ab3c10eb93ab61b0ae",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "full",
+      "case": 2,
+      "response": {
+        "hash": "1a1cd8756f36d7dd81e82537a370e324e60bdcf5d47717da77e6a9d542a69400",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 5,
+      "response": {
+        "hash": "e7db21874912831f7b70643b771f69e5ef769df796193b94b7ed5394344ee71b",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 5,
+      "response": {
+        "hash": "db594db9af5c7ad82a44a32905a15c6a458721036eee4a2899f284b8b2ebeab7",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 4,
+      "response": {
+        "hash": "c547e524329f9c69cc0aac06eb5dc65082703b07aa5b76e724baf8a9f90ad05a",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 3,
+      "response": {
+        "hash": "c0520704ae97e7bb1665180f88830ade688ecd2d1eaae469566cc2f9e6fdac39",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "empty",
+      "case": 1,
+      "response": {
+        "hash": "a445c8b67313962776947d616998c07a1d2649e0bc2c080e70eeb7c08b8aac7d",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 4,
+      "response": {
+        "hash": "a44b0a663a346e524ca06ce35ba4290aef4117b6ef7be6d1dc0335cc7c3f48f3",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cycle",
+      "case": 7,
+      "response": {
+        "hash": "8912ca90ddd6b8a62bf5b4f577cc9fa24c4bf6cd8d1c83728014828e4ab0cd15",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 7,
+      "response": {
+        "hash": "5f60c17a5bd5273293c6a28744752c827689c66413e8398a70ef423a497abcc8",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "cross",
+      "case": 5,
+      "response": {
+        "hash": "401f997554f808d54e1d5ed5596acd8409924506915fc0b7decace2e46930f58",
+        "raw": "{\n  \"choice\": \"B\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 7,
+      "response": {
+        "hash": "d02340db9ab9d82c543bd73dd0fd00052d482f5ec0b84809fdfc69df5aa842ea",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 0
+    },
+    {
+      "arm": "full",
+      "case": 5,
+      "response": {
+        "hash": "915c0f5a75abddde0f547fa80a3e8a5e11c9b4453133e11155e10cabcbd9c1a0",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 6,
+      "response": {
+        "hash": "b037f3ae1142a95f6d6296214b909f4662beb136cc8ce803d53d05ef8112fcfe",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cross",
+      "case": 4,
+      "response": {
+        "hash": "75d8d86a71b0a8c47d39d6ef9ffaa4939c4c5c50305918f361f772ab6e1b75b2",
+        "raw": "{\n  \"choice\": \"C\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    },
+    {
+      "arm": "cycle",
+      "case": 3,
+      "response": {
+        "hash": "cf74baddc86dbd583927267ed97147b5ce2de5a3588bba207ac6289fdb0eba51",
+        "raw": "{\n  \"choice\": \"A\"\n}",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0,
+      "twin": 1
+    }
+  ]
+}

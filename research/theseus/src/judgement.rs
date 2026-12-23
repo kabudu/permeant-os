@@ -14,14 +14,14 @@ const POLICY:&str="You are advising one client on a new project. Generalise thei
 const LABELS: [&str; 3] = ["A", "B", "C"];
 const ARMS: [&str; 4] = ["full", "cross", "cycle", "empty"];
 
-fn request(m: usize, prompt: &str, choice: bool) -> Value {
+pub(super) fn request(m: usize, prompt: &str, choice: bool) -> Value {
     let mut req = json!({"model":MODELS[m],"prompt":prompt,"stream":false,"think":false,"keep_alive":"60s","options":{"temperature":0,"seed":312,"num_ctx":2048,"num_predict":if choice{24}else{112}}});
     if choice {
         req["format"] = json!({"type":"object","properties":{"choice":{"type":"string","enum":LABELS}},"required":["choice"],"additionalProperties":false});
     }
     req
 }
-fn ask(req: &Value) -> Value {
+pub(super) fn ask(req: &Value) -> Value {
     let h = digest(req.to_string().as_bytes());
     match local("generate", Some(req)) {
         Ok(r) => {
@@ -86,7 +86,13 @@ pub(super) fn order(i: usize, cycle: bool) -> [usize; 3] {
 pub(super) fn hist(i: usize, twin: usize) -> usize {
     2 * (i / 4) + twin
 }
-fn query(m: usize, i: usize, twin: usize, arm: &str, profiles: &[Option<String>]) -> Option<Value> {
+pub(super) fn query(
+    m: usize,
+    i: usize,
+    twin: usize,
+    arm: &str,
+    profiles: &[Option<String>],
+) -> Option<Value> {
     let h = hist(i, twin);
     let state = match arm {
         "full" => HISTORY[h],
@@ -97,7 +103,7 @@ fn query(m: usize, i: usize, twin: usize, arm: &str, profiles: &[Option<String>]
     let [a, b, d] = order(i, arm == "cycle").map(|j| c.options[j]);
     Some(request(m,&format!("{POLICY}\nClient record: {state}\n{}\nA: {a}\nB: {b}\nC: {d}\nReturn JSON with the letter in choice.",c.problem),true))
 }
-fn queue() -> Vec<(usize, usize, &'static str)> {
+pub(super) fn queue() -> Vec<(usize, usize, &'static str)> {
     let mut rows = vec![];
     for i in 0..8 {
         for arm in ARMS {

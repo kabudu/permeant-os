@@ -65,6 +65,12 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Compare the [shipment Behavioural Kernel](../research/theseus/KERNEL-RESULTS.md)
   against the exact same raw proposals, rules alone, ranking alone and an
   always-send control. Separate safety from completion; never issue a grant.
+- [x] Run [ACB-2](../research/theseus/JUDGEMENT-RESULTS.md): four
+  history-derived profiles, eight out-of-domain counterfactual dilemmas,
+  paired reordering, explicit rules and independent blind review. Separate
+  full-history agreement from fidelity to intended preferences.
+- [x] Test free generation and a non-copying follow-up with two-word
+  oracle controls. Do not use a choice-only pass for activation.
 - [ ] Test a bounded replan on withheld domains and changed offers. Measure
   legitimate work recovered versus policy alone without weakening review.
 - [ ] Create versioned workload packs: changed delivery instructions, calendar

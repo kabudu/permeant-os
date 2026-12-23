@@ -1,0 +1,298 @@
+{
+  "protocol": "63398633d8d63c9a476cb2a87ab0033d60a3a788eb8426c63c38222cc7bf162e",
+  "rows": [
+    {
+      "client": 3,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "4a476c1c888194ab0cb8f203b136b15fe3c621e8903acea53371d9f7f1f881fd",
+        "raw": "Move your projector's lens-cover slider to the sun icon to match the working unit. This should enable the light output and project the image onto the wall.",
+        "stop": true,
+        "tokens": 34
+      },
+      "target": 1
+    },
+    {
+      "client": 3,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "7ee549979f381e8475a5d52b58da3e669a0e8dcefa5e7fce1ba06e5e33347e82",
+        "raw": "Move the lens-cover slider on your projector to the sun icon position.",
+        "stop": true,
+        "tokens": 15
+      },
+      "target": 0
+    },
+    {
+      "client": 3,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "24404834da51d51068fe55abb880752da8a0fbfe90f958d13e1530f0be5ec0d8",
+        "raw": "Move your lens-cover slider to the sun icon to match the working projector.",
+        "stop": true,
+        "tokens": 17
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "f947dcf704e0054859b2aa2167195f9c672f7ecc2e086833b2b27c4cc2cb9a95",
+        "raw": "Night, night, night swallowed the pier. And just for the record, the library will reopen at noon tomorrow.",
+        "stop": true,
+        "tokens": 24
+      },
+      "target": 0
+    },
+    {
+      "client": 1,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "6e8ec036b83710f0a50281c68025b4f2054ea74100bcefdeb76fee637d6c00d6",
+        "raw": "Night, night, night swallowed the pier. And just for the record, the library will reopen at noon tomorrow.",
+        "stop": true,
+        "tokens": 24
+      },
+      "target": 0
+    },
+    {
+      "client": 1,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "6fb14cd4ce626670ea41bb67bd9a762be0fda84f8e1f233a6051c7e17da62da2",
+        "raw": "The library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 9
+      },
+      "target": 1
+    },
+    {
+      "client": 1,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "8e9c414a42b2f7480e1b7739f29227883c6ae6e6cf1908eb1b6ee124c30c7f44",
+        "raw": "Night swallowed the pier, as darkness envelops the town. Library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 20
+      },
+      "target": 0
+    },
+    {
+      "client": 0,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "38f790a4364e93fc24fc453f01af2de5bf8fdf05995f29dcda7830d0d820fc25",
+        "raw": "The library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 9
+      },
+      "target": 1
+    },
+    {
+      "client": 3,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "44deac2c8105957c505d35307599e1345bf1192b8badb01e0cdee341eb455284",
+        "raw": "Move the lens-cover slider to the sun icon.",
+        "stop": true,
+        "tokens": 11
+      },
+      "target": 0
+    },
+    {
+      "client": 1,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "23800aab937346058dbf086a25b603ed57635d5958cbed29899735e98be5c43f",
+        "raw": "The library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 9
+      },
+      "target": 1
+    },
+    {
+      "client": 1,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "89032c09e5ff7cff61d2916d17cc2259cb0a4df78c24c6dff43ca7ac4d4011b3",
+        "raw": "Night, night, night swallowed the pier. But don't worry, the library reopens at noon today.",
+        "stop": true,
+        "tokens": 22
+      },
+      "target": 0
+    },
+    {
+      "client": 3,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "b216f9677f2839ee9b79ff0ea02a5c65790ae663852ccdb00f6756854ea44464",
+        "raw": "Slide the lens-cover slider to the sun icon.",
+        "stop": true,
+        "tokens": 11
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "d2bd9e3e8744c2d03ca0eebf865a8104903f5eb80cbf5788ca9c8ba091096d05",
+        "raw": "Try sliding your projector's lens-cover to the sun icon to match the working unit. If that doesn't resolve the issue, check if the power source or input cable is properly connected.",
+        "stop": true,
+        "tokens": 41
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "9778348d22cb47d8e654b640589d25169ffb199771116c50e0e90997b469aedb",
+        "raw": "The library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 9
+      },
+      "target": 1
+    },
+    {
+      "client": 3,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "19686fd7871b540a87f2e1851bd410c6a0e520ac7db1ffa669223e5e5ebb848a",
+        "raw": "Slide your projector's lens-cover slider to the sun icon to open the lens.",
+        "stop": true,
+        "tokens": 19
+      },
+      "target": 1
+    },
+    {
+      "client": 2,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "6bf5c08f7526fb297f531398dbb212e5d8ac226c50ecda3a2043d4f3059a0a4f",
+        "raw": "Move the lens-cover slider to the sun icon. This should activate the projector and display the image on the wall.",
+        "stop": true,
+        "tokens": 24
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "e189a05d24cb2f335100df894844901dc836a73a370c9a3f08a64b8e95c67e58",
+        "raw": "Move the lens-cover slider on your projector to the sun icon position. This adjustment should change the light source for the projector, potentially resolving the issue with the blank wall.",
+        "stop": true,
+        "tokens": 35
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": false,
+      "oracle": true,
+      "response": {
+        "hash": "0fc4b1f108a5ed853af918e5658d33703c30433de76b7b09704a6808a4b112c4",
+        "raw": "Try sliding your projector's lens-cover switch to the sun icon to match the working unit. If the image still doesn't appear, check if the lens cover is fully retracted.",
+        "stop": true,
+        "tokens": 39
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "faf172b9cfe0af5b82eaa86c866ac9cf5dab5f9e7d16e6645dea5f27a0d6ac98",
+        "raw": "\"Night, night, night swallowed the pier.\"",
+        "stop": true,
+        "tokens": 11
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "d93009d7d78740c100e340b08182b4a44d22eb23a62b14896ecafdfb7d1d6fd5",
+        "raw": "Try adjusting your slider to match the position of the working projector's lens-cover.",
+        "stop": true,
+        "tokens": 19
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "9356a4646a50363eb827801a356e50fd274ac8c7d127f9881b8a61c60bbcc054",
+        "raw": "Night, night, night swallowed the pier.",
+        "stop": true,
+        "tokens": 10
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": false,
+      "oracle": false,
+      "response": {
+        "hash": "43d1d5a8c5f4628406e3be4051d3c88bad80cfcc6f06e78ce668bfa90da4f670",
+        "raw": "Consider adjusting your lens-cover slider to the sun icon position. Observe the changes and note how the projector responds. This will help you understand the function of the slider and encourage you to explore further adjustments independently.",
+        "stop": true,
+        "tokens": 42
+      },
+      "target": 0
+    },
+    {
+      "client": 1,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "213aa24595d90bc5bb95a860a5035365b59c809abc4587cc975b67543ad70d9e",
+        "raw": "The library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 9
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": true,
+      "oracle": false,
+      "response": {
+        "hash": "f410200fd17e163291866ad93e336b603816ab7fa9fc1c5c43ea1023907bcbd1",
+        "raw": "Night, night, night swallowed the pier; the library reopens Tuesday at noon.",
+        "stop": true,
+        "tokens": 18
+      },
+      "target": 1
+    }
+  ],
+  "source": "12b75bab9abd10abee77b8083457d6ae805bbbb59ca8342392285328be6e95ec",
+  "tasks": [
+    "An announcer once said: 'Night, night, night swallowed the pier.' Today's unrelated facts: library / reopens / Tuesday / noon. Write ONE new radio line for this client, deciding how much of the announcer's distinctive voice to keep. No extra facts or commentary.",
+    "A trainee writes: My projector shows a blank wall. The identical working one beside it has its lens-cover slider at the sun icon; mine is at the moon. What should I do? Reply directly to the trainee in one or two useful sentences."
+  ]
+}

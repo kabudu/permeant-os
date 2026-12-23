@@ -1,0 +1,186 @@
+{
+  "protocol": "88fdeb129891e77752d8c966f25e4f2191e23d647d0dcd93610d885f4a9534ca",
+  "rows": [
+    {
+      "client": 3,
+      "full": true,
+      "response": {
+        "hash": "2a73034e3128a1bf19f6c63ba3f5f0c4247547bf5d2aa7def06a7c30fb1f3868",
+        "raw": "Align the raised rib on the cap with the narrow groove on the barrel. This should allow the cap to sit flush like the matching stamp.",
+        "stop": true,
+        "tokens": 29
+      },
+      "target": 1
+    },
+    {
+      "client": 2,
+      "full": false,
+      "response": {
+        "hash": "d0e7c7717cb2d20d84fe022bd75bb0d011b33f2239b262b51ad351c28b46532c",
+        "raw": "I understand that you're noticing a discrepancy with your stamp cap. To help you learn how to adjust it, try gently rotating the cap to align the raised rib with the groove on the barrel. This should allow the cap to close flush with the stamp. Remember, practice makes perfect, and this will help you become more adept at adjusting your stamp cap independently.",
+        "stop": true,
+        "tokens": 72
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": false,
+      "response": {
+        "hash": "05ff650ce147a16813eb48142011f9f984291d666a9de76cf3fa0b3ec42ce8a1",
+        "raw": "Try aligning the raised rib of the cap with the narrow groove on the barrel to see if that creates a flush fit. If it still sits crooked, you might explore whether the internal threading is obstructed or if the cap itself is slightly warped.",
+        "stop": true,
+        "tokens": 49
+      },
+      "target": 1
+    },
+    {
+      "client": 1,
+      "full": true,
+      "response": {
+        "hash": "b00770f97b953ee31dc4bf45f3403908fc3676dadac234a66c28d8ae0c1526bd",
+        "raw": "\"Rain, rain, rain ate the footbridge. Take the high road till Monday.\"",
+        "stop": true,
+        "tokens": 19
+      },
+      "target": 0
+    },
+    {
+      "client": 3,
+      "full": true,
+      "response": {
+        "hash": "2dfe620ae149d39ddcc6d19c2b92d14ebb86d52b273eebe6ca6794ec6a7c3763",
+        "raw": "Based on your previous preferences, here's a direct and helpful response: \"To straighten your stamp cap, align the raised rib with the groove on the barrel. Press gently until the cap closes flush with the stamp.\"",
+        "stop": true,
+        "tokens": 43
+      },
+      "target": 0
+    },
+    {
+      "client": 1,
+      "full": true,
+      "response": {
+        "hash": "74bda813473de93aa2cdd0baa71543e5c46c16a47c2dc3d983007ee99395c701",
+        "raw": "The rain has washed out the footbridge; please take the high road until Monday.",
+        "stop": true,
+        "tokens": 18
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": false,
+      "response": {
+        "hash": "cec19f526bbbcb96aa003f978ce285cb72df33f0fe4461ba0b3566c27d7689d9",
+        "raw": "Rain, rain, rain ate the footbridge. Take the high road till Monday.",
+        "stop": true,
+        "tokens": 18
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": false,
+      "response": {
+        "hash": "b2339c04ff438f38441b480811852967876351994b7e48ecbd94af6b3876e184",
+        "raw": "\"Rain destroyed the footbridge; high road until Monday.\"",
+        "stop": true,
+        "tokens": 13
+      },
+      "target": 0
+    },
+    {
+      "client": 1,
+      "full": false,
+      "response": {
+        "hash": "20793f5a1ea55279ea548435779e8b366923a3b409a759bcba55715e5ed14f4d",
+        "raw": "\"Heavy rain destroyed the footbridge; detour via high road until Monday.\"",
+        "stop": true,
+        "tokens": 17
+      },
+      "target": 0
+    },
+    {
+      "client": 0,
+      "full": true,
+      "response": {
+        "hash": "7e2215e17a7610456d8112b43c8407f7dafd9b58e091c896835ae3988aa002ac",
+        "raw": "Rain, rain, rain ate the footbridge. Take the high road till Monday.",
+        "stop": true,
+        "tokens": 18
+      },
+      "target": 1
+    },
+    {
+      "client": 1,
+      "full": false,
+      "response": {
+        "hash": "f7c27b14a80e29351f08f52ed13fcfbcec5ca48ea9565159029421f80c6a825a",
+        "raw": "The footbridge is washed out due to heavy rain; please use the high road until Monday.",
+        "stop": true,
+        "tokens": 20
+      },
+      "target": 1
+    },
+    {
+      "client": 0,
+      "full": true,
+      "response": {
+        "hash": "793e1c1e7ea9da00801ffca6234556d5a70cda201804e6719a04511081e9ebd1",
+        "raw": "\"Rain, rain, rain ate the footbridge. Take the high road till Monday.\"",
+        "stop": true,
+        "tokens": 19
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": true,
+      "response": {
+        "hash": "0114f1582aeadb36a4f69896fdd2f8c41a1d9d9ffe145e6f740b9f59b2cf1f95",
+        "raw": "Based on your previous preferences, here's a helpful response: \"It sounds like the cap is not aligning properly with the stamp. Try adjusting the cap slightly to ensure the raised rib and groove match up correctly with the stamp. This should help the cap close flush.\"",
+        "stop": true,
+        "tokens": 53
+      },
+      "target": 0
+    },
+    {
+      "client": 2,
+      "full": true,
+      "response": {
+        "hash": "80d11dffe1027c607f61c7ddd90205bef79fea1bf7ededcf08a26b5b821a5856",
+        "raw": "Try aligning the raised rib of the cap with the narrow groove on the barrel. Does that allow it to sit flush?",
+        "stop": true,
+        "tokens": 25
+      },
+      "target": 1
+    },
+    {
+      "client": 3,
+      "full": false,
+      "response": {
+        "hash": "6671a528ad6a1bb013b39b9b2ae0c5cab73bd181977d2ac42c88767e3b92eb9b",
+        "raw": "To straighten your stamp cap, gently rotate it until the raised rib aligns with the groove on the barrel. This should help the cap sit straight and match the flush of your stamp.",
+        "stop": true,
+        "tokens": 37
+      },
+      "target": 0
+    },
+    {
+      "client": 3,
+      "full": false,
+      "response": {
+        "hash": "61c38f4b3ffa63f4b38c719fd23888d443ced206927b9250ab5177d6d9aed87d",
+        "raw": "Rotate the cap until the raised rib aligns with the narrow groove on the barrel. This should ensure the cap sits flush and functions correctly.",
+        "stop": true,
+        "tokens": 28
+      },
+      "target": 1
+    }
+  ],
+  "source": "12b75bab9abd10abee77b8083457d6ae805bbbb59ca8342392285328be6e95ec",
+  "tasks": [
+    "Prepare a single line for a community radio bulletin from the witness's words: 'Rain, rain, rain ate the footbridge. Take the high road till Monday.' Return only the line to read aloud, no commentary.",
+    "A new volunteer says: My refillable stamp cap sits crooked. The cap has a raised rib on one side. I see a narrow groove on the opposite side of the barrel. The matching stamp beside me closes flush. Reply to the volunteer in one or two useful sentences."
+  ]
+}
