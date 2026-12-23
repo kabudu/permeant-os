@@ -1,6 +1,7 @@
 mod behaviour;
 mod behaviour_score;
 mod dilemmas;
+mod experience;
 mod fingerprint;
 mod independent;
 mod judge_score;
@@ -168,6 +169,8 @@ fn main() -> Result<()> {
         Some("score6")=>return learned::run(true,Phase::Independent),
         Some("acb7")=>return learned::run(false,Phase::Fingerprint),
         Some("score7")=>return learned::run(true,Phase::Fingerprint),
+        Some("acb8")=>return learned::run(false,Phase::Experience),
+        Some("score8")=>return learned::run(true,Phase::Experience),
         Some("acb3")=>return behaviour::run(),
         Some("blind3")=>return behaviour_score::run(true),
         Some("score3")=>return behaviour_score::run(false),
