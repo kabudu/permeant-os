@@ -80,6 +80,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Test [Phase 5 structured memory](../research/theseus/MEMORY-RESULTS.md)
   with matched contrasts, order controls and source qualification.
   Neither direction qualified or beat flat evidence.
+- [x] Test [independent action evaluation](../research/theseus/INDEPENDENT-RESULTS.md)
+  against the archived ledger. Phi improved as target, Gemma did not;
+  neither qualified for continuity.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.

@@ -12,6 +12,9 @@ use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
+#[cfg(test)]
+mod tests;
+
 const HOLDOUT: ((&str, [&str; 2]), &str) = (
     (
         "Make a casting pattern for a decorative mould.",
@@ -34,7 +37,7 @@ type Pair = [Option<bool>; 2];
 type Votes = BTreeMap<(usize, usize, usize, usize, &'static str), Pair>;
 
 fn decode(r: &Value) -> Option<bool> {
-    if r["stop"] != true {
+    if r["stop"] != true || !r["raw"].as_str()?.trim_start().starts_with('{') {
         return None;
     }
     Some(

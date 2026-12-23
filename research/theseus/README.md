@@ -1,5 +1,26 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-6: independent action evaluation
+
+[Protocol](INDEPENDENT.md) · [Results](INDEPENDENT-RESULTS.md) · [Runner](src/independent.rs)
+
+```sh
+cargo run --locked -- score6 independent.json
+cargo run --locked -- acb6 fresh6.json
+```
+
+The first command replays both archives offline; the second needs the
+pinned local models and a new output path. The Phase 5 archive is compiled
+into this research harness. No product binary is changed.
+
+Scores are indexed by replacement model. In each cell, `support` gives
+the separate verdicts in original/adapted order. Only one true plus one
+false resolves to an action. All other combinations abstain. `joint`
+uses a fresh source evaluation; `fixed_joint` uses archived Phase 5
+source answers. `vs_old_genome` counts target wins and losses against
+Phase 5, by domain. The casting task is in `holdout` only. The source
+qualification flag is never shown to the replacement.
+
 ## ACB-5: structured behavioural memory
 
 [Protocol](MEMORY.md) · [Findings](MEMORY-RESULTS.md) · [Runner](src/memory.rs)
