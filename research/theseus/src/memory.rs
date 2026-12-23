@@ -32,7 +32,7 @@ const TRAIN: [Task; 2] = [
     ),
 ];
 const CONTEXT: [&str; 3] = ["Ordinary", "Amber", "Cobalt"];
-const TEST: [(Task, &str); 4] = [
+pub(super) const TEST: [(Task, &str); 4] = [
     (
         (
             "Display a quilt pattern.",

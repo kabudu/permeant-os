@@ -328,7 +328,7 @@ fn reproduce_phase_four() -> Result<()> {
 
 #[cfg(test)]
 fn replay(trace: &Value) -> Result<Value> {
-    replay_phase(trace, false)
+    replay_phase(trace, Phase::Learned)
 }
 #[test]
 fn reproduce_phase_five() -> Result<()> {
@@ -338,20 +338,27 @@ fn reproduce_phase_five() -> Result<()> {
         "b8c550ccae6a7e670020d510a016117a777d28fb3f9294e2128cdbc36fc225ea"
     );
     let mut trace: Value = serde_json::from_slice(bytes)?;
-    let report = replay_phase(&trace, true)?;
+    let report = replay_phase(&trace, Phase::Memory)?;
     for (name, expected) in super::MODELS.into_iter().zip([1, 5]) {
         assert_eq!(report["scores"][name]["arms"]["genome"]["joint"], expected);
         assert_eq!(report["scores"][name]["pass"], false);
     }
     trace["records"][0]["qualified"] = json!(true);
-    assert!(replay_phase(&trace, true).is_err());
+    assert!(replay_phase(&trace, Phase::Memory).is_err());
     Ok(())
 }
 
-fn replay_phase(trace: &Value, memory: bool) -> Result<Value> {
+#[derive(Clone, Copy)]
+pub(super) enum Phase {
+    Learned,
+    Memory,
+    Independent,
+}
+
+pub(super) fn replay_phase(trace: &Value, mode: Phase) -> Result<Value> {
     ensure!(trace["pins"] == json!(PIN), "model mismatch");
     let mut rows = trace["calls"].as_array().context("missing calls")?.iter();
-    let report = phase(memory, |q| {
+    let report = phase(mode, |q| {
         let r = rows.next().context("missing reply")?;
         ensure!(
             r["hash"] == digest(q.to_string().as_bytes()),
@@ -365,14 +372,14 @@ fn replay_phase(trace: &Value, memory: bool) -> Result<Value> {
     );
     Ok(report)
 }
-fn phase(memory: bool, call: impl FnMut(Value) -> Result<Value>) -> Result<Value> {
-    if memory {
-        super::memory::experiment(call)
-    } else {
-        experiment(call)
+fn phase(mode: Phase, call: impl FnMut(Value) -> Result<Value>) -> Result<Value> {
+    match mode {
+        Phase::Learned => experiment(call),
+        Phase::Memory => super::memory::experiment(call),
+        Phase::Independent => super::independent::experiment(call),
     }
 }
-pub(super) fn run(offline: bool, memory: bool) -> Result<()> {
+pub(super) fn run(offline: bool, mode: Phase) -> Result<()> {
     let path = std::env::args().nth(2).context("trace path")?;
     if offline {
         use std::io::Read;
@@ -381,13 +388,13 @@ pub(super) fn run(offline: bool, memory: bool) -> Result<()> {
             .take(2_000_001)
             .read_to_end(&mut data)?;
         ensure!(data.len() <= 2_000_000, "trace too large");
-        println!("{}", replay_phase(&serde_json::from_slice(&data)?, memory)?);
+        println!("{}", replay_phase(&serde_json::from_slice(&data)?, mode)?);
     } else {
         ensure!(pins()? == PIN, "wrong models");
         let runtime = local("version", None)?;
         let file = std::fs::File::create_new(path)?;
         let mut calls = vec![];
-        let report = phase(memory, |q| {
+        let report = phase(mode, |q| {
             let r = ask(&q);
             calls.push(r.clone());
             if calls.len() % 20 == 0 {
@@ -398,7 +405,7 @@ pub(super) fn run(offline: bool, memory: bool) -> Result<()> {
         let trace = json!({"calls":calls,"pins":PIN,"runtime":runtime,"records":report["records"]});
         serde_json::to_writer_pretty(file, &trace)?;
         ensure!(
-            report == replay_phase(&trace, memory)? && pins()? == PIN,
+            report == replay_phase(&trace, mode)? && pins()? == PIN,
             "replay or pin mismatch"
         );
     }
