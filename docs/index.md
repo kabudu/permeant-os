@@ -9,7 +9,7 @@ after a bad token. No GPU, cloud account or model download required.
 | --- | --- |
 | Move work between machines | [Supported models and runtimes](model-runtime-validation-matrix.md) · [Adapter protocol](runtime-adapter-protocol.md) |
 | Understand what moves with the agent | [Memory, tools and files](agent-memory-graph.md) |
-| Recover automatically (preview) | [Service setup](seed-recover.md) · [Who can write](native-voters.md) · [Ember CPU inference](ember.md) |
+| Recover automatically | [Service setup](seed-recover.md) · [Who can write](native-voters.md) · [Ember CPU inference](ember.md) |
 | Review the Agent Seeds design | [Proposal](agent-seeds.md) · [Experiments](seed-drill.md) · [Release notes](releases/v0.3.0.md) |
 | Check a claim | [Migration evidence](evidence-index.md) · [Historical benchmarks](migration-snapshot.md) · [Recovery tests](seed-drill.md) |
 
@@ -111,5 +111,6 @@ after a bad token. No GPU, cloud account or model download required.
 - GitHub Release publishing, Rust crate publishing, and signed macOS assets are
   enabled only through the guarded manual `Real Release` workflow and protected
   environments. Python package publishing remains deferred.
-- Agent Seeds is a development preview. A successful simulation does not
+- Check [Agent Seeds requirements](seed-recover.md#supported-workloads) before deployment.
+  A successful simulation does not
   qualify a model for live migration or a service for automatic recovery.

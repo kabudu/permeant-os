@@ -49,9 +49,10 @@ This [local drill](seed-drill.md) tests a scripted sequence, not a real model
 or detection of every kind of compromise. Run `./target/debug/permeant-cli drills`
 to list other tests without executing them.
 
-## Protect a real job (preview)
+## Protect a real job
 
-Build on a supported Unix host from the v0.3.0 checkout:
+Use the Linux or Apple silicon release binary and run `permeant-cli doctor --json`.
+To build from source on Unix instead:
 
 ```sh
 cargo build --locked --release -p permeant-cli --features ember
@@ -74,7 +75,7 @@ If the command is missing, check that you ran the v0.3.0 binary.
    missing, reconcile that request before retrying. Do not start a fresh job
    to force a retry.
 
-The preview supports one active job per agent, fixed-length greedy text and
+[Agent Seeds](seed-recover.md#supported-workloads) supports one active job per agent, fixed-length greedy text and
 approved tools. It does not capture an arbitrary running process or protect
 writes outside those tools. The seed contains neither model weights nor a
 complete copy of the host. [Recovery checks](seed-drill.md) ·

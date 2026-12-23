@@ -9,7 +9,7 @@ and this project uses release tags compatible with semantic versioning.
 
 ## [0.3.0] - 2026-12-23
 
-PermeantOS can now resume supported text jobs on a standby after the original machine disappears. Agent Seeds ships as an opt-in preview in the standard Linux and Apple silicon binaries.
+PermeantOS can now resume supported text jobs on a standby after the original machine disappears. Agent Seeds is included in the standard Linux and Apple silicon binaries.
 
 ### Highlights
 
@@ -21,9 +21,11 @@ PermeantOS can now resume supported text jobs on a standby after the original ma
 
 ### Install and upgrade
 
-Verify your platform archive against its checksum list, extract it and put the executable on your PATH. Existing `starter-demo` commands still work. Rust users building the preview from source should enable `--features ember`. Weights, credentials and voter databases are separate.
+Verify your platform archive against its checksum list, extract it and put the executable on your PATH. Existing `starter-demo` commands still work. Rust users building Agent Seeds from source should enable `--features ember`. Weights, credentials and voter databases are separate.
 
-### Preview scope
+### Supported workloads
+
+Agent Seeds supports one active job per agent with a fixed token count and greedy decoding. Automatic recovery requires a prepared standby with approved weights, private credentials and a majority of three voters. Only configured tools can commit external effects.
 
 Completed recovery tests reproduced all 128 reference tokens, rejected stale writes and recorded one SQLite report across two consumers. Cross-host drills also exercised leadership changes with delayed writes. These tests cover specific configurations, not arbitrary agents or external effects. Real recovery requires an approved model, an independent standby and a voting majority. [Read the setup guide](https://github.com/kabudu/permeant-os/blob/v0.3.0/docs/seed-recover.md).
 

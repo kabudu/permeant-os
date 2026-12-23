@@ -29,11 +29,16 @@ This simulates a handoff on your computer. No model, GPU or cloud account requir
 
 ## What if the first machine disappears?
 
-**Agent Seeds is an opt-in preview in v0.3.0.** While an agent
+**Agent Seeds can finish an interrupted text job automatically.** While an agent
 works, a publisher saves small, signed checkpoints off the machine. If updates
 stop, a prepared standby can rebuild the working context without the original
 machine or its model cache. A majority of three voters must block the old
 writer and authorise the replacement before it can commit a result.
+
+The v0.3.0 Linux and Apple silicon binaries include Ember, the CPU engine.
+To enable protection, set up a separate standby with approved model weights,
+private credentials and three voters. Protection starts at the first approved
+checkpoint. The seed contains neither the model nor a copy of the machine.
 
 [Try a simulated interruption](docs/start.md#interrupt-a-test-job) ·
 [Set up automatic recovery](docs/seed-recover.md) ·
@@ -44,8 +49,9 @@ writer and authorise the replacement before it can commit a result.
 - **Live migration:** Qwen2.5 moved from Apple MLX to AWS vLLM and back.
   All 128 tokens checked after the outward move matched the reference.
   [Round trip](docs/aws-real-runtime-long-horizon-2026-06-21.md) · [Supported combinations](docs/model-runtime-validation-matrix.md)
-- **Recovery:** The preview supports fixed-length, deterministic text jobs
-  and selected tools. Completed local tests reproduced all 128 tokens and
+- **Recovery:** Agent Seeds supports one active job per agent. Set a fixed token
+  count and use greedy decoding (always choose the most likely next token).
+  Only configured tools can save results. Completed local tests reproduced all 128 tokens and
   wrote one report across two consumers. [Setup and limits](docs/seed-recover.md)
 
 ## Where next?

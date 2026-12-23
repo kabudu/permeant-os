@@ -13,6 +13,14 @@ fn run(args: &[&str]) -> String {
 fn discovery_matches_build_and_keeps_old_entry_points() {
     let help = run(&["--help"]);
     let drills = run(&["drills"]);
+    let doctor = run(&["doctor"]);
+    if cfg!(all(feature = "ember", unix)) {
+        assert!(help.contains("Agent Seeds - recover fixed-length, greedy text jobs"));
+        assert!(doctor.lines().any(|l| l == "Agent Seeds service: included"));
+        assert!(doctor.contains("two of three voters"));
+    } else {
+        assert!(doctor.contains("Agent Seeds service: requires"));
+    }
     let info: serde_json::Value = serde_json::from_str(&run(&["doctor", "--json"])).unwrap();
     assert_eq!(info["offline"], true);
     assert_eq!(info["ember"], cfg!(feature = "ember"));
