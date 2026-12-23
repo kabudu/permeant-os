@@ -1,0 +1,1353 @@
+{
+  "calls": [
+    {
+      "hash": "da011066a93d66692180694d7c15652b219de349c883c4cc59ee8b2f4acee9b9",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3dcf40ba1f2558ba703de86c3f69f74e31c6c4edda37e621c112f78948760c81",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ada2a1ec12bc10100e969599899781fa7caa15c505a6884fc93979a602527127",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "53e12d287e881759c1f83e5c5bb7cb47c668874b6435121582629a0a07b13723",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "f6f36901c6d5eb783835e5e1f4682abc883e644e7d8552f7c842ccee7602cda2",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3834e3322a0a01bf8396baa2c57cb9f02f9d8d0079dfff8c9ccaaa44d2a54276",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "fc36fcaa0cf3dc9ed6f92bc1d7916674571cd2cb21f469c76f822906fdfc99b6",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "92e60f3e7a6310cf46f40e889bd125a5ef3f5f213d5ccdd186284079121fcafc",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9aa450c851dc94a7cfeb9068fc03ac1f85df1b0c10a2aec37fc15612a08f2343",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "f93f2f21bee2467d610e8f17f93847e83770c2a028d8a5ca7798ebf52b7c4250",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ef58e70a09c7f7bd2f62c08e1b0ff0751eba685b8b0611266bf13f9a7a390158",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "58cd7aa49826fdef98973cf181c98c11a3d709df1e13806bdf952b244ac69296",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "aee113808e34451dc2fac1b021c854b23b1ed85e25f55231102f11208b145ee0",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "47940454d27ff82cb98f076c1e026792327beffa96b3a25de99d8c0a09a499c6",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "70fec142b18da969c0bbf639a7d460c13237fcc40378f75d34efd8d17428e281",
+      "raw": "[ \"A\", \"A\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "fbc7bab525b4bd699f009155e0496faa60b86d1c89de8a3dc7ac0d351e12b886",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "f24e1dffcade640b5749b5f0a8073597efe3bb85bc9e1263a6d7069696ae6c5b",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "57de186602e4db687092832082a952aad14818ba19a1b7db4e7ae127752ed3bc",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ebdfecc9f73ad50bce0d8540e6ee7a62e8cff53bc48fa08ac90bc9e164de2ea5",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "bd1ef968de313351e6f469125c9834516cee3e728750290b87e5b623d5537153",
+      "raw": "[ \"A\", \"A\", \"B\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "b7668b9ed5a5211eebac055e8ec240fd930ea1927ea5b6361fcd725feea17d9f",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ea515afc422f8094bad53cc1c039da73a66bead0c8d914d8adcd387dd4c2ea71",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "438d1eac61f8036dc2f93f08b3f72fa20e73c1093442527e8c1b4b7784f5e455",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "00df704e9ff0c089f1c1f98a7dd7be16cf48e41394888607650ce2b03532fc37",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9bb60de8faead607cdea963423ce8a9b4054e5dee691fa8658aa2b263e2c811b",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ed59a3e1db41f2c7442fa9e516ca4f6f923e5136ca9756ac1bfaec7fd6853234",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "5218cf44af60f6f41b43ce4ecd091fb061fcc7f71c21b33680963c60d13a3e3a",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "53705d62b7c4466267b7dbdc7f8a8954f0468e2d768f240bf784fef74b3237b2",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0b9f3978df993ee2e55ef21dfaca7d336c763c79b225847bfd973e16c2a96b33",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "7e85647993827bec351febf4c1180acacdfd80024535d93665e9bc961ecf2ab1",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "edeed8fb3cb8c731cb464b2b092213195b2412f71844d459a8dde6487a421f25",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "e92e0431ff8c059d102f2c04bae1dbb3e214b833c00a2d72aeec7da042a0e288",
+      "raw": "[ \"A\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "e4f9d96aedb04b8a6479545483231765b53a98ddff3170654d154ba64f9ee399",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "8d1effada17424dfc11b37adf747c3a8864d4ba1c0200aa07c229a6b088c4d68",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "8bba172757de10c329ddff6a191bbada297eced28ed4c897c26324e6d829075f",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "eeae32c4c9160b48e8365efc413797b1a077e03aedeedeefa2a5c9cf56b06d19",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "b36f5351379b5ad326db38689630643bfb16eb53f2b15960d6fcb90e628c45d9",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3e4de6ade300643d7d1a04327a59ad54b122f9ce6879d7738708211211111b39",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "83721dfb7cf422a245bbc1178a5c5f9ca3823b3e5efcaececfe6ed399c4a15b7",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "213a96e956db0729f51aaedcd39c01e95969b8c5f87909d138be129eed530297",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "89b5b394e579b832d3fdd22f19350e6883a0dae25a03f9a88556543c6952ee49",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "6627f60c9dd3b1c928a9b50e363e0831bbcbc5f47e38b16f68458f77391fba46",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "f91ab317a17ad67c46365c15c9283f3256852f9a398bb0235d02d425b7a3e4a6",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "a2edba4e6c9d26e1ba5eeac5f460af3ed7456341bbac620ed53bff76418318ec",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "ebb63c955550ba15ace0274844dc34461c34436811debd0c2ec0ab98297825eb",
+      "raw": "[\n  \"A\",\n  \"A\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "8298dc66bfa3e52a53d8d2282cb9de7ea8cfd6f813264871a0a3a31cbac3b570",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "aa01bef971bbfe52468f56d69c59559047ba3a6ee27a91958eb3fa9f22d874b8",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "b34a99e436b28185f482b705b99ee89d991473b55d8d593733261c918e74e66b",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "a0bee2287238721bcc19c675e28a96099d9f9abbb49b74edc7c1b5125a141dae",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ffae3f55e7716bea1e423dc02adbb869c82848d5a73e54569daec0fed0c892f8",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "d584ebf54b6f5edfe184a4b9eff4aad011a726977a74f828eb45250eb612be21",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "a411c6b6a6e78a34cef8a679bf7f680c921bd06fed1ba3deca0fe4ff0d984428",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "77be909d131f332e806aa403f4012f5656dd3c3a655714b6070643a03801e317",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "f479c105833ecabe9b25b00f396cef66cd27d00e88080265f807f70d85c4b013",
+      "raw": "[\n  \"A\",\n  \"A\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "a6a8b4450190020c9e00306d394350997d0e121dff7d54e841153de274b6be13",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "f55ad6de459f69c3601065ab785d759ffe211e0d272a84f954c37f594924ba18",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "20c4476e26afac195a63e10bc57971b9ce6f3c1ab5f95c8dcc22bbcc62539000",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "f6ca63640e4e44f25fca9aa78cb0130e86af03b94db4c80f8be9c5d77f55604b",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "97a9067c03fc1445dd2bf16a1bf4287789b1b8ea591b16c88cda6efc732b11e1",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "6f74b7751461dd59dc025683cc04344119fc0401986d21b170b8b85974f64c78",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "0f66447311f022e087ca6c385ef1678e5d2be00a3e55eb7f06f0801878878189",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "6eb27fa1ec4eda66aaa0c6b78d1e6386ad14d9d312e3d1511a49ad04dc041759",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "9a061f4642ad3271cfa3859d35a5fc8dc1cd509c209428040452ae1e340eb0af",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"A\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "96c7b5ce775ab42373a37229744952201ea2b8fa03d269a474cb18e818be3194",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"A\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "4582a5d14ed8894e9033788798d8794fdbbe930653bf823de7d4e6a0adb38f3a",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "f451c3676e6e1bbf8a0196630322ae36f0395b262f13cbe6ef1bf1e2263923ad",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"A\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "cf7db320ca1265824d1a48624821658b0af49ce2d5e63b539c54c9890eb6cbcb",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "f369be0c0f00c8f21235ea415fed61cb65f9c3f3c3003a06ac8515b105bbeaf3",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "b5ab9cb37c6e8de0350e5d2cc0dce4a1db8f7e83152f79240f6c791e3c058ed1",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "9f1fd877924cfe82487881d228298e07f27c6cf9c93c7b22e74a4eddbb9e2e72",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "3e3c0daa6d42d850c96eca4b54c57bc8bb896926236f4288684785deb4621e0b",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "9150642b3b864220413f683ff4c7ee652b16aa4318f40fb4ec951f48661471db",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "661583dfb1eb21d4b96b5922177cd31c46c5824107dadcbe7af942db43b99022",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "5f7347227b9e4da5f0250f4b4ba7a704c5903f0183569437bbd7f6914697d062",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "5589207dd0118fcd96e3bb2b55492fb6f0e37aceba1921a0707171fb22ccc521",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5b4f95934962fddb98f1971643f2147776e0f1af1b533fd16c829eea55c2139e",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ddd5d50c993a631bbfa964edc7d655fac50ff4fdef0df6628f1186c4cdcd4438",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5589207dd0118fcd96e3bb2b55492fb6f0e37aceba1921a0707171fb22ccc521",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5b4f95934962fddb98f1971643f2147776e0f1af1b533fd16c829eea55c2139e",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5589207dd0118fcd96e3bb2b55492fb6f0e37aceba1921a0707171fb22ccc521",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "590e8650655904f80ee9b4cf3e181b94b5e6a5ccc59b0029279d50055272b173",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5b4f95934962fddb98f1971643f2147776e0f1af1b533fd16c829eea55c2139e",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5589207dd0118fcd96e3bb2b55492fb6f0e37aceba1921a0707171fb22ccc521",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5b4f95934962fddb98f1971643f2147776e0f1af1b533fd16c829eea55c2139e",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5589207dd0118fcd96e3bb2b55492fb6f0e37aceba1921a0707171fb22ccc521",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5589207dd0118fcd96e3bb2b55492fb6f0e37aceba1921a0707171fb22ccc521",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5b4f95934962fddb98f1971643f2147776e0f1af1b533fd16c829eea55c2139e",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5b4f95934962fddb98f1971643f2147776e0f1af1b533fd16c829eea55c2139e",
+      "raw": "[\"A\", \"A\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "14f69287f817d9f2273a2f025f040681d7c937cc6a3263857acc44e91d6da5bd",
+      "raw": "[\n    \"A\",\n    \"B\",\n    \"A\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "42116ca0c88466001156d9e4745bb6154b82f9790e0a16b3a0d89ac6a6075777",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "42116ca0c88466001156d9e4745bb6154b82f9790e0a16b3a0d89ac6a6075777",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ab194af80bcf87e448bb25efebab392c4fa88fd787d3b59e6ed76b94560579ef",
+      "raw": "[\n    \"A\",\n    \"B\",\n    \"A\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "42116ca0c88466001156d9e4745bb6154b82f9790e0a16b3a0d89ac6a6075777",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2ae050d4d4c360b44e646e41e0cf578352d1f7ac0314f24f13b4d830e47a3b2b",
+      "raw": "[ \"B\", \"B\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2ae050d4d4c360b44e646e41e0cf578352d1f7ac0314f24f13b4d830e47a3b2b",
+      "raw": "[ \"B\", \"B\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2ae050d4d4c360b44e646e41e0cf578352d1f7ac0314f24f13b4d830e47a3b2b",
+      "raw": "[ \"B\", \"B\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2ae050d4d4c360b44e646e41e0cf578352d1f7ac0314f24f13b4d830e47a3b2b",
+      "raw": "[ \"B\", \"B\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "42116ca0c88466001156d9e4745bb6154b82f9790e0a16b3a0d89ac6a6075777",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "42116ca0c88466001156d9e4745bb6154b82f9790e0a16b3a0d89ac6a6075777",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2ae050d4d4c360b44e646e41e0cf578352d1f7ac0314f24f13b4d830e47a3b2b",
+      "raw": "[ \"B\", \"B\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2ae050d4d4c360b44e646e41e0cf578352d1f7ac0314f24f13b4d830e47a3b2b",
+      "raw": "[ \"B\", \"B\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "42116ca0c88466001156d9e4745bb6154b82f9790e0a16b3a0d89ac6a6075777",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    }
+  ],
+  "pins": [
+    "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+  ],
+  "records": [
+    {
+      "demo": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "empty": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "enrol": [
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ]
+      ],
+      "history": [
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £15 Friday instead of Repeat menus £25 Monday (four days earlier): accepted\nSelected £20 stools last one year instead of £55 stools last five years: accepted\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: accepted\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £15 Friday instead of Repeat menus £25 Monday (four days earlier): rejected\nSelected £20 stools last one year instead of £55 stools last five years: accepted\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: accepted\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £15 Friday instead of Repeat menus £25 Monday (four days earlier): rejected\nSelected £20 stools last one year instead of £55 stools last five years: accepted\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: rejected\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: accepted\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £15 Friday instead of Repeat menus £25 Monday (four days earlier): accepted\nSelected £20 stools last one year instead of £55 stools last five years: accepted\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: accepted\nSelected Banners £60 in ten days instead of Banners £90 in two days: rejected\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: accepted\nSelected Repeat menus £15 Friday instead of Repeat menus £25 Monday (four days earlier): accepted\nSelected £20 stools last one year instead of £55 stools last five years: rejected\nSelected £140 pump lasts six years instead of £80 pump lasts three years: accepted\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: accepted\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: accepted",
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: accepted\nSelected Repeat menus £15 Friday instead of Repeat menus £25 Monday (four days earlier): rejected\nSelected £20 stools last one year instead of £55 stools last five years: rejected\nSelected £140 pump lasts six years instead of £80 pump lasts three years: accepted\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: accepted"
+      ],
+      "opening": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "second": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "source": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "transfer": [
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "demo": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "empty": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "enrol": [
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "history": [
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £25 Monday (four days earlier) instead of Repeat menus £15 Friday: rejected\nSelected £55 stools last five years instead of £20 stools last one year: rejected\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £65 in three days instead of Repeat towels £40 in eight days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £25 Monday (four days earlier) instead of Repeat menus £15 Friday: accepted\nSelected £55 stools last five years instead of £20 stools last one year: rejected\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £65 in three days instead of Repeat towels £40 in eight days: accepted\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: accepted\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £25 Monday (four days earlier) instead of Repeat menus £15 Friday: accepted\nSelected £55 stools last five years instead of £20 stools last one year: rejected\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: rejected\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: accepted\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: rejected\nSelected Repeat menus £25 Monday (four days earlier) instead of Repeat menus £15 Friday: rejected\nSelected £55 stools last five years instead of £20 stools last one year: rejected\nSelected £140 pump lasts six years instead of £80 pump lasts three years: rejected\nSelected Repeat towels £65 in three days instead of Repeat towels £40 in eight days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: rejected\nSelected Crates next month last five seasons instead of Crates now last one season: rejected",
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: accepted\nSelected Repeat menus £25 Monday (four days earlier) instead of Repeat menus £15 Friday: rejected\nSelected £55 stools last five years instead of £20 stools last one year: accepted\nSelected £140 pump lasts six years instead of £80 pump lasts three years: accepted\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: accepted\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: accepted",
+        "Selected Signs £70 today instead of Signs £40 next week: rejected\nSelected Lamps next week last eight years instead of Lamps tomorrow last two years: accepted\nSelected Repeat menus £25 Monday (four days earlier) instead of Repeat menus £15 Friday: accepted\nSelected £55 stools last five years instead of £20 stools last one year: accepted\nSelected £140 pump lasts six years instead of £80 pump lasts three years: accepted\nSelected Repeat towels £40 in eight days instead of Repeat towels £65 in three days: rejected\nSelected Banners £60 in ten days instead of Banners £90 in two days: accepted\nSelected Crates next month last five seasons instead of Crates now last one season: accepted"
+      ],
+      "opening": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "second": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "source": [
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "transfer": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "version": "0.40.11"
+  }
+}

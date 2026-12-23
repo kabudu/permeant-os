@@ -1,5 +1,21 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-8: same instructions, different experiences
+
+[Protocol](EXPERIENCE.md) · [Results](EXPERIENCE-RESULTS.md) · [Runner](src/experience.rs)
+
+```sh
+cargo run --locked -- score8 experience.json
+cargo run --locked -- acb8 fresh8.json
+```
+
+The first command replays the evidence offline. The second runs pinned
+Phi and Gemma on local Ollama and requires a new output path. In both
+records and scores, index 0 is Phi → Gemma, index 1 is Gemma → Phi.
+Each model starts once. Six copies of that start receive different
+feedback. Can we tell the copies apart later? Can the other model
+reproduce their behaviour from just four purchases?
+
 ## ACB-7: behavioural fingerprinting
 
 [Protocol](FINGERPRINT.md) · [Results](FINGERPRINT-RESULTS.md) · [Runner](src/fingerprint.rs)

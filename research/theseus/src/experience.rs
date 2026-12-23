@@ -5,6 +5,9 @@ use rand::{seq::SliceRandom, SeedableRng};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
 
+#[cfg(test)]
+mod tests;
+
 type Batch = Option<[usize; 4]>;
 type Pair = [Batch; 2];
 type Group = [Pair; 6];
@@ -271,7 +274,9 @@ fn assess(r: &Run, g: Group) -> Value {
         .count();
     let upper = tail(&ids, &mut [0, 1, 2, 3, 4, 5], 0, hits);
     let twins = g
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .filter(|t| matches!((bit(t[0],3),bit(t[1],3)),(Some(a),Some(b)) if a!=b))
         .count();
     let (mut same, mut other, mut correct, mut joint, mut agree, mut consistent) =
