@@ -1,8 +1,27 @@
 # Recover an agent
 
-**Opt-in preview in v0.3.0.** New here? [Try the two local examples](start.md)
-before provisioning voters. The released v0.2.0 binary does not include
-these commands.
+Agent Seeds is included in the v0.3.1 Linux and Apple silicon binaries.
+[Try the two local examples](start.md)
+before provisioning voters.
+
+## Supported workloads
+
+- **One active job per agent.** Choose the token count in advance and always
+  take the most likely next token (greedy decoding). Sampling and open-ended
+  generation are outside this scope.
+- **Prepared standby.** Install the [approved Qwen2.5-0.5B-Instruct weights](ember.md#run-the-offline-drill)
+  separately. A seed carries neither weights nor the model cache. Use the
+  Unix CLI with Ember, private credentials and a replay key shared only by
+  the publisher and standby. `permeant-cli doctor` checks the build only.
+- **Automatic takeover.** Start the publisher and standby watcher before
+  sending work. Protection starts with the first approved checkpoint.
+  Two of three [voters](native-voters.md) must agree before a replacement can
+  write. Without a majority, recovery waits.
+- **External effects.** Configure the archive worker for SQLite reports,
+  JSON files or PostgreSQL reports. Check its acknowledgement before treating
+  delivery as complete. Writes outside these tools are not protected.
+
+## How recovery works
 
 Use `seed-publish` to protect a live stream and `seed-recover` to finish
 a **fixed-length greedy text continuation**
@@ -393,7 +412,7 @@ permeant-cli seed-recover --config recovery.json --check < pair.json
 permeant-cli seed-recover --config recovery.json < pair.json > receipt.json
 ```
 
-Check the exit status before consuming the receipt. The preview checks the
+Check the exit status before consuming the receipt. `--check` validates the
 seed, approval, snapshot and MLX installation. It makes no reservation.
 Recovery rechecks authority. On success the receipt includes token IDs in
 generation order, the next token position (`cursor`), the fenced epoch,
@@ -502,7 +521,7 @@ see readiness and two publisher-exit-to-receipt times. The standalone
 test without a bundle still expects installed MLX.
 
 The test uses three local mTLS voters, fresh keys and real inference.
-It checks the preview, refuses missing approval and a wrong epoch,
+It checks `--check` mode, refuses missing approval and a wrong epoch,
 revokes a live owner, tries a stale source write, recovers on a new grant,
 checks exact tokens and retry identity, then removes quorum. This is
 not a cross-host availability or latency benchmark.

@@ -392,7 +392,7 @@ fn command() -> clap::Command {
     );
     for (group, names) in [
         (
-            "Agent Seeds (preview) - operate a standby",
+            "Agent Seeds - recover fixed-length, greedy text jobs",
             &["seed-publish", "seed-recover", "seed-archive", "voter"][..],
         ),
         (
@@ -454,7 +454,11 @@ async fn execute(command: Commands) -> Result<()> {
                 println!("Local simulation: available (permeant-cli demo)");
                 println!("Ember: {}", if ember { "included" } else { "not included" });
                 if service {
-                    println!("Agent Seeds service: included (preview)");
+                    println!("Agent Seeds service: included");
+                    println!(
+                        "One active job per agent. Recovery needs a standby, approved weights,"
+                    );
+                    println!("credentials and two of three voters. See docs/seed-recover.md.");
                 } else {
                     println!("Agent Seeds service: requires a Unix build with --features ember");
                 }

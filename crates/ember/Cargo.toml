@@ -1,6 +1,6 @@
 [package]
 name = "permeant-ember"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 description = "Offline CPU inference for PermeantOS Agent Seed recovery"
 license.workspace = true
@@ -11,7 +11,7 @@ readme.workspace = true
 [dependencies]
 anyhow.workspace = true
 serde_json.workspace = true
-usxf-core = { version = "0.3.0", path = "../usxf-core" }
+usxf-core = { version = "0.3.1", path = "../usxf-core" }
 ndarray = "0.17"
 memmap2 = "0.9"
 tempfile = "3"

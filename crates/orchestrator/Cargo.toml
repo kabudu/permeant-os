@@ -1,6 +1,6 @@
 [package]
 name = "permeant-orchestrator"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 description = "PermeantOS migration orchestration and two-phase commit coordination"
 license.workspace = true
@@ -13,4 +13,4 @@ serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true
 anyhow.workspace = true
-usxf-core = { version = "0.3.0", path = "../usxf-core" }
+usxf-core = { version = "0.3.1", path = "../usxf-core" }

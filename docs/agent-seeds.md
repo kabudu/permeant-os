@@ -2,7 +2,7 @@
 
 **Status:** The [AgentSeedV1 experiments](seed-drill.md) demonstrate local
 recovery and a network-isolated MLX → vLLM restart with zero KV transfer
-for one scripted reservation. See [the preview guide](seed-recover.md) for the implemented scope. The rest of this document describes the full design, not a guarantee of production support.
+for one scripted reservation. See [supported workloads](seed-recover.md) for the implemented scope. The rest of this document describes the full design, not a guarantee of production support.
 
 **Research question:** What is the minimum information that must survive for
 an agent to continue being the same agent?

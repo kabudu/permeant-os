@@ -6,7 +6,7 @@ Both examples below run locally with synthetic data. Neither protects a live job
 
 ## Move a test job
 
-With the [v0.3.0 binary](release-artifacts.md) on your PATH, run
+With the [v0.3.1 binary](release-artifacts.md) on your PATH, run
 `permeant-cli starter-demo --seq-len 128`. For the source commands
 below, use a checkout containing Agent Seeds and a current Rust toolchain:
 
@@ -49,9 +49,10 @@ This [local drill](seed-drill.md) tests a scripted sequence, not a real model
 or detection of every kind of compromise. Run `./target/debug/permeant-cli drills`
 to list other tests without executing them.
 
-## Protect a real job (preview)
+## Protect a real job
 
-Build on a supported Unix host from the v0.3.0 checkout:
+Use the Linux or Apple silicon release binary and run `permeant-cli doctor --json`.
+To build from source on Unix instead:
 
 ```sh
 cargo build --locked --release -p permeant-cli --features ember
@@ -61,7 +62,7 @@ cargo build --locked --release -p permeant-cli --features ember
 `doctor` reports build capabilities offline. Its JSON object contains
 `version`, `offline`, `ember` and `seed_service`. Look for both feature flags
 set to `true`. This does **not** verify a model, credentials or connectivity.
-If the command is missing, check that you ran the v0.3.0 binary.
+If the command is missing, check that you ran the v0.3.1 binary.
 
 1. Provision the approved model weights, private keys and
    [three voters](native-voters.md). Two voters must agree on who can write.
@@ -74,7 +75,7 @@ If the command is missing, check that you ran the v0.3.0 binary.
    missing, reconcile that request before retrying. Do not start a fresh job
    to force a retry.
 
-The preview supports one active job per agent, fixed-length greedy text and
+[Agent Seeds](seed-recover.md#supported-workloads) supports one active job per agent, fixed-length greedy text and
 approved tools. It does not capture an arbitrary running process or protect
 writes outside those tools. The seed contains neither model weights nor a
 complete copy of the host. [Recovery checks](seed-drill.md) ·

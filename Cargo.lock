@@ -1449,7 +1449,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "permeant-cli"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -1486,7 +1486,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-ember"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "accelerate-src",
  "anyhow",
@@ -1501,7 +1501,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-extractor"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "permeant-transpiler",
@@ -1511,7 +1511,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-injector"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "permeant-transpiler",
@@ -1521,7 +1521,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-orchestrator"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1532,7 +1532,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-qatq-migration"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "qatq",
  "serde",
@@ -1542,7 +1542,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-transpiler"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "qatq",
@@ -1550,7 +1550,7 @@ dependencies = [
 
 [[package]]
 name = "permeant-transport"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2740,7 +2740,7 @@ dependencies = [
 
 [[package]]
 name = "usxf-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "aes-gcm",
  "anyhow",

@@ -9,7 +9,7 @@ This roadmap describes the next major expansion: full agent memory graph migrati
 The [full Agent Seeds proposal](docs/agent-seeds.md) asks which parts of the
 memory graph must survive independently and which can be rebuilt. It proposes
 seed-only recovery, optional QATQ acceleration, and Anasemble-style verification
-before a replacement receives write authority. The [v0.3.0 preview](docs/seed-recover.md) supports fixed-length text jobs and selected tools. The full research proposal remains broader than this implementation.
+before a replacement receives write authority. [Agent Seeds in v0.3.0](docs/seed-recover.md) supports fixed-length text jobs and selected tools. The full research proposal remains broader than this implementation.
 
 The [local reservation experiment](docs/seed-drill.md) shows how two fresh
 processes can resume one interrupted task without copying the model's cache.
