@@ -3,12 +3,14 @@ name = "permeant-theseus"
 version = "0.1.0"
 edition = "2021"
 publish = false
+default-run = "permeant-theseus"
 license = "Apache-2.0"
 
 # Research only: independent of the product build, publish order and dependencies.
 [workspace]
 
 [dependencies]
+aes-gcm = "0.10"
 anyhow = "1"
 ed25519-dalek = { version = "2", features = ["rand_core"] }
 rand = "0.8"
