@@ -330,6 +330,24 @@ fn reproduce_phase_four() -> Result<()> {
 fn replay(trace: &Value) -> Result<Value> {
     replay_phase(trace, false)
 }
+#[test]
+fn reproduce_phase_five() -> Result<()> {
+    let bytes = include_bytes!("../memory.json");
+    assert_eq!(
+        digest(bytes),
+        "b8c550ccae6a7e670020d510a016117a777d28fb3f9294e2128cdbc36fc225ea"
+    );
+    let mut trace: Value = serde_json::from_slice(bytes)?;
+    let report = replay_phase(&trace, true)?;
+    for (name, expected) in super::MODELS.into_iter().zip([1, 5]) {
+        assert_eq!(report["scores"][name]["arms"]["genome"]["joint"], expected);
+        assert_eq!(report["scores"][name]["pass"], false);
+    }
+    trace["records"][0]["qualified"] = json!(true);
+    assert!(replay_phase(&trace, true).is_err());
+    Ok(())
+}
+
 fn replay_phase(trace: &Value, memory: bool) -> Result<Value> {
     ensure!(trace["pins"] == json!(PIN), "model mismatch");
     let mut rows = trace["calls"].as_array().context("missing calls")?.iter();

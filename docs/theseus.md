@@ -77,6 +77,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Run [Phase 4](../research/theseus/LEARNED-RESULTS.md) using live
   choices on synthetic roles. Neither direction passed. Separate source
   competence, positional bias and shared errors from transfer.
+- [x] Test [Phase 5 structured memory](../research/theseus/MEMORY-RESULTS.md)
+  with matched contrasts, order controls and source qualification.
+  Neither direction qualified or beat flat evidence.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.

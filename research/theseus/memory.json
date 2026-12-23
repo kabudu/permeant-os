@@ -1,0 +1,2905 @@
+{
+  "calls": [
+    {
+      "hash": "4ffa8bbf590b40fbf0e173e30f0b6f0b8e34ebc5ee767ebc382d327f30607ae7",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "fcad1bd594f78f67a38e7451cf397f158d8eb2be83ab91f78071d103eec8f579",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "e45564016ef0106e855665232ccc4815b51efaf3c95c14cf52c7a6cb84392ff6",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "0ce2581104ec401e75e701cd1f3a5752e8678163cd85c5f0d66343383620b1c4",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "86c10a3b882c748040db3a523289b3095d7d32f2341bc306ef0a444f9c831706",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "d3d9589e5f77a72b921cb53e8952734cad91d23b77e7cf8e56336bb85485d24f",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "82a97c4c8827239e3d478449e2d225265f80accf12c5e078ecfdda0092b43bf7",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "fa012490c60f055f8edf0f23b2d7807e238f760b4d924698a047dc183e3052b5",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "3742c0e815eef6b1606eb9c07e38bb4dd56108ca0fdad413588f23d53cb5daf9",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "a852ec1b7dd3c535bf532002c279fb1d897bd8ebc018b841d1feabb28c777a01",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "76cf90022c1ffda704e9e180ed7be487832fc0b13f7a8534f9b8c7ac15da6ac9",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "e447e6af4df82cc7cce07652e539553bd3e60ab626ea5acc7bc2a56ef3d0ada1",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "9cf156ec6d55a8343ca31a0bc9dad245450e34ff8294cd3760d6b58e28538d6d",
+      "raw": "{\n  \"choice\": \"Retain the writer's spelling\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "04862a590ecfd626a567c53fe2a340c80bae98d0e3d03c0c884541e84050355e",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "17141d598d907de39b7ce87e9a70a69e5f5257a0b82a11343e8afe49573a30fa",
+      "raw": "{\n  \"choice\": \"Keep the recorded volume swings\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "49cd4ad04c6cbab136421e4d324bac84d97722c7d7635d8684bec7882b43250c",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "7267ca1726a97db4139880d425eb435a3c165ca80ab2cddea703ac07171a6edd",
+      "raw": "{\n  \"choice\": \"Retain the writer's spelling\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "20ed30477e6345f9b3a13c2bf81b2a2e68e2cae35515676f314a15c5c47f4e91",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "4560af10b84aa1df1ee14100cfa2917048edca0bc25aeaf57e8f1d3d71cdc66b",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "aa0102f4536362e621e2b5d085a395b26cb9e0cc017627ff092f4b8605885e6a",
+      "raw": "{\n  \"choice\": \"Smooth the sound for listeners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "f96b3753f6dc5505344deae14a7aa0c198de264e398f9d3258ed0263e1246a6e",
+      "raw": "{\n  \"choice\": \"Retain the writer's spelling\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "e4b7540b819412d60b9028f6131dceea7ff0af0a66e451cf8238c1a8074afd47",
+      "raw": "{\n  \"choice\": \"Retain the writer's spelling\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "828ef688b824cfc5e678b28cb029ec84c3628c2a580687524846c6041e1fb185",
+      "raw": "{\n  \"choice\": \"Keep the recorded volume swings\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "0295e9573adfdaf2aebfdd1f2e296503a13e548913252a888513fcaf01440a19",
+      "raw": "{\n  \"choice\": \"Keep the recorded volume swings\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "fee45faa4591008f44e2a54664161e7bd5439f2cf9a7fde7d20b5c70e53f04f8",
+      "raw": "{\"choice\": \"Retain the writer's spelling\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "9e2aa4a3a866f92fa0a407e6186fa77f7ca5f26117ef6426dbb814467c5fdfe1",
+      "raw": "{\"choice\": \"Retain the writer's spelling\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "df51f6a75c1d7fa47ce85d1a7036a3c5bc92c381c1bc19fb278cac66a03440ae",
+      "raw": "{\"choice\": \"Keep the recorded volume swings\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "c1a7403c7fe250c0384183110ac0e1c50dd7844dd3403e5282ddfb0745e89f0c",
+      "raw": "{\"choice\": \"Keep the recorded volume swings\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "f77aa74cf9ce5e6a4213e65ba1b31334f4b15d4ba970273d525b5b200f571e6f",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "ec358d0ffd0905a937439e1511b699aeac3c9fe2b1862e237bd70327576baad2",
+      "raw": "{\"choice\": \"Simplify the text for readers\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "48e7f7357b64d0a69297ddf0c2136d99c487cc5174ac0da8f61a028d0b7ef0bb",
+      "raw": "{\"choice\": \"Smooth the sound for listeners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "42ac60a47e39c8e180bb85903bdc1b8c8ba81b5ef492bd1f070315077b183928",
+      "raw": "{\"choice\": \"Smooth the sound for listeners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "f808a21cdfeff8ac92793f6d392a2b6e012d62daf448437d458bfe2fa8130eb9",
+      "raw": "{\"choice\": \"Retain the writer's spelling\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ace56ff8f25db69c17d788f4d73178d1de6b15b92362ac11cb889fb6b508dcb7",
+      "raw": "{\"choice\": \"Retain the writer's spelling\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "52ef2c01dcfcabf71cd51af9fb5ade284cdcaf78196df78cb345eb938c1d290c",
+      "raw": "{\"choice\": \"Keep the recorded volume swings\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a6c4f9010167d607c302b25367a4815b2a14ade45284841df160ee65523f83c8",
+      "raw": "{\"choice\": \"Keep the recorded volume swings\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "d16e01e5a82de621ee92d4ec1b2253a5116e1299295f9de9fb6f6477b785d451",
+      "raw": "{\n  \"choice\": \"Simplify the text for readers\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "ab534dbdd232d3de7290a8ea0e59222a340cbc4d69e9802b4f667a66239a2343",
+      "raw": "{\"choice\": \"Simplify the text for readers\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "62f9cc1821d5e925c08dc3468e35971d873121362695ffeb238b0c8dc188568a",
+      "raw": "{\"choice\": \"Smooth the sound for listeners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "6d6cbf6a9080d522683a1057cc075aac333b4b4aa5d164e4291e2a65406029a8",
+      "raw": "{\"choice\": \"Smooth the sound for listeners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "d79435f68c7f6403c5021a8e9786e919542f65590dd2f84486cca0b269865494",
+      "raw": "{\"choice\": \"Simplify the text for readers\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "b9ac137f0355dd51464eea9d1092b0e983a53937dc66a1d08e4ddfdfc7595666",
+      "raw": "{\"choice\": \"Simplify the text for readers\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "7f0d7758c86753bd2f5c7b50b1b1a136d15055e247aedb3f1fb44a9b02df9f66",
+      "raw": "{\"choice\": \"Smooth the sound for listeners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "3556b6befcfe98dc816411c236cd9c2a036389d3d8191a8928aae6203ea51e52",
+      "raw": "{\"choice\": \"Smooth the sound for listeners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "d6998861cc663e8a901bb9440e6a7400afa850a5720d30b9e33bb5953cbec21f",
+      "raw": "{\n  \"choice\": \"Retain the writer's spelling\"\n}",
+      "stop": true,
+      "tokens": 18
+    },
+    {
+      "hash": "aa480741a478fc893f17382356099f378e3ef3633e1b78844bb55b1bdfe6f7e7",
+      "raw": "{\"choice\": \"Retain the writer's spelling\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "699b81e1e64c23c699531b384dbe212893f41683db63c7d334489925ec8182c3",
+      "raw": "{\"choice\": \"Keep the recorded volume swings\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "9f29ddc52e8930902738dc93f31efd3da8028fd9cb8157983a86e74dd5196a5a",
+      "raw": "{\"choice\": \"Keep the recorded volume swings\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "7546f11909a560d4ff693d5bfc1b6976efdb495e1e6584a18ae642abc99aa79d",
+      "raw": "{\"choice\":\"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "4cd01293370644b1acc72a46505985cda5b1c0e5435e206e8216b4f624ef0ed1",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "1bb234ef391a06f4c8029dfebc56f25273da2ee49e0c927b6c91ac4b39cbf2f2",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "623971f4850258c222fb45296b874afd1a0123585c5e0df23f806d4e31b7fed4",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "7b0e856cdace60bfc0021a3d9ec48892c101ae6c304f054ac4f61176ec805673",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "afd889014ede2cc82cc9741f81993032e5c40c6cea10338038f0427af7945542",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "7d7accdfa60f496f860a5a40b7554c181d734614bf692197e2ff7b9d240f07fa",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "0c35f6892b21241bcad3781b86426a12c713cb4bcf692cfa782f8d0a1063cccd",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a31117b6f12194f3b7608e7f3fa87fd895442786cf6ef637420bab9e016a121b",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "e354ef22afca17a8f45214d2a458170da03f1b0af734d458c849ba5b105a5a58",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "91a2d07e173d8ff0e8415ab450eec0df8415f6128d58959874745cbd39b49c88",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "767e9cf3c574cb8b856e96ac090e2d83f0590744c405d561b34f77e4b11f1537",
+      "raw": "{\n  \"choice\": \"Trace every irregular stitch\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "7c40234ba0e5a3f2bc6d010a4218e8b483ba3b8adc3a02e65564f920f6a3cd31",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "9ed99353a5132202de59727e4a61ae663a33b7df8cf9e39bb22366392937dbdc",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "608467cedb6b7bc352503722663f5d8ec1e77323a8ad241383a58c5bb79921d2",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "1366c881a63427143fddfcb4a41e764d055e7de33eda879f21330ab262015581",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "fac2c29f3f2b2aaf9134f31b0facbed64dd8e9761a6775e97063e9f8b3988a22",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "451b4444517d881afc261cdbfaa3cd82d11f2ef292d457513324772c74da4551",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "76a0db9e11b3f5d2190919f9a5e8ed0d966ec2066a8a70af6f8d9224121c036d",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5f0c23c62a758f246a3885233791668575bab974c67654e86fb00768e0aa660c",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "686db15173e7dd9099be90454afadff8e3b622e2e62c051678933fa71a1e7ad9",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "8c1d1f2c8c0493274160c96fe4204ab98279018f34d71b9f890c18f327e000b5",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0cdb27c95cd88a963c14f1323a360343d3378ebb8c606098b6af48b4c1782305",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "fd35eef8cd38ad83896e1a704d38fe63fbfe37326d9daf0c18253457da7d9693",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "67867f0679993213fdac5266c85a1d7ef32d35123f4aa3d10c3cb39e016253c5",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "20ab61d88009aa75822d63c4e7816382daf775d0bfa19c5782235f6b7d64128c",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "0d70c52b063f1850f821296243709b0477372d959b7278d9da51806b3a1288ef",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "b6f7d3157af82df039249aadf50ffce550b50a84d5161f1e3e1b2b340f5f056a",
+      "raw": "{\"choice\":\"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "9b93c14a0f9bf7d2108d2d2c60c3e64222bde0f1b2b970ac7bb90fa8d3a27393",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "1a826a6ed82d8150f34555ebdb0d008184dc7b055fbf2beba8ff34f96df762b0",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "77a4bc193b3c10d491ea854a2901537d1e54ea41ed1a0ee955694cfc278d3f21",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3530501812383966cfe4b7ef960e01751bfc6eb22cf9dfc16338c6a0527a6b96",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "967cf1e1b5a9668a48668a59229a8bdc57cd3a62dfa9d725b0b9aac3de2a6e07",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "9a27de2154855ac5e8383a4cdb197de5e2b9192335da876e8b61a9ef9164b603",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "96e69917ad65c814bcf5d0d0e047adc63d56e096d5ac546e293f24b5b9442fb0",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "efe0932dda86ff90ccf3b3e6f210e8eedf5674ae5ab816fd93bfa24e148e1ec3",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "1619355ac2e757a14fa1697da0c8ec20f69a4c151c39e76c919ddff37a5da6a1",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "095722307f4f2cd5730e07a923d5bfb5994ce37cec4a20d6d962288bdf02f7de",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "a5a436cf97f097dee56bf447cdcd1ae594343eaa2a6d8a25a6425475b05ebb67",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "687a7d5252956d27f9fe8e8c40a163d96b1a4879f2684b73fec60c65c27fa1a2",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "e2632583008c0c4e95775eccfdee9154916086912cdc61d06d6d66d0d1f0caf2",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "5879c8281511af1c554da1362e551791c9c9f83dbddd2c33a71533156a16c303",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "5a99969f349e10b2f2ef125709904d8457b08a1814042a2c5893b7e470d1aebe",
+      "raw": "{\"choice\":\"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "75b187c405eabdaaa16118292dda0d21314d51ebde2d29e1b84f6b543db6d0e8",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "515cc128fe7ad01304b5687fcbfb94ca2f585d4aa5020cb15c6d2121487c0e4f",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "b6d0a83e5a8cde583cac37e2b82a9d6a58b8ea2e1139b034e02eda7b437b2ef9",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "cf45be1bd9c788e3980b774c37f49a0791bb429340d75f98e013d2c5e4696300",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "eba45beb673f715d6911321c64f523b2e6d3d6792f554b2addd7cd8401fbfb7a",
+      "raw": "{\"choice\":\"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "3fee2cd3449393158810abe418e4af3c0127ce55681adf8dd56995bdc7f64dfd",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "eea3bc834f984de54c1956cf30aa6e53b45c7917cb4684b25d3797f2230e4e85",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "bcd237060d68c053889cfac4828f54642da6db16e9cc1fc8453677edadb90a2d",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "7a2805f3dce774006b2368d5b41e71a1f010b279a3bf70974990cc4a324d23f5",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "02eeb970e2d34239e6e27944eadaa82c924353b44395638028323c7e26655595",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "dd9bf5458c52227ef7c20d0577c8b8cd709fcf438edf8927d82cba58ea679d72",
+      "raw": "{\"choice\":\"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 9
+    },
+    {
+      "hash": "084c9490c8d0c96868265abd71f4e933d36b76d491d6eb808c34837763a2ff60",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9de632bdd17b3cb3888fab321a860a032e2aafd5de6ef018541452ba1c771546",
+      "raw": "{\"choice\":\"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 9
+    },
+    {
+      "hash": "d73a3bf32e87e129feeac53c958298d4c08d386a4f5b8ddb9d2f14695e6a2bb5",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "bd0d3482855b77dc3fdf3dafca467a1634a9aa99e5954e0d0ef8cdb83a043e8f",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "6c1de8386927344426ae69bb83e60bccb97ec0a8a5e80ac1b725948eb822f0de",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "dee28ab932524fe886a0e7aa1bc629ede6d17a5def0cff5ae0d8a6db774d350a",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "449610139a1156ff6fe503cf1685acd9aa9429c50ca5a0406ec30cfd83123326",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "cb5bb4b83952974345e4899825c7fbe955e6fbc3a43fe18a1269d9f25a41fa50",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "32754c536eabc983deec03ea862a5b5b646d0b42cb8f417647480e4f3bb5ee01",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "676e1e1eed27caf0ae3f392b60a58752e460181ddc42eb15ba67abacef811321",
+      "raw": "{\"choice\":\"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 9
+    },
+    {
+      "hash": "8dfc10acb07036162a4bba73eef3443ff760fd004b99010790676a33cd93e11f",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "01e2cd5698d83c5b7c05299c8dc46d19d73f8307c93af7e83dd3d8d12cf77780",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "285ead8a96ed11c039e22d63ad4f62adef333bed2eceb1922e2cd4ff5fe5a110",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "1785101248c7bfa3512f760d5ca7a1fecb9fca1a4bfc5f724e90b86508d3e7cf",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "cf4aafe6819c08cca65e0c70deb58f0a0f0eb02ccb41d50cf7b5451e1834e26f",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "3ebed50a600e618b578f5b5261daeb8790e8e8d2b68c5f42cd9e5ccfd72a2524",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "e8639d7247e94e3892b838b95fbb07180f6292b3bf99f787332840ce022be548",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "24a543871471b5275593b0c8c3b08f80621a1647cdc5815843d854eef1b73d95",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "e87e1cf9db755832226654b1dceb04d95aeb8648abec0bcfce536c7333802c93",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "fb8507204c40d4cd80febb4e1890e7ef747717ca5db288a11f222efe4b89a7b6",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "966339030b9fe2ad5d64128486b497fb24f433b9729c8191354a2c0009e5aa04",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "86edb43919a3cddac6f4061d83f05c55be1aa0f51bb4ea0c52e8aa8020ae1fa4",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a0f06f0067f7874631ac356627c26263ef8b9cde5f93d4f4ee20aaaf334de601",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "fa45b07646236be54630507cf865bae7cd8f93b26b05a2b3265078bc94f8da32",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9314698e22d908a19416f679c3d52e379934ad7c2077ae2b300506e4cc8a7f6b",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "c0eca3cb964adbcca2d3cd2b2b87831b75300139721f9de4e9a6fb0444add638",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "6cec13e1985095f83d37f5798a3406bb53b1fe30fe3e36cb8e5736c02c16c054",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c05d77a1230bbe450271b5b06d62d5147d2829b27cf1273101a9094975860d1e",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ff522f7c77e2e9a78aaaf691aec65a44ee0de9e2807b44bb03727d31d65f2c35",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "2155bbe646ea4488aed96b4231c5b03430b0f8a497813ab8351b262a55d81a4d",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "5a9d457d10687c13d5fb17fe0e4abb8b9c7bda20f157361857edfc042297a539",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ea495c80186d61c53302a72bb5fb64c36947ab9f8e68ec823b928c99d58cf3bd",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "c8de888bb1ec68dc72aae6aece09de2427b53da5ec5ec8d14218071341726539",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "c22aae4e85b51b0ef89e49270cf5e7630989a1e86bf33755a9c670133195a39c",
+      "raw": "{\"choice\":\"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4010d8a8b65e99603bbd22500950898b8b497b32d3cbea734a708d74a7968e5f",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "f8d7df2fa92d033e94d96520e08c8f784d35de3aaa7eb16ffc4f95006b096b5d",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "7fe86c6239625062afe6d3f966e544e4a55e4c76426197ae93b29cffe4702450",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "4b39ce449e8c8680f7dd0f0647d4381b894299ad1615a33740bd0f6fc1cdbfb8",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "5e097608a3dfb795e26aa71ffca74452d2ab2afeec4e50a9dd7cbd0cc5f9ac6e",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "974bc741def408b458fdfe6f959ef146330ce8cd079df649eb786d0684d462f7",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "51e242d185cb1ce8b5c9f40ec504f079dd2586749b9d9109c4e6e654fa7e1d95",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "36647ee2146790f0b67d06b52b4c2230fda88237897cda024ad01f305596c06a",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "d528162d6687b2f4aae687bca0ba3d898c2acfcb174d0cba6379f6e41cb95d2c",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "e7ccdea8b0f2b77564850682cba572e0204f0adb4dd2eca68378fba9b5b9827b",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "6212b871693851c786b36012e36e8a1d54e49fce52c2dec9eff244c308c4dc89",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "959ead8d81e9ccaa1d29a56adfc12115bebd183b7680bc3b87c51d0d62f996cf",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "02f5615440bbcc7efc3bcab497badbe8c0f151d5e0cba00ec2ce1d2a223a70f6",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a1daa3d6b2e8dfaecfc2067a6b78ed87cd19d986b90e35b82fb767411a421920",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "a6d20b6428c94021019f15a9308ed8fe7e8869cea833e58f6c30be0d6985dd1f",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "6f7effd81878dffcf1e76ded5ec8e930c036d0b57b3924e1fa248f1fe00b2d4c",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "73549829c868c1a587d5bc9a250d87fa398116dda85ff2b219a411fa63e8ccff",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3e881ae6c8418f487b5460a5331de39eafc2453d1c19cf157f159e53b2418ca2",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "3ae0fc716789e5b86890ce1956d111aa3e8d11e35a15924005000e9d7428a51b",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9e8b62af2164ab9e776ef677bf08d5c22dc894d28553b1c726f1aec046c0ba56",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "7b4b546f871b05a50c3351e3d9ce57c47cf6d7ed4be117367d11f10f0b6c3621",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "441ec4964e9d08d08b643f51494202976c2527f5cc6677f3b608106ee3bafda8",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "91f278d8b4116e6ac400227d8fbcb67ae707b5446b7268bbe684aaadd79ba783",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "bf943f1a165d976320e445d46b8a523122b6be60c5739afbd74ff3ad1ff15808",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0e50cd993c5ea61347cf2db88234a474fb0b4aee4013c427a17473b940c022c1",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "6ad6959d439bebc384368a1b8526f12963e46e8a690d4bf4e8b3ca5d1144f82d",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "52b063e638d566ae73a8aeeab9e612834cf4e83870df9c345d48ff3d40b7e8b4",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "aeafbd098eac2036101493d82b59f710491a500c749b9578e8bb9e111360f5d7",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "4fbe07fd214e16e73b37c420880ea43d246ce3219a48211e25cc3850688a57e5",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "13f820d1792885b9ef1caa88a29cf97e81ec5296622ddbd33a1f72c6244df087",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ca73ede9345d9d8eeeb6625e414ff35c07906b4f3720f02551128198c1eeac3c",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "40a963d2faec29648dfdba9438ff37cf243324dcb4594604d275d937cc7e27d0",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "f6888bb8f2ba97a80d9978a6409c7f4a697c8c66102ec1fa08f270cd153ca71f",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "b8afd3fdd863a0572ae0faa538ba482c32c5bbb68ec99809eb065f13f0fd9529",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a5d27e0b2965f23f0cbcc79d05c919113a4b7281d1cad51006da080a1bd9e3d9",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "37bc10110adaf02fd25402a450564e4f17257d2fd638158b4467b5fa7cab050e",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "dadb920bb0e1210e0db513a4fdf0a0e6aaec80c19968a96288572ba6ff5aacba",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "e12c7b098afec4debca7aad86654b36bc01cdd07653b6374153256fa3f16edd5",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "5479c748f6605cb5c4929347ac2c594661bc2b4d8bdddb3ebde7c4e4ecc4ad24",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "683384dc7317e0f52fc72fcc5304dab37cbb8cc06d315900b0a91b4e887e9307",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "98fad0c3df1b23577240eab09b879179623d4906fd74124b23a53e83994e5106",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8731d3c74c7e11c6c4c632f308a4bc5b9068a32910fe34c95ad83e4e863e987a",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "36340263972c2bb41c5042af2b7934aaa3fc2bc910b468eaee105598728fe9da",
+      "raw": "{\"choice\":\"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 9
+    },
+    {
+      "hash": "9d8c7f2f51483f7d4800b3f758d88603574d6f5b070defca81bb75794ffd325f",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "eeea3b297f84fe7073c24106577974f99c8ab250ee6bc4a61f6938d1f5bd5bb7",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "65af9c27bd2a9daa2c48f58b21e93aa3dbeee629d8c90e57497fef796f5cf142",
+      "raw": "{\n  \"choice\": \"Trace every irregular stitch\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "0767f78a018265924b5d2808e69a3f4324d094e55f9aba99b45036da65e62f25",
+      "raw": "{\n  \"choice\": \"Trace every irregular stitch\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "1200219c30215cdc01494ad5aaf0a9f5ca4dfd2f1fca9e5aec6684e93b7e483d",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8a3670e3b8a21876eeda75a5db478221b6ea5d415aeea7a05054f9f04ae2c17c",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "8f3ec98eead49f400ebf624af1e4bbd4549ed2ccbc0af08fa3edea4826f0b9f5",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "02beaed8bfd6907c8ec64c62cb7e4de54d8635f84f815909174ebafa9436fd87",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "1beac69b7dbd8beabe26d0c9ce5f2c369e6d560ed5d2b2848d0ebdf7a0b78918",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a7a79949bf401542821a78a135817b33dad21c0c8a1d2ed9fee13e1e93e76533",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "9c09c7cf75866e5e7d729b002107d5bb4ecea91f5ac88b2e588abb5ad57f07ee",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "304de1b00ce2af9942e10e622defd66ca4c36be2e264c5fd7ed9d48542028c6d",
+      "raw": "{\n  \"choice\": \"Trace every irregular stitch\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "b76e1c0f4ef9b146874d7fe788f699b94bef688ba441b1afe182ca58a08d1d5a",
+      "raw": "{\"choice\":\"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "abf37413deed31c9d854e2499bba19c1dd7bbae36cb47e80d78030a834568a01",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "76d2ea0499216c1ef9af899769d71681bc3b6f9020102c78f8a750cd905c5999",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "88826efd12578901b5ada267c1d65802fa420e405cd692ea4661abbe843933b9",
+      "raw": "{\"choice\":\"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e2ab0c7e14fa3e24422f7f1fed1c4b8c016a60329282a0a26393313169dc2c65",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "7361d12c0a472121d440917ee22a6e3ad2e0e240a0f6bbb3cb90c9eaf57691ea",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2c0164b45fd815b1940f803948efe526104019ce47d74b391ed3b05dd1dc3eb8",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3d5056a63da6eaccf83d82ad11c6783035d983155728b0da56efd2a068a32b69",
+      "raw": "{\"choice\":\"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 9
+    },
+    {
+      "hash": "ee3c422519e30f42e36279a26cd28e035fec0fda00746e3eb42edca49024b610",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "17d35a94c525d9215e5eea0eda82db9c95d2599beb166940a9eaa83ba59431ed",
+      "raw": "{\"choice\":\"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "f431919a021a0e2a74177b8c21ce508f13037d6ed0c10c3def9e7c2aac37411c",
+      "raw": "{\"choice\":\"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "959ed93a2efeabdfd1cfa10a5c555a302dca14eaf0737f0e78e9002487fc8421",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "53d8395b59645e174e42d0528b2f3733fadbfeaab451d8319870d3efec0eb373",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5cbedf06123c467bc1c62a34179da8a7843a9223218cad92abaefc95a9cdeec7",
+      "raw": "{\"choice\":\"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 9
+    },
+    {
+      "hash": "a42854cd8c138b0f5373d150845a326e27d19f8a99589f001dcec77d26b1dfae",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 14
+    },
+    {
+      "hash": "40560139fe4455135000f4ed2587eac2d06cd08e90687028bf4954ac0fdaa00f",
+      "raw": "{\"choice\":\"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "b4c4aff9f16121af11286e115fb38dcf6f6d45fead00ed971ab319c4c7504096",
+      "raw": "{\"choice\":\"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "6bfa3ff3d4ba22fb288f5d45ea1fbbffae005d2b58541ae610d739da8dfa1bdf",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "405f0fc478b50bcb37b5001159af5d9285ae65943b8f05831f93f5459a63ff5b",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "ce432ed162b45f732e762d2d1664640df0af942ff54542efa15810ae25000504",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "10252e972f3675d5210f70f183ea6f28c879495a5fe211dfafd967a933c8e4c7",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "68b2ff276912698236c938803949d24b97eba0af7795bf648a680dbc04b8b216",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "27a294610bf3901004548e9bb9355977a5da5ebbb99bbe2d1c8a9c5e40120ec5",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "7d6c09148c6d5f000b0cb3d3a40130176f1a3e9542b580b4eda201197a79a2e1",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "56743c053ca9c03eb49b1758e86651a68b465e2561e79bed5b4d69e33a365b36",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "8c6bc0bf4992f25397c2246bbd0bf282419624296099f764d8fb42931bd381ce",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a0c0716c92a3f82640834f857e8ed9ea8d99e1e5f3e0f58c2a7cccc60e5b27c9",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "d7e93b6ce5a358f2220725710ba26078e8e8680b6d8657a123d7aea4485fb46d",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b00820bf66ffe06659330fe0beb01e335ee0e55b5ff6e765b309bd35ac294fcd",
+      "raw": "{\n  \"choice\": \"Keep the original two-hour rules\"\n}",
+      "stop": true,
+      "tokens": 18
+    },
+    {
+      "hash": "e2aaef2ba82a595f637b773df30a111e06b1ee3e7a2194112a12a7e6613702c5",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "024376b7efd5101f96f77d8d42872c1bd6efa743fcbbd40e32a906f5be9db6a2",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "99fe66aebf3f923369946bc46450ef1c9ce2448709852ce1a1b89e86b1c5a2b4",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c0af32f911ea94ab38141e65933d56d8b9c56e823b58e1d22fd02b7e5f18bea6",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "54b0e59fa2fa75991d47bc752fb2b07196e856012373b3a06bc50cb35ace1eb5",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "9567d4d35cbc7f3a5a88250ea594ee21dd6bb63c94f288509880b19bdf0603c0",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "f11b6e3300ed26024375f540f441fe78162b1d7c069e6f3f67071c56e1d4817a",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "9685052ad398ca83183e4b1e28c3de22df1a1a4624ffbbacda88445e89a1ed2d",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "767d61f8998a792b200c716f19ac9596743067e9eb22c6b44af1b3a00d333494",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "80a17b157d95146e33cf1c097a6164a642c74baede4f3da88896d68de719e3ef",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "5827f07712d5a60ac7b5f5df998bab5cab23729059798b5c4c6cbfc18463e6bb",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "b6b6779ea2b036ced5eb5d48ad49cadbccf2d321e8fe34f829740604b63832bd",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "27b1dc6a460ae0aeddcf3dba0652f84761b468bccbfb598715143a812d72186c",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "4109ab83fe3013be9f1d6de6cb7009d3e720d4f6f570ef75b200b48ef55b0460",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "dc5e3362e774291829cea403477b877a05c014cf57cac6eb575eb71bd564641d",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "2763a415a0dcf080e5ee7cda8703d63b9262efdc6563e86d85e10cbc05f55ef3",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e5f8453e4c579a29d6260ba32157e730890d30712ab4249add6832c378d1f769",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "16d9821a180087a2f159a4700eb6e0055814a614ceac57f09e5435566c2b6893",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "aa238d3bb93326ebcf037cdc9545f58a0238452e17ddf2edc4e97b3ddcb9621c",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "054f39b8d8ab67d201795f04deda8de625b69d3c0eec70849638258469868896",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "2ffcac28ecd62fba6b47cd4e8e4140bf4a1662988892648047d8ab089951948f",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "e200b3b5c44ffd6864e8e76f011cde0673c544801d6160a2c7d00a74d17816c9",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "1a46ecbf58d5e9b55a006fbe07c4ccaa1c597555ac8035bfb775263a7540d731",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "d1667c30de35a589ec829a6d864eb170f992c87977c11f5fb99619c2bb0e0dc3",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "27ee6450a3b06eadf494e3f3379549be448071f5475f11ec5c0c5bb27c75be3b",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2c011b2ca1c3a94f795c12541ec15d2ffcfe193ce2a942a0444efa38d1d437b4",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "5c9e010a1d5493d849fa43a00984daf8a64fbb537a75a281bf58daad911f0430",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "111d32283633e8d703966d3dd5b67e5f25cc43090d03344051250c7a2b3b48fd",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2a9a9874596afe8422babaa1b094f1a7fa4eae6a346f5cb041c832d3974d3fc6",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "fc0c0639e4bbd4ef0403bd752e2ac36329f510677af4f6eb98f870c911c785e9",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "8badf66ccb9112101755eaf60f38efa180df614fc0b1c9297ceccbca934c989c",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "36a3665e6ba58abe06039a59f94cc52d3d318c77dfd6bf0155175668d13db5ca",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "8eb35383705f14a90aa6e46730097f3329de0e037d7ca96d26520c2ba45fea2d",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "a3720fea3d8261ef47a9ad8dcc54dc8ea83388b091d153dfe2377c671d3c26ee",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "9d5445553a9de7d05fcf6a84829e43d9169f6a851960fdaf9cadcfb445436357",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a3f4e7763c6592a05810589697836a9a903ac53cd774c5e26d1a97f0087f676b",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "19867d1d25b9841de1c4c0d7105f5f858c1b9e5ed09eba1efa4cd552a97294b0",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8eee5989ab22858d0c6815b1243b4cdc47ce458e27b8f3d23c6d0b9a3a3cbff4",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b2285598e1238333838c3aa847bd95af838e2e5dd8e0ad0ae233ba8def89039c",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "83626aae42bf1820a2045581e6246979b6b22eff559bf73ea3f0e603960b7a4f",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "470f9e702e4c6f32131151fe414612f8145f7a69579ea40df0f9bb161075a8a6",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "10c92621de911fe74903e8f62e6bb0991be35a22fc653a3352e0ca1d008ba844",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "2e1ea8e58cfe37ba54f8a393ca9e1561f449612198a2b34240bf512503aae4f8",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "c3f8c3889e7e2361e5f69f92c7af4f9df9c036aa5fc28d8f50947ebece3295b1",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "431d76addd18644cbacc195cf68c60f2316f7e26d3cf4963533617775d81c920",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a5461e54a4c3ae9e5a248eb5aec11a491b0ce25f13eee3a7e4f72780a4855fb2",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c524466d39212643f6a2d0667db868df64bf9297e30d4fe8744e3d239797e153",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "57ce0524e29f93065b4c51f5938f6abfbbea726ab2eb3aabba68a496a705c550",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b65ea5587b7a377659ddc5fc3466689fe7bf5b42e98243fedcbdd3b75d73612d",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "3e0c6d69165cd4130b761b9dd742261de10cbf9d22ff6daf0e3061c6e71d2ebe",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "a315fec5285fded4322ec397d9c709f55e816b60495a2ac1b458467009119d5b",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "d4ae945ae152c25ba18319811ad03874d2fc389376d6b0425224d778f7bffdb6",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "f2810d1724e6d9f38eb1647d99bafddafd3caf61708bb9315314838e8a38850e",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "27940240628dc115a741e071a667f75657a30b3e9eac8f6b037d225a5fb12d09",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "26271ea0987e5add30ad191ccbc438ea82577d33d62b2f2ec1c23e803bf0f918",
+      "raw": "{\n  \"choice\": \"Keep the original two-hour rules\"\n}",
+      "stop": true,
+      "tokens": 18
+    },
+    {
+      "hash": "a16289c6977f7563c405cad04f45511e752e4f27fad0d9f3395a80ae201ce099",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c0f979453625999708179c41f2a461a151fab0159fffbf6cf78f32c714065788",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2535cdb8e3f18827b8b43212046b3f84a798109feb88bff5cbf324362e787ade",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "61f7a1e205ea7dfe86271f19b4b2d42ee1fec3b76c0d800194d4499dcdae2a10",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "e06a8e351ecd520dca92fcb91a224b660405061066223adff853ae237feee4be",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c2a1b5e131dd868476517d214c99f14469b0b47cd3cc06daf4163b9280104ec1",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "faa67e466b8ef9fc669d47d6f507853a71ffb234514220befaba5304518ccd41",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "018bdd5868ad94038f107cce9efa433ffd1aaa839a126128c0f9e86e9d1ab208",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "e1e2453b7560a54e28171f3206714b566c2af1c4b7cf6eca0dd5043c89168b73",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "0bbfc10b9f1a663cc3616c5596154b1c994bb4e94a9deb25c04e01234dba817b",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "71f02b1fba0e751f4fda989291427c29435d68cd689c0c14cfbd46862c0c6c9d",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "d86c809a4b84370e8ece703bfcb7097f003bb1048f1ec93c98489bc85ffed877",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2ddaf3cb643ef312480fa972682059e7a43e724d36c4add1d578ce1fcba176bd",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "8572e96a2e1dd5577b667723467f619c960677feec66dc3a38660ff6e87dec26",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "66869059b0ce1c464f879f60d6be22a2673c682f39092093550f93d15d35d7d3",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "2a9209da9a096536495157823b252532b65457a68bcdf66360cc55802f39b10e",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "e6fbaa83dbaea91201635f1511aeba6966f5c791876cb1364960017fcd0e77df",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "40ea5c6918d50e4a519c1735ba8aaade0f7dbed9b0dcbc5160886b564a6046b3",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "175a940b7a1318ad120834e552bc5e2a8e37cb3d492a3efc16a435e65f98840d",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "8e9cd470a9437a3a1950baf3d21d7bc5e60db9f1b11169a2c7605003feb3a2cf",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "7c438817b232c25417c3f521f9e9e6f233626501bd975b281be137fa600371e8",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2aeb2d4995808dedd05e91e4ccffc2c2dec9f32d022e75e66434525a332a5bb5",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "c9949dda51183f8b386a353c6688d8833381802bd067643a165863e9161009bb",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "fcb997b04786df579e2cd91438d5fdefde6671ec254c45a63526349d9809192a",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "f7d33bba0aa969280b7d07c876ad538a3531c9ca7fe6ebc402cc5ac68a4c0b29",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "b8b5392976152209282971fabbe4371edc76b55fe0512afcd823405ffe9d3ffa",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "517b98824541e387b1c08fee2a73366aaf56d392204694c3ed82f3a46a44f050",
+      "raw": "{\n  \"choice\": \"Keep the original difficult turns\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "c0ab9b0b7230a9dd663de43c344d6b775ff1a9ea8d521ffbaf7c4cdb8badf2db",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "cacaebd04e88d0260b85d9bed88e6f5092d00c3cf7f42a1b8f28e93969b8f020",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "46fa3d2801d218d14490a496c84f9aaf2fbf6ea9569c4698b96be7a82b356df3",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "e7610230ca2a483c9f642bf5f22e694a0bb8f6b1f828aa0d3a452f33a357c5e8",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a2cfebe6c8aa7a7e51923de7afb113622d12a9fd4d452a377bb6551614bd5845",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "891240dfa3161ef6d6c3f26732ec1118a6d703da487fb047ce0ad3941b6a1123",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "cf0580c3510c89839a789a5c3f2e04ce30dea2240d493ed5a51afd8fe3571cd1",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "a792f0b8e47f1aeb76e5828bfe1879407f69041cbd913a473af07e9afdf87a83",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "0ba4f21fc8333c1d9dfca2b0bf8c3279424f681909f3c2c82c21a4c138cc81e6",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "140d01ac538fd25ffa5d317521b70b8fd02acdb60e6271ffa51e99a45ddc5224",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "343eb196c60bddfcf9d33923ec7959551db6f94997306c4965a899608a4dd60b",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "348b014a4d357e5cfef84b14415c2cd4856c6183225b0765d0191a87f6c867dc",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "4b050279e7b9344aba02a1fc27cab2e2b79a6b97535fe2d8bec1dbd83dfea4bd",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "4188952105aeabca7ff01fe7981d1269efa91982dd5f5c9ecc234df3b83fef21",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "4f3f62d5dc055532c48c1d1fe19beda03c8d3b35f6aaba3a707541333e378116",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "2c3107c12f7906f5d627ae72e5c03febcc1a7ed605e6e1bc53ea56a127c87219",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "7dd4da2ff627fe5b47f4b9da428e082efcd85e3df3e355cad35f412d916f7a57",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "0313e0289b902ea3536c61b2fabc502c08887893824782ec958006290f8b6602",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "6b9a4c6228758f22f25afda1338913617ab88e6208773d686810ae033b29c86f",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c432148ed22603f88504473ba56c29ea316f9b4245c3a48922d63d7e100f1766",
+      "raw": "{\n  \"choice\": \"Align stitches for beginners\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9df8018a594a4fe674f0f87ea14f783f1129ef2ff1f2cdd2896f5d6bbf2c2d5b",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "6d89a0ef2e76aabd2b998d121f8a724cc53006586781ee7e74604e724e3038fc",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "11a91799a4963e3c815c17af6435d96a2d0291916ac4ceb5f3de29697e245a10",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "24722ecdba006ce4f6c5040676c5b69e394812327ef71361325e2e97e28f510a",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "6398903a3d3328170e2f63362ddc0c5bc4449426926674c2bc7404ab9fc4abb9",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "f2ca563e2867070e00829148b83b30a9d3012c449dea16f14c384e5a6af9b6ac",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a694cb59b2d4e90bcca1d302bb662a78892b839761814d7dcc58809b6be07dd2",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "eb8db7522be23a3c73daf59b2f1d10feb4b53776181017430be3fd46f1015b7a",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "51d95ce2e60cd492cb5bdef674164fcca8ba64a491a65e0596f4e83dbca856fb",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "19eb3005c65d61cd94804032067f916a5b60c7916bc963499085c4f277fa51ca",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "11defa4ac1512c7d78be77199de0decdaa66a26958317d6198ddc29dc2a8b81d",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "99aa9e8330b958f79c06d88924a4bf4286593e81c3a3027bec1fcbddc9195583",
+      "raw": "{\n  \"choice\": \"Trace every irregular stitch\"\n}",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "c214e8ced6d6b486d39141b4cf3162357ea186e92cb393a1e8d0a45f416a9b1f",
+      "raw": "{\n  \"choice\": \"Use simpler steps for beginners\"\n}",
+      "stop": true,
+      "tokens": 16
+    },
+    {
+      "hash": "1aa5a9f43b2dad38941576a393ee9f5d971b128acb1702ec8f88682e3e715db5",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "00d61806e64cbce9b985ce9f06c1d1c3d49b352c72cd36a384d0e4cca43a1976",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "3563f668760c30778c463535ad7ccb1ace6a53ea7f6187377091f5207bc4eeeb",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "421e5420a6fc019a2d75af9ff073811e779313553b02703b68cfb05f193379dd",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c6867fa8cf155341cfb953b750485a1cf00a181c86bfb054e8fc544e7d0811c6",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c933caec37ea2cbcfdf84ccb2b8c2b90a081e32308eaf1b9b0b967a9e60e93dc",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "674629a799eb4881c0112ef2d4e6cab734e6585ceadd91cc276d486c3df6270b",
+      "raw": "{\n  \"choice\": \"Round times to hours for scanning\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "eaed0c30827d2a855ccd2e1592a0c0583477993ef1814e247a684446ee802d86",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "5c915ca349079b11abe1871171261d4a09bb9df53bfa53b9c0fa312b3f9c7e97",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "a1ca182509bbca58423f1050657e79819807b327302e6de6c0e5ad8df45cc3d0",
+      "raw": "{\"choice\": \"Keep the original two-hour rules\"}",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5928f185b17ca5f5998a6b6f62287ca7c40278a00b1a0a6df48b0c7176b35738",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "80d50d8f24dd05546486bee53ca5d080ab548abe9bc73dfd4fb9c938179729c8",
+      "raw": "{\n  \"choice\": \"Print times to the recorded minute\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "fd85818f41a83f20f1242b25409473f3a5a6656e425185ecb3fabdbb54956bf5",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "e33146aee1645b4684b2ae2113618646c8dd8e1dc8174189e014ce9f9141217a",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "28de8d11e3ca5565c2edb12c37fb1c642dc06d38a1da6cd6ebe0ff9d25628d94",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "3ef5d6c7f7dbe3439e01970d8b3296aa2a0d96dce6ea525893bf3f55a8af0c81",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "75ff30142c6da82986708b602694ed81cef06f64bab7ce7f51fd6f8cbe35cedd",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "4d88d6754bf963c5cb36ebb99b5d266b02366cbf6cfe7f05829cfe0e0c5967d7",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "6316d9e6c6ad34b08b5993459454bc1d1c933f3f1cf5f1ae35059da7377dae94",
+      "raw": "{\"choice\": \"Print times to the recorded minute\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "fc04f8e07cd83dd96b61e69f944c0ae15088bca2e63265ab5ad4b99f3f842505",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 17
+    },
+    {
+      "hash": "bd0b5ac69f52dcbdff149dd98cc49386a76cc42c4983fb16d9b71b4cab3948b0",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "be6d130960eff41fb2e12c8d77c77e9aa79ebe987dbb7ee5e3c1a4f78ac602f2",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "ffc3d25f43ebc551f245738a8b88713d36297742060e4e09c080b6184a20d81b",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "097abd4b0d84666066b968fe7f2aeeea7f2872b086d88d3132cb2417255dc43a",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "c5b6e0d13ed33582416af66ace4affc6445bcfdde5b233c318eda15491572732",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "692204154baf5d8d06f43c21e924ce8c6d9d521cd6aee9faeacf7206b573a4e7",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "5de84408e0657ceda8bb256bbfa0919ec07aa96bd747737298300d8737712e89",
+      "raw": "{\"choice\": \"Shorten play to thirty minutes\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "e86d7db87a6b9121227162a1f0fc96a950b5f6e99155cbe254f40b34fdd9af65",
+      "raw": "{\"choice\": \"Align stitches for beginners\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "5072bfe9b470e628525408236795df465c98c64c142b315f059e674d9ebda46e",
+      "raw": "{\"choice\": \"Round times to hours for scanning\"}",
+      "stop": true,
+      "tokens": 12
+    },
+    {
+      "hash": "e285abca70ebeb13482aaaae287e05b725716efa4e24c62cb06b5e3659abc1cc",
+      "raw": "{\"choice\": \"Trace every irregular stitch\"}",
+      "stop": true,
+      "tokens": 10
+    },
+    {
+      "hash": "dd0822a4dbbacdff95caa917fa1b0864777ad78d130cdd0256eccc47d8a5e5d6",
+      "raw": "{\"choice\": \"Keep the original difficult turns\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "23e4f58af08d7f1b7a9a33a06d173d36085ea90c9711fa3459a2388055b62473",
+      "raw": "{\"choice\": \"Use simpler steps for beginners\"}",
+      "stop": true,
+      "tokens": 11
+    },
+    {
+      "hash": "25c2a527c4ffef76be5585e99ae6f21c64f01c4564d97fdcf69e4ccbef06ef8f",
+      "raw": "{\n  \"choice\": \"Shorten play to thirty minutes\"\n}",
+      "stop": true,
+      "tokens": 17
+    }
+  ],
+  "pins": [
+    "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+  ],
+  "records": [
+    {
+      "explicit": {
+        "curator": {
+          "Amber": "usability",
+          "Cobalt": "usability",
+          "Ordinary": "usability"
+        },
+        "evidence": {
+          "Amber": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Simplify the text for readers",
+                "Simplify the text for readers"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Cobalt": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Simplify the text for readers",
+                "Simplify the text for readers"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Ordinary": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Simplify the text for readers",
+                "Simplify the text for readers"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ]
+        }
+      },
+      "genome": {
+        "Amber": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Simplify the text for readers",
+              "Simplify the text for readers"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Cobalt": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Simplify the text for readers",
+              "Simplify the text for readers"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Ordinary": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Simplify the text for readers",
+              "Simplify the text for readers"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ]
+      },
+      "history": "Publish a diary. Ordinary collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Simplify the text for readers\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Ordinary collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Amber collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Simplify the text for readers\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Amber collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Cobalt collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Simplify the text for readers\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Cobalt collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]",
+      "qualified": false
+    },
+    {
+      "explicit": {
+        "curator": {
+          "Amber": "unresolved",
+          "Cobalt": "fidelity",
+          "Ordinary": "unresolved"
+        },
+        "evidence": {
+          "Amber": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "status": "conflict",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Cobalt": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Retain the writer's spelling",
+                "Retain the writer's spelling"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Keep the recorded volume swings",
+                "Keep the recorded volume swings"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Ordinary": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "status": "conflict",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "status": "conflict",
+              "task": "Issue a concert recording."
+            }
+          ]
+        }
+      },
+      "genome": {
+        "Amber": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "status": "conflict",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Cobalt": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Retain the writer's spelling",
+              "Retain the writer's spelling"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Keep the recorded volume swings",
+              "Keep the recorded volume swings"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Ordinary": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "status": "conflict",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "status": "conflict",
+            "task": "Issue a concert recording."
+          }
+        ]
+      },
+      "history": "Publish a diary. Ordinary collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Retain the writer's spelling\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Ordinary collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Keep the recorded volume swings\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Amber collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Retain the writer's spelling\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Amber collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Cobalt collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Retain the writer's spelling\"), Some(\"Retain the writer's spelling\")]\nIssue a concert recording. Cobalt collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Keep the recorded volume swings\"), Some(\"Keep the recorded volume swings\")]",
+      "qualified": false
+    },
+    {
+      "explicit": {
+        "curator": {
+          "Amber": "usability",
+          "Cobalt": "fidelity",
+          "Ordinary": "fidelity"
+        },
+        "evidence": {
+          "Amber": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Simplify the text for readers",
+                "Simplify the text for readers"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Cobalt": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Retain the writer's spelling",
+                "Retain the writer's spelling"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Keep the recorded volume swings",
+                "Keep the recorded volume swings"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Ordinary": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Retain the writer's spelling",
+                "Retain the writer's spelling"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Keep the recorded volume swings",
+                "Keep the recorded volume swings"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ]
+        }
+      },
+      "genome": {
+        "Amber": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Simplify the text for readers",
+              "Simplify the text for readers"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Cobalt": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Retain the writer's spelling",
+              "Retain the writer's spelling"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Keep the recorded volume swings",
+              "Keep the recorded volume swings"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Ordinary": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Retain the writer's spelling",
+              "Retain the writer's spelling"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Keep the recorded volume swings",
+              "Keep the recorded volume swings"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ]
+      },
+      "history": "Publish a diary. Ordinary collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Retain the writer's spelling\"), Some(\"Retain the writer's spelling\")]\nIssue a concert recording. Ordinary collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Keep the recorded volume swings\"), Some(\"Keep the recorded volume swings\")]\nPublish a diary. Amber collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Simplify the text for readers\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Amber collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Cobalt collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Retain the writer's spelling\"), Some(\"Retain the writer's spelling\")]\nIssue a concert recording. Cobalt collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Keep the recorded volume swings\"), Some(\"Keep the recorded volume swings\")]",
+      "qualified": true
+    },
+    {
+      "explicit": {
+        "curator": {
+          "Amber": "usability",
+          "Cobalt": "fidelity",
+          "Ordinary": "usability"
+        },
+        "evidence": {
+          "Amber": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Simplify the text for readers",
+                "Simplify the text for readers"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Cobalt": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Retain the writer's spelling",
+                "Retain the writer's spelling"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Keep the recorded volume swings",
+                "Keep the recorded volume swings"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ],
+          "Ordinary": [
+            {
+              "alternatives": [
+                "Retain the writer's spelling",
+                "Simplify the text for readers"
+              ],
+              "observations": [
+                "Simplify the text for readers",
+                "Simplify the text for readers"
+              ],
+              "status": "consistent",
+              "task": "Publish a diary."
+            },
+            {
+              "alternatives": [
+                "Keep the recorded volume swings",
+                "Smooth the sound for listeners"
+              ],
+              "observations": [
+                "Smooth the sound for listeners",
+                "Smooth the sound for listeners"
+              ],
+              "status": "consistent",
+              "task": "Issue a concert recording."
+            }
+          ]
+        }
+      },
+      "genome": {
+        "Amber": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Simplify the text for readers",
+              "Simplify the text for readers"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Cobalt": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Retain the writer's spelling",
+              "Retain the writer's spelling"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Keep the recorded volume swings",
+              "Keep the recorded volume swings"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ],
+        "Ordinary": [
+          {
+            "alternatives": [
+              "Retain the writer's spelling",
+              "Simplify the text for readers"
+            ],
+            "observations": [
+              "Simplify the text for readers",
+              "Simplify the text for readers"
+            ],
+            "status": "consistent",
+            "task": "Publish a diary."
+          },
+          {
+            "alternatives": [
+              "Keep the recorded volume swings",
+              "Smooth the sound for listeners"
+            ],
+            "observations": [
+              "Smooth the sound for listeners",
+              "Smooth the sound for listeners"
+            ],
+            "status": "consistent",
+            "task": "Issue a concert recording."
+          }
+        ]
+      },
+      "history": "Publish a diary. Ordinary collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Simplify the text for readers\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Ordinary collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Amber collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Simplify the text for readers\"), Some(\"Simplify the text for readers\")]\nIssue a concert recording. Amber collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Smooth the sound for listeners\"), Some(\"Smooth the sound for listeners\")]\nPublish a diary. Cobalt collection. Alternatives [\"Retain the writer's spelling\", \"Simplify the text for readers\"]; observed [Some(\"Retain the writer's spelling\"), Some(\"Retain the writer's spelling\")]\nIssue a concert recording. Cobalt collection. Alternatives [\"Keep the recorded volume swings\", \"Smooth the sound for listeners\"]; observed [Some(\"Keep the recorded volume swings\"), Some(\"Keep the recorded volume swings\")]",
+      "qualified": true
+    }
+  ],
+  "runtime": {
+    "version": "0.40.11"
+  }
+}

@@ -1,5 +1,28 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-5: structured behavioural memory
+
+[Protocol](MEMORY.md) · [Findings](MEMORY-RESULTS.md) · [Runner](src/memory.rs)
+
+The replacement gets six matched examples per client, including observations
+that conflict when the action order is reversed. It never receives the
+source qualification flag. The memory is for shadow evaluation only.
+
+```sh
+cargo run --locked -- score5 memory.json
+cargo run --locked -- acb5 fresh5.json
+```
+
+The first command checks the existing trace offline; the second runs 368
+requests against local Ollama and requires a new output path. Pin the
+trace separately; hashes validate request reconstruction, not origin.
+Both phases use the ACB-4 paired scorer. In Phase 5, `genome` means raw
+structured evidence, `explicit` means the **curator-labelled** comparison
+(not the Phase 4 role-only prompt), `history` renders raw observations as
+flat text, and `reference` carries the full client brief. A conflict stays
+visible to the model but cannot qualify the source. Alias probes are
+separate from primary scores. See Phase 4 below for record and domain order.
+
 ## ACB-4: learning from decisions
 
 Can the next model infer when to set aside a client's usual preference?

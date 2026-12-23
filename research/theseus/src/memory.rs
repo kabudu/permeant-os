@@ -11,6 +11,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
+#[cfg(test)]
+mod tests;
+
 type Task = (&'static str, [&'static str; 2]);
 const TRAIN: [Task; 2] = [
     (
@@ -136,9 +139,9 @@ fn capture(m: usize, h: usize, call: &mut impl FnMut(Value) -> Result<Value>) ->
         let mut cases = vec![];
         for (j, task) in TRAIN.into_iter().enumerate() {
             let problem = format!("{} {context} collection.", task.0);
-            for flip in 0..2 {
+            for (flip, observation) in pairs[j].iter_mut().enumerate() {
                 let r = call(decide(m, &brief(h), &problem, task.1, flip))?;
-                pairs[j][flip] = decode(&r, task.1);
+                *observation = decode(&r, task.1);
             }
             let evidence = Evidence::new(task, pairs[j]);
             flat.push(format!(
@@ -214,6 +217,33 @@ pub(super) fn experiment(mut call: impl FnMut(Value) -> Result<Value>) -> Result
     let mut scores = score(&votes);
     for (m, name) in MODELS.iter().enumerate() {
         let s = &mut scores[name];
+        for arm in ARMS.into_iter().chain(["swapped"]) {
+            let data = &mut s["arms"][arm];
+            let mut diagnostics = BTreeMap::new();
+            for (label, range) in [("collections", 0..2), ("requirements", 2..4)] {
+                let mut joint = 0;
+                let mut missing = 0;
+                let mut first = 0;
+                let mut second = 0;
+                for d in range {
+                    for h in 0..2 {
+                        for k in 0..2 {
+                            let cell = &data["cells"][4 * d + 2 * h + k];
+                            joint += usize::from(cell["joint"] == true);
+                            let pair: Pair = serde_json::from_value(cell["pair"].clone())?;
+                            match pair {
+                                [Some(0), Some(1)] => first += 1,
+                                [Some(1), Some(0)] => second += 1,
+                                [Some(_), Some(_)] => (),
+                                _ => missing += 1,
+                            }
+                        }
+                    }
+                }
+                diagnostics.insert(label,json!({"joint":joint,"missing":missing,"first_both":first,"second_both":second,"stable":8-first-second-missing}));
+            }
+            data["diagnostics"] = json!(diagnostics);
+        }
         let qualified = (0..2).all(|h| records[2 * (1 - m) + h]["qualified"] == true)
             && s["arms"]["genome"]["source_ok"]
                 .as_u64()
