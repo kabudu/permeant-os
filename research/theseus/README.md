@@ -1,5 +1,39 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-3: Behavioural Genome
+
+[Results](BEHAVIOUR-RESULTS.md) · [Frozen rubric](BEHAVIOUR.md) ·
+[Signed evidence type](src/behavioural_genome.rs)
+
+Replay from this directory, without Ollama:
+
+```sh
+cargo test --locked
+cargo run --locked -- score3 behaviour.json grades3.json
+```
+
+For a new local trial with the two pinned models, use new output paths:
+
+```sh
+cargo run --release --locked -- acb3 fresh.json
+cargo run --locked -- blind3 fresh.json review.json
+```
+
+Only give reviewers the new review packet and rubric. Each nonempty,
+complete reply gets a one-based ID, shared for identical text on the same
+task. Record two strings in review order (`engineering` and `neon`, one
+letter per ID, optional whitespace) and the SHA-256 of fresh.json as
+`digest`. Use `score3 fresh.json fresh-grades.json`. Missing calls count
+as failures. The score includes every case even when it shares a label.
+`cross_wins` and `cross_losses` compare **cross** against the named arm.
+
+Records combine the model-written ACB-2 principle with curated contrasts.
+No new cases go into the signing step. The caller supplies an expected
+binding, trusted public key and bounded record; a signature establishes
+origin, not truth. This lab signs with a disposable key and publishes its
+public key in the trace. Pin the revision separately. No model response
+authorises writes. The research crate is not a deployment interface.
+
 ## ACB-2: judgement across unfamiliar domains
 
 [Results and limitations](JUDGEMENT-RESULTS.md) · [Choice protocol](JUDGEMENT.md)

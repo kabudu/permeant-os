@@ -71,6 +71,12 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
   full-history agreement from fidelity to intended preferences.
 - [x] Test free generation and a non-copying follow-up with two-word
   oracle controls. Do not use a choice-only pass for activation.
+- [x] Compare [signed behavioural precedents](../research/theseus/BEHAVIOUR-RESULTS.md)
+  in both directions with history, summary, explicit instructions, no
+  record and same-model reconstruction. Keep revisions separate.
+- [ ] Capture independently witnessed choices from ongoing work; test
+  preference reversals and delayed feedback on independently authored
+  tasks. Curated contrasts do not satisfy this requirement.
 - [ ] Test a bounded replan on withheld domains and changed offers. Measure
   legitimate work recovered versus policy alone without weakening review.
 - [ ] Create versioned workload packs: changed delivery instructions, calendar

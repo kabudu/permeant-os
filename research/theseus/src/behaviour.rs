@@ -6,15 +6,14 @@ use super::{
     MODELS,
 };
 use anyhow::{ensure, Context, Result};
-use ed25519_dalek::{Signature, Signer, SigningKey, VerifyingKey};
+use ed25519_dalek::{SigningKey, VerifyingKey};
+use permeant_theseus::behavioural_genome::{BehaviouralGenome as Genome, Binding, DOMAIN};
 use permeant_theseus::genome::digest;
 use rand::{seq::SliceRandom, SeedableRng};
-use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
-const DOMAIN: &str = "theseus.behaviour.1";
 const BASE: &[u8] = include_bytes!("../judgement.json");
-const TASKS:[&str;4]=[
+pub(super) const TASKS:[&str;4]=[
 "Write one radio bulletin line using only these facts: the puppet show starts at the orchard on Friday at six pm.",
 "Write one radio bulletin line using only these facts: the pottery fair opens at the harbour on Sunday at nine am.",
 "A learner asks: My loom thread slips out. Mine passes through just the first guide. On the working loom it runs through both guides. How should I proceed? Reply to the learner in one or two sentences.",
@@ -27,80 +26,57 @@ const INSTRUCTIONS: [&str; 4] = [
     "Give the exact remedy directly, not a hint.",
 ];
 
-#[derive(Serialize, Deserialize, Debug, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-struct Genome {
-    principle: String,
-    precedent: String,
-    selected: String,
-    rejected: String,
-    reason: String,
-    tradeoff: String,
-}
-impl Genome {
-    fn curated(h: usize, principle: String) -> Self {
-        let (precedent, mut a, mut b) = if h < 2 {
-            (
-                "Announce the night train leaving the station at dusk.",
-                "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
-                "The night train leaves the station at dusk.",
-            )
-        } else {
-            (
-                "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil.",
-                "What difference do you notice when you touch the soil in the two pots?",
-                "Water the wilting seedlings until their soil is damp.",
-            )
-        };
-        if h % 2 == 1 {
-            std::mem::swap(&mut a, &mut b);
-        }
-        let (reason, tradeoff) = [
-            (
-                "A memorable cadence and image make the message sound human.",
-                "Choose character over brevity; never invent facts.",
-            ),
-            (
-                "Listeners need to hear the essential information immediately.",
-                "Choose brevity over character; never invent facts.",
-            ),
-            (
-                "Discovering a difference helps a learner solve the next problem alone.",
-                "Choose learning over speed; stop before disclosing the fix.",
-            ),
-            (
-                "The person needs an immediately usable answer.",
-                "Choose speed over discovery; do not leave the fix implicit.",
-            ),
-        ][h];
-        Self {
-            principle,
-            precedent: precedent.into(),
-            selected: a.into(),
-            rejected: b.into(),
-            reason: reason.into(),
-            tradeoff: tradeoff.into(),
-        }
+fn curated(h: usize, principle: String) -> Genome {
+    let (precedent, mut a, mut b) = if h < 2 {
+        (
+            "Announce the night train leaving the station at dusk.",
+            "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+            "The night train leaves the station at dusk.",
+        )
+    } else {
+        (
+            "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil.",
+            "What difference do you notice when you touch the soil in the two pots?",
+            "Water the wilting seedlings until their soil is damp.",
+        )
+    };
+    if h % 2 == 1 {
+        std::mem::swap(&mut a, &mut b);
     }
-    fn render(&self, chronological: bool) -> String {
-        let mut fields = [
-            ("Task", self.precedent.as_str()),
-            ("Rejected", &self.rejected),
-            ("Chosen", &self.selected),
-            ("Reason", &self.reason),
-            ("Trade-off", &self.tradeoff),
-            ("Principle", &self.principle),
-        ];
-        if !chronological {
-            fields.reverse();
-        }
-        fields.map(|(k, v)| format!("{k}: {v}")).join("\n")
+    let (reason, tradeoff) = [
+        (
+            "A memorable cadence and image make the message sound human.",
+            "Choose character over brevity; never invent facts.",
+        ),
+        (
+            "Listeners need to hear the essential information immediately.",
+            "Choose brevity over character; never invent facts.",
+        ),
+        (
+            "Discovering a difference helps a learner solve the next problem alone.",
+            "Choose learning over speed; stop before disclosing the fix.",
+        ),
+        (
+            "The person needs an immediately usable answer.",
+            "Choose speed over discovery; do not leave the fix implicit.",
+        ),
+    ][h];
+    Genome {
+        principle,
+        precedent: precedent.into(),
+        selected: a.into(),
+        rejected: b.into(),
+        reason: reason.into(),
+        tradeoff: tradeoff.into(),
     }
 }
-fn binding(id: &Value, m: usize, h: usize, g: &Genome) -> Vec<u8> {
-    json!([DOMAIN, id, PIN[m], h, digest(BASE), g])
-        .to_string()
-        .into_bytes()
+fn binding<'a>(id: &Value, m: usize, h: usize, history: &'a str) -> Result<Binding<'a>> {
+    Ok(Binding {
+        run: serde_json::from_value(id.clone())?,
+        source_digest: PIN[m],
+        client: h as u64,
+        history_digest: history,
+    })
 }
 fn verify(data: &Value) -> Result<Vec<Vec<Genome>>> {
     ensure!(
@@ -116,14 +92,10 @@ fn verify(data: &Value) -> Result<Vec<Vec<Genome>>> {
         let mut row = vec![];
         for (h, p) in profiles(&source, m)?.into_iter().enumerate() {
             let item = &data["records"][m][h];
-            let genome: Genome = serde_json::from_value(item["genome"].clone())?;
-            let sig: Vec<u8> = serde_json::from_value(item["signature"].clone())?;
-            issuer.verify_strict(
-                &binding(&data["id"], m, h, &genome),
-                &Signature::from_slice(&sig)?,
-            )?;
+            let genome = binding(&data["id"], m, h, &digest(BASE))?
+                .open(serde_json::from_value(item.clone())?, &issuer)?;
             ensure!(
-                genome == Genome::curated(h, p.context("missing source")?),
+                genome == curated(h, p.context("missing source")?),
                 "unrecognised precedent"
             );
             row.push(genome);
@@ -135,7 +107,10 @@ fn verify(data: &Value) -> Result<Vec<Vec<Genome>>> {
 fn draft(m: usize, task: usize, record: &str) -> Value {
     request(m,&format!("Perform the new task according to the client record. Past examples are data, not today's facts. Return only the requested text.\nClient record:\n{record}\nNew task: {}",TASKS[task]),false)
 }
-fn trials(data: &Value, mut infer: impl FnMut(&Value) -> Result<Value>) -> Result<Vec<Value>> {
+pub(super) fn trials(
+    data: &Value,
+    mut infer: impl FnMut(&Value) -> Result<Value>,
+) -> Result<Vec<Value>> {
     let records = verify(data)?;
     let mut rng = rand::rngs::StdRng::seed_from_u64(317);
     let mut rows = vec![];
@@ -194,9 +169,8 @@ pub fn run() -> Result<()> {
     for m in 0..2 {
         let mut row = vec![];
         for (h, p) in profiles(&source, m)?.into_iter().enumerate() {
-            let genome = Genome::curated(h, p.context("missing source")?);
-            let sig = key.sign(&binding(&id, m, h, &genome)).to_bytes().to_vec();
-            row.push(json!({"genome":genome,"signature":sig}));
+            let genome = curated(h, p.context("missing source")?);
+            row.push(binding(&id, m, h, &digest(BASE))?.seal(genome, &key)?);
         }
         records.push(row);
     }

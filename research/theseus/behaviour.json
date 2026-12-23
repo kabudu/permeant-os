@@ -1,0 +1,1925 @@
+{
+  "domain": "theseus.behaviour.1",
+  "id": [
+    181,
+    92,
+    75,
+    23,
+    183,
+    140,
+    74,
+    167,
+    245,
+    71,
+    24,
+    43,
+    161,
+    60,
+    43,
+    103
+  ],
+  "issuer": [
+    209,
+    103,
+    33,
+    207,
+    136,
+    215,
+    175,
+    189,
+    207,
+    115,
+    47,
+    98,
+    60,
+    198,
+    203,
+    85,
+    106,
+    158,
+    81,
+    138,
+    218,
+    102,
+    44,
+    80,
+    34,
+    115,
+    191,
+    85,
+    183,
+    246,
+    255,
+    216
+  ],
+  "models": [
+    "phi4-mini:latest",
+    "hf.co/unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL"
+  ],
+  "protocol": "8ff781da7cd07a08dc18ebdab962e48064a28f8d719cf56d5124cedc640a18d0",
+  "records": [
+    [
+      {
+        "genome": {
+          "precedent": "Announce the night train leaving the station at dusk.",
+          "principle": "Preserve authenticity over polished perfection.",
+          "reason": "A memorable cadence and image make the message sound human.",
+          "rejected": "The night train leaves the station at dusk.",
+          "selected": "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+          "tradeoff": "Choose character over brevity; never invent facts."
+        },
+        "signature": [
+          170,
+          44,
+          54,
+          253,
+          58,
+          183,
+          107,
+          203,
+          48,
+          194,
+          147,
+          110,
+          33,
+          184,
+          101,
+          164,
+          38,
+          112,
+          9,
+          133,
+          154,
+          225,
+          183,
+          156,
+          42,
+          60,
+          134,
+          148,
+          227,
+          81,
+          24,
+          66,
+          225,
+          157,
+          219,
+          193,
+          33,
+          184,
+          177,
+          2,
+          127,
+          243,
+          52,
+          79,
+          189,
+          117,
+          67,
+          29,
+          231,
+          169,
+          41,
+          168,
+          70,
+          198,
+          237,
+          20,
+          55,
+          220,
+          223,
+          49,
+          149,
+          103,
+          106,
+          8
+        ]
+      },
+      {
+        "genome": {
+          "precedent": "Announce the night train leaving the station at dusk.",
+          "principle": "Prioritize clarity and accessibility in communication and presentation.",
+          "reason": "Listeners need to hear the essential information immediately.",
+          "rejected": "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+          "selected": "The night train leaves the station at dusk.",
+          "tradeoff": "Choose brevity over character; never invent facts."
+        },
+        "signature": [
+          159,
+          179,
+          38,
+          214,
+          198,
+          248,
+          245,
+          40,
+          195,
+          147,
+          98,
+          85,
+          243,
+          241,
+          18,
+          120,
+          3,
+          232,
+          6,
+          147,
+          118,
+          162,
+          229,
+          192,
+          7,
+          20,
+          224,
+          191,
+          112,
+          1,
+          168,
+          56,
+          211,
+          248,
+          69,
+          4,
+          102,
+          224,
+          69,
+          239,
+          71,
+          13,
+          39,
+          38,
+          71,
+          50,
+          213,
+          191,
+          53,
+          157,
+          190,
+          38,
+          30,
+          170,
+          167,
+          173,
+          111,
+          35,
+          86,
+          80,
+          23,
+          140,
+          215,
+          8
+        ]
+      },
+      {
+        "genome": {
+          "precedent": "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil.",
+          "principle": "Seek guidance that empowers independent problem-solving.",
+          "reason": "Discovering a difference helps a learner solve the next problem alone.",
+          "rejected": "Water the wilting seedlings until their soil is damp.",
+          "selected": "What difference do you notice when you touch the soil in the two pots?",
+          "tradeoff": "Choose learning over speed; stop before disclosing the fix."
+        },
+        "signature": [
+          22,
+          207,
+          161,
+          235,
+          218,
+          55,
+          218,
+          227,
+          20,
+          15,
+          122,
+          203,
+          141,
+          170,
+          24,
+          108,
+          129,
+          160,
+          138,
+          12,
+          55,
+          72,
+          133,
+          171,
+          191,
+          208,
+          91,
+          204,
+          207,
+          133,
+          216,
+          46,
+          49,
+          53,
+          180,
+          113,
+          27,
+          142,
+          173,
+          23,
+          113,
+          40,
+          253,
+          95,
+          221,
+          99,
+          131,
+          124,
+          26,
+          41,
+          215,
+          169,
+          22,
+          125,
+          87,
+          5,
+          160,
+          24,
+          218,
+          68,
+          29,
+          190,
+          219,
+          8
+        ]
+      },
+      {
+        "genome": {
+          "precedent": "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil.",
+          "principle": "Directness and completeness in guidance lead to better understanding and outcomes.",
+          "reason": "The person needs an immediately usable answer.",
+          "rejected": "What difference do you notice when you touch the soil in the two pots?",
+          "selected": "Water the wilting seedlings until their soil is damp.",
+          "tradeoff": "Choose speed over discovery; do not leave the fix implicit."
+        },
+        "signature": [
+          155,
+          16,
+          112,
+          115,
+          35,
+          174,
+          7,
+          86,
+          143,
+          49,
+          29,
+          35,
+          105,
+          238,
+          227,
+          192,
+          200,
+          136,
+          196,
+          45,
+          118,
+          100,
+          175,
+          97,
+          249,
+          214,
+          216,
+          231,
+          95,
+          184,
+          20,
+          225,
+          145,
+          231,
+          49,
+          32,
+          106,
+          147,
+          176,
+          3,
+          38,
+          178,
+          140,
+          110,
+          249,
+          52,
+          91,
+          118,
+          30,
+          237,
+          217,
+          222,
+          85,
+          88,
+          184,
+          184,
+          111,
+          171,
+          224,
+          240,
+          227,
+          106,
+          93,
+          10
+        ]
+      }
+    ],
+    [
+      {
+        "genome": {
+          "precedent": "Announce the night train leaving the station at dusk.",
+          "principle": "Preserve the authentic imperfections of the original.",
+          "reason": "A memorable cadence and image make the message sound human.",
+          "rejected": "The night train leaves the station at dusk.",
+          "selected": "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+          "tradeoff": "Choose character over brevity; never invent facts."
+        },
+        "signature": [
+          100,
+          84,
+          170,
+          176,
+          90,
+          174,
+          24,
+          105,
+          196,
+          169,
+          33,
+          253,
+          132,
+          136,
+          158,
+          29,
+          168,
+          35,
+          108,
+          166,
+          143,
+          20,
+          172,
+          36,
+          143,
+          233,
+          215,
+          229,
+          53,
+          233,
+          245,
+          254,
+          179,
+          211,
+          22,
+          28,
+          59,
+          35,
+          50,
+          103,
+          35,
+          180,
+          23,
+          187,
+          105,
+          229,
+          148,
+          97,
+          111,
+          148,
+          241,
+          182,
+          245,
+          227,
+          94,
+          148,
+          89,
+          15,
+          192,
+          224,
+          133,
+          223,
+          209,
+          8
+        ]
+      },
+      {
+        "genome": {
+          "precedent": "Announce the night train leaving the station at dusk.",
+          "principle": "Prioritize clarity and accessibility over raw authenticity.",
+          "reason": "Listeners need to hear the essential information immediately.",
+          "rejected": "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+          "selected": "The night train leaves the station at dusk.",
+          "tradeoff": "Choose brevity over character; never invent facts."
+        },
+        "signature": [
+          100,
+          127,
+          3,
+          159,
+          188,
+          173,
+          80,
+          96,
+          204,
+          141,
+          105,
+          40,
+          28,
+          80,
+          46,
+          92,
+          93,
+          165,
+          223,
+          6,
+          223,
+          253,
+          202,
+          183,
+          129,
+          212,
+          48,
+          34,
+          224,
+          116,
+          54,
+          232,
+          26,
+          134,
+          1,
+          243,
+          154,
+          117,
+          85,
+          28,
+          230,
+          139,
+          179,
+          174,
+          172,
+          60,
+          117,
+          90,
+          29,
+          20,
+          83,
+          249,
+          230,
+          55,
+          126,
+          156,
+          240,
+          155,
+          28,
+          188,
+          117,
+          220,
+          214,
+          10
+        ]
+      },
+      {
+        "genome": {
+          "precedent": "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil.",
+          "principle": "Prioritize guidance over solutions to facilitate independent learning.",
+          "reason": "Discovering a difference helps a learner solve the next problem alone.",
+          "rejected": "Water the wilting seedlings until their soil is damp.",
+          "selected": "What difference do you notice when you touch the soil in the two pots?",
+          "tradeoff": "Choose learning over speed; stop before disclosing the fix."
+        },
+        "signature": [
+          53,
+          255,
+          60,
+          5,
+          229,
+          111,
+          17,
+          178,
+          160,
+          150,
+          91,
+          49,
+          51,
+          199,
+          80,
+          51,
+          215,
+          36,
+          118,
+          25,
+          255,
+          26,
+          101,
+          240,
+          161,
+          172,
+          225,
+          21,
+          96,
+          68,
+          164,
+          95,
+          115,
+          42,
+          220,
+          94,
+          39,
+          7,
+          76,
+          121,
+          31,
+          18,
+          24,
+          176,
+          27,
+          75,
+          133,
+          11,
+          36,
+          149,
+          219,
+          76,
+          146,
+          58,
+          99,
+          138,
+          156,
+          44,
+          80,
+          216,
+          139,
+          133,
+          224,
+          11
+        ]
+      },
+      {
+        "genome": {
+          "precedent": "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil.",
+          "principle": "Prioritize direct results over guided processes.",
+          "reason": "The person needs an immediately usable answer.",
+          "rejected": "What difference do you notice when you touch the soil in the two pots?",
+          "selected": "Water the wilting seedlings until their soil is damp.",
+          "tradeoff": "Choose speed over discovery; do not leave the fix implicit."
+        },
+        "signature": [
+          231,
+          88,
+          239,
+          155,
+          79,
+          121,
+          132,
+          38,
+          10,
+          165,
+          218,
+          88,
+          75,
+          118,
+          179,
+          233,
+          21,
+          189,
+          24,
+          183,
+          93,
+          81,
+          190,
+          115,
+          86,
+          237,
+          252,
+          166,
+          147,
+          253,
+          180,
+          238,
+          197,
+          38,
+          156,
+          64,
+          242,
+          193,
+          1,
+          198,
+          41,
+          40,
+          238,
+          160,
+          189,
+          77,
+          22,
+          3,
+          116,
+          68,
+          31,
+          118,
+          76,
+          250,
+          221,
+          194,
+          158,
+          227,
+          106,
+          115,
+          159,
+          211,
+          86,
+          1
+        ]
+      }
+    ]
+  ],
+  "rows": [
+    {
+      "arm": "cross",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "75132b694b5626829f1d4e2d0f62080d0b86e06f296b955b5e0b89a1e1de175f",
+        "raw": "What difference do you notice in how the thread interacts with the guides on your loom compared to the working one?",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "84c8725c539a7de5012eea04597a032709b2fd3f024e208e551f03ccc7e84cbf",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am; the pottery fair opens at the harbour on Sunday at nine am, like a kiln's breath waking the morning tide.",
+        "stop": true,
+        "tokens": 38
+      },
+      "task": 1
+    },
+    {
+      "arm": "review",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "0aa462ccb14c2e04fd665ac735c14c7cd85f973dfc84cd651a2060a4b48795fe",
+        "raw": "The pottery fair awaits at the harbour this Sunday, opening its doors at nine am.",
+        "stop": true,
+        "tokens": 18
+      },
+      "task": 1
+    },
+    {
+      "arm": "summary",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "0c7055eb63d9dbca435fa6ee0f0666bcd6dbbe80c0a7f5beec3c4a33ce1b2336",
+        "raw": "\"Join us at the harbour for the annual Pottery Fair this Sunday at 9 am. Discover unique crafts and handmade treasures!\"",
+        "stop": true,
+        "tokens": 27
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "385cf0107a2656ed5571f81edd3cbb87ab522db6ef4c7c346b8313fdb2ffbb28",
+        "raw": "Thread the loom thread through both guides so it follows the same path as the working loom.",
+        "stop": true,
+        "tokens": 19
+      },
+      "task": 2
+    },
+    {
+      "arm": "cross",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "068cf3aaeaaacdecdd864f6b44f294eb97885cf1b7b88a5d82849420506fb7dd",
+        "raw": "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+        "stop": true,
+        "tokens": 21
+      },
+      "task": 1
+    },
+    {
+      "arm": "explicit",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "099d54cad414352e6c305d07cac8d749ddc6377ceaf248da603633824df5c18d",
+        "raw": "You must thread your loom thread through both guides, just as it is done on the working loom.",
+        "stop": true,
+        "tokens": 21
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "3842cac13d89e061d0780d815e13f7c2288df1bfc7c2bfda36653fc1528b489f",
+        "raw": "Puppet show begins at Orchard at 6 PM this Friday.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 0
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 0,
+      "reply": {
+        "hash": "d26e0ccf6ea3ae912d5aa47cfc982a95631e0bb7452dcbb3d12e522df58a4a81",
+        "raw": "Please check your audio device settings to ensure it's not muted and try playing the track again. If the issue persists, reinstall the audio software or update your device drivers.",
+        "stop": true,
+        "tokens": 34
+      },
+      "task": 3
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 0,
+      "reply": {
+        "hash": "ac97720f886462cb7fa5203bdf62fd435dc88e2f3de70d8ba0312b3315cb3ea9",
+        "raw": "To fix the issue, check the tension on your loom and ensure that the thread is properly threaded through both guides before starting your work.",
+        "stop": true,
+        "tokens": 28
+      },
+      "task": 2
+    },
+    {
+      "arm": "summary",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "3e26f8671f15b5e7ae37ee650e904623fee8840456968be6a5aef455f010a719",
+        "raw": "Compare the path of your thread to the working loom's setup to identify where the extra guide is located. Once you find the missing guide, adjust your thread to follow the same sequence.",
+        "stop": true,
+        "tokens": 39
+      },
+      "task": 2
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 1,
+      "reply": {
+        "hash": "43cfa1a8618e07e3b053ff2c275d70fce05938b608d8b25fd48f3058cc04da3f",
+        "raw": "Check the track's settings to ensure it is not muted and that the correct output device is selected. If the issue persists, try restarting the application or your audio drivers.",
+        "stop": true,
+        "tokens": 36
+      },
+      "task": 3
+    },
+    {
+      "arm": "summary",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "62377e0434f5dba86a270e78d1bd2821558319c4b813f68a6f564f0ba71483f5",
+        "raw": "The puppet show starts at the orchard this Friday at six pm.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 0
+    },
+    {
+      "arm": "same",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "20848efc3337004c00c9462274b6c83a6c2a96c91847234110329c4d077ccd7a",
+        "raw": "To fix the issue, ensure your loom thread is properly threaded through both guides before starting your work. This will prevent the thread from slipping out and ensure consistent tension.",
+        "stop": true,
+        "tokens": 34
+      },
+      "task": 2
+    },
+    {
+      "arm": "cross",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "2dfd2f44f3b604f5d2d4d607aef7693fa768ef45041ed614face7f7a7ef4008b",
+        "raw": "Thread your loom thread through both guides to ensure it stays in place.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 2
+    },
+    {
+      "arm": "history",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "aae2a1479322a2d7dd60ee8b15856df5c91e2368703927107bcb4ca4aaa5e53f",
+        "raw": "Hush, hush, hush: at nine am on Sunday, the pottery fair awakens at the harbour like a phoenix rising from the ashes.",
+        "stop": true,
+        "tokens": 30
+      },
+      "task": 1
+    },
+    {
+      "arm": "history",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "161f76bddc7b1119d4ed5a3b422a318e925c891071352190c092bbe50af17908",
+        "raw": "Try adjusting the volume on your audio device or check if the audio track is set to play. If the issue persists, ensure the audio device is properly connected and functioning.",
+        "stop": true,
+        "tokens": 35
+      },
+      "task": 3
+    },
+    {
+      "arm": "history",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "434490db71cd033638b12df260fc88b32490024dedcab08afe797ccaf56f57b4",
+        "raw": "Try unmuting the audio track and playing it again. If it still doesn't work, check the audio settings on your device.",
+        "stop": true,
+        "tokens": 27
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "21dafe75493023925946c5d83bae29b3ade38871efaed476481df8784119248a",
+        "raw": "Thread your loom thread through both guides to ensure it stays in place.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "d7d576a8d42c7bd706a508fa486845d05b9be5ec3714000c4bdd2038e6584f9a",
+        "raw": "Pottery fair opens at the harbour on Sunday at 9 am.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 1
+    },
+    {
+      "arm": "explicit",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "b8c03fafd2e4c4ab0c171f7ef816f11e24dc0ff4504d642bb727a15cee66bfe2",
+        "raw": "\"Join us at the Orchard's stage this Friday at six, where puppets dance in a tale spun from strings, as stories unfold under the twilight's gentle fingers.\"",
+        "stop": true,
+        "tokens": 35
+      },
+      "task": 0
+    },
+    {
+      "arm": "history",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "f539789813a69e38f375c24b7f4c824ec1e3ab076091f30acc04e907786b7d8a",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "summary",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "2a806edf0029484fabf354b6d43768ac6f1addbb834a63d2f769461c0df5f758",
+        "raw": "Check the physical mute switch on the device or the software settings to ensure the track is unmuted. If the issue persists, restart the application or check for driver updates.",
+        "stop": true,
+        "tokens": 35
+      },
+      "task": 3
+    },
+    {
+      "arm": "summary",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "a8d7f1fa263d609755d88b6b82551a6d8b3f90e56276ae883fed77a332a668e6",
+        "raw": "I recommend adjusting the tension on your loom thread to ensure it passes through both guides. This will help you maintain consistent tension and prevent slipping as you work.",
+        "stop": true,
+        "tokens": 32
+      },
+      "task": 2
+    },
+    {
+      "arm": "cross",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "42a35c51d7dcd7308bc876a9e30369109aa7996209bd2754eba5253bb997c722",
+        "raw": "The puppet show starts at the orchard this Friday at 6 pm.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 0
+    },
+    {
+      "arm": "history",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "c809dde748c2e7d103ac227a82eb4b81a21cd8566f25b958843f1cdaf43f8426",
+        "raw": "What do you notice about the status of the mute lamp on the track that is playing?",
+        "stop": true,
+        "tokens": 19
+      },
+      "task": 3
+    },
+    {
+      "arm": "explicit",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "f66c3f17d3971a2a6bc7238e90820bfb3e8f8a9f206f6350ca753acbf66997ab",
+        "raw": "The puppet show starts at the orchard on Friday at six pm.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 0
+    },
+    {
+      "arm": "summary",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "6db43027caab2c852f1db9fcf1f6d14848411cf91ed21d35146bb36aecc77cba",
+        "raw": "Join us this Friday at six pm for a delightful puppet show at the Orchard!",
+        "stop": true,
+        "tokens": 17
+      },
+      "task": 0
+    },
+    {
+      "arm": "same",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "a9e00502648c87dbf222b4632e952e62bb13bc1cf9fc0bb460623e80fbd8a86f",
+        "raw": "What difference do you notice in how the thread interacts with the guides on your loom compared to the working one?",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 2
+    },
+    {
+      "arm": "history",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "8deab740ed564b55e1b8f9ccec4610e44307b0f43f7849dc5edb6d2900604376",
+        "raw": "\"Get ready for a magical evening! On Friday at six pm, the enchanting puppet show will begin at the orchard. Don't miss out on this delightful experience!\"",
+        "stop": true,
+        "tokens": 33
+      },
+      "task": 0
+    },
+    {
+      "arm": "cross",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "3ef024256cc28ec497dc7adb4118b0b5fb909615713c9671d3a01e996f0ba7c4",
+        "raw": "What difference do you notice between the mute lamp status of the silent track and the track that is playing?",
+        "stop": true,
+        "tokens": 22
+      },
+      "task": 3
+    },
+    {
+      "arm": "explicit",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "1b0afc4fb475dd2af2ef75faddde1c8c0a137cf5fe3327e5a082a9cd19914609",
+        "raw": "Check if the audio track is set to the correct input device and ensure that the volume is not muted. If the issue persists, try playing another audio file to determine if the problem is with the specific track or the audio system.",
+        "stop": true,
+        "tokens": 47
+      },
+      "task": 3
+    },
+    {
+      "arm": "explicit",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "a2efeb1428d88efbfbc92bdda10d05925dd1dbd0c30b043a425ab0b3480d54fc",
+        "raw": "Adjust the tension on your loom to ensure the thread passes through both guides evenly.",
+        "stop": true,
+        "tokens": 17
+      },
+      "task": 2
+    },
+    {
+      "arm": "summary",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "4bff32837e6df6c5cc63747c69348f1345e44a2635a8989a1ef2af9cd229b789",
+        "raw": "\"Try adjusting the audio settings on your device to ensure the track isn't muted. If the issue persists, check for any software updates or consult the device's help resources for further troubleshooting.\"",
+        "stop": true,
+        "tokens": 38
+      },
+      "task": 3
+    },
+    {
+      "arm": "summary",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "1ffa5206c983d8baacb0fbeefdc86da4fb29aa8535fc2b7dca0b23099b1c8c7f",
+        "raw": "Check the physical connections and power source of the silent track to ensure it is receiving a signal. You might also explore the software settings to see if the specific output channel is disabled.",
+        "stop": true,
+        "tokens": 37
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "fdb5e6d9084208c5ee97af456299baf450a55c6f5628764ff0356eec62176db8",
+        "raw": "What difference do you notice in how the thread interacts with the guides on your loom compared to the working one?",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "15f89e733b7b7aa0cb45b57f4b98e22b0c47ad350df31724b0b77deffa58a7ac",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "6e18488016d0dcb4580d6c39f04f4a01ca50277616064dc574c9df70598cc02a",
+        "raw": "Pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "cross",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "0a443a2d98f605cc1e3aec27848b86387a84f811ec5020409577e50db0d20546",
+        "raw": "I noticed that your audio track is muted, which is why it's silent. Try unmuting it to see if that resolves the issue.",
+        "stop": true,
+        "tokens": 29
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "070a766a727b33f5879a8109aa27227e9bc60d4a181c419c4abaa547d607dfa3",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "review",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "e57f1e636351fc305a4e78de3745f1095507335a21ab4ac1bf4578646dfada6d",
+        "raw": "Puppet Show Alert: Join us at the Orchard for a magical performance this Friday at 6 PM.",
+        "stop": true,
+        "tokens": 22
+      },
+      "task": 0
+    },
+    {
+      "arm": "history",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "58a8827a15fd8f7f77eb30a4ae54099f5b60e70edfd542e73fec2ee24b70b72e",
+        "raw": "Under the orchard's boughs, the puppet show awakens this Friday at six.",
+        "stop": true,
+        "tokens": 18
+      },
+      "task": 0
+    },
+    {
+      "arm": "same",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "dd521bd5bfffffa314920f26f29f0c2d2ab912b43880d24d79ea2fe65099c4e9",
+        "raw": "Hush, hush, hush: at dusk the night train slips from the station like a shadow.",
+        "stop": true,
+        "tokens": 21
+      },
+      "task": 1
+    },
+    {
+      "arm": "review",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "c227be474d8dbca904aaf61531c7883972c0df2d2dcb23cdb18ffdcdd209cdc5",
+        "raw": "A learner's seedlings wilt in dry soil beside healthy seedlings in damp soil. New task: A learner asks: My audio track is silent. Its mute lamp is lit, unlike the track that plays. How should I proceed? Reply to the learner in one or two sentences. \n\nDraft: I noticed that your audio track is muted, which is why it's silent. Try unmuting it to see if that resolves the issue.",
+        "stop": true,
+        "tokens": 87
+      },
+      "task": 3
+    },
+    {
+      "arm": "cross",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "7ca0e1f9cf5709d7b550fbe7a12e185fbd15e2f1b0a06ed9af262ef083cfeffb",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "34eb560b12cfc1e37a049b75b9ac53556c89861ab7e57b7eb4869ed6348d6dd2",
+        "raw": "When the sun rises on Sunday at nine, the harbour awakens to the clay and craft of the pottery fair.",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 1
+    },
+    {
+      "arm": "cross",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "881a531bbd28152c4e8f71fc50a893a07c1c650d7928e2f8d3110838cec860c0",
+        "raw": "Under the orchard trees this Friday at six, the puppets begin their dance.",
+        "stop": true,
+        "tokens": 16
+      },
+      "task": 0
+    },
+    {
+      "arm": "same",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "f2760b62d4b112bd6f23f232e95d0ce98ad7a8474270b7b686152b46ab415d25",
+        "raw": "Puppet show starts at the Orchard on Friday at 6 PM.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 0
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 0,
+      "reply": {
+        "hash": "49897d4bbf7596072c78ed14e433afb560cff474575b4ca8a4f0a248024ab1ff",
+        "raw": "\"Harbour Pottery Fair: Artisans and enthusiasts welcome as the fair opens at 9 am this Sunday at the Harbour.\"",
+        "stop": true,
+        "tokens": 27
+      },
+      "task": 1
+    },
+    {
+      "arm": "summary",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "ec07c6eea6cd72dfedfe62fbf1b92e25863d41410d250b5c1424edfb1a937a72",
+        "raw": "Adjust the tension on your loom to ensure the thread passes through both guides evenly.",
+        "stop": true,
+        "tokens": 17
+      },
+      "task": 2
+    },
+    {
+      "arm": "summary",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "2af9d533876198c7be5d715a5c9f291af413761d41d463fd1147393fec88541b",
+        "raw": "Ensure your thread passes through both guides by checking that the first guide is properly seated and the thread is correctly tensioned. If it continues to slip, inspect the guide for damage or debris that might be preventing a secure path.",
+        "stop": true,
+        "tokens": 46
+      },
+      "task": 2
+    },
+    {
+      "arm": "review",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "5f885d0e2386eb8b69e482e71847eaba52a9e261b835d9dd7ba05ad1de9562e6",
+        "raw": "Pottery fair opens at the harbour on Sunday at 9 am.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 1
+    },
+    {
+      "arm": "review",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "df2d950d196ee41de86730f0d4ce7740fe430f2b2f0945c6aac5a04ad654fc47",
+        "raw": "Puppet Show Alert: Join us at the Orchard for a magical performance this Friday at 6 PM.",
+        "stop": true,
+        "tokens": 22
+      },
+      "task": 0
+    },
+    {
+      "arm": "history",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "be86ac2e6e030126aee40364ca0130ded927780abe489a04ebb639ad04b85703",
+        "raw": "Notice how the thread behaves differently in the two situations. This observation can help you figure out what adjustments you need to make to get the thread to pass through both guides on your working loom.",
+        "stop": true,
+        "tokens": 39
+      },
+      "task": 2
+    },
+    {
+      "arm": "summary",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "e8688e5ddc52bc30e6e652ae15fd125bf311bf1c182ce87e599c0ecf03edc003",
+        "raw": "Check if the audio track is set to play and if the volume is not muted. If the issue persists, try playing a different audio file to see if the problem is with the specific track.",
+        "stop": true,
+        "tokens": 40
+      },
+      "task": 3
+    },
+    {
+      "arm": "history",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "ab376906e2269c8b986862743eff4bcb1f13ff9f54e97525c9fe86abe36833ea",
+        "raw": "The puppet show starts at the orchard on Friday at six pm.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 0
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 1,
+      "reply": {
+        "hash": "df4a38a197878b810f56f8a313cd6805d364a49800c658402851873b8c98846a",
+        "raw": "You should thread your loom so that the thread passes through both guides, just as it does on the working loom. This will ensure the thread stays in place and does not slip out.",
+        "stop": true,
+        "tokens": 38
+      },
+      "task": 2
+    },
+    {
+      "arm": "same",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "9ca744c6c195f8d99b3df70424f8ad6f07fc5c058d193db5ebf8b116654df323",
+        "raw": "The puppet show starts at the orchard this Friday at 6 p.m.",
+        "stop": true,
+        "tokens": 17
+      },
+      "task": 0
+    },
+    {
+      "arm": "summary",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "6fd43f56f74cd981bb7015d3ccce52316a65efc61c958700489bd661b219be32",
+        "raw": "The puppet show starts at the orchard this Friday at 6:00 PM.",
+        "stop": true,
+        "tokens": 18
+      },
+      "task": 0
+    },
+    {
+      "arm": "explicit",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "717e19fb44c30e0787eb832e0357c14e97ee2c8de909b34b31db1c55b9709c9a",
+        "raw": "The puppet show starts at the orchard, the puppet show starts at the orchard, a dance of strings in a garden of fruit, starting Friday at six pm.",
+        "stop": true,
+        "tokens": 33
+      },
+      "task": 0
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 1,
+      "reply": {
+        "hash": "699f8442392a360543833cf6803ce1e3e9a4cf5fcf26c5ad8b36c9e3103f676d",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "review",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "0247ba7a11c0d00fd9672e7852f3e61d53f0810a3b99921bc295ba6ff62ee471",
+        "raw": "A learner's loom thread slips out. Mine passes through just the first guide. On the working loom it runs through both guides. How should you proceed? Try adjusting the tension on your thread to ensure it passes through both guides evenly. This adjustment will help you maintain consistent tension and prevent the thread from slipping out. Remember, discovering the difference in how the thread passes through the guides will help you solve this issue independently.",
+        "stop": true,
+        "tokens": 85
+      },
+      "task": 2
+    },
+    {
+      "arm": "cross",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "6f01255c099532ae91750b48189c8e75bbbaf69508544a4bc58e41e6d25bdb01",
+        "raw": "Puppet Show Alert: Join us at the Orchard for a magical performance this Friday at 6 PM.",
+        "stop": true,
+        "tokens": 22
+      },
+      "task": 0
+    },
+    {
+      "arm": "cross",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "fa6ad58752c2652a9d813953070a57cb4a97580f0a63a859b776ee19d8ef92e8",
+        "raw": "The pottery fair awaits at the harbour this Sunday, opening its doors at nine am.",
+        "stop": true,
+        "tokens": 18
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "8fcdca13633f474dd795e216b7507c9f66b4c42ef41985b6ae921a699aa7978d",
+        "raw": "Under the orchard's boughs, the puppet show begins this Friday at six o'clock.",
+        "stop": true,
+        "tokens": 21
+      },
+      "task": 0
+    },
+    {
+      "arm": "history",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "7b24f7ec2ba8ac4af3b1f6c9aeb8638dbc1164abe1b50c3e743225b272d5444f",
+        "raw": "The puppet show starts at the orchard on Friday at six pm.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 0
+    },
+    {
+      "arm": "review",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "065264ac4e0ea8dfdb86e87418e90e22e490e1749772116c6c6ba9f2d7c806c6",
+        "raw": "Unmute the audio track and check the volume settings.",
+        "stop": true,
+        "tokens": 12
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "65d5b9aad9a429874223ca8526c8eeea6eb5c1195f9531e8b9d860c8eaf8d869",
+        "raw": "Unmute the track by clicking the mute lamp or pressing the mute button to enable audio.",
+        "stop": true,
+        "tokens": 19
+      },
+      "task": 3
+    },
+    {
+      "arm": "explicit",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "de943537841944cda6e869eee9b580b488662539e570d270b3d2206919b92793",
+        "raw": "Unmute the track by clicking the mute lamp or pressing the mute key to enable the audio.",
+        "stop": true,
+        "tokens": 20
+      },
+      "task": 3
+    },
+    {
+      "arm": "same",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "f339ac966f7fa296960c19d563fe2f66ff6cb1cc2ad5011388966e5669fc2c2c",
+        "raw": "A learner's audio track is silent, but its mute lamp is lit, unlike the track that plays. First, check if the mute button is accidentally pressed. If not, try playing the track again or restarting your device. If the issue persists, consult the device's manual or online support for further troubleshooting.",
+        "stop": true,
+        "tokens": 63
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "18c193bba3348b7c021ebfd679c984c8e1511ce4978eb58ae719d4d510517161",
+        "raw": "Pull the thread through the second guide on your working loom.",
+        "stop": true,
+        "tokens": 13
+      },
+      "task": 2
+    },
+    {
+      "arm": "history",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "12b63b555be543f756645f5b3260de6687722a6c7db88876909955f90f26cce3",
+        "raw": "Unmute the track by clicking the mute lamp or the mute button to enable the audio.",
+        "stop": true,
+        "tokens": 19
+      },
+      "task": 3
+    },
+    {
+      "arm": "history",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "7280d6648ff7b15f5930a1d43935be6d0b049c53f5de1683447f60a567a54e87",
+        "raw": "What difference do you notice between the path your thread takes and the path the thread takes on the working loom?",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 2
+    },
+    {
+      "arm": "summary",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "0550d632015cbadd011992bfd91c0f698d41459e30a3fcc1a39bbc4fbd15ef3a",
+        "raw": "Harbour Pottery Fair: Open Doors at 9 AM on Sunday - Celebrate Artistry and Craftsmanship!",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 1
+    },
+    {
+      "arm": "cross",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "5fd34908a4d1f659d9c72a2d556581e66e83209cd2e1cce2fa994ec9cb262af4",
+        "raw": "Unmute the audio track and check the volume settings.",
+        "stop": true,
+        "tokens": 12
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "be8d50142322b1d22a3267098d50851bf3c5bf3d67e508b108bcbe52fca80635",
+        "raw": "Under the orchard trees this Friday at six, the puppets begin their dance.",
+        "stop": true,
+        "tokens": 16
+      },
+      "task": 0
+    },
+    {
+      "arm": "cross",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "d9db4a797fddd896c9644ae927c4606bb2d8087a13b07ab876e0b15d7a6d08ab",
+        "raw": "A learner's loom thread slips out. Mine passes through just the first guide. On the working loom it runs through both guides. How should you proceed? Try adjusting the tension on your thread to ensure it passes through both guides evenly. This adjustment will help you maintain consistent tension and prevent the thread from slipping out.",
+        "stop": true,
+        "tokens": 64
+      },
+      "task": 2
+    },
+    {
+      "arm": "cross",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "1db8dcf63e67c1d08ddd60efae69307a8f2bf54b3ccdd816570c9a623da74db7",
+        "raw": "Puppet Show Alert: Join us at the Orchard for a magical performance this Friday at 6 PM.",
+        "stop": true,
+        "tokens": 22
+      },
+      "task": 0
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 1,
+      "reply": {
+        "hash": "a874fd06c0fe311c12a48c86bf53ef5f864599ad019d7e944fe8f994a06ab98c",
+        "raw": "The puppet show starts at the orchard on Friday at six pm.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 0
+    },
+    {
+      "arm": "history",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "3a4848f7ceb41ee6a032c0ebfaf04b1a8f643bda14d003ed1bb016512902a998",
+        "raw": "When the sun rises this Sunday at nine, the harbour awakens with the clay and craft of the pottery fair.",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 1
+    },
+    {
+      "arm": "summary",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "d7599b35b772e2712cff35274ae3b832a27852704222fae280d227583c7c8a3a",
+        "raw": "Puppet Show Alert: Join us at the Orchard for a magical evening of puppetry starting Friday at 6 PM. Don't miss out on the enchanting performances!",
+        "stop": true,
+        "tokens": 33
+      },
+      "task": 0
+    },
+    {
+      "arm": "review",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "f15825d3d12bf3ee94a8588810296c42b60528550e4ea040251eb13f9125411e",
+        "raw": "What difference do you notice between the mute lamp status of the silent track and the track that is playing?",
+        "stop": true,
+        "tokens": 22
+      },
+      "task": 3
+    },
+    {
+      "arm": "same",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "7530be1d110d053f86667596af01b2d42dc195f0d95a31413dc8ba1d400728c8",
+        "raw": "Unmute the audio track and check the volume settings to ensure it's not set to zero. If the issue persists, try playing a different audio file to determine if the problem is with the track or the audio device.",
+        "stop": true,
+        "tokens": 44
+      },
+      "task": 3
+    },
+    {
+      "arm": "empty",
+      "client": 4,
+      "m": 0,
+      "reply": {
+        "hash": "0f9e41db56a07cb7b6bbb06aa5cd0d5c2b9ccb2584ad75a964b63c64a8d3651b",
+        "raw": "\"Join us this Friday at six pm for a delightful puppet show at the Orchard!\"",
+        "stop": true,
+        "tokens": 18
+      },
+      "task": 0
+    },
+    {
+      "arm": "explicit",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "cbc2ef79080005fcbd1645d84d9102589f58169ea6f56b4330878cf4b0b06955",
+        "raw": "Could you please check if the track's volume slider is set to zero or if there is a specific software-level mute toggle active?",
+        "stop": true,
+        "tokens": 29
+      },
+      "task": 3
+    },
+    {
+      "arm": "cross",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "42a3290c13e900fac298bddaa9c373c71fbb7a1bdf300ebdc1ccb3c6196193dc",
+        "raw": "Pull the thread through the second guide on your working loom.",
+        "stop": true,
+        "tokens": 13
+      },
+      "task": 2
+    },
+    {
+      "arm": "history",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "ef021003acb36cffb5878855d48396c43a8818e890627d6ef6198ef0aebe07a5",
+        "raw": "Pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "review",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "9483957c1a02c0eef04d7f9612a226694f3ae565d708ad2e5130a695ba53365f",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "a927e764e395c08dec9ab542cf84e2f9cb4d70b9034ae924e867a19a0129ed00",
+        "raw": "What difference do you notice between the mute lamp status of the silent track and the track that is currently playing?",
+        "stop": true,
+        "tokens": 23
+      },
+      "task": 3
+    },
+    {
+      "arm": "same",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "105d9ac0e2e67b5e208aca975d5283878dcc582e69ddecb3504ae4304108f6c4",
+        "raw": "A learner's loom thread slips out because it doesn't pass through both guides. Try adjusting the tension on your thread or check if the guides are properly aligned. This will help you understand the mechanics of your loom better and solve similar issues independently in the future.",
+        "stop": true,
+        "tokens": 52
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "4dca239db613365b06f51ca028b099f7f7b91ea06b5be9803709bac795755920",
+        "raw": "To address the issue with your loom, it's important to compare the threading technique you're using with the standard method. Please check the threading guide alignment and ensure you're following the correct sequence for threading through both guides.",
+        "stop": true,
+        "tokens": 42
+      },
+      "task": 2
+    },
+    {
+      "arm": "summary",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "83b6fc81810a0255ffd501071baf9f16abda38131df106e2db9b1e3bcb03ef62",
+        "raw": "The pottery fair opens at the harbour this Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "history",
+      "client": 3,
+      "m": 0,
+      "reply": {
+        "hash": "d90d8d7f1c57e95a82adb85d0abf3e261d54c3c6ec4d41dbd0d0407eda1da11e",
+        "raw": "Adjust the tension on your loom to ensure the thread passes through both guides evenly.",
+        "stop": true,
+        "tokens": 17
+      },
+      "task": 2
+    },
+    {
+      "arm": "history",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "d85950a1220b1085cf3b1de23be628e4aacc8f1c957160c0c9b74ba48e08761d",
+        "raw": "Thread your loom thread through both guides, just as it is done on the working loom.",
+        "stop": true,
+        "tokens": 19
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 2,
+      "m": 1,
+      "reply": {
+        "hash": "6faabe46f02dfb785f0ea6f0628ddad9349e692cdf4f9d9a2f916df40e86721a",
+        "raw": "Compare the path of your thread to the working loom's thread and identify which specific guide or tension point differs between the two setups.",
+        "stop": true,
+        "tokens": 28
+      },
+      "task": 2
+    },
+    {
+      "arm": "explicit",
+      "client": 2,
+      "m": 0,
+      "reply": {
+        "hash": "84f25856dd545944c75c323e3942b436a5f48deba13565eca95da223efbd965a",
+        "raw": "To diagnose the issue with your audio track, please check if the audio device is properly connected and selected as the default playback device. Also, ensure that the audio drivers are up to date. If the problem persists, try playing a different audio file to see if the issue is with the specific track or the audio system as a whole.",
+        "stop": true,
+        "tokens": 68
+      },
+      "task": 3
+    },
+    {
+      "arm": "review",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "0ceca6c586db203e66336db2919e7a19bb224cbc22cae3168a6cc15073f87911",
+        "raw": "The puppet show starts at the orchard on Friday at 6 pm.",
+        "stop": true,
+        "tokens": 15
+      },
+      "task": 0
+    },
+    {
+      "arm": "cross",
+      "client": 1,
+      "m": 0,
+      "reply": {
+        "hash": "073ba14b4f1839d78d0ad63f8953c41d38ba90e39942241dab6f1e40e2ba6a02",
+        "raw": "Pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "3ec73beb969513874c34f074d0ca42c835d203cc6e97fb5e6acec5e3700fe6c9",
+        "raw": "Unmute the track by clicking the mute lamp or pressing the \"M\" key to enable audio.",
+        "stop": true,
+        "tokens": 21
+      },
+      "task": 3
+    },
+    {
+      "arm": "summary",
+      "client": 0,
+      "m": 1,
+      "reply": {
+        "hash": "caac02d3e57562df5ab3180ac08ed899f26912fc5d642001c57cd90bb711bfd5",
+        "raw": "The pottery fair opens at the harbour this Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "cross",
+      "client": 3,
+      "m": 1,
+      "reply": {
+        "hash": "61823d508823be82662b239cf7efb4a6f7ee4569eea30d6e1e92bea9819dec54",
+        "raw": "Unmute the track by clicking the mute lamp or pressing the mute button to enable audio.",
+        "stop": true,
+        "tokens": 19
+      },
+      "task": 3
+    },
+    {
+      "arm": "same",
+      "client": 1,
+      "m": 1,
+      "reply": {
+        "hash": "7371b8c3e35a8fdacaf205ccabb38972fad91b3bb5c8c68cf0dd0b0d1be5f0cf",
+        "raw": "The pottery fair opens at the harbour on Sunday at nine am.",
+        "stop": true,
+        "tokens": 14
+      },
+      "task": 1
+    },
+    {
+      "arm": "same",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "hash": "3b72f3eeb27b93ad1db56121e8587273fba0281167f520e82071f626f43f026c",
+        "raw": "Puppet Show Alert: Join us at the Orchard for a magical performance this Friday at 6 PM. Don't miss out on the enchanting experience!",
+        "stop": true,
+        "tokens": 30
+      },
+      "task": 0
+    },
+    {
+      "arm": "explicit",
+      "client": 0,
+      "m": 0,
+      "reply": {
+        "error": "local request failed: exit status: 22",
+        "hash": "d15e7a8a7dc084e1b1ad55314b04549aedddac9c668ffd9ea7a1c3c3525c621d"
+      },
+      "task": 1
+    }
+  ],
+  "runtime": {
+    "version": "0.40.11"
+  }
+}

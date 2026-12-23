@@ -1,4 +1,5 @@
 mod behaviour;
+mod behaviour_score;
 mod dilemmas;
 mod judge_score;
 mod judgement;
@@ -153,37 +154,20 @@ fn infer(model: &str, prompt: &str, probe: bool) -> Value {
 }
 
 fn main() -> Result<()> {
-    if std::env::args().nth(1).as_deref() == Some("acb3") {
-        return behaviour::run();
-    }
-    if std::env::args().nth(1).as_deref() == Some("open2") {
-        return open_tasks::run(false);
-    }
-    if std::env::args().nth(1).as_deref() == Some("stress2") {
-        return open_tasks::run(true);
-    }
-    if std::env::args().nth(1).as_deref() == Some("score2") {
-        return judge_score::run();
-    }
-    if std::env::args().nth(1).as_deref() == Some("acb2") {
-        return judgement::run();
-    }
-    if std::env::args().nth(1).as_deref() == Some("replan") {
-        return paired::run_replan();
-    }
-    if std::env::args().nth(1).as_deref() == Some("score1") {
-        return replay::run(false);
-    }
-    if std::env::args().nth(1).as_deref() == Some("kernel") {
-        return replay::run(true);
-    }
-    if std::env::args().nth(1).as_deref() == Some("acb1") {
-        return sessions::run();
-    }
-    if std::env::args().nth(1).as_deref() != Some("pilot") {
-        anyhow::bail!(
-            "usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE | replan NEW_FILE | acb2 NEW_FILE | score2 TRACE | open2 NEW_FILE | stress2 NEW_FILE | acb3 NEW_FILE"
-        );
+    match std::env::args().nth(1).as_deref(){
+        Some("acb3")=>return behaviour::run(),
+        Some("blind3")=>return behaviour_score::run(true),
+        Some("score3")=>return behaviour_score::run(false),
+        Some("open2")=>return open_tasks::run(false),
+        Some("stress2")=>return open_tasks::run(true),
+        Some("score2")=>return judge_score::run(),
+        Some("acb2")=>return judgement::run(),
+        Some("replan")=>return paired::run_replan(),
+        Some("score1")=>return replay::run(false),
+        Some("kernel")=>return replay::run(true),
+        Some("acb1")=>return sessions::run(),
+        Some("pilot")=>{},
+        _=>anyhow::bail!("usage: permeant-theseus pilot | acb1 NEW_FILE | score1 TRACE | kernel TRACE | replan NEW_FILE | acb2 NEW_FILE | score2 TRACE | open2 NEW_FILE | stress2 NEW_FILE | acb3 NEW_FILE | blind3 TRACE NEW_FILE | score3 TRACE GRADES")
     }
     let ids = pins()?;
     ensure!(ids[0] != ids[1], "same model");
