@@ -16,6 +16,14 @@ processes can resume one interrupted task without copying the model's cache.
 The [Ember prototype](docs/ember.md) also removes the inference server
 dependency. Next: reduce weight memory and verify handoff to a full runtime.
 
+## Project Theseus: continuity across model changes
+
+The [paper](paper/theseus/theseus.md), [implementation checklist](docs/theseus.md)
+and [offline benchmark](research/theseus/README.md) separate recorded commitments
+from decisions and authority. The first Phi to Gemma pilot preserved the three
+recorded fields but failed the lost-acknowledgement probe. This is research,
+not a supported model migration path.
+
 ### After Agent Seeds: website and documentation
 
 Rework the website and README together. Start with the problem, a short
