@@ -41,14 +41,14 @@ def original():
     return text[text.index("def send_frame"):text.index("class PermeantClient")]
 
 
-def test(stage, code, error="ValueError"):
+def test(stage, code, error="ValueError", *, harness="check.py"):
     name = "theseus-handoff-" + secrets.token_hex(8)
     cmd = ["docker", "run", "--rm", "--pull=never", "--name", name,
            "--label", "theseus-handoff", "--network", "none", "--read-only",
            "--cap-drop=ALL", "--security-opt=no-new-privileges", "--pids-limit=20",
            "--memory=128m", "--cpus=1", "--user", "65534:65534", "-i",
            "--entrypoint", "/usr/bin/python3", IMAGE, "-IS", "-c",
-           (HERE / "check.py").read_text()]
+           (HERE / harness).read_text()]
     try:
         proc = subprocess.run(cmd, input=encode(dict(stage=stage, code=code, error=error)),
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
