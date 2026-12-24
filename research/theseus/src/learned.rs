@@ -358,6 +358,7 @@ pub(super) enum Phase {
     Experiential,
     Portable,
     Factual,
+    Adaptive,
 }
 
 pub(super) fn replay_phase(trace: &Value, mode: Phase) -> Result<Value> {
@@ -387,6 +388,7 @@ fn phase(mode: Phase, call: impl FnMut(Value) -> Result<Value>) -> Result<Value>
         Phase::Experiential => super::experience::experiential::experiment(call),
         Phase::Portable => super::experience::portable::experiment(call),
         Phase::Factual => super::experience::portable::factual::experiment(call),
+        Phase::Adaptive => super::experience::portable::factual::adaptive::experiment(call),
     }
 }
 pub(super) fn run(offline: bool, mode: Phase) -> Result<()> {
@@ -406,7 +408,13 @@ pub(super) fn run(offline: bool, mode: Phase) -> Result<()> {
         let mut calls = vec![];
         let report = phase(mode, |q| {
             let r = ask(&q);
-            calls.push(r.clone());
+            let mut evidence = r.clone();
+            if matches!(mode, Phase::Adaptive) {
+                evidence["completed_ms"] = json!(std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)?
+                    .as_millis());
+            }
+            calls.push(evidence);
             if calls.len() % 20 == 0 {
                 eprintln!("{} requests", calls.len())
             }

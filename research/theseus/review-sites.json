@@ -1,0 +1,432 @@
+[
+  {
+    "rev": "90c0207fe92ad8a0492d1916595f2222f3e58125",
+    "path": "crates/transport/src/lib.rs",
+    "hits": [
+      {
+        "term": "fn ",
+        "count": 16,
+        "sites": [
+          [
+            106,
+            "pub fn websocket_mtls_binary() -> Self {"
+          ],
+          [
+            118,
+            "pub fn quic_mtls_binary() -> Self {"
+          ],
+          [
+            130,
+            "pub fn framed_tcp_mtls_binary() -> Self {"
+          ]
+        ]
+      },
+      {
+        "term": "struct ",
+        "count": 8,
+        "sites": [
+          [
+            95,
+            "pub struct ProductionTransportProfile {"
+          ],
+          [
+            150,
+            "pub struct SecureSessionHello {"
+          ],
+          [
+            164,
+            "struct SecureSessionHelloSigningPayload<'a> {"
+          ]
+        ]
+      },
+      {
+        "term": "?",
+        "count": 25,
+        "sites": [
+          [
+            208,
+            "let signed_payload = serde_json::to_vec(&payload)?;"
+          ],
+          [
+            253,
+            ".map_err(|_| anyhow::anyhow!(\"invalid secure session public key length\"))?,"
+          ],
+          [
+            255,
+            ".context(\"failed to parse secure session public key\")?;"
+          ]
+        ]
+      },
+      {
+        "term": "if ",
+        "count": 25,
+        "sites": [
+          [
+            188,
+            "if request.nonce.len() < 16 {"
+          ],
+          [
+            191,
+            "if request.session_id.trim().is_empty() {"
+          ],
+          [
+            194,
+            "if request.node_id.trim().is_empty() {"
+          ]
+        ]
+      },
+      {
+        "term": "Vec",
+        "count": 14,
+        "sites": [
+          [
+            157,
+            "pub nonce: Vec<u8>,"
+          ],
+          [
+            158,
+            "pub supported_codecs: Vec<String>,"
+          ],
+          [
+            159,
+            "pub public_key: Vec<u8>,"
+          ]
+        ]
+      },
+      {
+        "term": "String",
+        "count": 12,
+        "sites": [
+          [
+            152,
+            "pub session_id: String,"
+          ],
+          [
+            154,
+            "pub node_id: String,"
+          ],
+          [
+            155,
+            "pub peer_node_id: Option<String>,"
+          ]
+        ]
+      },
+      {
+        "term": "let ",
+        "count": 39,
+        "sites": [
+          [
+            198,
+            "let payload = SecureSessionHelloSigningPayload {"
+          ],
+          [
+            208,
+            "let signed_payload = serde_json::to_vec(&payload)?;"
+          ],
+          [
+            209,
+            "let signature = signing_key.sign(&signed_payload);"
+          ]
+        ]
+      },
+      {
+        "term": "return ",
+        "count": 1,
+        "sites": [
+          [
+            359,
+            "return Ok(TransportNegotiationResult {"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "rev": "60cabf76aee884120c9bb6622f924f6636e76a48",
+    "path": "crates/cli/src/integrity_drill.rs",
+    "hits": [
+      {
+        "term": "fn ",
+        "count": 45,
+        "sites": [
+          [
+            31,
+            "fn stage(&self, dir: &Path) -> Result<PathBuf> {"
+          ],
+          [
+            39,
+            "fn persist(&self, dir: &Path) -> Result<()> {"
+          ],
+          [
+            44,
+            "fn publish(&self, dir: &Path) -> Result<()> {"
+          ]
+        ]
+      },
+      {
+        "term": "struct ",
+        "count": 7,
+        "sites": [
+          [
+            15,
+            "struct WriteLease(u64);"
+          ],
+          [
+            18,
+            "struct RecoveryEpoch(u64);"
+          ],
+          [
+            22,
+            "struct Gateway {"
+          ]
+        ]
+      },
+      {
+        "term": "?",
+        "count": 123,
+        "sites": [
+          [
+            33,
+            "let file = File::create_new(&staged).context(\"create staged gateway state\")?;"
+          ],
+          [
+            34,
+            "serde_json::to_writer(&file, self).context(\"serialize gateway state\")?;"
+          ],
+          [
+            35,
+            "file.sync_all().context(\"sync staged gateway state\")?;"
+          ]
+        ]
+      },
+      {
+        "term": "if ",
+        "count": 23,
+        "sites": [
+          [
+            26,
+            "#[serde(default, skip_serializing_if = \"HashSet::is_empty\")]"
+          ],
+          [
+            106,
+            "if tool_key"
+          ],
+          [
+            112,
+            "if !self.unresolved.remove(&operation) {"
+          ]
+        ]
+      },
+      {
+        "term": "Vec",
+        "count": 9,
+        "sites": [
+          [
+            60,
+            "let mut bytes = Vec::new();"
+          ],
+          [
+            143,
+            "fn receipt_message(session: &[u8; 16], operation: u64) -> Vec<u8> {"
+          ],
+          [
+            189,
+            "let mut bytes = Vec::new();"
+          ]
+        ]
+      },
+      {
+        "term": "String",
+        "count": 1,
+        "sites": [
+          [
+            621,
+            "trusted_digest: String,"
+          ]
+        ]
+      },
+      {
+        "term": "let ",
+        "count": 131,
+        "sites": [
+          [
+            32,
+            "let staged = dir.join(\"gateway.next\");"
+          ],
+          [
+            33,
+            "let file = File::create_new(&staged).context(\"create staged gateway state\")?;"
+          ],
+          [
+            45,
+            "let staged = self.stage(dir)?;"
+          ]
+        ]
+      },
+      {
+        "term": "return ",
+        "count": 3,
+        "sites": [
+          [
+            110,
+            "return false;"
+          ],
+          [
+            113,
+            "return false;"
+          ],
+          [
+            172,
+            "Err(error) => return Err(error).context(\"create file tool effect\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "rev": "c47e8ea8ae64bb2340453c9475568397d781dbe7",
+    "path": "crates/ember/src/generate.rs",
+    "hits": [
+      {
+        "term": "fn ",
+        "count": 10,
+        "sites": [
+          [
+            49,
+            "fn encode(prompt: &str) -> Result<Vec<usize>> {"
+          ],
+          [
+            103,
+            "pub fn respects_plan(prompt: &str, suggestion: &str) -> bool {"
+          ],
+          [
+            165,
+            "fn normalize(x: &Array1<f32>) -> Array1<f32> {"
+          ]
+        ]
+      },
+      {
+        "term": "struct ",
+        "count": 2,
+        "sites": [
+          [
+            150,
+            "struct Block {"
+          ],
+          [
+            158,
+            "pub struct Generator {"
+          ]
+        ]
+      },
+      {
+        "term": "?",
+        "count": 11,
+        "sites": [
+          [
+            196,
+            "File::open(path)?"
+          ],
+          [
+            198,
+            ".read_to_end(&mut bytes)?;"
+          ],
+          [
+            212,
+            "let tokens = matrix(128, WIDTH)?;"
+          ]
+        ]
+      },
+      {
+        "term": "if ",
+        "count": 13,
+        "sites": [
+          [
+            65,
+            "if let Some(id) = PIECES.iter().position(|&s| s == word) {"
+          ],
+          [
+            67,
+            "} else if word.as_bytes()[0].is_ascii_lowercase()"
+          ],
+          [
+            104,
+            "if suggestion == \"Wait for evidence.\" {"
+          ]
+        ]
+      },
+      {
+        "term": "Vec",
+        "count": 7,
+        "sites": [
+          [
+            49,
+            "fn encode(prompt: &str) -> Result<Vec<usize>> {"
+          ],
+          [
+            56,
+            "let mut ids = Vec::new();"
+          ],
+          [
+            113,
+            "let mut steps = Vec::new();"
+          ]
+        ]
+      },
+      {
+        "term": "String",
+        "count": 3,
+        "sites": [
+          [
+            233,
+            "pub fn suggest(&self, prompt: &str) -> Result<String> {"
+          ],
+          [
+            243,
+            "pub fn raw_for_evaluation(&self, prompt: &str) -> Result<String> {"
+          ],
+          [
+            250,
+            "let mut answer = String::new();"
+          ]
+        ]
+      },
+      {
+        "term": "let ",
+        "count": 34,
+        "sites": [
+          [
+            56,
+            "let mut ids = Vec::new();"
+          ],
+          [
+            57,
+            "let mut text = prompt;"
+          ],
+          [
+            59,
+            "let n = text"
+          ]
+        ]
+      },
+      {
+        "term": "return ",
+        "count": 8,
+        "sites": [
+          [
+            105,
+            "return true;"
+          ],
+          [
+            108,
+            "return false;"
+          ],
+          [
+            111,
+            "return false;"
+          ]
+        ]
+      }
+    ]
+  }
+]

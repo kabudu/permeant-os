@@ -1,5 +1,6 @@
 //! ACB-11: one offer per request, independent of policy and other offers.
 use super::*;
+pub(crate) mod adaptive;
 
 #[cfg(test)]
 mod tests;

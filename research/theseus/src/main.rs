@@ -177,6 +177,8 @@ fn main() -> Result<()> {
         Some("score10")=>return learned::run(true,Phase::Portable),
         Some("acb11")=>return learned::run(false,Phase::Factual),
         Some("score11")=>return learned::run(true,Phase::Factual),
+        Some("acb12")=>return learned::run(false,Phase::Adaptive),
+        Some("score12")=>return learned::run(true,Phase::Adaptive),
         Some("acb3")=>return behaviour::run(),
         Some("blind3")=>return behaviour_score::run(true),
         Some("score3")=>return behaviour_score::run(false),
