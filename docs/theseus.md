@@ -95,6 +95,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Test the [portable experiential kernel](../research/theseus/PORTABLE-RESULTS.md).
   The votes survived replacement. Neither language parser was stable on
   reversal. No discretionary distinction qualified for an identity test.
+- [x] Test [independent extraction and Rust comparison](../research/theseus/FACTUAL-RESULTS.md).
+  Gemma and the rule recovered all facts; Phi did not. No stable
+  opposing discretionary choices qualified for the separate identity test.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.

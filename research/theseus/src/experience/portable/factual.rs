@@ -1,5 +1,8 @@
 //! ACB-11: one offer per request, independent of policy and other offers.
 use super::*;
+
+#[cfg(test)]
+mod tests;
 use serde::{Deserialize, Serialize};
 
 const TRACE: &[u8] = include_bytes!("../../../portable.json");

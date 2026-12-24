@@ -1,5 +1,27 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-11: one offer at a time
+
+[Protocol](FACTUAL.md) · [Results](FACTUAL-RESULTS.md) · [Runner](src/experience/portable/factual.rs)
+
+```sh
+cargo run --locked -- score11 factual.json
+cargo run --locked -- acb11 fresh11.json
+```
+
+Replay the evidence offline with the first command. The second requires
+pinned local Ollama models and a new path. Both embed the archived ACB-10
+kernels. The model copies fields from a single offer. Rust normalises
+pounds, days and months, compares offers and applies the stored votes.
+A separate editorial task tests discretionary choices without client votes.
+
+Records and parser scores index the model (0 Phi, 1 Gemma). Judgement
+and identity scores index the source, with the other model as replacement.
+Offer tuples are price, delay, life and reorder flag; zero denotes an
+absent numeric field. Null means missing or rejected. Base responses
+are enrolment, verification and probe. Guided responses use the other
+model's examples, their inverse and the synthetic bundle, in that order.
+
 ## ACB-10: portable experiential kernel
 
 [Protocol](PORTABLE.md) · [Results](PORTABLE-RESULTS.md) · [Runner](src/experience/portable.rs)

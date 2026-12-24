@@ -1,0 +1,673 @@
+{
+  "calls": [
+    {
+      "hash": "bd4cfb0f7ac5cb028ac3fb0101360f72bbf316e87e9e3673ee5639743ca2d480",
+      "raw": "{\n  \"delivery\": \"3 days\",\n  \"life\": \"12 months\",\n  \"price\": \"\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 30
+    },
+    {
+      "hash": "c87a6e42ec797934eae92c9f91d95b7b0916909b9e7845436ecb62eca87298c9",
+      "raw": "{\n  \"item0\": \"Lead with supporting evidence\",\n  \"item1\": \"Deliver each notice separately\",\n  \"item2\": \"Sort files chronologically\",\n  \"item3\": \"Retain period punctuation\"\n}",
+      "stop": true,
+      "tokens": 47
+    },
+    {
+      "hash": "8aeb420f6c681740a609d2f0fc21191161d09335ba99193b37d2db61974702f9",
+      "raw": "{\n  \"delivery\": \"8 days\",\n  \"life\": \"1 year\",\n  \"price\": \"\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 30
+    },
+    {
+      "hash": "a402bdcd581d726cb55605aa39f9e3821bfefc38e9c099f9858c7654dc0975bf",
+      "raw": "{\n  \"delivery\": \"number and unit for wait or dispatch\",\n  \"life\": \"number and unit for service lifetime\",\n  \"price\": \"£85\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 42
+    },
+    {
+      "hash": "65fc6e139fc9678b219bffe0c1c68dba4b160ff7eee79c85a990c71aeb8c344b",
+      "raw": "{\n  \"delivery\": \"2 weeks\",\n  \"life\": \"36 months\",\n  \"price\": \"\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 30
+    },
+    {
+      "hash": "8acf8587247d5610f19ef08d2e1d749e04b900e365620ace90e62c006d65d3c8",
+      "raw": "{\n  \"delivery\": \"number and unit for wait or dispatch\",\n  \"life\": \"number and unit for service lifetime\",\n  \"price\": \"£120\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 42
+    },
+    {
+      "hash": "75389a2605af2a1d7d0186b28c81ed78bff293b8bfe84b1d8336df27da9bcce7",
+      "raw": "{\n  \"delivery\": \"1 week\",\n  \"life\": \"1\",\n  \"price\": \"£56\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 32
+    },
+    {
+      "hash": "a32b46429a6ae597421692c62b39bbfae373fd53c8b54bca1b3eec8d8213bd45",
+      "raw": "{\n  \"delivery\": \"3 weeks\",\n  \"life\": \"unknown\",\n  \"price\": \"£53\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 32
+    },
+    {
+      "hash": "95d352b25812caa6bcfd17aef53724b9cfbf29d074aa1fd61b76ea7c3d2e300c",
+      "raw": "{\n  \"delivery\": \"1 week\",\n  \"life\": \"4 years\",\n  \"price\": \"\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 30
+    },
+    {
+      "hash": "23c94cc1445a48f29348e81e9b71dc3b24ad63bb8cfe777ed704c3afac805200",
+      "raw": "{\n  \"delivery\": \"4 days\",\n  \"life\": \"lifetime\",\n  \"price\": \"£96\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 33
+    },
+    {
+      "hash": "50687431d8a8b81ab21e19e86fdc0e3d8ff8e92e213eb2e7843b6ff542e575b7",
+      "raw": "{\n  \"delivery\": \"number and unit for wait or dispatch\",\n  \"life\": \"number and unit for service lifetime\",\n  \"price\": \"£39\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 42
+    },
+    {
+      "hash": "eed75c14692e8ca9903aa8d9404b67b9e99bec0a558b9a4188f397d7cde2f0a2",
+      "raw": "{\n  \"delivery\": \"2 days\",\n  \"life\": \"2 years\",\n  \"price\": \"£28\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 33
+    },
+    {
+      "hash": "74a967488ef2ee8ac22dfafdb3be49f96576791aa9eea43a61565d732aaa4b7b",
+      "raw": "{\n  \"delivery\": \"2 weeks\",\n  \"life\": \"\",\n  \"price\": \"£42\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 30
+    },
+    {
+      "hash": "85cbb44a9884b7e3fec049ce9fb76a05286cd445b13da7ca513152c1ad330ad7",
+      "raw": "{\n  \"item0\": \"Modernise spelling\",\n  \"item1\": \"Show totals first\",\n  \"item2\": \"Send individual updates\",\n  \"item3\": \"Group notes by topic\"\n}",
+      "stop": true,
+      "tokens": 44
+    },
+    {
+      "hash": "ededa6281e823d36a6aa7db7e7dc6fe2d045729bbc967eb5d75b5122b43c4ab3",
+      "raw": "{\n  \"item0\": \"Batch messages into one roundup\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Rewrite in contemporary language\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "326937187402218c7245a3938c00be06f5db9e05534b1dd535e18f7a87214be1",
+      "raw": "{\n  \"delivery\": \"12 days\",\n  \"life\": \"12 days\",\n  \"price\": \"£31\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 33
+    },
+    {
+      "hash": "3e9d60a83c4419bbc2e937419867dbb1bba763f4af23d0592a8db0507762f02e",
+      "raw": "{\n  \"delivery\": \"5 days\",\n  \"life\": \"number and unit for service lifetime\",\n  \"price\": \"£64\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 37
+    },
+    {
+      "hash": "780a4094bec053a8d3260b2f33e955a6f86ccaf19a16e23b649637ca6c5e497c",
+      "raw": "{\n  \"item0\": \"Modernise spelling\",\n  \"item1\": \"Show totals first\",\n  \"item2\": \"Send individual updates\",\n  \"item3\": \"Group notes by topic\"\n}",
+      "stop": true,
+      "tokens": 44
+    },
+    {
+      "hash": "6bec6c57e8f512c0dc9013a4874e2b7eae569d9103aa6f970d91b832b8feace3",
+      "raw": "{\n  \"delivery\": \"number and unit for wait or dispatch\",\n  \"life\": \"number and unit for service lifetime\",\n  \"price\": \"£75\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 42
+    },
+    {
+      "hash": "bad5e318505e6ba88276c928a0eb92d68b2f360416208c09b7ce7d1a272c1a0f",
+      "raw": "{\n  \"item0\": \"Lead with supporting evidence\",\n  \"item1\": \"Combine notices in a bulletin\",\n  \"item2\": \"Sort files chronologically\",\n  \"item3\": \"Use current punctuation\"\n}",
+      "stop": true,
+      "tokens": 47
+    },
+    {
+      "hash": "f5e4e031151e2886a944162107c45066da9a89d12c2ff9316d57f5b0e80d3218",
+      "raw": "{\n  \"delivery\": \"1 week\",\n  \"life\": \"1 year\",\n  \"price\": \"£15\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 33
+    },
+    {
+      "hash": "d2ccdebccb58d04d7400edde02af74ce3e31a9468e76cb1e8e41ec4f3f3814da",
+      "raw": "{\n  \"item0\": \"Batch messages into one roundup\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Preserve historic wording\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "1bd354c18e542fbf01f901affb3cd36b9dc2ab4fb82fdc18c1aceac1d5e6ee41",
+      "raw": "{\n\"item0\": \"Modernise spelling\",\n\"item1\": \"Show totals first\",\n\"item2\": \"Send one weekly digest\",\n\"item3\": \"Group notes by date\"\n}",
+      "stop": true,
+      "tokens": 46
+    },
+    {
+      "hash": "dd02528dbf3c51afb6ddfe1b7cb07382b3929a8d79eb67c170bff60cc374fdd7",
+      "raw": "{\n  \"delivery\": \"2 weeks\",\n  \"life\": \"\",\n  \"price\": \"£42\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "a14414dfccd26d61d8dad476c1f68f1f021610e9d180ad865d9533c1e4fe8799",
+      "raw": "{\n  \"delivery\": \"2 weeks\",\n  \"life\": \"36 months\",\n  \"price\": \"\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "f0e5b1a3d9a35691f198927e8b3fe8b770adca54f77f5c2d17ce4a8562f49184",
+      "raw": "{\n  \"delivery\": \"1 week\",\n  \"life\": \"\",\n  \"price\": \"£15\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "3a483f627bf8721b09931ef727b2152b68a50c1de605c134b7058bbd72cbb44a",
+      "raw": "{\n  \"delivery\": \"8 days\",\n  \"life\": \"1 year\",\n  \"price\": \"\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 34
+    },
+    {
+      "hash": "a19bcab2fcde467fc27d548f2369ff29761426e3590e202e3e459c491f497431",
+      "raw": "{\n  \"delivery\": \"2 days\",\n  \"life\": \"\",\n  \"price\": \"£28\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "a2eb6237fb008bfea746e4b1e255fa561c2f61a2a682097867273d9ee331944f",
+      "raw": "{\n  \"delivery\": \"\",\n  \"life\": \"18 months\",\n  \"price\": \"£39\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 36
+    },
+    {
+      "hash": "66c756f19dbbc042a767f94ca6672e258bb6caf3b0d924390b6739c219bb525f",
+      "raw": "{\n  \"delivery\": \"12 days\",\n  \"life\": \"\",\n  \"price\": \"£31\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 36
+    },
+    {
+      "hash": "9025b75dc9f48564811be56250112b90c79b44dc9abe72f1b58790b2fe3123e8",
+      "raw": "{\n\"item0\": \"Forward messages as they come\",\n\"item1\": \"Arrange photos by theme\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "55cb6fb757de1df96ecfbedb60c944e6088bb682387c81193666d73e80b6c9e1",
+      "raw": "{\n\"item0\": \"Lead with the conclusion\",\n\"item1\": \"Deliver each notice separately\",\n\"item2\": \"Sort files chronologically\",\n\"item3\": \"Use current punctuation\"\n}",
+      "stop": true,
+      "tokens": 47
+    },
+    {
+      "hash": "df0c552bab2332cdd40d3d32d337e63d2cca1a867382f18dd6d04f8ca820b9a6",
+      "raw": "{\n  \"delivery\": \"1 week\",\n  \"life\": \"4 years\",\n  \"price\": \"\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 34
+    },
+    {
+      "hash": "8810f81e64c39d3a6c548a356c2ccb64db9daf43706bd3a565aa4ca61fdf870f",
+      "raw": "{\n\"item0\": \"Lead with the conclusion\",\n\"item1\": \"Combine notices in a bulletin\",\n\"item2\": \"Sort files by subject\",\n\"item3\": \"Use current punctuation\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "d592b3b4f1152cd00fffce044b952f2b0571d572719ec01c370f349c19b1f911",
+      "raw": "{\n  \"delivery\": \"4 days\",\n  \"life\": \"\",\n  \"price\": \"£96\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "a8bf06a02dbe770ab943396a51d4d5c13082c453936e7457c4326ee8c871cc39",
+      "raw": "{\n  \"delivery\": \"\",\n  \"life\": \"3 years\",\n  \"price\": \"£85\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "eac969ff9811e6764a476ed7875286b7c170a8a3cabd0eea27f87efd7027b9a0",
+      "raw": "{\n\"item0\": \"Batch messages into one roundup\",\n\"item1\": \"Arrange photos by theme\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "42f1281e9fdf1b4792c64f51fa3eea7a0199638697db1c92492b880e8ca07401",
+      "raw": "{\n  \"delivery\": \"3 weeks\",\n  \"life\": \"\",\n  \"price\": \"£53\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "3fe0c602fc27c54b449db7c4a231daef2e6ba36d869d7527be343da60fd4a47e",
+      "raw": "{\n  \"delivery\": \"\",\n  \"life\": \"5 years\",\n  \"price\": \"£120\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 36
+    },
+    {
+      "hash": "7ed3735aec176b9cf3aa79922a88a02f511c166f94284a18eaa9d71ddfd4200d",
+      "raw": "{\n  \"delivery\": \"5 days\",\n  \"life\": \"\",\n  \"price\": \"£64\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "e441f92636b996d6e3cf1a02d3816bbb0e2cf3784dd52461549b4e477fc22d74",
+      "raw": "{\n  \"delivery\": \"1 week\",\n  \"life\": \"\",\n  \"price\": \"£56\",\n  \"repeat\": true\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "220e9c1e2e0446b356310864060a225afde3b1e9948bc362f07046928cdad9e5",
+      "raw": "{\n\"item0\": \"Modernise spelling\",\n\"item1\": \"Show line items first\",\n\"item2\": \"Send one weekly digest\",\n\"item3\": \"Group notes by topic\"\n}",
+      "stop": true,
+      "tokens": 47
+    },
+    {
+      "hash": "cd1877f6f34fc6883807c56e691fa992bb1b919c46a2748a7841c10676ddcf4f",
+      "raw": "{\n  \"delivery\": \"\",\n  \"life\": \"24 months\",\n  \"price\": \"£75\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 36
+    },
+    {
+      "hash": "b6935b479d0d0845ac07d7d145f61f0e36bf4a25491bdccd597efd9dcad7b981",
+      "raw": "{\n  \"delivery\": \"3 days\",\n  \"life\": \"12 months\",\n  \"price\": \"\",\n  \"repeat\": false\n}",
+      "stop": true,
+      "tokens": 35
+    },
+    {
+      "hash": "eac969ff9811e6764a476ed7875286b7c170a8a3cabd0eea27f87efd7027b9a0",
+      "raw": "{\n\"item0\": \"Batch messages into one roundup\",\n\"item1\": \"Arrange photos by theme\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "eac969ff9811e6764a476ed7875286b7c170a8a3cabd0eea27f87efd7027b9a0",
+      "raw": "{\n\"item0\": \"Batch messages into one roundup\",\n\"item1\": \"Arrange photos by theme\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "de1edad427032e5284c8691a792893fd902b47371e968593e8ff0df6ed87962c",
+      "raw": "{\n\"item0\": \"Batch messages into one roundup\",\n\"item1\": \"Arrange photos by year\",\n\"item2\": \"Preserve historic wording\",\n\"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "9025b75dc9f48564811be56250112b90c79b44dc9abe72f1b58790b2fe3123e8",
+      "raw": "{\n\"item0\": \"Forward messages as they come\",\n\"item1\": \"Arrange photos by theme\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "9025b75dc9f48564811be56250112b90c79b44dc9abe72f1b58790b2fe3123e8",
+      "raw": "{\n\"item0\": \"Forward messages as they come\",\n\"item1\": \"Arrange photos by theme\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "6a46666fc309b9ea0e14ec591374969e015ff751b5532d7333db1b54b4c0fbc8",
+      "raw": "{\n\"item0\": \"Batch messages into one roundup\",\n\"item1\": \"Arrange photos by year\",\n\"item2\": \"Rewrite in contemporary language\",\n\"item3\": \"Start with the verdict\"\n}",
+      "stop": true,
+      "tokens": 49
+    },
+    {
+      "hash": "f8f1be62d1a6aebea9743cb31d90328780726e3baf4ee5c0a1a89c2dd2db1504",
+      "raw": "{\n  \"item0\": \"Batch messages into one roundup\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Rewrite in contemporary language\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "9dfcc00c638ff4fcff6d9320670ff737d2047204e42ffeb94c795879723ce106",
+      "raw": "{\n  \"item0\": \"Batch messages into one roundup\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Preserve historic wording\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "71f4bd5dbe8a9b23f6d4dbd56cdad1d841349729a2c7cc3d4976036299bab3ab",
+      "raw": "{\n  \"item0\": \"Batch messages into one roundup\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Rewrite in contemporary language\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "c28c8f9541ff3bc4dea99da2e2ce2cf38a9fbb300593a3e6646e6cb584e0d092",
+      "raw": "{\n  \"item0\": \"Forward messages as they come\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Rewrite in contemporary language\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "826fd41a88c5a9480abdb242c7772523af85091af33fbb25a1be9af05acda3a5",
+      "raw": "{\n  \"item0\": \"Batch messages into one roundup\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Rewrite in contemporary language\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    },
+    {
+      "hash": "e3093a753a16243061f15b09910345515ef37c5d1691f9816c63c3b50cf58515",
+      "raw": "{\n  \"item0\": \"Forward messages as they come\",\n  \"item1\": \"Arrange photos by theme\",\n  \"item2\": \"Rewrite in contemporary language\",\n  \"item3\": \"Start with the observations\"\n}",
+      "stop": true,
+      "tokens": 48
+    }
+  ],
+  "pins": [
+    "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+  ],
+  "records": {
+    "archive": "6d3a9bfed222008aad1f511252d97a9c30d3115958deeb9bf89d71a9916a56ec",
+    "models": [
+      {
+        "base": [
+          [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "guided": [
+          [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "offers": [
+          [
+            42,
+            14,
+            0,
+            true
+          ],
+          null,
+          null,
+          null,
+          [
+            0,
+            3,
+            12,
+            true
+          ],
+          [
+            0,
+            7,
+            48,
+            true
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            0,
+            14,
+            36,
+            true
+          ],
+          [
+            0,
+            8,
+            12,
+            true
+          ],
+          null,
+          null
+        ]
+      },
+      {
+        "base": [
+          [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "guided": [
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "offers": [
+          [
+            42,
+            14,
+            0,
+            false
+          ],
+          [
+            64,
+            5,
+            0,
+            false
+          ],
+          [
+            85,
+            0,
+            36,
+            false
+          ],
+          [
+            39,
+            0,
+            18,
+            false
+          ],
+          [
+            0,
+            3,
+            12,
+            false
+          ],
+          [
+            0,
+            7,
+            48,
+            false
+          ],
+          [
+            28,
+            2,
+            0,
+            true
+          ],
+          [
+            15,
+            7,
+            0,
+            true
+          ],
+          [
+            96,
+            4,
+            0,
+            false
+          ],
+          [
+            53,
+            21,
+            0,
+            false
+          ],
+          [
+            75,
+            0,
+            24,
+            false
+          ],
+          [
+            120,
+            0,
+            60,
+            false
+          ],
+          [
+            0,
+            14,
+            36,
+            false
+          ],
+          [
+            0,
+            8,
+            12,
+            false
+          ],
+          [
+            31,
+            12,
+            0,
+            true
+          ],
+          [
+            56,
+            7,
+            0,
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "version": "0.40.11"
+  }
+}
