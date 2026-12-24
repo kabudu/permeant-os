@@ -92,6 +92,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Test the [experiential genome](../research/theseus/EXPERIENTIAL-RESULTS.md)
   with fresh feedback and matched source/target representations. The
   tally recovered simulated preferences; neither transfer qualified.
+- [x] Test the [portable experiential kernel](../research/theseus/PORTABLE-RESULTS.md).
+  The votes survived replacement. Neither language parser was stable on
+  reversal. No discretionary distinction qualified for an identity test.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.

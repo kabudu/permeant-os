@@ -1,5 +1,8 @@
 //! ACB-10: carry evidence, not the language model.
 use super::*;
+
+#[cfg(test)]
+mod tests;
 use anyhow::ensure;
 use permeant_theseus::genome::digest;
 
@@ -208,8 +211,8 @@ pub(crate) fn experiment(mut call: impl FnMut(Value) -> Result<Value>) -> Result
     let mut rng = rand::rngs::StdRng::seed_from_u64(1010);
     let mut models = [Model::default(), Model::default()];
     for (m, r) in models.iter_mut().enumerate() {
-        for f in 0..2 {
-            r.style[f] = choose(m, 11, f, "None", &mut call)?;
+        for (f, item) in r.style.iter_mut().enumerate() {
+            *item = choose(m, 11, f, "None", &mut call)?;
         }
     }
     let mut bytes = vec![];

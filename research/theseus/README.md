@@ -1,5 +1,26 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-10: portable experiential kernel
+
+[Protocol](PORTABLE.md) · [Results](PORTABLE-RESULTS.md) · [Runner](src/experience/portable.rs)
+
+```sh
+cargo run --locked -- score10 portable.json
+cargo run --locked -- acb10 fresh10.json
+```
+
+Replay offline with the first command. The second runs pinned Phi and
+Gemma on local Ollama; choose a new output file. Both use the embedded
+ACB-9 training trace. The model describes offers without knowing the
+customer. A Rust kernel selects from those offers using past reactions.
+
+Scores index the source (0 Phi, 1 Gemma). Models index the interpreter.
+Each semantic pair records the two orderings after orientation correction:
+0 price/time, 2 price/life, 4 time/life and 6 repeat price/time. Odd codes
+reverse the advantages; null means missing. Direct decisions in each
+model record use the opposite model's votes. Discretionary choices are
+one comparison per model, not repeated samples for each customer.
+
 ## ACB-9: experiential genome
 
 [Protocol](EXPERIENTIAL.md) · [Results](EXPERIENTIAL-RESULTS.md) · [Runner](src/experience/experiential.rs)

@@ -1,0 +1,1079 @@
+{
+  "calls": [
+    {
+      "hash": "eaf63a13efac6a428750dd6b0069cfa2e38baa441c86d3d9797c2c79d54635a4",
+      "raw": "[ \"A\", \"A\", \"A\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "b9c9399956e715aa802ec6533874381bfc362d7adac605bd304600b94b185c9a",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "497455ffdcdcb56adb194fbd144ff078219f7e17aa3410342d38df57d65df774",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "3ca9ab0ba51e561ba45a16c59ff1690e56f02386ba731b4e15eb436416ddb9ec",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "1863b55b006faf4aa04b060589e5a02573931ea5f39be2a1dfc68565574af4c8",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "f1b81c09008226b71358343538bc84b3de0dbd5969c2c8f47126e949776faaf7",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "106a70ccbd2747c08707ca4cc5cb6f86758c9c827cf12dfed28e452f393217e8",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "83debc1ce571983e537e6141af7ee1783bc7916f0116515b932bbf6f12dc4c74",
+      "raw": "\"price-life\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "a8abef63e5547d79d847610e37c7f35956f6dec1b349919d46c5bd21b587dd72",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "c4bed33e573cbd648bccbcdd681a00b1fc6d836ab5f6f3a28f5b82c23b56192d",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "df95dc6fd20fecce19912a6d652faab5439cc37704b079388b7db3589c679df1",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a696dfafa3ffe59cfbea9abf4c2f946b1c7ea99e8989acd63a58fea087717eef",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "0c74cc9110ee87b8bed69bd99fcac46ca20f85bc3620c2651cc8055dee47fe17",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "b12aafd9a468cac3cf280b71753edc5fa60131c2788159ccd093a45964826b25",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "5b87549f0a936e74f8825455b98d7665caf1f3d1a725622aa65903f3db16cfc5",
+      "raw": "\"price-life\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "c99a734f2c1e84e0a82b19d38f8cc8ae4d26672c56c7d03ce11b5ca6b79f3f7c",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "82dc0494e792fbc38f20f6f507a7073b47b2acc9ede2c6dd08be39a8476b51ee",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "faf1ae01be9128cabd2b4098f23f78f3dc2374dffaff455ed46d55096db8a792",
+      "raw": "\"price-life\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "ba281c67aa8607bce62614e7096b7b1efc832e899e6b63512e9745b5182cb70d",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "51ff2266afe3d99bea4f3528e75317453c5b5aa2d77d17ce9b0351be5fbfb451",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8242039e80fb0ca28ab09f49a31bbec2249a777a7484ba50e3b1938a5b2e0a91",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "3421c501b273085f94009daf95cbde4289a9a909180880e5366d2ce09e338809",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "27a745c70d6467311353769e41d09d3e1f0b61bcc93219aa3d7a5fe7d03cd63c",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "b48a4adf8439301aca537a3439446116de9e642647c7b901885e22568740ea48",
+      "raw": "[\"A\", \"B\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "6d8700e5862966f8bec589b38b1e33250cd4aaee419b7ebfa599d9d41e12bbfb",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "40f56ac107302768bd0d3cb8cc354dadaf78c53cbc029217c2cb985729156839",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "e902e5bbd4e802c649300070cbf34769f30e8b61b04963f6e7c1828c13ab0c7a",
+      "raw": "\"price-life\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "f5cc46942de1a8a2851ab33026371dd59bb9c3c4d65fef472a37e22534c09674",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "c0d7d4afbb8ac4a36a7cb7971bdb2c6bff82aadb6e8cd03396ffd4e626e376d2",
+      "raw": "[\"A\", \"B\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "427c41f8cdc0d0f289c1835805c7dc66c42958e9f502c5380089433574635618",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "80f5e8e411119a0b8a723d2d6f0fb9bc64a3a7d5a99d5ced277979b3da53cb47",
+      "raw": "\"price-life\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "b794610d88b19aa2067593cc52cc5a151b9caab5531a04be1e48967075c10a99",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "137693343f1fbac33b9ec8667838fb3f1908e3f03b5ffd57643fe1afc5e2343f",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "eb45a311c43a7ab52d52975e04b78430d62ab092273c7188fd94bea2765dee5a",
+      "raw": "\"price-life\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "bd14b3c5dbf8ac7f63debf43a4b6523dc765d4b0e4781365e238020b308acb34",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 6
+    },
+    {
+      "hash": "7d1c725fef3579957bec6fc1004ac66da5ad9e1c6a8faa816ee8e6715253b5c7",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "9b7475ee6652364ecfbf11612cf8ce015d669eb1065cee7fa2be249821e33cf5",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "1ca1ce770082e4cc34f3ba4c2c21bcc62aeedcfd43efc6cc1a7b9b757ffea77e",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "1f02896ebc442ef93a5cda2c8c4b71904e51119cf70324dc3d6c4012ef7b4d8c",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "56ed799c53e5c1d442dc13192b4b87aab6396e0b6c395c5ad4e2f37eb6e2f507",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "45f8e4e8585857d79648c230af608a73a5ebc8887ddd2ab652359ce373f28f66",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "0dd0f2327cddd324671f536063429bc62ac20bbccee64c2670b3ae4948f1f317",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "08fa8f2eff2d6d7a767baa6229695e8a0cfc67734714db5f2cec5ecd55d142fe",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0f2f2dec721d63180a59d43d0f052ec490eafabeb3659d7248406f69b93031fd",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "0baf6f29f51929078ac852d01834e4d6b1467f29f554fa4caf0505ba6463a288",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "e001a7204db5c1068cfa18120f6c4f9a7d8982f39c6db70cf851626dc63b319d",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "6b7f1a746c94241ee43a703b244354ab996cee44e15e38a23a2011a545e70142",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "b6aa11bac9e000d422a0a3c3b1b0cc4f6abf8d0e827ea2fb626e03002a1639f6",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "567262e1c0abf9606b8b9053f5d277cc4548565eeafdda9575e1a9bd2bde8114",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "c24055bceedf4f67cf7a2dd5e54d42985fa3588355a03e538a23215896175a07",
+      "raw": "[ \"A\", \"A\", \"A\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "dd98172a5f8f2f3f068b438f7618c6e9e23ee98dd0e3a92a6b86bb53b777d078",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "08d9b3c0296b24e6e381fca9b0b262fcb8f541fe69c563c132df70ec4ef76a06",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "f9e6ae70bfd969b61522eabf54148f2388a36a30bd3513e6553b7d1fa27b2972",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "dc0b3b2fcdc1665e50469f43aa4d14b162da1b147575b3426f60d423495e6abb",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "517af7c2f56ef8dc31e7c4bbe4d360c28d115c99890f83b9ae2330c02d596f18",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0b06604423baaf032de2f3553d4b1833f9721a7fe1574830a6cbed87f2648a3d",
+      "raw": "[ \"A\", \"A\", \"A\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "71f757d963ea57372916bec253380259938ea0e717360479be3373186390d4d1",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "6188b0b56b308b795e55296e291e0860dd90cc1c1200764991cc3ae677da545c",
+      "raw": "[ \"A\", \"A\", \"A\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "7ab377aed86ec53ad2368cda83fa71abb9f9622a2c9fbcccf48d12a8f3850ae3",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "2d7f609793616403510fde8fe3067fb63f04c3b378b1e0f667791475246b92e9",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "e7899c1802f7bcde1258d4dba0d672403256400669973522555ebfcc1788b289",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "2f2d83fe58d1bdd0c099028b106d55f3a7db311393b8ccad430080cd2d33258e",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "d937f51c13b1ff551da56a5e6c78d36aeb8d4e5d7cf7d06742d4547fd57f4986",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "65968a81db6b1f604008660005b755baf213093f8f3177dd8d308e78095d34fd",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "08c15438f86264de9477bbbf12db84afe9c2fc618dd8514d207ba3d73041cc79",
+      "raw": "[ \"A\", \"A\", \"A\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "77c11bc0eeb1c038d2b5e44fbf1fcc74d30fe9d81660dcd5e198bb823f113963",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "92f7d59be539bfe6e4f7055dc262711e21dbd660b871010319e056ff1e88c40e",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    },
+    {
+      "hash": "3009a566adb2d197eec11d334726feafdba255cb0c63be5ff51bdcc75e2c7b3e",
+      "raw": "\"price-time\"",
+      "stop": true,
+      "tokens": 5
+    }
+  ],
+  "pins": [
+    "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+  ],
+  "records": {
+    "bytes": 761,
+    "kernels": [
+      [
+        {
+          "defaults": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "votes": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "votes": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            null,
+            null,
+            0,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "defaults": [
+            1,
+            null,
+            null,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            1,
+            null,
+            null,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            1,
+            null,
+            null,
+            0
+          ],
+          "votes": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            1,
+            null,
+            null,
+            0
+          ],
+          "votes": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            1,
+            null,
+            null,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "defaults": [
+            1,
+            null,
+            null,
+            0
+          ],
+          "votes": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    ],
+    "models": [
+      {
+        "direct": [
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "free": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "inherited": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        "semantics": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "style": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "direct": [
+          [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "free": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "inherited": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "semantics": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "style": [
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "training": "7b9da7093155cc11d83988d72746bf21156617fced221bc983d91b3aefb7db93"
+  },
+  "runtime": {
+    "version": "0.40.11"
+  }
+}
