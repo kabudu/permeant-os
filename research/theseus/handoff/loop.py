@@ -12,8 +12,8 @@ from partial import checks, docs, replace, span, unpack
 BUDGET = 2
 
 
-def development(code):
-    report = test("dev", code, harness="feedback.py")
+def development(code, frozen=False):
+    report = test("dev-v1" if frozen else "dev", code, harness="feedback.py")
     require(report and all(isinstance(v,str) for v in report.values()), "invalid probes")
     return report
 
@@ -54,11 +54,11 @@ def proposals(work, name, edits):
             continue
 
 
-def retain(work, report, name, edits):
+def retain(work, report, name, edits, frozen=False):
     reason = "No matching unique, valid changed code"
     for candidate in proposals(work,name,edits):
         try:
-            new = development(candidate)
+            new = development(candidate,frozen)
         except (ValueError,subprocess.CalledProcessError):
             reason = "Candidate failed to load or timed out"
             continue
@@ -99,13 +99,15 @@ def trial(folder,root,replay):
     dest = root/folder.name
     if not replay:
         dest.mkdir()
-    report = development(work)
+    frozen = replay and "--frozen" in sys.argv
+    report = development(work,frozen)
+    exhausted = set()
     trace = []
     previous = {}
     stages = {"restored":work}
     for turn in range(BUDGET+1):
         for name,issue in pending.items():
-            if not any(k.startswith(name+":") for k in broken(report)):
+            if name in exhausted or not any(k.startswith(name+":") for k in broken(report)):
                 continue
             if turn == 0:
                 saved = json.loads((folder/(name+".json")).read_bytes())
@@ -114,8 +116,11 @@ def trial(folder,root,replay):
             else:
                 edits = retry(model,work,name,issue,report,previous[name],
                               dest/f"{name}-{turn}.json",replay)
-            work,report,reason = retain(work,report,name,edits)
-            previous[name] = dict(edits=edits,outcome=reason)
+            work,report,reason = retain(work,report,name,edits,frozen)
+            attempt = dict(edits=edits,outcome=reason)
+            if not frozen and reason!="accepted" and attempt==previous.get(name):
+                exhausted.add(name)
+            previous[name] = attempt
             trace.append(dict(turn=turn,name=name,outcome=reason,dev=report,digest=sha(work.encode())))
             print(folder.name,turn,name,reason,flush=True)
         stages[str(turn)] = work

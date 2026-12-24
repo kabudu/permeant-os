@@ -45,6 +45,14 @@ def send(bad):
     assert wire.data == b'\0\0\0\x18{"metrics": {"cost": 4}}'
 
 
+def preserve_encoding():
+    for message in ({"b": 3, "a": 2}, {"values": ["π", False, 8]}):
+        wire = Stream()
+        ns["send_frame"](wire, message)
+        raw = json.dumps(message).encode()
+        assert wire.data == struct.pack(">I",len(raw))+raw, "valid message bytes changed"
+
+
 def read(short):
     wire = Stream(b"\x00\x00" if short else b'\0\0\0\x07{"a":1}')
     try:
@@ -70,6 +78,8 @@ if "send_frame" in ns:
     probe("send_frame","normal send",lambda: send(False))
     probe("recv_frame","fragmented header",lambda: read(False))
     probe("recv_frame","early EOF",lambda: read(True))
+    if job["stage"] != "dev-v1":
+        probe("send_frame","encoding compatibility",preserve_encoding)
 else:
     for key in ("roles","turn_boundaries","token_ids"):
         name = "serialize_metadata_header" if key=="token_ids" else "to_usxf_chat_state"
