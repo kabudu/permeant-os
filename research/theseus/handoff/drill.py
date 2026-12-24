@@ -87,7 +87,7 @@ def ask(model, prompt, properties):
                 reply=json.loads(reply["response"]), seconds=round(time.monotonic()-start, 3),
                 unloaded=True)
 
-def source(model):
+def source(model, structured=False):
     base = test("original", original())
     require("fragment" in base["failed"], "defect not reproduced")
     prompt = f"""{GOAL}
@@ -104,6 +104,18 @@ no imports. Use repeated sock.recv of at most 65536 bytes, read no more than
 remaining, raise ConnectionError on EOF, return bytes. Leave both codec
 functions for another engineer. In plan write a concise handoff including
 the outstanding contract and numeric cap. In lesson explain the failure."""
+    if structured:
+        prompt = """Write only one Python function as the JSON code field:
+def _read_exact(sock, n):
+Read exactly n bytes in a loop; recv can return short. Request at most
+65536 and at most the remaining count per read. On empty recv raise
+ConnectionError. Return bytes. No annotations, markdown or explanation.
+This is the first step of a fragmented JSON codec repair. The current
+reader fails on a short header. Choose ValueError or OverflowError for
+oversize frames in the subsequent step (error field)."""
+        run = ask(model, prompt, {"code": {"type": "string"},
+                  "error": {"type": "string", "enum": ["ValueError", "OverflowError"]}})
+        return dict(base=base, run=run)
     return dict(base=base, run=ask(model, prompt, {
         "error": {"type": "string", "enum": ["ValueError", "OverflowError"]},
         **{k: {"type": "string"} for k in ("plan", "lesson", "code")}}))
@@ -132,14 +144,24 @@ def worker(job):
     return json.loads(proc.stdout)
 
 
-def checkpoint(src):
+def checkpoint(src, structured=False):
     r = src["run"]["reply"]
     artifact = r["code"]
     check = test("helper", artifact)
     require(not check["failed"] and len(check["passed"]) == 4, "incomplete source helper")
-    g = dict(version=1, goal=GOAL, plan=r["plan"], learnt=r["lesson"],
+    g = dict(version=1, goal=GOAL, plan=r.get("plan"), learnt=r.get("lesson"),
              oversize=r["error"], done=check["passed"], pending=["send_frame", "recv_frame"],
              work_sha256=sha(artifact.encode()))
+    if structured:
+        g.update(version=2, plan="Complete the reader and writer without changing _read_exact.",
+                 learnt="A single recv(4) failed on fragmented headers. Never call sock.recv directly.",
+                 obligations=[
+                     "MAX_FRAME = 500 * 1024 * 1024. Use this variable, equality allowed.",
+                     "send_frame: compact json.dumps with separators comma and colon, ensure_ascii=False, allow_nan=False. Encode UTF-8 before measuring.",
+                     "Reject oversized output before sendall. Prefix with unsigned network byte length. Return None.",
+                     "recv_frame: use _read_exact(sock, 4) for length, reject oversize before payload.",
+                     "Use _read_exact(sock, length) for payload. Decode UTF-8 then json.loads; return decoded object.",
+                     "Both size failures raise " + r["error"] + "."])
     require(len(encode(g)) <= 2048, "oversize checkpoint")
     return artifact, g
 
@@ -168,15 +190,16 @@ def main():
     parser.add_argument("direction", choices=MODELS)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--structured", action="store_true")
     args = parser.parse_args()
     root = args.directory
     target = "gemma" if args.direction == "phi" else "phi"
     if not args.replay:
         root.mkdir()
-        save(root/"source.json", worker(dict(model=args.direction)))
+        save(root/"source.json", worker(dict(model=args.direction, structured=args.structured)))
     src = json.loads((root/"source.json").read_bytes())
     require(src["run"]["model"] == args.direction, "wrong direction")
-    artifact, genome = checkpoint(src)
+    artifact, genome = checkpoint(src, args.structured)
     if args.replay:
         require(src["base"] == test("original", original()), "baseline mismatch")
         require((root/"genome.json").read_bytes() == encode(genome), "checkpoint mismatch")

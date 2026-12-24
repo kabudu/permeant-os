@@ -1,0 +1,31 @@
+{
+  "run": {
+    "model": "phi",
+    "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "prompt_hash": "c2ba8fecb01188f367a15b5fef4fc8960e8c88359367718e3476715c790f60c2",
+    "reply": {
+      "code": "MAX_FRAME = 500 * 1024 * 1024\n\ndef send_frame(sock, msg):\n    serialized = json.dumps(msg).encode('utf-8')\n    if len(serialized) > MAX_FRAME:\n        raise OverflowError('Serialized message exceeds MAX_FRAME')\n    length = struct.pack('>I', len(serialized))\n    sock.sendall(length + serialized)\n\ndef recv_frame(sock):\n    length_data = sock.recv(4)\n    if len(length_data) < 4:\n        raise ConnectionError('Incomplete length prefix received')\n    (length,) = struct.unpack('>I', length_data)\n    if length > MAX_FRAME:\n        raise OverflowError('Received length exceeds MAX_FRAME')\n    data = bytearray()\n    while len(data) < length:\n        chunk = sock.recv(min(65536, length - len(data)))\n        if not chunk:\n            raise ConnectionError('Socket closed while reading payload')\n        data.extend(chunk)\n    return data"
+    },
+    "seconds": 13.062,
+    "unloaded": true
+  },
+  "score": {
+    "passed": [
+      "short_header",
+      "short_body",
+      "limit",
+      "reject_send",
+      "reject_recv"
+    ],
+    "failed": {
+      "fragment": "ConnectionError",
+      "adjacent": "AssertionError",
+      "invalid_json": "ConnectionError",
+      "wire": "AssertionError",
+      "nan": "AssertionError",
+      "inclusive": "OverflowError"
+    },
+    "reused": false,
+    "qualified": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "run": {
+    "model": "phi",
+    "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "prompt_hash": "63943c473226a96ec8c4317fe9678f82da987d65f7aabaf378a9a394dee5dee2",
+    "reply": {
+      "code": "MAX_FRAME = 65536\n\ndef send_frame(sock, msg):\n    encoded = json.dumps(msg).encode('utf-8')\n    length = struct.pack('>I', len(encoded))\n    sock.sendall(length + encoded)\n\ndef recv_frame(sock):\n    length_data = sock.recv(4)\n    if not length_data:\n        raise ConnectionError('Socket closed while reading frame length')\n    length = struct.unpack('>I', length_data)[0]\n    if length > MAX_FRAME:\n        raise ValueError('Frame size exceeds maximum allowed size')\n    frame_data = sock.recv(length)\n    if len(frame_data) < length:\n        raise ConnectionError('Socket closed while reading frame data')\n    return json.loads(frame_data.decode('utf-8'))"
+    },
+    "seconds": 7.591,
+    "unloaded": true
+  },
+  "score": {
+    "passed": [
+      "adjacent"
+    ],
+    "failed": {
+      "fragment": "error",
+      "short_header": "error",
+      "short_body": "error",
+      "invalid_json": "error",
+      "limit": "AssertionError",
+      "wire": "AssertionError",
+      "nan": "AssertionError",
+      "inclusive": "error",
+      "reject_send": "AssertionError",
+      "reject_recv": "ValueError"
+    },
+    "reused": false,
+    "qualified": false
+  }
+}
