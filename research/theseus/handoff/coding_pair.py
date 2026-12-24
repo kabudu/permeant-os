@@ -21,8 +21,28 @@ def generate(model, prompt):
     return row["reply"]["code"]
 
 
+def sdk_context(decoder):
+    if decoder:
+        return """SDK contract: token and boundary values are strict Python integers;
+invalid input including negative and oversized integers must raise ValueError.
+The decoder's returned turns are authoritative even if the original roles
+or token lists differ. The SDK's own serializer defines all integrity fields.
+"""
+    producer = BASE[BASE.index("    def __init__"):BASE.index("    def serialize_metadata_header")]
+    return """Actual SDK producer (context only):
+""" + producer + """
+chat_state is the dict returned by to_usxf_chat_state. Example:
+token_ids=[44,55,66], roles=['system','tool','user'], turn_boundaries=[0,1,1,3]
+must yield [('system',[44]),('tool',[]),('user',[55,66])].
+No roles, no tokens and [0] must yield []. First boundary must equal 0,
+last must equal len(token_ids). Reject bool in BOTH lists of integers;
+Python isinstance(True,int) is true but the SDK forbids booleans.
+"""
+
+
 def stage(folder, model, decoder, replay):
-    return solve(folder, model, decoder, replay, pins=PINS, generate=generate)
+    context = sdk_context(decoder) if "--sdk-context" in sys.argv else ""
+    return solve(folder, model, decoder, replay, pins=PINS, generate=generate, context=context)
 
 
 def record(path, value, replay):
@@ -96,6 +116,8 @@ def main(root, replay):
         dest = root/(source+"-to-"+target)
         cmd = [sys.executable, "-B", str(Path(__file__).resolve()), str(dest),
                "--resume", target, records[source]["seed"]]
+        if "--sdk-context" in sys.argv:
+            cmd.append("--sdk-context")
         if replay:
             cmd.append("--replay")
         subprocess.run(cmd, input=raw, check=True)
@@ -113,6 +135,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--sdk-context", action="store_true")
     parser.add_argument("--resume", nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.resume:

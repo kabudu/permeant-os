@@ -28,3 +28,28 @@ From research/theseus with Docker, local Ollama and pinned weights:
 
 For offline scoring use the same path with --replay; no model required.
 Generated model outputs are untrusted. Do not import them.
+
+## Outcome
+
+Original protocol eac7f42. Neither model qualified. All scores replayed
+in the sandbox. Decoder checks passed (initial → allowed correction):
+
+| Model | Frozen prompt | Exploratory SDK context |
+|---|---:|---:|
+| Qwen2.5-Coder 14B | 9 → 9 | 11 → 12 |
+| DeepSeek-Coder-V2 16B | 5 → 5 | 4 → 4 |
+
+In the frozen run, neither decoder passed a valid-input case. Qwen unpacked
+the dict as a pair; DeepSeek produced an extra turn. The separate exploratory
+arm supplied the SDK producer, an example and explicit validation requirements.
+This was informed by first-run failures, not an independent replication.
+Qwen accepted boolean boundaries and tokens. DeepSeek paired each role with
+the start rather than end boundary. Neither arm reached native restoration
+or cross-model transfer. No recovery rate or continuation claim follows.
+
+Replay the follow-up with:
+
+    python3 -B handoff/coding_pair.py handoff/coding-context --sdk-context --replay
+
+Both archived runs exit 1 for no eligible pair. The extra probe has only
+been exercised on controls. No generated code was installed in the SDK.

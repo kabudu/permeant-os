@@ -75,8 +75,8 @@ def passed(report):
     return bool(report) and all(status=="pass" for status in report.values())
 
 
-def solve(root, model, decoder, replay, *, pins=PINS, generate=infer):
-    prompt = (LAST+"\n"+BASE+"\n"+decoder if decoder else FIRST)+"\n"+RULE
+def solve(root, model, decoder, replay, *, pins=PINS, generate=infer, context=""):
+    prompt = (LAST+"\n"+BASE+"\n"+decoder if decoder else FIRST)+"\n"+context+RULE
     root.mkdir(exist_ok=True)
     for attempt in range(2):
         path = root/f"{attempt}.json"

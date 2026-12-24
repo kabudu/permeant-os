@@ -1,0 +1,16 @@
+{
+  "empty": "pass",
+  "pair": "AssertionError",
+  "empty_turn": "AssertionError",
+  "multiblock": "AssertionError",
+  "exact_block": "AssertionError",
+  "offset": "AssertionError",
+  "count": "pass",
+  "decreasing": "pass",
+  "tail": "AssertionError",
+  "boolean": "AssertionError",
+  "role": "pass",
+  "negative": "AssertionError",
+  "bool_token": "AssertionError",
+  "overflow": "AssertionError"
+}

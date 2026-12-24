@@ -1,0 +1,5 @@
+{
+  "model": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "prompt": "53dfa3074827cf042deec3a03e26b1d379d6fa3240351e9db167b39530167219",
+  "code": "def process_chat_tokens(token_ids, chat_state):\n    valid_roles = {'system', 'user', 'assistant', 'tool'}\n    roles, turn_boundaries = chat_state\n    if len(roles) + 1 != len(turn_boundaries):\n        raise ValueError('Invalid number of turn boundaries')\n    if not (0 <= turn_boundaries[0] == 0 and turn_boundaries[-1] == len(token_ids) and all(x <= y for x, y in zip(turn_boundaries, turn_boundaries[1:]))):\n        raise ValueError('Invalid turn boundaries')\n    if not all(isinstance(role, str) and role in valid_roles for role in roles):\n        raise ValueError('Invalid roles')\n    if not all(isinstance(token, int) and 0 <= token <= 2**32 - 1 for token in token_ids):\n        raise ValueError('Invalid token IDs')\n    return [(roles[i], token_ids[turn_boundaries[i]:turn_boundaries[i+1]]) for i in range(len(roles))]"
+}
