@@ -144,11 +144,14 @@ def worker(job):
     return json.loads(proc.stdout)
 
 
-def checkpoint(src, structured=False):
+def checkpoint(src, structured=False, rejection_path=None):
     r = src["run"]["reply"]
     artifact = r["code"]
     check = test("helper", artifact)
-    require(not check["failed"] and len(check["passed"]) == 4, "incomplete source helper")
+    if check["failed"] or len(check["passed"]) != 4:
+        if rejection_path:
+            save(rejection_path, check)
+        raise ValueError("incomplete source helper")
     g = dict(version=1, goal=GOAL, plan=r.get("plan"), learnt=r.get("lesson"),
              oversize=r["error"], done=check["passed"], pending=["send_frame", "recv_frame"],
              work_sha256=sha(artifact.encode()))
@@ -191,15 +194,26 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--replay", action="store_true")
     parser.add_argument("--structured", action="store_true")
+    parser.add_argument("--reuse-source", type=Path, help="Reuse a previously saved source.json")
     args = parser.parse_args()
     root = args.directory
     target = "gemma" if args.direction == "phi" else "phi"
     if not args.replay:
         root.mkdir()
-        save(root/"source.json", worker(dict(model=args.direction, structured=args.structured)))
+        saved = (json.loads(args.reuse_source.read_bytes()) if args.reuse_source else
+                 worker(dict(model=args.direction, structured=args.structured)))
+        save(root/"source.json", saved)
     src = json.loads((root/"source.json").read_bytes())
     require(src["run"]["model"] == args.direction, "wrong direction")
-    artifact, genome = checkpoint(src, args.structured)
+    if args.replay and (root/"rejected.json").exists():
+        check = test("helper", src["run"]["reply"]["code"])
+        require(check["failed"] and check == json.loads((root/"rejected.json").read_bytes()),
+                "source rejection mismatch")
+        require(not any((root/name).exists() for name in ("genome.json", "resume.json", "control.json")),
+                "unexpected transfer after rejection")
+        print("rejected before transfer", check)
+        return
+    artifact, genome = checkpoint(src, args.structured, None if args.replay else root/"rejected.json")
     if args.replay:
         require(src["base"] == test("original", original()), "baseline mismatch")
         require((root/"genome.json").read_bytes() == encode(genome), "checkpoint mismatch")

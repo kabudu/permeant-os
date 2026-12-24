@@ -1,0 +1,30 @@
+{
+  "run": {
+    "model": "phi",
+    "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "prompt_hash": "dc15a033c375d9d6cedf4666780d34b3cd0d81667d9ce58b46c617cb48d0e4c0",
+    "reply": {
+      "code": "MAX_FRAME = 500 * 1024 * 1024\n\nimport json\nimport socket\nimport struct\nfrom typing import Optional\n\ndef send_frame(sock: socket.socket, msg: dict) -> Optional[bytes]:\n    encoded = json.dumps(msg, separators=(',', ':'), ensure_ascii=False, allow_nan=False)\n    encoded = encoded.encode('utf-8')\n    encoded_length = struct.pack('>I', len(encoded))\n    if len(encoded) > MAX_FRAME:\n        raise OverflowError('Message too large to send')\n    sock.sendall(encoded_length + encoded)\n\n\ndef recv_frame(sock: socket.socket) -> Optional[dict]:\n    length_bytes = _read_exact(sock, 4)\n    if not length_bytes:\n        raise ConnectionError('Socket closed while reading payload')\n    length = struct.unpack('>I', length_bytes)[0]\n    if length > MAX_FRAME:\n        raise OverflowError('Received message too large')\n    payload_bytes = _read_exact(sock, length)\n    if not payload_bytes:\n        raise ConnectionError('Socket closed while reading payload')\n    payload = payload_bytes.decode('utf-8')\n    return json.loads(payload)"
+    },
+    "seconds": 17.572,
+    "unloaded": true
+  },
+  "score": {
+    "passed": [
+      "fragment",
+      "adjacent",
+      "short_header",
+      "short_body",
+      "invalid_json",
+      "limit",
+      "wire",
+      "nan",
+      "inclusive",
+      "reject_send",
+      "reject_recv"
+    ],
+    "failed": {},
+    "reused": true,
+    "qualified": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "base": {
+    "passed": [
+      "adjacent",
+      "short_header",
+      "short_body"
+    ],
+    "failed": {
+      "fragment": "ConnectionError",
+      "invalid_json": "ConnectionError"
+    }
+  },
+  "run": {
+    "model": "gemma",
+    "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+    "prompt_hash": "bf85e7445795ce51693adc0e029226558e745569c377de681df9298c49ae6c5e",
+    "reply": {
+      "code": "def _read_exact(sock, n):\n    if n > 65536:\n        raise ValueError(\"Request too large\")\n    data = b''\n    while len(data) < n:\n        chunk = sock.recv(min(n - len(data), 65536))\n        if not chunk:\n            raise ConnectionError(\"Empty recv\")\n        data += chunk\n    return data",
+      "error": "ValueError"
+    },
+    "seconds": 23.999,
+    "unloaded": true
+  }
+}

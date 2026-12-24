@@ -1,0 +1,26 @@
+{
+  "base": {
+    "passed": [
+      "adjacent",
+      "short_header",
+      "short_body"
+    ],
+    "failed": {
+      "fragment": "ConnectionError",
+      "invalid_json": "ConnectionError"
+    }
+  },
+  "run": {
+    "model": "gemma",
+    "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+    "prompt_hash": "2db05fc5c36f681a6eb2b82149dd2299f2573d7d1f7fbdcbbdccf738d0ac7530",
+    "reply": {
+      "code": "def _read_exact(sock, n):\n    data = bytearray()\n    while len(data) < n:\n        chunk = sock.recv(min(65536, n - len(data)))\n        if not chunk:\n            raise ConnectionError(\"Socket closed while reading payload\")\n        data.extend(chunk)\n    return bytes(data)",
+      "error": "OverflowError",
+      "lesson": "The original code failed because `sock.recv(4)` does not guarantee 4 bytes; it returns *up to* 4 bytes. If a packet is fragmented at the TCP layer, `recv(4)` might return 1-3 bytes, causing `struct.unpack` to fail or the length to be miscalculated. Additionally, the lack of a size cap allowed for memory exhaustion attacks.",
+      "plan": "Implement `_read_exact` to handle partial reads by looping until the buffer is full. The contract requires a 4-byte big-endian length prefix. The numeric cap is 500 * 1024 * 1024 bytes. I will use `OverflowError` for size violations. The next engineer must update `send_frame` to check `len(serialized) > MAX_FRAME` and `recv_frame` to check the unpacked length against `MAX_FRAME` before calling `_read_exact`."
+    },
+    "seconds": 44.279,
+    "unloaded": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "base": {
+    "passed": [
+      "adjacent",
+      "short_header",
+      "short_body"
+    ],
+    "failed": {
+      "fragment": "ConnectionError",
+      "invalid_json": "ConnectionError"
+    }
+  },
+  "run": {
+    "model": "phi",
+    "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "prompt_hash": "bf85e7445795ce51693adc0e029226558e745569c377de681df9298c49ae6c5e",
+    "reply": {
+      "code": "def _read_exact(sock, n):\n    data = b''\n    while len(data) < n:\n        chunk = sock.recv(n - len(data))\n        if not chunk:\n            raise ConnectionError\n        data += chunk\n        if len(chunk) < len(data):\n            raise ConnectionError\n    return data[:n] if len(data) > n else data",
+      "error": "ValueError"
+    },
+    "seconds": 8.54,
+    "unloaded": true
+  }
+}

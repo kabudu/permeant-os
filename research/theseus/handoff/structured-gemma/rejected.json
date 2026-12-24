@@ -1,0 +1,10 @@
+{
+  "passed": [
+    "fragment",
+    "eof",
+    "zero"
+  ],
+  "failed": {
+    "bounded": "ValueError"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "passed": [
+    "eof",
+    "zero"
+  ],
+  "failed": {
+    "fragment": "ConnectionError",
+    "bounded": "AssertionError"
+  }
+}
