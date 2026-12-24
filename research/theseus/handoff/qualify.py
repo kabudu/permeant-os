@@ -75,15 +75,15 @@ def passed(report):
     return bool(report) and all(status=="pass" for status in report.values())
 
 
-def solve(root, model, decoder, replay):
+def solve(root, model, decoder, replay, *, pins=PINS, generate=infer):
     prompt = (LAST+"\n"+BASE+"\n"+decoder if decoder else FIRST)+"\n"+RULE
     root.mkdir(exist_ok=True)
     for attempt in range(2):
         path = root/f"{attempt}.json"
         if not replay:
-            save(path,dict(model=PINS[model],prompt=sha(prompt.encode()),code=infer(model,prompt)))
+            save(path,dict(model=pins[model],prompt=sha(prompt.encode()),code=generate(model,prompt)))
         row = json.loads(path.read_bytes())
-        require(row["model"]==PINS[model] and row["prompt"]==sha(prompt.encode()),"changed input")
+        require(row["model"]==pins[model] and row["prompt"]==sha(prompt.encode()),"changed input")
         try:
             code,_ = function(row["code"])
             report = grade(decoder,code) if decoder else grade(code)
@@ -102,8 +102,8 @@ def solve(root, model, decoder, replay):
     return None
 
 
-def eligible(record,model):
-    return (model in PINS and record.get("model")==PINS[model]
+def eligible(record,model,pins=PINS):
+    return (model in pins and record.get("model")==pins[model]
             and record.get("task")==task_id() and record.get("qualified") is True)
 
 

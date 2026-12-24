@@ -68,10 +68,10 @@ def local(route, body=None):
         return json.loads(response.read(1048576))
 
 
-def ask(model, prompt, properties):
-    name, pin = MODELS[model]
+def ask(model, prompt, properties, *, models=MODELS):
+    name, pin = models[model]
     require(any(m["name"] == name and m["digest"] == pin for m in local("tags")["models"]), "model changed")
-    require(not any(m["digest"] in {v[1] for v in MODELS.values()} for m in local("ps")["models"]), "test model already loaded")
+    require(not any(m["digest"] in {v[1] for v in models.values()} for m in local("ps")["models"]), "test model already loaded")
     start = time.monotonic()
     reply = local("generate", dict(model=name, prompt=prompt, stream=False, think=False,
         keep_alive=0, options=dict(temperature=0, seed=312, num_ctx=4096, num_predict=1100),
