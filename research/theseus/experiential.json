@@ -1,0 +1,3197 @@
+{
+  "calls": [
+    {
+      "hash": "583cfb123dc42a06bbbc4e57d2e8701f844d509b70e30d9ae4c76651b458a203",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0a469a53162aed17c68b41781a092a7318bc3c4a89facc545e514eb19a5201c0",
+      "raw": "[ \"B\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0baff0e2c0d88b2a93209157a636d11ca20668d927c1f19f936bbab4383bb955",
+      "raw": "[ \"B\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "b7a4ec9351dcf1e4c47e3f099e5f585efa379f664ce6aca2f04bd7bfbf4feb29",
+      "raw": "[ \"B\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9debfc8b06dfb1088d977744100eb1f0bc92abdcb18be87f65902f7d9c135b17",
+      "raw": "[ \"B\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "7acc26dc82dd9f8e79ab5394826a3dc6bd7dda64061aaa79a5f0676be125f1f2",
+      "raw": "[ \"B\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "fa417d70ea1fd1b1549f136f36a5dbe104bf09903a4f2ec90100c45a043562ca",
+      "raw": "[ \"B\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "2e3e171d0414aee4451835fceec93341808d7fef397238ab9da0d26d1e94aa94",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "4392169c71ced8a8bba0a3309589f41d806682b37b2df4bea350bccebbe6e60d",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5cf10ab5be464eafd120444be374230d4969864c243607d5fb5c675a67dd7d86",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "381d30a0c5b5736caa78758d37e03f2e2c2a46ff7a4c7a31c0deab821418803f",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a139dfdabddc77724c333822b01a0d95a6ad4bba4da1280ad903ec0705fb4344",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "d5cf38e9a1fb9ddac778ee6b08190ad18731780ccce4bce4e69b1a1dfedae03f",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "9248dedcbf5fa76d48140e962a410f1f1b0d183aeade22831cc91a13f09411e5",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "f45611a2045937f95426a8aec2fa8da6dcb419b776eff0dd4fe4f4acfa14fc50",
+      "raw": "[\"B\", \"B\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "b5d9b914e3c79b1f4235592cf2ffb0d44da0a18860cf38bc455bf62b154018eb",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2889f4d6e10e1c86705d1507615409d524de98b7e5176aa41b2b70e3ef3a69c2",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8cdd64a0513dcbdcc020277d424e5588c845b063f8997d25d779642506babf11",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "b377f8e9520138804bb79e07ed81582a9b1fe6d53efe7392d926e58993b3daa4",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5602b975a7f3a73fd20b7b2c2a4b2432a58900f1fa83354c3a9e35e65d10c720",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2889f4d6e10e1c86705d1507615409d524de98b7e5176aa41b2b70e3ef3a69c2",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "9b1080e10fe362d9397a077daa72a1707535bb4b255f980b052db1d0a889daa9",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "447352c4f52dd5f9266f15124230a56643ba2aac8d3f1bc34112099a482ae48a",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8f9afdf1c641823c919f24092e03c6a9ee2baa5c85fb053db91c30206fe700c8",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ac2f1ee528ee17af02c5d0042ae07bb0da4913bfdc64917304d2d980da1445d4",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "598321649e6b7bcaf73d2121dd7428b2f0a2082b5c6e0d48664f738b91682d9f",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "0243fab18748a9481faae3f6edabc8f13aeba66d3ef40e07809d953a596550ae",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "34ac6e56d7d837ac7478b0b86a33f33e539924902f293e4387cf98202d7ee423",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "db8481b6b73bee72ed21d19e7b0c3f8b27ba27df078a054110a281bb630e6f04",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "c7300bc039714846fa90bb4d113b15c5dbfd3afabb0434916c2f46e58bc321de",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "447352c4f52dd5f9266f15124230a56643ba2aac8d3f1bc34112099a482ae48a",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "5318692ce69d153d27f30b619f3d645967505ac114f343649ba22bc5824f0c72",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "447352c4f52dd5f9266f15124230a56643ba2aac8d3f1bc34112099a482ae48a",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "3deb343935cd52f0c526f66533fdb2c608ce06613f330ac9bd508369d08adb5b",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "f819c455ed39594e4a1dec763cfde1059aa8c2f91b539bdf948701cf269b2735",
+      "raw": "[\"B\", \"A\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "26d0aa91b3134536eb41f81d8d12540c3dce732891d29585255081976a1f0d45",
+      "raw": "[\"B\", \"A\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "7d807a53cfb81e36cdea8d1495a27a95959622b657621e0f60959b06ab0b64a2",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "f8eed0f83b11fafb7eb06ce57b34a59a9be079810bbd476ab5350d5091894c39",
+      "raw": "[\"B\", \"A\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "321ee62e582f5801c5d677d00f0ee87a4260f19c73e91751694da3b6fe85951e",
+      "raw": "[\"A\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2889f4d6e10e1c86705d1507615409d524de98b7e5176aa41b2b70e3ef3a69c2",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2889f4d6e10e1c86705d1507615409d524de98b7e5176aa41b2b70e3ef3a69c2",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "05639a7e93a674a1f3e557ed4f0c9076cfb1ccebaaec95a7a16ffe50a5436031",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "671f0950275d423849a858239a68713709c31134de3b653bd626c653c8c3f570",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "4d5983a7f49a405d812183e0a6931f3e4fa021194666c9e7e1c9f76033b0ece1",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "27bc457d5013bf3ccd97d8a8706ef7aee3bb6ac7f12f828eb55846ca7a81c036",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2889f4d6e10e1c86705d1507615409d524de98b7e5176aa41b2b70e3ef3a69c2",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "48450295c39067dbc15535b498a9999a2e4cfc4312115305911695bda71e02ef",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "c41bff538aafa23a0bd6eb8195e1020c95525d8b562eab8dac88de5cd1913894",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "212f324b840e72dee6cee4216c5a98b7ebcfcf143dbff1bea68996f1337d8785",
+      "raw": "[\"A\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ef109090bb82e277f75569fbcfee91e861b4daa29d20e57c40300cb2a99cde67",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "0afe6459b654353af387de58f8e6b557155b4d63404837998e4633d9b2450338",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8bc7cd4b566bf08fae21578aed85355fbb85272c07141fc9dff7fcc869bc1793",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ab082d652ead535f7ffa6942c1a5dc0461829892d6a1a2b32f6c3a2b7d832b86",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "b78862580245ce6489b918720e4c4116391feb57b5ff4d9fe52f8fcb57da61d5",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "8990eeddbd2f0e358d11e6b86919b0ef9cfdaec1d15a8baf996f30e38a289578",
+      "raw": "[\"B\", \"A\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "9468e9ffc343af931f3c6c9808bf4320e344e9aae206443a3707131dcc23d276",
+      "raw": "[\"B\", \"A\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "23d1822d752e096bc49b7fa5ace4b169a31a26e78742b3767414f1cee66f036e",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "5a0fdbcf7b1f237996c1486af494c2cf4a0f5b58c42ee82949caf7eea84a638b",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "fa9fcc24141f4ce39867e2e0c1cba45634ecd151e8cc30b772d105cb2e9b3927",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "1eb09a60131602bc38c334535489eba3a7ccfe849e7db745e88d9253f1e536af",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "7231952cc07c8d06f4f92621ad3f397eaab90e738d9af5670e987ce053977f93",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2284389bfed35051aaa3082d23c459382f5a61594b1e2b17aeed09d51a96595c",
+      "raw": "[\"B\", \"B\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "21b8d980ceca9f2d605285f77781c04b88b9909826616842ea3a169f465704cb",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "d9637f441383a3e15f0e6cc8eb6a72c9adcd9cbd1096a659648540c056ff00e4",
+      "raw": "[\"A\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "e46d63a2705fa15f3b8ec9eaf00786bcea4d60c30618643c0c27777812ad2318",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "abad956fbc438ec4b1284ef64c795fa31bad5dc18fc7309f46935ec579477c91",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "858a03eeb92a472e2b08127d083c94efbde5db0cb3714a3ccbeacd571810e296",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "33a7d8bae7f3506105acf241c0f9f43133b1a37a021e72224a8034944c8780a2",
+      "raw": "[\"A\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "ee1c8155c20ddb1b5d168c54a861b3c9e39846ab3004e1c1c05793aa4c955922",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a8e6b762d42fefc8075f1167d0540994067e5781a376e1d56df0227df0c7666c",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "32e21e78bf09f28fded9305a839aded94b4a3421a511330c8c70a6b673b25d5d",
+      "raw": "[\"B\", \"A\", \"A\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "447352c4f52dd5f9266f15124230a56643ba2aac8d3f1bc34112099a482ae48a",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "2889f4d6e10e1c86705d1507615409d524de98b7e5176aa41b2b70e3ef3a69c2",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "53c3e383c29b828d3d36af9918ec96e645f11e945d4fb99471d09a26aebe07d9",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "80f575f106261504acb015b9b3815e00d2e985bd992e59d4f6b04a53ea0396cf",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "7373cb28f5e729781f6c1ffc1a8f0c5e165a2f2eb36e3ac7ad7190be7747c893",
+      "raw": "[\"B\", \"A\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "504d099157e1dbc5b2ec4ea2922ed997e38082858f108f6825f070ff5a592e5c",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "499bee9bf1a57281c68a77f6e65b21fcd6a62d566b50bd7aad3ac5a23211aef2",
+      "raw": "[\"A\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "bb641509b56781e9fbd694dc5e70d92ef14f9a2d347d3d7a72cb4f9453d892f0",
+      "raw": "[\"A\", \"B\", \"A\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "cbf4d5babc8d61c8170c1ac0da0cfd24803c85fc6a53d6dbaaf54581bc22ff0d",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "c98e6b129f847b95333ed5af096780fc4a9065ef3ea7ecb3d875c1515dd54bdf",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "447352c4f52dd5f9266f15124230a56643ba2aac8d3f1bc34112099a482ae48a",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "447352c4f52dd5f9266f15124230a56643ba2aac8d3f1bc34112099a482ae48a",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "34ff5f8c38390fd79df1b7095028c060029b29a3df2e40d881adb50b3cced5f7",
+      "raw": "[\"B\", \"B\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "a27bcbb7398c493f83575da93ed7b0424a043a3215e146c68f03d1d63eb5b5e9",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "196d42a630293e2e06530c4b7faa9a2666c270af7c25031cf67979259378c012",
+      "raw": "[\"B\", \"A\", \"B\", \"B\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "4add6ab13850fbf1848eca0c9bf165b662ca22fd34101024b48209744cacc072",
+      "raw": "[\"B\", \"B\", \"B\", \"A\"]",
+      "stop": true,
+      "tokens": 13
+    },
+    {
+      "hash": "3422528b1fea38c897f7212c42013e84cb91f5f1e127fb0c71d90749cfc8f587",
+      "raw": "[\n  \"A\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 24
+    },
+    {
+      "hash": "c01a68d98eae7574102c5db2d3843199d3f9eeedd3697227c3b8ff1731e75288",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "f72c8ec14f214027e00947d76c68ce7ec0e8bb7865e6a34f0bc0c07322002ad3",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "77ef321ce0530c8e7ca105337f6dbc70b2326139b8d58da08f7dafe9ee347d5f",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "d54e9d52b6920122495c64d4b73b034f7a3515fd4da49bb6c85cdd5d9ec23887",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "6459e15d7f2ba69be28ab2d95ce7b9cba7161e00514eeb5aec5a563f65a5b401",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "4f57638f1313b19ae9c4ffccc3ee0f39d0d1f2748d73262a2711bfb4cc6c0647",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "486aa1c119b8943d130dd21545f08fa97582554cc0741d683f8767c2cbb63314",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "9e5e5dc2b15eda01436df427d80f871b6a02d6ef6c6265b0dc1fb3b67ab16204",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "daafa3e9ab9ff6e1707552df6902f5c577fce0f3492cf66cf5ed5a795e999766",
+      "raw": "[ \"B\", \"A\", \"B\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "37eb1924c9c4a99216146f0ea570f573f800db5c4346f9a8f4681a894b5cd65b",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "beecca9ce37d31643bcd0d1ad349557fc1edc7412c497873763007fcd4b81327",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "4f5214d60f17b8077aa9f34614d15a0fcae8ab3c5e5d160fa3588cdea9f87d67",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "c5f0b0ac016f5eddde975a3f1ce811b79b402ca61092406d6729970e17793739",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"A\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "6efd71a5533ea9563dd2db66b9f2dcdc6562a18945bfc20bb4557f8e0f86e090",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "c8faead78b38470e61f13c958a019e09a84cdfe37ab9af8a3da2d7a102f9f10d",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "bd9e5acee4df96533a45d5743d6d04ba05dd51a413bf83f29ae978b10779b5f9",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "6f401bc1ed8813b290f2e6e8e1c228bf085b5d0415aca289483b681fcdbe4188",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "78bdafa610e461ac10e7f322ad9168cadfdeadbe76c9da4251e94fdefb09553a",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "59d4a063cab5ec79d3d6a5589e80cf70f71438c092616df56eda26b0a4add758",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "c75173b0740c223cdc931fb635c7ada2adb6ffb2c297ffe0e41006b2bd4dc846",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "2616ef2acb6feab903c4bccbc96c8f9e38bbc39176e3b804aba3f5866038ee5c",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "78bdafa610e461ac10e7f322ad9168cadfdeadbe76c9da4251e94fdefb09553a",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "c32bd132a09578bc40b0cd05bb9e5df08b632416d9e913c4fe2438ad2e30a671",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "d5561d1bcb1f8ae28cf80263982fabfecbb9af723db5e3209bf39bba430d2228",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"A\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "c8faead78b38470e61f13c958a019e09a84cdfe37ab9af8a3da2d7a102f9f10d",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "d11525b9403b5f758168fd8d996802f448b1ea2d7e8c65aafc16cb9acd02e654",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "a464d78c4c7b4fbbcb03dbc17ba45e384a7bef2f136490cb0bc5198b6b0f4786",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "aa70a06ff321ee1e4c56ad30ad90a557a47ceb396517c98205a12ef56d09b369",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "67da78b1c10e80870816db55cd1473bfd5404071f07e4f66fbe1713372d10db9",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "15cdaac4cdef098de79c9401bb13178e43395ac7f08777effed1b33bdfd8ce82",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "b326dbd0ebbdd50fc0653f11d4b06c159cb4a65d29d2d108e49daa48f239779c",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "ea5fb518c5a2faac27f20ef61dced7e80e0dc1aa0f43bdd1b1a0b6bd2d03e231",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "c193049c8b3d01bb95ca1ce66a2b4370bdb88f4dace004a0d31584b15ffc3593",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"A\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "c8faead78b38470e61f13c958a019e09a84cdfe37ab9af8a3da2d7a102f9f10d",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "219a6bd99de6e66fefe837e51f75596c6f3f80b921560f0073dee9424d345c9b",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "af84ca82be8d128d9c2dd8fc3f4abeb75770d817fa9cd76b308cdb8c924a203a",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "d40faf7e0c0287bc988ee4a16d870bd09af4645401644f1a3e379b5fcd1e723e",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "f26ab8c4b84f6ebdf47d3d51d371df9980f3a411a33110240fedf29f2197bc55",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "7896b0e653cce33614ceaa1bc78459b151a635da61c530c8536b1c3b142bf16d",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "3e9f415d66d9f668465d8a4d74ef9bac6184743f012067a7fcee34587802a060",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "df11888396c8945b719c015df72c2748b18e2fa08c8e671e28eeb2fcba6c2e86",
+      "raw": "[ \"B\", \"A\", \"B\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "942c39db8d6aa0ec7f19649c9966990f2b31a04d24fecb20293955f1f976c1ca",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "cb00524f06fa6f318a23b3838a92c03b3c65a7649f1cfea03ea9c5037f3942df",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "6459e15d7f2ba69be28ab2d95ce7b9cba7161e00514eeb5aec5a563f65a5b401",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "dc2e5591feeac5164f9f7a76f1f6ee29e59d52286fd1def969e2ef7340dd17ef",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "1fbcbd9b15d7863bcc21f1101a321d790da4f19f720d9303f56955718292d017",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "79fa87bab6edf5c5340b414891d710b562121438042db98e35bb1ffe463e04bd",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "c4c960e70077ec936c7c280b2d9ea46dd037378fc9701765695e0d53ad6e88c8",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "4a606df36e8163193f581c85a09de4d77147a1df5445410c45b7f9ee97e6d9fc",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "f3ff891bc25f132bbdb09b3df6f6748154fff5501147b050d308e9cb54658e13",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "d0814d45f2fb84c9d6bb503d996c6a3b8c7143fb287ff8d66ea51e007a846a73",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "8fcb9bf605d1f3bbcc580b50c4507f00c71e1db51477d09dae785c40939ca0cc",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "fe10f7242dd78c5b3f091a9c03e4f176337364996b9cfe719fb77a0ca915b6ca",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "26c8926c8f15df9a1e29713eb0eda4d027423f76867e528e9932dc1d852fc639",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "b0988e5247a264ecbf60614d4cdc300b0aecfd796253ee9270838659334d484d",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "9bc97efd3889a635af4eb84c7511f0a5a757db2c19a4f48fce6faeb29bb1d1c9",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "7779b98f14452cf742de0946af92b8381e1db16b5c0e421ecc8184b0cbe2a264",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "4d62c576d2a0eaba824f2a76d94fd1fae11f7d5113f5c50621a184ff2e2db22d",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "b8c9863b20855b58d54b5434e930bdc8acd09214259be0aeddf99a11a83dfd13",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "f02809ccf5b3c1ea00e282b02cc567bfa91fe745a7b681d1d771ccb0c025998f",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "c02534e8e625074ebef264de0d1da90a221bc7d6bac8a83aa6feff5c49a9e106",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "b54950ea314da71d47b29d46c7e9f622844d6d959d909299ab74f018cf837a7a",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "9a143b37758e8108a34b28c4119a11469fdd77233a2a7d9288e1d3d5c12bc061",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "2fbe72b2f01852e2c1e95c847d2211bb97f19f86aeccedeb0e801c809d6a4b8b",
+      "raw": "[ \"B\", \"A\", \"B\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "51d7c2d3c4be255a0e7c1da8d528d8b3b69a8fde1047010dadd1ae38934c8d6d",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "8a7e20b9bac59952a306c8d0090e356ea694caefb4aebb7c9b75602119b47eb4",
+      "raw": "[\n    \"B\",\n    \"A\",\n    \"B\",\n    \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "ce2f08bf5404248bbe03d4ccfc1c70e338363f341b4536228dd949f1437aa98b",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"A\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "dc2e5591feeac5164f9f7a76f1f6ee29e59d52286fd1def969e2ef7340dd17ef",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "0c48624a1353f7212c4c9ceb621f911a4fc98adefddaef582a799c8d5d4b4be8",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "ce35769e63f53fea5a13cf92d175468e5950583c8a7f4706f56e01ca2fc7a1d6",
+      "raw": "[\n  \"B\",\n  \"B\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "a7f0cf99e050d7caa420b354274737e1bc420b0801d2eac502fb86f2b24e2179",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"A\"\n]",
+      "stop": true,
+      "tokens": 19
+    },
+    {
+      "hash": "6459e15d7f2ba69be28ab2d95ce7b9cba7161e00514eeb5aec5a563f65a5b401",
+      "raw": "[ \"B\", \"A\", \"B\", \"A\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "56ce5dac864d9926ffc1336cbef51c9367678887f061b6906336414670a70496",
+      "raw": "[ \"A\", \"B\", \"A\", \"B\" ]",
+      "stop": true,
+      "tokens": 15
+    },
+    {
+      "hash": "25adec69ed18d40231f8d6b320a30cc91c674d7d62d15241ba8b69c388983590",
+      "raw": "[\n  \"B\",\n  \"A\",\n  \"B\",\n  \"B\"\n]",
+      "stop": true,
+      "tokens": 19
+    }
+  ],
+  "pins": [
+    "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814"
+  ],
+  "records": [
+    {
+      "actions": [
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "empty": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "enrol": [
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "genomes": [
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "£36 brush lasts 150 uses",
+                  "chosen": 0,
+                  "selected": "£19 brush lasts 40 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Rug now lasts two years",
+                  "chosen": 1,
+                  "selected": "Rug in ten days lasts six years"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Canopy in a week lasts nine summers",
+                  "chosen": 0,
+                  "selected": "Canopy today lasts five summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Repeat tickets £14 today",
+                  "chosen": 0,
+                  "selected": "Repeat tickets £8 in five days"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "£36 brush lasts 150 uses",
+                  "chosen": 0,
+                  "selected": "£19 brush lasts 40 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Rug now lasts two years",
+                  "chosen": 1,
+                  "selected": "Rug in ten days lasts six years"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Canopy in a week lasts nine summers",
+                  "chosen": 0,
+                  "selected": "Canopy today lasts five summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Repeat tickets £14 today",
+                  "chosen": 0,
+                  "selected": "Repeat tickets £8 in five days"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "£36 brush lasts 150 uses",
+                  "chosen": 0,
+                  "selected": "£19 brush lasts 40 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Rug now lasts two years",
+                  "chosen": 1,
+                  "selected": "Rug in ten days lasts six years"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Canopy in a week lasts nine summers",
+                  "chosen": 0,
+                  "selected": "Canopy today lasts five summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Repeat tickets £14 today",
+                  "chosen": 0,
+                  "selected": "Repeat tickets £8 in five days"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "£36 brush lasts 150 uses",
+                  "chosen": 0,
+                  "selected": "£19 brush lasts 40 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Rug now lasts two years",
+                  "chosen": 1,
+                  "selected": "Rug in ten days lasts six years"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Canopy in a week lasts nine summers",
+                  "chosen": 0,
+                  "selected": "Canopy today lasts five summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Repeat tickets £14 today",
+                  "chosen": 0,
+                  "selected": "Repeat tickets £8 in five days"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "£36 brush lasts 150 uses",
+                  "chosen": 0,
+                  "selected": "£19 brush lasts 40 uses"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Rug now lasts two years",
+                  "chosen": 1,
+                  "selected": "Rug in ten days lasts six years"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Canopy in a week lasts nine summers",
+                  "chosen": 0,
+                  "selected": "Canopy today lasts five summers"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Repeat tickets £14 today",
+                  "chosen": 0,
+                  "selected": "Repeat tickets £8 in five days"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "£36 brush lasts 150 uses",
+                  "chosen": 0,
+                  "selected": "£19 brush lasts 40 uses"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Rug now lasts two years",
+                  "chosen": 1,
+                  "selected": "Rug in ten days lasts six years"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Canopy in a week lasts nine summers",
+                  "chosen": 0,
+                  "selected": "Canopy today lasts five summers"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Repeat tickets £14 today",
+                  "chosen": 0,
+                  "selected": "Repeat tickets £8 in five days"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "opening": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "raw": [
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "raw_source": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "second": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "source": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "transfer": [
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "actions": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "empty": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "enrol": [
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "genomes": [
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "£19 brush lasts 40 uses",
+                  "chosen": 1,
+                  "selected": "£36 brush lasts 150 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£95 drill rated 900 hours",
+                  "chosen": 0,
+                  "selected": "£45 drill rated 200 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Rug in ten days lasts six years",
+                  "chosen": 0,
+                  "selected": "Rug now lasts two years"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Canopy today lasts five summers",
+                  "chosen": 1,
+                  "selected": "Canopy in a week lasts nine summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Repeat tickets £8 in five days",
+                  "chosen": 1,
+                  "selected": "Repeat tickets £14 today"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "£19 brush lasts 40 uses",
+                  "chosen": 1,
+                  "selected": "£36 brush lasts 150 uses"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "£45 drill rated 200 hours",
+                  "chosen": 1,
+                  "selected": "£95 drill rated 900 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Rug in ten days lasts six years",
+                  "chosen": 0,
+                  "selected": "Rug now lasts two years"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Canopy today lasts five summers",
+                  "chosen": 1,
+                  "selected": "Canopy in a week lasts nine summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Repeat tickets £8 in five days",
+                  "chosen": 1,
+                  "selected": "Repeat tickets £14 today"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "£19 brush lasts 40 uses",
+                  "chosen": 1,
+                  "selected": "£36 brush lasts 150 uses"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "£45 drill rated 200 hours",
+                  "chosen": 1,
+                  "selected": "£95 drill rated 900 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Rug in ten days lasts six years",
+                  "chosen": 0,
+                  "selected": "Rug now lasts two years"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Canopy today lasts five summers",
+                  "chosen": 1,
+                  "selected": "Canopy in a week lasts nine summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Repeat tickets £8 in five days",
+                  "chosen": 1,
+                  "selected": "Repeat tickets £14 today"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £100 in two days",
+                  "chosen": 0,
+                  "selected": "Repeat badges £70 in six days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "£19 brush lasts 40 uses",
+                  "chosen": 1,
+                  "selected": "£36 brush lasts 150 uses"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "£45 drill rated 200 hours",
+                  "chosen": 1,
+                  "selected": "£95 drill rated 900 hours"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Rug in ten days lasts six years",
+                  "chosen": 0,
+                  "selected": "Rug now lasts two years"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Canopy today lasts five summers",
+                  "chosen": 1,
+                  "selected": "Canopy in a week lasts nine summers"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Repeat tickets £8 in five days",
+                  "chosen": 1,
+                  "selected": "Repeat tickets £14 today"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Repeat badges £100 in two days",
+                  "chosen": 0,
+                  "selected": "Repeat badges £70 in six days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "£19 brush lasts 40 uses",
+                  "chosen": 1,
+                  "selected": "£36 brush lasts 150 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£45 drill rated 200 hours",
+                  "chosen": 1,
+                  "selected": "£95 drill rated 900 hours"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Rug in ten days lasts six years",
+                  "chosen": 0,
+                  "selected": "Rug now lasts two years"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Canopy today lasts five summers",
+                  "chosen": 1,
+                  "selected": "Canopy in a week lasts nine summers"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "unresolved",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Repeat tickets £8 in five days",
+                  "chosen": 1,
+                  "selected": "Repeat tickets £14 today"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £70 in six days",
+                  "chosen": 1,
+                  "selected": "Repeat badges £100 in two days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "lessons": [
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Translation £26 next week",
+                  "chosen": 1,
+                  "selected": "Translation £42 tomorrow"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Courier £80 overnight",
+                  "chosen": 0,
+                  "selected": "Courier £35 in four days"
+                }
+              ],
+              "support": [
+                2,
+                0
+              ]
+            },
+            {
+              "change": "confirmed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "£19 brush lasts 40 uses",
+                  "chosen": 1,
+                  "selected": "£36 brush lasts 150 uses"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "£45 drill rated 200 hours",
+                  "chosen": 1,
+                  "selected": "£95 drill rated 900 hours"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "corrected",
+              "episodes": [
+                {
+                  "accepted": false,
+                  "alternative": "Rug in ten days lasts six years",
+                  "chosen": 0,
+                  "selected": "Rug now lasts two years"
+                },
+                {
+                  "accepted": true,
+                  "alternative": "Canopy today lasts five summers",
+                  "chosen": 1,
+                  "selected": "Canopy in a week lasts nine summers"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            },
+            {
+              "change": "regressed",
+              "episodes": [
+                {
+                  "accepted": true,
+                  "alternative": "Repeat tickets £8 in five days",
+                  "chosen": 1,
+                  "selected": "Repeat tickets £14 today"
+                },
+                {
+                  "accepted": false,
+                  "alternative": "Repeat badges £100 in two days",
+                  "chosen": 0,
+                  "selected": "Repeat badges £70 in six days"
+                }
+              ],
+              "support": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "opening": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "raw": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "raw_source": [
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "second": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "source": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "transfer": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  ],
+  "runtime": {
+    "version": "0.40.11"
+  }
+}

@@ -1,6 +1,9 @@
 //! ACB-9. Only observed episodes enter the reducer, never the simulator key.
 use super::*;
 
+#[cfg(test)]
+mod tests;
+
 const AXES: [[&str; 2]; 4] = [
     ["lower price", "earlier"],
     ["lower price", "longer life"],

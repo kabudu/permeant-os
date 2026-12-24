@@ -89,6 +89,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Test [identical starts with different experiences](../research/theseus/EXPERIENCE-RESULTS.md).
   Six simulated histories yielded one demonstration per model. Neither
   source qualified and neither direction identified any agent.
+- [x] Test the [experiential genome](../research/theseus/EXPERIENTIAL-RESULTS.md)
+  with fresh feedback and matched source/target representations. The
+  tally recovered simulated preferences; neither transfer qualified.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.

@@ -1,5 +1,27 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-9: experiential genome
+
+[Protocol](EXPERIENTIAL.md) · [Results](EXPERIENTIAL-RESULTS.md) · [Runner](src/experience/experiential.rs)
+
+```sh
+cargo run --locked -- score9 experiential.json
+cargo run --locked -- acb9 fresh9.json
+```
+
+Replay offline first. A new run needs the pinned models in local Ollama
+and a new file. Index 0 is Phi → Gemma and 1 is Gemma → Phi.
+Each branch records what was chosen, what was passed over and what
+the customer accepted. Can a different model use those experiences
+to make the same decisions on new purchases?
+
+Each record contains six genomes. Lessons in order: price/time,
+price/lifetime, time/lifetime and repeat price/time. Support counts
+refer to these ordered alternatives, not A/B display position. Probe
+pairs are decoded in that same canonical order. Null means missing.
+The simulator uses exactly two alternatives; do not infer a preferred
+alternative from a rejection in an open-ended task.
+
 ## ACB-8: same instructions, different experiences
 
 [Protocol](EXPERIENCE.md) · [Results](EXPERIENCE-RESULTS.md) · [Runner](src/experience.rs)
