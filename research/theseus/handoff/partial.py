@@ -61,9 +61,9 @@ def docs(snippet):
     return "\n".join(found.values())[:3000]
 
 
-def propose(model, work, name, request, path, replay):
+def propose_prompt(work, name, request):
     snippet = textwrap.dedent(span(work,name)[1])
-    prompt = f"""Fix the Python issue with the smallest possible edit in {name}.
+    return f"""Fix the Python issue with the smallest possible edit in {name}.
 Return a JSON object with edits: a list of exact unique old substrings
 copied from this function and their new replacements. No markdown.
 Existing imports only. Preserve unrelated code. Do not return unchanged text.
@@ -72,6 +72,10 @@ Local library documentation:
 {docs(snippet)}
 Function:
 {snippet}"""
+
+
+def propose(model, work, name, request, path, replay):
+    prompt = propose_prompt(work, name, request)
     if not replay:
         run = subprocess.check_output([sys.executable, "-IB", str(Path(__file__).resolve()),
             model], input=prompt.encode(), timeout=340)

@@ -68,10 +68,10 @@ def retain(work, report, name, edits, frozen=False):
     return work,report,reason
 
 
-def retry(model,work,name,issue,report,previous,path,replay):
+def retry_prompt(work,name,issue,report,previous):
     snippet = textwrap.dedent(span(work,name)[1])
     errors = {k:v for k,v in report.items() if v and k.startswith(name+":")}
-    prompt = f"""Fix the failing Python function. Preserve its API and unrelated code.
+    return f"""Fix the failing Python function. Preserve its API and unrelated code.
 Issue: {issue}
 Failed development checks: {json.dumps(errors)}
 Previous attempt and outcome: {json.dumps(previous)[:600]}
@@ -81,6 +81,10 @@ Current function:
 {snippet}
 Return edits as exact old substrings and new replacements, not a full file.
 Copy old literally including quotes. Only change code responsible for failure."""
+
+
+def retry(model,work,name,issue,report,previous,path,replay):
+    prompt = retry_prompt(work,name,issue,report,previous)
     if not replay:
         raw = subprocess.check_output([sys.executable,"-IB",str(HERE/"partial.py"),model],
                                       input=prompt.encode(),timeout=340)
