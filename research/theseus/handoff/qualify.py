@@ -9,7 +9,7 @@ import textwrap
 from drill import HERE, SDK, MODELS, ask, encode, require, save, sha, test
 
 REV = "32f3e8ecf65426fc3306969496342d504bfa13f3"
-PINS = {"qwen": REV, "gemma": MODELS["gemma"][1]}
+PINS = {"qwen": REV, **{key: MODELS[key][1] for key in ("gemma", "phi")}}
 BASE = SDK.with_name("memory_graph.py").read_text()
 FIRST = """Add one standalone Python function to the SDK. Choose a descriptive
 function name. Arguments (token_ids, chat_state) where token_ids is a list
@@ -44,7 +44,7 @@ def qwen():
 
 
 def infer(model, prompt):
-    if model=="gemma":
+    if model in MODELS:
         return ask(model,prompt,{"code":{"type":"string"}})["reply"]["code"]
     return subprocess.check_output([sys.executable,"-B",__file__,"--qwen"],
                                    input=prompt,text=True,timeout=240)
@@ -111,26 +111,29 @@ def task_id():
     return sha(encode([FIRST,LAST,RULE,BASE,(HERE/"qualify_checks.py").read_text()]))
 
 
-def main(root,replay):
-    if not replay:
+def main(root,replay,extend=False):
+    if not replay and not extend:
         root.mkdir()
     records = {}
     seeds = {}
     for model,pin in PINS.items():
-        decoder = solve(root/(model+"-decoder"),model,None,replay)
+        reuse = replay or (extend and model!="phi")
+        decoder = solve(root/(model+"-decoder"),model,None,reuse)
         if decoder:
             seed = encode(dict(base=sha(BASE.encode()),decoder=decoder,issue=LAST))
             path = root/(model+".seed")
-            if not replay:
+            if not reuse:
                 with path.open("xb") as f:
                     f.write(seed)
             require(path.read_bytes()==seed,"checkpoint changed")
             seeds[model] = path
-        done = decoder and solve(root/(model+"-native"),model,decoder,replay)
+        done = decoder and solve(root/(model+"-native"),model,decoder,reuse)
         records[model] = dict(model=pin,task=task_id(),qualified=bool(done))
     print("qualified", [m for m,r in records.items() if eligible(r,m)],flush=True)
-    successes = 0
+    attempts = successes = 0
     for source,path in seeds.items():
+        if not eligible(records[source],source):
+            continue
         for target,record in records.items():
             if source==target or not eligible(record,target):
                 continue
@@ -139,14 +142,15 @@ def main(root,replay):
             decoder = data["decoder"]
             require(passed(grade(decoder)),"source failed replay")
             print(source,"to",target,path.stat().st_size,"bytes",flush=True)
+            attempts += 1
             result = solve(root/(source+"-to-"+target),target,decoder,replay)
             successes += bool(result)
-    print("completed",successes,"/ 2")
-    return successes==2
+    print("completed",successes,"of",attempts,"attempted" if attempts else "— no eligible pair")
+    return attempts>=2 and successes==attempts
 
 
 if __name__=="__main__":
     if sys.argv[1]=="--qwen":
         qwen()
     else:
-        sys.exit(not main(Path(sys.argv[1]),"--replay" in sys.argv))
+        sys.exit(not main(Path(sys.argv[1]),"--replay" in sys.argv,"--extend" in sys.argv))

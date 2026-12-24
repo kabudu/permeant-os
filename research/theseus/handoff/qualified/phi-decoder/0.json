@@ -1,0 +1,5 @@
+{
+  "model": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "prompt": "f536fd2d35dc3f3d797daac03607a4d108e2fab2a68f312173a9cd9582ef8c24",
+  "code": "def organize_tokens(token_ids, chat_state):\n    roles = chat_state['roles']\n    boundaries = chat_state['turn_boundaries']\n\n    if len(roles) + 1 != len(boundaries):\n        raise ValueError('Number of boundaries must be one more than number of roles')\n\n    for boundary in boundaries:\n        if not isinstance(boundary, int):\n            raise ValueError('Turn boundaries must be integers')\n\n    for i, token_id in enumerate(token_ids):\n        if not isinstance(token_id, int) or not (0 <= token_id <= 0xFFFFFFFF):\n            raise ValueError('Token IDs must be unsigned 32-bit integers')\n\n    organized = []\n    for i, role in enumerate(roles):\n        start = boundaries[i]\n        end = boundaries[i + 1]\n        tokens = token_ids[start:end]\n        organized.append((role, tokens))\n\n    return organized"
+}
