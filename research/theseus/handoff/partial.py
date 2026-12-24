@@ -10,6 +10,9 @@ import subprocess
 import sys
 import textwrap
 
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from auto import ISSUES, checks
 from drill import SDK, encode, require, save, sha
 from extract import failures, replace, span

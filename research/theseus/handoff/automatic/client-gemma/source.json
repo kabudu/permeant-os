@@ -1,0 +1,10 @@
+{
+  "model": "gemma",
+  "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+  "prompt_hash": "f22e808cff7b3b6c86e587b5cfbee3de56533341d3a2d865870b9292b065d961",
+  "reply": {
+    "code": "def send_frame(sock: socket.socket, msg: dict):\n    for value in msg.values():\n        if isinstance(value, (int, float)) and not (float(value).is_finite()):\n            raise ValueError(\"Non-finite JSON numbers are not allowed\")\n    serialized = json.dumps(msg).encode(\"utf-8\")\n    length = len(serialized)\n    sock.sendall(struct.pack(\">I\", length))\n    sock.sendall(serialized)"
+  },
+  "seconds": 22.108,
+  "unloaded": true
+}

@@ -1,0 +1,10 @@
+{
+  "model": "gemma",
+  "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+  "prompt_hash": "05900b8575ce1a9d2a8f795fdd3fb21710b10ef08a93372730a96ad5c6a7d9c2",
+  "reply": {
+    "code": "def to_usxf_chat_state(self) -> dict:\n    \"\"\"\n    Generates standard chat_state section for USXF v1.1 metadata.\n    \"\"\"\n    return {\n        \"template_name\": self.template_name,\n        \"template_hash\": self.get_template_hash(),\n        \"turn_boundaries\": list(self.turn_boundaries),\n        \"roles\": list(self.roles)\n    }"
+  },
+  "seconds": 21.324,
+  "unloaded": true
+}

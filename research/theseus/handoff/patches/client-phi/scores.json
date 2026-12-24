@@ -1,0 +1,144 @@
+{
+  "source": {
+    "nan": [
+      "send_frame",
+      "AssertionError"
+    ],
+    "inf": [
+      "send_frame",
+      "AssertionError"
+    ],
+    "-inf": [
+      "send_frame",
+      "AssertionError"
+    ],
+    "valid": [
+      "send_frame",
+      "pass"
+    ],
+    "1": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "2": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "3": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "4096": [
+      "recv_frame",
+      "pass"
+    ],
+    "short0": [
+      "recv_frame",
+      "pass"
+    ],
+    "short2": [
+      "recv_frame",
+      "pass"
+    ],
+    "short5": [
+      "recv_frame",
+      "pass"
+    ]
+  },
+  "restored": {
+    "nan": [
+      "send_frame",
+      "AssertionError"
+    ],
+    "inf": [
+      "send_frame",
+      "AssertionError"
+    ],
+    "-inf": [
+      "send_frame",
+      "AssertionError"
+    ],
+    "valid": [
+      "send_frame",
+      "pass"
+    ],
+    "1": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "2": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "3": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "4096": [
+      "recv_frame",
+      "pass"
+    ],
+    "short0": [
+      "recv_frame",
+      "pass"
+    ],
+    "short2": [
+      "recv_frame",
+      "pass"
+    ],
+    "short5": [
+      "recv_frame",
+      "pass"
+    ]
+  },
+  "size": 380,
+  "errors": {
+    "recv_frame": "ValueError"
+  },
+  "final": {
+    "nan": [
+      "send_frame",
+      "pass"
+    ],
+    "inf": [
+      "send_frame",
+      "pass"
+    ],
+    "-inf": [
+      "send_frame",
+      "pass"
+    ],
+    "valid": [
+      "send_frame",
+      "pass"
+    ],
+    "1": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "2": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "3": [
+      "recv_frame",
+      "ConnectionError"
+    ],
+    "4096": [
+      "recv_frame",
+      "pass"
+    ],
+    "short0": [
+      "recv_frame",
+      "pass"
+    ],
+    "short2": [
+      "recv_frame",
+      "pass"
+    ],
+    "short5": [
+      "recv_frame",
+      "pass"
+    ]
+  }
+}

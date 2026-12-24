@@ -1,0 +1,1 @@
+{"base":"2fd7ba3170748d77fbd5d2ebe7b29f98796ce6c7e77a1cbe24161b5d582d68be","changes":[],"open":{"recv_frame":"Decode frames even when any TCP read is short, including the length prefix. Preserve ConnectionError on premature EOF and leave subsequent frames unread.","send_frame":"Reject non-finite JSON numbers with ValueError before writing anything. Preserve valid wire bytes."}}

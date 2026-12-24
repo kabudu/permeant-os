@@ -1,0 +1,15 @@
+{
+  "model": "phi",
+  "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "prompt_hash": "1b4b29c9fe18e8358913f23a406b423f208bb07367eb105bc2b62631bc8787fe",
+  "reply": {
+    "edits": [
+      {
+        "new": "json.loads(data.decode('utf-8'))",
+        "old": "json.loads(data.decode('utf-8'))"
+      }
+    ]
+  },
+  "seconds": 7.511,
+  "unloaded": true
+}

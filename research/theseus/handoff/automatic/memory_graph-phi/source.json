@@ -1,0 +1,10 @@
+{
+  "model": "phi",
+  "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "prompt_hash": "05900b8575ce1a9d2a8f795fdd3fb21710b10ef08a93372730a96ad5c6a7d9c2",
+  "reply": {
+    "code": "def to_usxf_chat_state(self) -> dict:\n    \"\"\"\n    Generates standard chat_state section for USXF v1.1 metadata.\n    \"\"\"\n    return {\n        \"template_name\": self.template_name,\n        \"template_hash\": self.get_template_hash(),\n        \"turn_boundaries\": self.turn_boundaries,\n        \"roles\": self.roles\n    }"
+  },
+  "seconds": 7.776,
+  "unloaded": true
+}

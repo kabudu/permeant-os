@@ -1,0 +1,15 @@
+{
+  "model": "gemma",
+  "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+  "prompt_hash": "16c5f70a3c0e855e5d8befe6195b3ab96ee11cd0bab436f948ce31ec70c16b4e",
+  "reply": {
+    "edits": [
+      {
+        "new": "serialized = json.dumps(msg, allow_nan=False).encode(\"utf-8\")",
+        "old": "serialized = json.dumps(msg).encode(\"utf-8\")"
+      }
+    ]
+  },
+  "seconds": 18.354,
+  "unloaded": true
+}

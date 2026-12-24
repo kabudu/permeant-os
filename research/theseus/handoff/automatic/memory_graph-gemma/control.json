@@ -1,0 +1,10 @@
+{
+  "model": "phi",
+  "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "prompt_hash": "62ba42e9c7b1817853c772948e479a70cfc04d0ce5d6a320a467ea306f97fd81",
+  "reply": {
+    "code": "def serialize_metadata_header(self, model_arch: str, config_hash: str) -> dict:\n    \"\"\"\n    Assembles a full USXF v1.1 metadata dictionary envelope.\n    \"\"\"\n    total_tokens = len(self.token_ids)\n    block_size = 256\n    num_blocks = (total_tokens + block_size - 1) // block_size\n\n    # Calculate content-addressable block hashes\n    block_hashes = []\n    for i in range(num_blocks):\n        block_tokens = self.token_ids[i * block_size : (i + 1) * block_size]\n        hasher = hashlib.sha256()\n        for token in block_tokens:\n            hasher.update(int(token).to_bytes(4, byteorder=\"big\"))\n        block_hashes.append(f\"sha256:{hasher.hexdigest()}\")\n\n    return {\n        \"usxf_version\": USXF_VERSION,\n        \"model_architecture\": model_arch,\n        \"model_identity\": {\n            \"config_hash\": f\"sha256:{config_hash}\",\n            \"weights_revision\": f\"hf:meta-llama/{model_arch}@main\"\n        },\n        \"attention_type\": \"gqa\",\n        \"model_cache_spec\": {\n            \"n_layers\": 32,\n            \"n_q_heads\": 32,\n            \"n_kv_heads\": 8,\n            \"head_dim\": 128,\n            \"hidden_size\": 4096,\n            \"max_position_embeddings\": 131072,\n            \"rope_theta\": 500000.0,\n            \"sliding_window\": None\n        },\n        \"chat_state\": self.to_usxf_chat_state(),\n        \"token_ids\": self.token_ids,\n        \"seq_len\": total_tokens,\n        \"batch_size\": 1,\n        \"dtype\": \"bfloat16\",\n        \"block_size\": block_size,\n        \"block_hashes\": block_hashes,\n        \"created_at\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime()),\n        \"extractor_id\": \"permeant-os-python-sdk-v0.1.0\",\n        \"checksum\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\n        \"signature\": \"\"\n    }"
+  },
+  "seconds": 23.35,
+  "unloaded": true
+}

@@ -1,0 +1,209 @@
+{
+  "initial": {
+    "to_usxf_chat_state-False-0": [
+      "to_usxf_chat_state",
+      "AssertionError"
+    ],
+    "to_usxf_chat_state-False-3": [
+      "to_usxf_chat_state",
+      "AssertionError"
+    ],
+    "to_usxf_chat_state-False-257": [
+      "to_usxf_chat_state",
+      "AssertionError"
+    ],
+    "to_usxf_chat_state-True-0": [
+      "to_usxf_chat_state",
+      "AssertionError"
+    ],
+    "to_usxf_chat_state-True-3": [
+      "to_usxf_chat_state",
+      "AssertionError"
+    ],
+    "to_usxf_chat_state-True-257": [
+      "to_usxf_chat_state",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-False-0": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-False-3": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-False-257": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-True-0": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-True-3": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-True-257": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ]
+  },
+  "partial": {
+    "to_usxf_chat_state-False-0": [
+      "to_usxf_chat_state",
+      "pass"
+    ],
+    "to_usxf_chat_state-False-3": [
+      "to_usxf_chat_state",
+      "pass"
+    ],
+    "to_usxf_chat_state-False-257": [
+      "to_usxf_chat_state",
+      "pass"
+    ],
+    "to_usxf_chat_state-True-0": [
+      "to_usxf_chat_state",
+      "pass"
+    ],
+    "to_usxf_chat_state-True-3": [
+      "to_usxf_chat_state",
+      "pass"
+    ],
+    "to_usxf_chat_state-True-257": [
+      "to_usxf_chat_state",
+      "pass"
+    ],
+    "serialize_metadata_header-False-0": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-False-3": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-False-257": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-True-0": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-True-3": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ],
+    "serialize_metadata_header-True-257": [
+      "serialize_metadata_header",
+      "AssertionError"
+    ]
+  },
+  "bytes": 636,
+  "control": {
+    "report": {
+      "to_usxf_chat_state-False-0": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-False-3": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-False-257": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-True-0": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-True-3": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-True-257": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "serialize_metadata_header-False-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ]
+    },
+    "complete": false
+  },
+  "resume": {
+    "report": {
+      "to_usxf_chat_state-False-0": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-False-3": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-False-257": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-True-0": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-True-3": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "to_usxf_chat_state-True-257": [
+        "to_usxf_chat_state",
+        "pass"
+      ],
+      "serialize_metadata_header-False-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ]
+    },
+    "complete": false
+  }
+}
