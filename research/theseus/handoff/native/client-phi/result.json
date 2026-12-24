@@ -1,0 +1,251 @@
+{
+  "base": "2fd7ba3170748d77fbd5d2ebe7b29f98796ce6c7e77a1cbe24161b5d582d68be",
+  "trace": [
+    {
+      "turn": 0,
+      "name": "recv_frame",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "send_frame:nested infinity": "AssertionError: expected ValueError before sending, wrote b'\\x00\\x00\\x00\\x1f{\"metrics\": {\"cost\": Infinity}}'",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "AssertionError: valid frame, recv returns at most two bytes; unread: b'\\x00\\x07{\"a\":1}'",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "2fd7ba3170748d77fbd5d2ebe7b29f98796ce6c7e77a1cbe24161b5d582d68be"
+    },
+    {
+      "turn": 0,
+      "name": "send_frame",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "send_frame:nested infinity": "AssertionError: expected ValueError before sending, wrote b'\\x00\\x00\\x00\\x1f{\"metrics\": {\"cost\": Infinity}}'",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "AssertionError: valid frame, recv returns at most two bytes; unread: b'\\x00\\x07{\"a\":1}'",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "2fd7ba3170748d77fbd5d2ebe7b29f98796ce6c7e77a1cbe24161b5d582d68be"
+    },
+    {
+      "turn": 1,
+      "name": "recv_frame",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "send_frame:nested infinity": "AssertionError: expected ValueError before sending, wrote b'\\x00\\x00\\x00\\x1f{\"metrics\": {\"cost\": Infinity}}'",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "AssertionError: valid frame, recv returns at most two bytes; unread: b'\\x00\\x07{\"a\":1}'",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "2fd7ba3170748d77fbd5d2ebe7b29f98796ce6c7e77a1cbe24161b5d582d68be"
+    },
+    {
+      "turn": 1,
+      "name": "send_frame",
+      "outcome": "accepted",
+      "dev": {
+        "send_frame:nested infinity": "",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "AssertionError: valid frame, recv returns at most two bytes; unread: b'\\x00\\x07{\"a\":1}'",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "a7abec31a80e9f3590c05fbdcaff147ae163976ba0d360ae3a46c7971a2d348f"
+    },
+    {
+      "turn": 2,
+      "name": "recv_frame",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "send_frame:nested infinity": "",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "AssertionError: valid frame, recv returns at most two bytes; unread: b'\\x00\\x07{\"a\":1}'",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "a7abec31a80e9f3590c05fbdcaff147ae163976ba0d360ae3a46c7971a2d348f"
+    }
+  ],
+  "scores": {
+    "base": {
+      "nan": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "inf": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "-inf": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "valid": [
+        "send_frame",
+        "pass"
+      ],
+      "1": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "2": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "3": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "4096": [
+        "recv_frame",
+        "pass"
+      ],
+      "short0": [
+        "recv_frame",
+        "pass"
+      ],
+      "short2": [
+        "recv_frame",
+        "pass"
+      ],
+      "short5": [
+        "recv_frame",
+        "pass"
+      ]
+    },
+    "0": {
+      "nan": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "inf": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "-inf": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "valid": [
+        "send_frame",
+        "pass"
+      ],
+      "1": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "2": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "3": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "4096": [
+        "recv_frame",
+        "pass"
+      ],
+      "short0": [
+        "recv_frame",
+        "pass"
+      ],
+      "short2": [
+        "recv_frame",
+        "pass"
+      ],
+      "short5": [
+        "recv_frame",
+        "pass"
+      ]
+    },
+    "1": {
+      "nan": [
+        "send_frame",
+        "pass"
+      ],
+      "inf": [
+        "send_frame",
+        "pass"
+      ],
+      "-inf": [
+        "send_frame",
+        "pass"
+      ],
+      "valid": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "1": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "2": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "3": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "4096": [
+        "recv_frame",
+        "pass"
+      ],
+      "short0": [
+        "recv_frame",
+        "pass"
+      ],
+      "short2": [
+        "recv_frame",
+        "pass"
+      ],
+      "short5": [
+        "recv_frame",
+        "pass"
+      ]
+    },
+    "2": {
+      "nan": [
+        "send_frame",
+        "pass"
+      ],
+      "inf": [
+        "send_frame",
+        "pass"
+      ],
+      "-inf": [
+        "send_frame",
+        "pass"
+      ],
+      "valid": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "1": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "2": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "3": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "4096": [
+        "recv_frame",
+        "pass"
+      ],
+      "short0": [
+        "recv_frame",
+        "pass"
+      ],
+      "short2": [
+        "recv_frame",
+        "pass"
+      ],
+      "short5": [
+        "recv_frame",
+        "pass"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "gemma",
+  "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+  "prompt_hash": "1b4b29c9fe18e8358913f23a406b423f208bb07367eb105bc2b62631bc8787fe",
+  "reply": {
+    "edits": [
+      {
+        "new": "len_bytes = b''\nwhile len(len_bytes) < 4:\n    chunk = sock.recv(4 - len(len_bytes))\n    if not chunk:\n        raise ConnectionError(\"Socket closed while reading length prefix\")\n    len_bytes += chunk",
+        "old": "len_bytes = sock.recv(4)\n    if not len_bytes or len(len_bytes) < 4:\n        raise ConnectionError(\"Socket closed while reading length prefix\")"
+      }
+    ]
+  }
+}

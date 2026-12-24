@@ -1,0 +1,17 @@
+{
+  "model": "phi",
+  "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "prompt_hash": "af39fba7272e3f2900cf0c6cfc378325b2e59ede168faf465f6988c2b901c67d",
+  "reply": {
+    "edits": [
+      {
+        "new": "roles",
+        "old": "roles"
+      },
+      {
+        "new": "turn_boundaries",
+        "old": "turn_boundaries"
+      }
+    ]
+  }
+}

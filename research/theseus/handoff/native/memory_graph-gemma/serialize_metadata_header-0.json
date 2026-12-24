@@ -1,0 +1,13 @@
+{
+  "model": "gemma",
+  "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+  "prompt_hash": "d652f62fd6b7fa33687c022fb4bfbce8729af089de0bea6ee2f1d94a46e2fe02",
+  "reply": {
+    "edits": [
+      {
+        "new": "self.token_ids.copy()",
+        "old": "self.token_ids"
+      }
+    ]
+  }
+}

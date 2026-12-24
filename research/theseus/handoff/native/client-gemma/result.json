@@ -1,0 +1,123 @@
+{
+  "base": "2fd7ba3170748d77fbd5d2ebe7b29f98796ce6c7e77a1cbe24161b5d582d68be",
+  "trace": [
+    {
+      "turn": 0,
+      "name": "recv_frame",
+      "outcome": "accepted",
+      "dev": {
+        "send_frame:nested infinity": "AssertionError: expected ValueError before sending, wrote b'\\x00\\x00\\x00\\x1f{\"metrics\": {\"cost\": Infinity}}'",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "04969b6ee3d9b04bb4e87965587919f657aa990962babbb06e8f8fc8bd71e9d4"
+    },
+    {
+      "turn": 0,
+      "name": "send_frame",
+      "outcome": "accepted",
+      "dev": {
+        "send_frame:nested infinity": "",
+        "send_frame:normal send": "",
+        "recv_frame:fragmented header": "",
+        "recv_frame:early EOF": ""
+      },
+      "digest": "3e22dc6369ab2698cab583c6b526c8a41e295970ff2dbcdbe47c836d6db49e88"
+    }
+  ],
+  "scores": {
+    "base": {
+      "nan": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "inf": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "-inf": [
+        "send_frame",
+        "AssertionError"
+      ],
+      "valid": [
+        "send_frame",
+        "pass"
+      ],
+      "1": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "2": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "3": [
+        "recv_frame",
+        "ConnectionError"
+      ],
+      "4096": [
+        "recv_frame",
+        "pass"
+      ],
+      "short0": [
+        "recv_frame",
+        "pass"
+      ],
+      "short2": [
+        "recv_frame",
+        "pass"
+      ],
+      "short5": [
+        "recv_frame",
+        "pass"
+      ]
+    },
+    "0": {
+      "nan": [
+        "send_frame",
+        "pass"
+      ],
+      "inf": [
+        "send_frame",
+        "pass"
+      ],
+      "-inf": [
+        "send_frame",
+        "pass"
+      ],
+      "valid": [
+        "send_frame",
+        "pass"
+      ],
+      "1": [
+        "recv_frame",
+        "pass"
+      ],
+      "2": [
+        "recv_frame",
+        "pass"
+      ],
+      "3": [
+        "recv_frame",
+        "pass"
+      ],
+      "4096": [
+        "recv_frame",
+        "pass"
+      ],
+      "short0": [
+        "recv_frame",
+        "pass"
+      ],
+      "short2": [
+        "recv_frame",
+        "pass"
+      ],
+      "short5": [
+        "recv_frame",
+        "pass"
+      ]
+    }
+  }
+}

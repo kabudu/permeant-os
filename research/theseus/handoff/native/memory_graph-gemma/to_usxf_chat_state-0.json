@@ -1,0 +1,17 @@
+{
+  "model": "gemma",
+  "pin": "057303bbea82e8ea86a90ef271b3063f8b865d5831754e2ac3a55449966ff814",
+  "prompt_hash": "d636bc89a3cc1e13c4fc4941d1c38c68f0d36c82dd5f0819357ccdcad79d11a1",
+  "reply": {
+    "edits": [
+      {
+        "new": "        \"turn_boundaries\": list(self.turn_boundaries),",
+        "old": "        \"turn_boundaries\": self.turn_boundaries,"
+      },
+      {
+        "new": "        \"roles\": list(self.roles)",
+        "old": "        \"roles\": self.roles"
+      }
+    ]
+  }
+}

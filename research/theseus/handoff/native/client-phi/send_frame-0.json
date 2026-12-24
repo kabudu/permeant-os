@@ -1,0 +1,13 @@
+{
+  "model": "phi",
+  "pin": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+  "prompt_hash": "16c5f70a3c0e855e5d8befe6195b3ab96ee11cd0bab436f948ce31ec70c16b4e",
+  "reply": {
+    "edits": [
+      {
+        "new": "json.dumps(msg).encode('utf-8')",
+        "old": "str(msg).encode('utf-8')"
+      }
+    ]
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "base": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65",
+  "trace": [
+    {
+      "turn": 0,
+      "name": "serialize_metadata_header",
+      "outcome": "No strict improvement",
+      "dev": {
+        "to_usxf_chat_state:roles": "AssertionError: roles changed from ['tool'] to ['tool', 'user']; aliases graph: True",
+        "to_usxf_chat_state:turn_boundaries": "AssertionError: turn_boundaries changed from [0, 2] to [0, 2, 3]; aliases graph: True",
+        "serialize_metadata_header:token_ids": "AssertionError: token_ids changed from [8, 9] to [8, 9, 10]; aliases graph: True"
+      },
+      "digest": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65"
+    },
+    {
+      "turn": 0,
+      "name": "to_usxf_chat_state",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "to_usxf_chat_state:roles": "AssertionError: roles changed from ['tool'] to ['tool', 'user']; aliases graph: True",
+        "to_usxf_chat_state:turn_boundaries": "AssertionError: turn_boundaries changed from [0, 2] to [0, 2, 3]; aliases graph: True",
+        "serialize_metadata_header:token_ids": "AssertionError: token_ids changed from [8, 9] to [8, 9, 10]; aliases graph: True"
+      },
+      "digest": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65"
+    },
+    {
+      "turn": 1,
+      "name": "serialize_metadata_header",
+      "outcome": "No strict improvement",
+      "dev": {
+        "to_usxf_chat_state:roles": "AssertionError: roles changed from ['tool'] to ['tool', 'user']; aliases graph: True",
+        "to_usxf_chat_state:turn_boundaries": "AssertionError: turn_boundaries changed from [0, 2] to [0, 2, 3]; aliases graph: True",
+        "serialize_metadata_header:token_ids": "AssertionError: token_ids changed from [8, 9] to [8, 9, 10]; aliases graph: True"
+      },
+      "digest": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65"
+    },
+    {
+      "turn": 1,
+      "name": "to_usxf_chat_state",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "to_usxf_chat_state:roles": "AssertionError: roles changed from ['tool'] to ['tool', 'user']; aliases graph: True",
+        "to_usxf_chat_state:turn_boundaries": "AssertionError: turn_boundaries changed from [0, 2] to [0, 2, 3]; aliases graph: True",
+        "serialize_metadata_header:token_ids": "AssertionError: token_ids changed from [8, 9] to [8, 9, 10]; aliases graph: True"
+      },
+      "digest": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65"
+    },
+    {
+      "turn": 2,
+      "name": "serialize_metadata_header",
+      "outcome": "No strict improvement",
+      "dev": {
+        "to_usxf_chat_state:roles": "AssertionError: roles changed from ['tool'] to ['tool', 'user']; aliases graph: True",
+        "to_usxf_chat_state:turn_boundaries": "AssertionError: turn_boundaries changed from [0, 2] to [0, 2, 3]; aliases graph: True",
+        "serialize_metadata_header:token_ids": "AssertionError: token_ids changed from [8, 9] to [8, 9, 10]; aliases graph: True"
+      },
+      "digest": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65"
+    },
+    {
+      "turn": 2,
+      "name": "to_usxf_chat_state",
+      "outcome": "No matching unique, valid changed code",
+      "dev": {
+        "to_usxf_chat_state:roles": "AssertionError: roles changed from ['tool'] to ['tool', 'user']; aliases graph: True",
+        "to_usxf_chat_state:turn_boundaries": "AssertionError: turn_boundaries changed from [0, 2] to [0, 2, 3]; aliases graph: True",
+        "serialize_metadata_header:token_ids": "AssertionError: token_ids changed from [8, 9] to [8, 9, 10]; aliases graph: True"
+      },
+      "digest": "63b38e462d0d6831a57e8c276bced8395b4e0d3bf922aa176d32111da2277d65"
+    }
+  ],
+  "scores": {
+    "base": {
+      "to_usxf_chat_state-False-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ]
+    },
+    "0": {
+      "to_usxf_chat_state-False-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ]
+    },
+    "1": {
+      "to_usxf_chat_state-False-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ]
+    },
+    "2": {
+      "to_usxf_chat_state-False-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-False-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-0": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-3": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "to_usxf_chat_state-True-257": [
+        "to_usxf_chat_state",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-False-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-0": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-3": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ],
+      "serialize_metadata_header-True-257": [
+        "serialize_metadata_header",
+        "AssertionError"
+      ]
+    }
+  }
+}
