@@ -1,5 +1,11 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## [Observatory](OBSERVATORY.md)
+
+Capture coded decisions, corrections, delayed outcomes and preferences
+from consenting workloads on your own machine. Off by default. See the
+[setup and event contract](OBSERVATORY.md) for the CLI and Python hook.
+
 ## ACB-12: deterministic routing and reviewer histories
 
 [Protocol](ADAPTIVE.md) · [Results](ADAPTIVE-RESULTS.md) · [Runner](src/experience/portable/factual/adaptive.rs)

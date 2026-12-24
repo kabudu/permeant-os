@@ -17,3 +17,16 @@ rand = "0.8"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
+
+[features]
+observatory = ["dep:rusqlite", "dep:hmac", "dep:rustix"]
+
+[target.'cfg(unix)'.dependencies]
+rusqlite = { version = "0.40", features = ["bundled"], optional = true }
+hmac = { version = "0.12", optional = true }
+rustix = { version = "1", features = ["process"], optional = true }
+
+[[bin]]
+name = "theseus-observatory"
+path = "src/observatory/main.rs"
+required-features = ["observatory"]

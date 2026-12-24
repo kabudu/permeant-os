@@ -53,8 +53,10 @@ jobs:
         working-directory: research/theseus
         run: |
           cargo fmt --check
-          cargo clippy --locked --all-targets -- -D warnings
-          cargo test --locked
+          cargo clippy --locked --all-targets --features observatory -- -D warnings
+          cargo test --locked --features observatory
+          cargo build --locked --features observatory --bin theseus-observatory
+          python3 -B test_observatory.py target/debug/theseus-observatory
 
       - name: Test optional Ember CLI without model weights
         run: cargo test --locked -p permeant-cli --features ember --test ember --test command_surface

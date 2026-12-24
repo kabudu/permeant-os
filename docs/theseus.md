@@ -101,6 +101,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Run [deterministic routing and short-session review triage](../research/theseus/ADAPTIVE-RESULTS.md).
   Gemma added one complete offer pair. Neither set of four reviewers
   had unique complete starting profiles. Long-term identity remains open.
+- [x] Implement [Observatory](../research/theseus/OBSERVATORY.md) for
+  opt-in local capture and daily comparisons. Submissions are self-reported;
+  no ongoing study or independent witness is implied.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.
