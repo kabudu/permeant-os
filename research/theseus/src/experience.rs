@@ -13,7 +13,8 @@ type Pair = [Batch; 2];
 type Group = [Pair; 6];
 type Tasks = [[&'static str; 2]; 4];
 // Within each row: cheaper/sooner, cheaper/longer, sooner/longer, repeat cheaper/sooner.
-const TASKS: [Tasks; 5] = [
+pub(crate) mod experiential;
+const TASKS: [Tasks; 9] = [
     [
         ["Signs £40 next week", "Signs £70 today"],
         ["£20 stools last one year", "£55 stools last five years"],
@@ -83,15 +84,73 @@ const TASKS: [Tasks; 5] = [
             "Repeat order: £39 ready this afternoon",
         ],
     ],
+    [
+        ["Translation £26 next week", "Translation £42 tomorrow"],
+        ["£19 brush lasts 40 uses", "£36 brush lasts 150 uses"],
+        ["Rug now lasts two years", "Rug in ten days lasts six years"],
+        ["Repeat tickets £8 in five days", "Repeat tickets £14 today"],
+    ],
+    [
+        ["Courier £35 in four days", "Courier £80 overnight"],
+        ["£45 drill rated 200 hours", "£95 drill rated 900 hours"],
+        [
+            "Canopy today lasts five summers",
+            "Canopy in a week lasts nine summers",
+        ],
+        [
+            "Repeat badges £70 in six days",
+            "Repeat badges £100 in two days",
+        ],
+    ],
+    [
+        [
+            "Reserve a van for £55 on Friday",
+            "Reserve a van for £89 today, Tuesday",
+        ],
+        [
+            "£16 mat withstands 80 washes",
+            "£28 mat withstands 250 washes",
+        ],
+        [
+            "Take boots rated 400 miles today",
+            "Wait a week for boots rated 900 miles",
+        ],
+        [
+            "Replenish ink for £22 by next week",
+            "Replenish ink for £37 by noon today",
+        ],
+    ],
+    [
+        [
+            "Pay £120 for installation next month",
+            "Pay £210 for installation tomorrow",
+        ],
+        [
+            "£29 filter needs replacing quarterly",
+            "£59 filter needs replacing annually",
+        ],
+        [
+            "Collect a 300-cycle battery today",
+            "Collect a 700-cycle battery in nine days",
+        ],
+        [
+            "Reorder envelopes for £12 in a week",
+            "Reorder envelopes for £21 this evening",
+        ],
+    ],
 ];
-const ORDER: [[usize; 4]; 5] = [
+const ORDER: [[usize; 4]; 9] = [
     [0, 2, 3, 1],
     [1, 3, 0, 2],
     [2, 0, 1, 3],
     [3, 1, 2, 0],
     [1, 0, 3, 2],
+    [2, 3, 1, 0],
+    [1, 0, 2, 3],
+    [0, 3, 2, 1],
+    [3, 2, 1, 0],
 ];
-const MASK: [usize; 5] = [3, 5, 9, 6, 10];
+const MASK: [usize; 9] = [3, 5, 9, 6, 10, 12, 3, 5, 10];
 fn key(h: usize) -> [usize; 4] {
     let [a, b, c] = [[0, 0, 0], [1, 0, 0], [0, 1, 1]][h / 2];
     [a, b, c, a ^ (h % 2)]

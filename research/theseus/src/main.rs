@@ -171,6 +171,8 @@ fn main() -> Result<()> {
         Some("score7")=>return learned::run(true,Phase::Fingerprint),
         Some("acb8")=>return learned::run(false,Phase::Experience),
         Some("score8")=>return learned::run(true,Phase::Experience),
+        Some("acb9")=>return learned::run(false,Phase::Experiential),
+        Some("score9")=>return learned::run(true,Phase::Experiential),
         Some("acb3")=>return behaviour::run(),
         Some("blind3")=>return behaviour_score::run(true),
         Some("score3")=>return behaviour_score::run(false),
