@@ -2,6 +2,9 @@
 use super::*;
 mod review;
 
+#[cfg(test)]
+mod tests;
+
 const CLEAN: [&str; 16] = [
     "£20 in 7 days",
     "£42 in 2 days",

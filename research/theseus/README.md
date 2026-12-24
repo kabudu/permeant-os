@@ -1,5 +1,27 @@
 # Project Theseus | Agent Continuity Benchmark
 
+## ACB-12: deterministic routing and reviewer histories
+
+[Protocol](ADAPTIVE.md) · [Results](ADAPTIVE-RESULTS.md) · [Runner](src/experience/portable/factual/adaptive.rs)
+
+```sh
+cargo run --locked -- score12 adaptive.json
+cargo run --locked -- acb12 fresh12.json
+```
+
+Replay offline first. A fresh run needs both pinned local Ollama models
+and an unused output path. Index 0 is Phi, 1 Gemma. Each uses the
+opposite model's archived kernel for purchases. The first eight inputs
+are plain, the next eight have one applicable quote and the last four
+lack a definite answer. Missing selections are null.
+
+Separately, four reviewers per model prioritise real changed lines from
+[three pinned commits](review-sites.json). See records[m].review[w].queues
+for the line numbers and check names, relative to each recorded revision.
+The fifth reply pair is the reset control, unused in enrolment. Call
+completion timestamps are in Unix milliseconds; they are observations,
+not reproduced by offline scoring.
+
 ## ACB-11: one offer at a time
 
 [Protocol](FACTUAL.md) · [Results](FACTUAL-RESULTS.md) · [Runner](src/experience/portable/factual.rs)

@@ -1,6 +1,39 @@
 //! Short-horizon, stateful routing on pinned repository changes.
 use super::*;
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sibling_ties_and_missing_evidence_are_not_identity() {
+        let mut e: Window =
+            std::array::from_fn(|i| std::array::from_fn(|j| Some(usize::from(i == j))));
+        assert_eq!(score(&e, &e, [None; 4])["hits"], 4);
+        let swapped = std::array::from_fn(|i| e[i ^ 1]);
+        assert_eq!(score(&e, &swapped, [None; 4])["swapped"], 4);
+        assert_eq!(score(&e, &swapped, [None; 4])["pass"], false);
+        assert_eq!(identify(&e, [Some(0); 4]), None);
+        e[0][0] = None;
+        assert_eq!(identify(&e, e[0]), None);
+        e[1] = e[2];
+        assert_eq!(identify(&e, e[1]), None);
+    }
+
+    #[test]
+    fn review_routes_only_stable_selections() -> Result<()> {
+        let changes: [Change; 3] = serde_json::from_str(SITE_DATA)?;
+        let choices = consistent([
+            [Some(0), Some(1), None, Some(0)],
+            [Some(0), Some(0), Some(0), None],
+        ]);
+        let q = queue(&changes[0], choices);
+        assert_eq!(q.len(), 1);
+        assert_eq!(q[0]["lines"][0], 106);
+        Ok(())
+    }
+}
+
 const SITE_DATA: &str = include_str!("../../../../../review-sites.json");
 const CHECKS: [&str; 8] = [
     "function contracts",

@@ -98,6 +98,9 @@ Genome alone to a write. No secret-bearing fixtures or plaintext logs.
 - [x] Test [independent extraction and Rust comparison](../research/theseus/FACTUAL-RESULTS.md).
   Gemma and the rule recovered all facts; Phi did not. No stable
   opposing discretionary choices qualified for the separate identity test.
+- [x] Run [deterministic routing and short-session review triage](../research/theseus/ADAPTIVE-RESULTS.md).
+  Gemma added one complete offer pair. Neither set of four reviewers
+  had unique complete starting profiles. Long-term identity remains open.
 - [ ] Capture independently witnessed choices from ongoing work; test
   preference reversals and delayed feedback on independently authored
   tasks. Curated contrasts do not satisfy this requirement.
