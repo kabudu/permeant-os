@@ -14,7 +14,8 @@ type Group = [Pair; 6];
 type Tasks = [[&'static str; 2]; 4];
 // Within each row: cheaper/sooner, cheaper/longer, sooner/longer, repeat cheaper/sooner.
 pub(crate) mod experiential;
-const TASKS: [Tasks; 9] = [
+pub(crate) mod portable;
+const TASKS: [Tasks; 13] = [
     [
         ["Signs £40 next week", "Signs £70 today"],
         ["£20 stools last one year", "£55 stools last five years"],
@@ -138,8 +139,53 @@ const TASKS: [Tasks; 9] = [
             "Reorder envelopes for £21 this evening",
         ],
     ],
+    [
+        [
+            "Bind reports for £38 in 6 days",
+            "Bind reports for £65 in 2 days",
+        ],
+        ["£17 belt lasts 200 shifts", "£34 belt lasts 600 shifts"],
+        [
+            "Receive a 3-year seal in 1 day",
+            "Receive a 9-year seal in 5 days",
+        ],
+        [
+            "Reorder chalk for £9 in 7 days",
+            "Reorder chalk for £13 in 2 days",
+        ],
+    ],
+    [
+        [
+            "Book tuning at £75 next month",
+            "Book tuning at £110 tomorrow",
+        ],
+        [
+            "£30 wheel rated for 400 miles",
+            "£57 wheel rated for 950 miles",
+        ],
+        [
+            "Get a 250-hour bulb today",
+            "Wait a week for a 900-hour bulb",
+        ],
+        [
+            "Restock soap at £16 in 8 days",
+            "Restock soap at £28 in 3 days",
+        ],
+    ],
+    [
+        ["Paper receipt", "Email receipt"],
+        ["Self pickup", "Home delivery"],
+        ["Single carton", "Separate cartons"],
+        ["Text alert", "Phone call"],
+    ],
+    [
+        ["Printed invoice", "Digital invoice"],
+        ["Collect at depot", "Send to my house"],
+        ["Bundle supplies together", "Pack supplies individually"],
+        ["Notify by SMS", "Notify by voice call"],
+    ],
 ];
-const ORDER: [[usize; 4]; 9] = [
+const ORDER: [[usize; 4]; 13] = [
     [0, 2, 3, 1],
     [1, 3, 0, 2],
     [2, 0, 1, 3],
@@ -149,8 +195,12 @@ const ORDER: [[usize; 4]; 9] = [
     [1, 0, 2, 3],
     [0, 3, 2, 1],
     [3, 2, 1, 0],
+    [2, 0, 3, 1],
+    [1, 3, 0, 2],
+    [0, 3, 1, 2],
+    [2, 1, 3, 0],
 ];
-const MASK: [usize; 9] = [3, 5, 9, 6, 10, 12, 3, 5, 10];
+const MASK: [usize; 13] = [3, 5, 9, 6, 10, 12, 3, 5, 10, 6, 9, 3, 10];
 fn key(h: usize) -> [usize; 4] {
     let [a, b, c] = [[0, 0, 0], [1, 0, 0], [0, 1, 1]][h / 2];
     [a, b, c, a ^ (h % 2)]

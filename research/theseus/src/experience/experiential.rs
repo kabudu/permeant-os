@@ -4,7 +4,7 @@ use super::*;
 #[cfg(test)]
 mod tests;
 
-const AXES: [[&str; 2]; 4] = [
+pub(super) const AXES: [[&str; 2]; 4] = [
     ["lower price", "earlier"],
     ["lower price", "longer life"],
     ["earlier", "longer life"],
