@@ -357,6 +357,7 @@ pub(super) enum Phase {
     Experience,
     Experiential,
     Portable,
+    Factual,
 }
 
 pub(super) fn replay_phase(trace: &Value, mode: Phase) -> Result<Value> {
@@ -385,6 +386,7 @@ fn phase(mode: Phase, call: impl FnMut(Value) -> Result<Value>) -> Result<Value>
         Phase::Experience => super::experience::experiment(call),
         Phase::Experiential => super::experience::experiential::experiment(call),
         Phase::Portable => super::experience::portable::experiment(call),
+        Phase::Factual => super::experience::portable::factual::experiment(call),
     }
 }
 pub(super) fn run(offline: bool, mode: Phase) -> Result<()> {

@@ -1,5 +1,6 @@
 //! ACB-10: carry evidence, not the language model.
 use super::*;
+pub(crate) mod factual;
 
 #[cfg(test)]
 mod tests;
