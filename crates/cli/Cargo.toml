@@ -12,7 +12,10 @@ readme.workspace = true
 ember = ["dep:permeant-ember", "dep:tempfile", "tokio/process", "tokio/signal", "tokio/sync",
          "dep:base64", "dep:reqwest", "dep:rusqlite", "dep:libc", "dep:rustls",
          "dep:tokio-postgres", "dep:tokio-postgres-rustls", "dep:openraft",
-         "dep:tokio-rustls", "dep:hyper", "dep:hyper-util", "dep:http-body-util"]
+         "dep:tokio-rustls", "dep:hyper", "dep:hyper-util", "dep:http-body-util", "dep:rustix"]
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs"], optional = true }
 
 [dependencies]
 openraft = { version = "0.9.26", features = ["serde"], optional = true }

@@ -44,6 +44,9 @@ checkpoint. The seed contains neither the model nor a copy of the machine.
 [Set up automatic recovery](docs/seed-recover.md) ·
 [Read the full proposal](docs/agent-seeds.md)
 
+For coding tasks, the Unix CLI built from this branch can also
+[save selected Git files and restore them in a new checkout](docs/workspace.md).
+
 ## What has been tested?
 
 - **Live migration:** Qwen2.5 moved from Apple MLX to AWS vLLM and back.

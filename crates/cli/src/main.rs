@@ -7,6 +7,8 @@ mod seed_plan;
 mod seed_recover;
 #[cfg(all(feature = "ember", unix))]
 mod voter;
+#[cfg(all(feature = "ember", unix))]
+mod workspace;
 
 use anyhow::{bail, Context, Result};
 use chrono::Utc;
@@ -69,6 +71,10 @@ impl TransferCodec {
 
 #[derive(Subcommand, Debug)]
 enum Commands {
+    /// Checkpoint and restore selected files from a Git working tree
+    #[cfg(all(feature = "ember", unix))]
+    #[command(subcommand)]
+    Workspace(workspace::Action),
     /// Show built-in capabilities offline, without reading credentials
     Doctor {
         /// Print a single JSON object for scripts
@@ -399,6 +405,7 @@ fn command() -> clap::Command {
             "Check or replay without taking ownership",
             &["seed-verify", "seed-plan", "ember-resume"][..],
         ),
+        ("Engineering tasks", &["workspace"][..]),
         ("Migration", &["daemon", "sim-migrate", "inspect"][..]),
         ("Testing", &["drills"][..]),
     ] {
@@ -435,6 +442,8 @@ fn main() -> Result<()> {
 #[tokio::main]
 async fn execute(command: Commands) -> Result<()> {
     match command {
+        #[cfg(all(feature = "ember", unix))]
+        Commands::Workspace(action) => tokio::task::spawn_blocking(move || action.run()).await??,
         Commands::Doctor { json } => {
             let ember = cfg!(feature = "ember");
             let service = cfg!(all(feature = "ember", unix));
