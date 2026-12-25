@@ -1,0 +1,11 @@
+[Unit]
+Description=PermeantOS workspace job %i
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.config/permeant
+UMask=0077
+NoNewPrivileges=yes
+ExecStart=%h/.local/bin/permeant-cli seed-recover --workspace --watch --config %i.json
+KillMode=control-group
+Restart=no

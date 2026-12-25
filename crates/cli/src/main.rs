@@ -113,7 +113,7 @@ enum Commands {
     #[cfg(feature = "ember")]
     #[command(
         display_order = 1,
-        after_help = "Standby:      permeant-cli seed-recover --config recovery.json --watch > receipt.json\nCheck first:  permeant-cli seed-recover --config recovery.json --check < pair.json\nRecover:      permeant-cli seed-recover --config recovery.json < pair.json > receipt.json\n\nRequires three native voters and local Ember (MLX only for runtime handoff). Writes one token result to the quorum.\nWorkflow jobs can queue a durable archive write. See docs/seed-recover.md for setup."
+        after_help = "Standby:      permeant-cli seed-recover --config recovery.json --watch > receipt.json\nCheck first:  permeant-cli seed-recover --config recovery.json --check < pair.json\nRecover:      permeant-cli seed-recover --config recovery.json < pair.json > receipt.json\n\nToken recovery requires three native voters and local Ember (MLX only for runtime handoff). Writes one token result to the quorum.\nWorkflow jobs can queue a durable archive write. See docs/seed-recover.md for setup.\n\nUnix workspace supervision: --workspace --watch --config job.json (local Git task, no voters). See docs/workspace.md."
     )]
     SeedRecover {
         /// Trusted operator settings; never take configuration from the seed
@@ -125,6 +125,10 @@ enum Commands {
         /// Recover after publication stops; service mode watches successive jobs
         #[arg(long, conflicts_with = "check")]
         watch: bool,
+        /// Supervise one local Git task instead of a quorum-backed token job
+        #[cfg(unix)]
+        #[arg(long, requires = "watch")]
+        workspace: bool,
     },
     /// Test losing the source and its first replacement
     #[cfg(all(feature = "ember", unix))]
@@ -503,7 +507,15 @@ async fn execute(command: Commands) -> Result<()> {
             config,
             check,
             watch,
-        } => seed_recover::run(config, check, watch).await?,
+            #[cfg(unix)]
+            workspace,
+        } => {
+            #[cfg(unix)]
+            if workspace {
+                return workspace::service::run(config).await;
+            }
+            seed_recover::run(config, check, watch).await?;
+        }
         #[cfg(all(feature = "ember", unix))]
         Commands::EmberFailoverDrill(bundle) => {
             tokio::task::spawn_blocking(move || bundle.run(None)).await??;

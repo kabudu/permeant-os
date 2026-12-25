@@ -1,0 +1,91 @@
+{
+  "source": "neon",
+  "target": "codex",
+  "events": [
+    {
+      "agent": "neon",
+      "event": "started",
+      "pid": 12658,
+      "at_ms": 208
+    },
+    {
+      "base": "b7d4cc699aae4b4f995c1030c23813b9238e24b9",
+      "bytes": 8926,
+      "event": "checkpoint",
+      "at_ms": 74585
+    },
+    {
+      "event": "source_lost",
+      "at_ms": 74684
+    },
+    {
+      "event": "restored",
+      "restore_ms": 84,
+      "at_ms": 74769
+    },
+    {
+      "agent": "codex",
+      "event": "started",
+      "pid": 19365,
+      "at_ms": 74769
+    },
+    {
+      "elapsed_ms": 18873,
+      "event": "replacement_finished",
+      "at_ms": 93558
+    }
+  ],
+  "cut_ms": 74585,
+  "original_sha256": "bfdebf3c5bf091fbcf642d8ddf3a2d2d80456f5b40b2b4d22d40f921a238a62f",
+  "decoder": "def decode_chat_turns(token_ids, chat_state):\n    \"\"\"\n    Validates and decodes token_ids and USXF chat_state into a list of\n    (role, turn_tokens) tuples without mutating inputs.\n    \"\"\"\n    if not isinstance(token_ids, list):\n        raise ValueError(\"token_ids must be a list\")\n    if not isinstance(chat_state, dict):\n        raise ValueError(\"chat_state must be a dict\")\n    if \"roles\" not in chat_state or \"turn_boundaries\" not in chat_state:\n        raise ValueError(\"chat_state must contain 'roles' and 'turn_boundaries'\")\n\n    roles = chat_state[\"roles\"]\n    turn_boundaries = chat_state[\"turn_boundaries\"]\n\n    if not isinstance(roles, list):\n        raise ValueError(\"chat_state['roles'] must be a list\")\n    if not isinstance(turn_boundaries, list):\n        raise ValueError(\"chat_state['turn_boundaries'] must be a list\")\n\n    for token in token_ids:\n        if isinstance(token, bool) or not isinstance(token, int) or token < 0 or token > 0xFFFFFFFF:\n            raise ValueError(\"Each token must be an unsigned 32-bit integer\")\n\n    valid_roles = {\"system\", \"user\", \"assistant\", \"tool\"}\n    for role in roles:\n        if not isinstance(role, str) or role not in valid_roles:\n            raise ValueError(f\"Invalid role: {role!r}\")\n\n    if len(turn_boundaries) != len(roles) + 1:\n        raise ValueError(\"turn_boundaries must have length len(roles) + 1\")\n\n    for boundary in turn_boundaries:\n        if isinstance(boundary, bool) or not isinstance(boundary, int):\n            raise ValueError(\"Each turn boundary must be an integer\")\n\n    if turn_boundaries[0] != 0 or turn_boundaries[-1] != len(token_ids):\n        raise ValueError(\"turn_boundaries must start at 0 and end at len(token_ids)\")\n\n    for i in range(len(turn_boundaries) - 1):\n        if turn_boundaries[i] > turn_boundaries[i + 1]:\n            raise ValueError(\"turn_boundaries must be nondecreasing\")\n\n    turns = []\n    for i, role in enumerate(roles):\n        start = turn_boundaries[i]\n        end = turn_boundaries[i + 1]\n        turns.append((role, list(token_ids[start:end])))\n\n    return turns\n",
+  "solution": "def restore_graph(header):\n    if not isinstance(header, dict):\n        raise ValueError(\"header must be a dict\")\n\n    token_ids = header.get(\"token_ids\")\n    chat_state = header.get(\"chat_state\")\n    turns = decode_chat_turns(token_ids, chat_state)\n\n    block_size = header.get(\"block_size\")\n    if type(block_size) is not int or block_size != 256:\n        raise ValueError(\"block_size must be 256\")\n    seq_len = header.get(\"seq_len\")\n    if type(seq_len) is not int or seq_len != len(token_ids):\n        raise ValueError(\"seq_len must match the token count\")\n\n    template_name = chat_state.get(\"template_name\")\n    if not isinstance(template_name, str):\n        raise ValueError(\"template_name must be a string\")\n    graph = AgentMemoryGraph(template_name)\n    if chat_state.get(\"template_hash\") != graph.get_template_hash():\n        raise ValueError(\"template_hash does not match template_name\")\n\n    block_hashes = header.get(\"block_hashes\")\n    block_count = (seq_len + block_size - 1) // block_size\n    if not isinstance(block_hashes, list) or len(block_hashes) != block_count:\n        raise ValueError(\"Expected one hash per token block\")\n    for index, expected in enumerate(block_hashes):\n        start = index * block_size\n        hasher = hashlib.sha256()\n        for token in token_ids[start:start + block_size]:\n            hasher.update(int(token).to_bytes(4, byteorder=\"big\"))\n        if expected != f\"sha256:{hasher.hexdigest()}\":\n            raise ValueError(f\"Hash mismatch for token block {index}\")\n\n    for role, turn_tokens in turns:\n        graph.attach_agent_memory(turn_tokens, role)\n    return graph\n",
+  "scores": {
+    "decoder": {
+      "empty": "pass",
+      "pair": "pass",
+      "empty_turn": "pass",
+      "multiblock": "pass",
+      "exact_block": "pass",
+      "offset": "pass",
+      "count": "pass",
+      "decreasing": "pass",
+      "tail": "pass",
+      "boolean": "pass",
+      "role": "pass",
+      "negative": "pass",
+      "bool_token": "pass",
+      "overflow": "pass"
+    },
+    "full": {
+      "empty": "pass",
+      "pair": "pass",
+      "empty_turn": "pass",
+      "multiblock": "pass",
+      "exact_block": "pass",
+      "offset": "pass",
+      "count": "pass",
+      "decreasing": "pass",
+      "tail": "pass",
+      "boolean": "pass",
+      "role": "pass",
+      "negative": "pass",
+      "bool_token": "pass",
+      "overflow": "pass",
+      "block_size": "pass",
+      "seq_len": "pass",
+      "template_hash": "pass",
+      "block_hashes": "pass",
+      "token_ids": "pass",
+      "extra_hash": "pass",
+      "last_block": "pass",
+      "dependency": "pass"
+    },
+    "controls": {
+      "live_sdk_header": "pass",
+      "decoder_tokens": "pass",
+      "decoder_boundaries": "pass",
+      "decoder_required": "pass"
+    }
+  },
+  "accepted_ms": 20338
+}

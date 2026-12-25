@@ -1,0 +1,91 @@
+{
+  "source": "codex",
+  "target": "neon",
+  "events": [
+    {
+      "agent": "codex",
+      "event": "started",
+      "pid": 12657,
+      "at_ms": 205
+    },
+    {
+      "base": "b7d4cc699aae4b4f995c1030c23813b9238e24b9",
+      "bytes": 7974,
+      "event": "checkpoint",
+      "at_ms": 15810
+    },
+    {
+      "event": "source_lost",
+      "at_ms": 15917
+    },
+    {
+      "event": "restored",
+      "restore_ms": 43,
+      "at_ms": 15961
+    },
+    {
+      "agent": "neon",
+      "event": "started",
+      "pid": 14383,
+      "at_ms": 15961
+    },
+    {
+      "elapsed_ms": 94269,
+      "event": "replacement_finished",
+      "at_ms": 110187
+    }
+  ],
+  "cut_ms": 15810,
+  "original_sha256": "05c935654a4de984c82580f2da09da36913346b629c608293734503612014349",
+  "decoder": "def decode_chat_turns(token_ids, chat_state):\n    if not isinstance(token_ids, list) or not isinstance(chat_state, dict):\n        raise ValueError(\"Expected a token list and a chat state dictionary\")\n    roles = chat_state.get(\"roles\")\n    boundaries = chat_state.get(\"turn_boundaries\")\n    if not isinstance(roles, list) or not isinstance(boundaries, list):\n        raise ValueError(\"Roles and turn boundaries must be lists\")\n    if len(boundaries) != len(roles) + 1:\n        raise ValueError(\"Expected one more boundary than roles\")\n    if any(type(offset) is not int for offset in boundaries):\n        raise ValueError(\"Turn boundaries must be integers\")\n    if boundaries[0] != 0 or boundaries[-1] != len(token_ids):\n        raise ValueError(\"Turn boundaries must span the token list\")\n    if any(type(token) is not int or not 0 <= token < 2**32 for token in token_ids):\n        raise ValueError(\"Token IDs must be unsigned 32-bit integers\")\n\n    turns = []\n    for index, role in enumerate(roles):\n        if not isinstance(role, str) or role not in (\"system\", \"user\", \"assistant\", \"tool\"):\n            raise ValueError(\"Invalid turn role\")\n        start, end = boundaries[index], boundaries[index + 1]\n        if start > end:\n            raise ValueError(\"Turn boundaries must be nondecreasing\")\n        turns.append((role, token_ids[start:end]))\n    return turns\n",
+  "solution": "def restore_graph(header):\n    if not isinstance(header, dict):\n        raise ValueError(\"Header must be a dictionary\")\n    if \"token_ids\" not in header or \"chat_state\" not in header:\n        raise ValueError(\"Header must contain token_ids and chat_state\")\n\n    token_ids = header[\"token_ids\"]\n    chat_state = header[\"chat_state\"]\n    turns = decode_chat_turns(token_ids, chat_state)\n\n    block_size = header.get(\"block_size\")\n    if type(block_size) is not int or block_size != 256:\n        raise ValueError(\"block_size must be 256\")\n\n    seq_len = header.get(\"seq_len\")\n    if type(seq_len) is not int or seq_len != len(token_ids):\n        raise ValueError(\"seq_len must match token_ids length\")\n\n    template_name = chat_state.get(\"template_name\")\n    template_hash = chat_state.get(\"template_hash\")\n    if not isinstance(template_name, str) or not isinstance(template_hash, str):\n        raise ValueError(\"chat_state must include string template_name and template_hash\")\n\n    graph = AgentMemoryGraph(template_name=template_name)\n    if template_hash != graph.get_template_hash():\n        raise ValueError(\"chat_state template_hash does not match template_name\")\n\n    block_hashes = header.get(\"block_hashes\")\n    if not isinstance(block_hashes, list) or any(not isinstance(h, str) for h in block_hashes):\n        raise ValueError(\"block_hashes must be a list of hash strings\")\n\n    expected_block_hashes = []\n    for start in range(0, len(token_ids), 256):\n        hasher = hashlib.sha256()\n        for token in token_ids[start : start + 256]:\n            hasher.update(token.to_bytes(4, byteorder=\"big\"))\n        expected_block_hashes.append(f\"sha256:{hasher.hexdigest()}\")\n\n    if block_hashes != expected_block_hashes:\n        raise ValueError(\"block_hashes do not match token_ids\")\n\n    for role, turn_tokens in turns:\n        graph.attach_agent_memory(list(turn_tokens), role)\n\n    return graph\n",
+  "scores": {
+    "decoder": {
+      "empty": "pass",
+      "pair": "pass",
+      "empty_turn": "pass",
+      "multiblock": "pass",
+      "exact_block": "pass",
+      "offset": "pass",
+      "count": "pass",
+      "decreasing": "pass",
+      "tail": "pass",
+      "boolean": "pass",
+      "role": "pass",
+      "negative": "pass",
+      "bool_token": "pass",
+      "overflow": "pass"
+    },
+    "full": {
+      "empty": "pass",
+      "pair": "pass",
+      "empty_turn": "pass",
+      "multiblock": "pass",
+      "exact_block": "pass",
+      "offset": "pass",
+      "count": "pass",
+      "decreasing": "pass",
+      "tail": "pass",
+      "boolean": "pass",
+      "role": "pass",
+      "negative": "pass",
+      "bool_token": "pass",
+      "overflow": "pass",
+      "block_size": "pass",
+      "seq_len": "pass",
+      "template_hash": "pass",
+      "block_hashes": "pass",
+      "token_ids": "pass",
+      "extra_hash": "pass",
+      "last_block": "pass",
+      "dependency": "pass"
+    },
+    "controls": {
+      "live_sdk_header": "pass",
+      "decoder_tokens": "pass",
+      "decoder_boundaries": "pass",
+      "decoder_required": "pass"
+    }
+  },
+  "accepted_ms": 95258
+}

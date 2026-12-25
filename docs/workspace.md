@@ -3,7 +3,63 @@
 The Unix CLI built from this branch with `--features ember` can watch
 a list of files and restore the task in a **new checkout**. Git supplies
 the unchanged base. You choose the files; PermeantOS does not search for
-secrets, infer the scope or send the work to an agent.
+secrets or infer the scope. Only the opt-in service below launches agents.
+
+## Automatically finish an interrupted coding job
+
+Use this for trusted, local, file-only work. Install and authenticate both
+Codex and Antigravity Neon first. The service starts the source itself;
+it does not attach to an existing chat. Prepare two independent Git clones
+at the same HEAD and an existing private output directory. Generate a fresh
+key with `permeant-cli workspace keygen /private/keys/parser`. Save this
+example as `parser.json` (mode 0600), adjusting the absolute program paths:
+
+```json
+{
+  "repo": "/work/project",
+  "standby": "/standby/project",
+  "output": "/private/recovered",
+  "key": "/private/keys/parser",
+  "state": "/private/checkpoints/parser",
+  "source": "codex",
+  "replacement": "neon",
+  "codex": "/usr/local/bin/codex",
+  "neon": "/usr/local/bin/agy",
+  "files": ["src/parser.rs", "tests/parser.rs"],
+  "task": "Fix the parser's handling of empty fields and add regression tests. Edit only the two selected files. Do not commit."
+}
+```
+
+Run `permeant-cli seed-recover --workspace --watch --config parser.json`.
+Swap the agent names to reverse the direction. Paths resolve from the
+working directory. On Linux, optionally install the
+[systemd user template](../deploy/systemd/user/permeant-workspace@.service)
+in `~/.config/systemd/user/`, put the job in `~/.config/permeant/` and
+the binary in `~/.local/bin/`, then run `systemctl --user daemon-reload`
+and `systemctl --user start permeant-workspace@parser`. Check the service
+account's CLI access and sandbox support first.
+
+The service samples every 100 ms. After two matching samples of changed
+work, it emits a JSON checkpoint event. On abnormal source exit it checks
+that the process group is gone and the authenticated packet matches its
+last publication, restores from the standby, then starts the replacement
+once. Read the `restored` event for the checkout location. A clean exit,
+cancellation, or failure before any changed checkpoint never promotes.
+The state directory must be new or empty; a claimed job cannot be restarted.
+An agent exiting successfully is not an acceptance test. Review the diff
+and run the project's checks.
+
+Both agents receive the original brief (up to 16 KiB) and selected UTF-8
+contents (96 KiB combined prompt limit) via **process arguments visible
+locally and sent to the configured providers**. Use trusted code, settings
+and tools with minimal privileges. This covers process loss on one host,
+not hangs, supervisor loss, detached writers or host failure. It does not
+use the token service's voters or fence external actions. Do not use for
+jobs that deploy, send messages or perform other external effects.
+
+## Manual recovery
+
+The following commands do not launch agents.
 
 ## Start a watcher
 

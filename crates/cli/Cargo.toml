@@ -15,7 +15,7 @@ ember = ["dep:permeant-ember", "dep:tempfile", "tokio/process", "tokio/signal", 
          "dep:tokio-rustls", "dep:hyper", "dep:hyper-util", "dep:http-body-util", "dep:rustix"]
 
 [target.'cfg(unix)'.dependencies]
-rustix = { version = "1", features = ["fs"], optional = true }
+rustix = { version = "1", features = ["fs", "process"], optional = true }
 
 [dependencies]
 openraft = { version = "0.9.26", features = ["serde"], optional = true }

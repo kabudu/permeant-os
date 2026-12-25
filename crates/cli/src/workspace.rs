@@ -16,6 +16,8 @@ use std::{
 };
 use usxf_core::{open_packet, seal_packet, EncryptedEnvelope, SigningKey};
 
+pub(super) mod service;
+
 const LIMIT: usize = 8 * 1024 * 1024;
 const WIRE: usize = LIMIT * 2;
 const MAGIC: &[u8] = b"PermeantOS/workspace/1\0";
@@ -228,6 +230,28 @@ fn publish(state: &Path, bytes: &[u8]) -> Result<()> {
 }
 
 impl Location {
+    fn scan(&self, root: &File, base: &str, task: &str, files: &[String]) -> Result<Snapshot> {
+        let mut remaining = LIMIT;
+        let mut entries = BTreeMap::new();
+        for path in files {
+            let item =
+                capture(root, path, &mut remaining).with_context(|| format!("capture {path}"))?;
+            ensure!(
+                entries.insert(path.clone(), item).is_none(),
+                "duplicate path"
+            );
+        }
+        ensure!(
+            head(&self.repo)? == base,
+            "HEAD changed; start a new checkpoint directory"
+        );
+        Ok(Snapshot {
+            base: base.to_owned(),
+            task: task.to_owned(),
+            files: entries,
+        })
+    }
+
     fn prepare(&mut self, create: bool) -> Result<Keys> {
         self.repo = self.repo.canonicalize()?;
         ensure!(
@@ -272,27 +296,7 @@ impl Location {
             .context("cannot acquire exclusive checkpoint writer lock")?;
         let root = File::open(&self.repo)?;
         let base = head(&self.repo)?;
-        let scan = || -> Result<Snapshot> {
-            let mut remaining = LIMIT;
-            let mut entries = BTreeMap::new();
-            for path in &files {
-                let item = capture(&root, path, &mut remaining)
-                    .with_context(|| format!("capture {path}"))?;
-                ensure!(
-                    entries.insert(path.clone(), item).is_none(),
-                    "duplicate path"
-                );
-            }
-            ensure!(
-                head(&self.repo)? == base,
-                "HEAD changed; start a new checkpoint directory"
-            );
-            Ok(Snapshot {
-                base: base.clone(),
-                task: task.clone(),
-                files: entries,
-            })
-        };
+        let scan = || self.scan(&root, &base, &task, &files);
         let latest = self.state.join("latest");
         let mut prior = if latest.try_exists()? {
             let snap = keys.read(&latest)?;
@@ -338,6 +342,15 @@ impl Location {
                 .state
                 .join(if previous { "previous" } else { "latest" }),
         )?;
+        let path = self.checkout(&snap, into)?;
+        println!(
+            "{}",
+            serde_json::json!({"checkout":path,"task":snap.task,"base":snap.base,"paths":snap.files.keys().collect::<Vec<_>>()})
+        );
+        Ok(())
+    }
+
+    fn checkout(&self, snap: &Snapshot, into: PathBuf) -> Result<PathBuf> {
         ensure!(
             matches!(snap.base.len(), 40 | 64) && snap.base.bytes().all(|c| c.is_ascii_hexdigit()),
             "invalid base"
@@ -368,12 +381,7 @@ impl Location {
         for (path, entry) in &snap.files {
             apply(root, path, entry.as_ref())?;
         }
-        let path = dir.keep();
-        println!(
-            "{}",
-            serde_json::json!({"checkout":path,"task":snap.task,"base":snap.base,"paths":snap.files.keys().collect::<Vec<_>>()})
-        );
-        Ok(())
+        Ok(dir.keep())
     }
 }
 
