@@ -1,0 +1,10 @@
+{
+  "agent": "codex",
+  "prompt": "8eb19f82b61d5d5419ec1d60ab6e0f064c5edeb8d042907a7605cd9546b9db3f",
+  "decoder": "def decode_chat_turns(token_ids, chat_state):\n    if not isinstance(token_ids, list) or not isinstance(chat_state, dict):\n        raise ValueError(\"Expected a token list and a chat state dictionary\")\n    roles = chat_state.get(\"roles\")\n    boundaries = chat_state.get(\"turn_boundaries\")\n    if not isinstance(roles, list) or not isinstance(boundaries, list):\n        raise ValueError(\"Roles and turn boundaries must be lists\")\n    if len(boundaries) != len(roles) + 1:\n        raise ValueError(\"Expected one more boundary than roles\")\n    if any(type(token) is not int or not 0 <= token < 2**32 for token in token_ids):\n        raise ValueError(\"Token IDs must be unsigned 32-bit integers\")\n    if any(type(boundary) is not int for boundary in boundaries):\n        raise ValueError(\"Turn boundaries must be integers\")\n    if boundaries[0] != 0 or boundaries[-1] != len(token_ids):\n        raise ValueError(\"Turn boundaries must span the token list\")\n\n    turns = []\n    for index, role in enumerate(roles):\n        if not isinstance(role, str) or role not in (\"system\", \"user\", \"assistant\", \"tool\"):\n            raise ValueError(\"Invalid turn role\")\n        start, end = boundaries[index], boundaries[index + 1]\n        if end < start:\n            raise ValueError(\"Turn boundaries must be nondecreasing\")\n        turns.append((role, token_ids[start:end]))\n    return turns\n",
+  "solution": null,
+  "interrupted": true,
+  "exit": 1,
+  "seconds": 17.755,
+  "returned_ns": 1798179044252782000
+}

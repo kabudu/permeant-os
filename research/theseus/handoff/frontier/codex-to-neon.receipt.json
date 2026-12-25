@@ -1,0 +1,9 @@
+{
+  "bytes": 2126,
+  "sealed_bytes": 9311,
+  "digest": "sha256:7405653d6ace065ab6d2a591ddc9107d3905944aaed0434ec240b2f9ca73ba1d",
+  "restored_sha256": "30377a414375be16c126f58d85300ee64d9c01328e651acaf48c120a12a7cee4",
+  "tamper_rejected": true,
+  "stale_epoch_rejected": true,
+  "verify_seconds": 0.417
+}

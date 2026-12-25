@@ -1,0 +1,48 @@
+{
+  "decoder": {
+    "empty": "pass",
+    "pair": "pass",
+    "empty_turn": "pass",
+    "multiblock": "pass",
+    "exact_block": "pass",
+    "offset": "pass",
+    "count": "pass",
+    "decreasing": "pass",
+    "tail": "pass",
+    "boolean": "pass",
+    "role": "pass",
+    "negative": "pass",
+    "bool_token": "pass",
+    "overflow": "pass"
+  },
+  "full": {
+    "empty": "pass",
+    "pair": "pass",
+    "empty_turn": "pass",
+    "multiblock": "pass",
+    "exact_block": "pass",
+    "offset": "pass",
+    "count": "pass",
+    "decreasing": "pass",
+    "tail": "pass",
+    "boolean": "pass",
+    "role": "pass",
+    "negative": "pass",
+    "bool_token": "pass",
+    "overflow": "pass",
+    "block_size": "pass",
+    "seq_len": "pass",
+    "template_hash": "pass",
+    "block_hashes": "pass",
+    "token_ids": "pass",
+    "extra_hash": "pass",
+    "last_block": "pass",
+    "dependency": "pass"
+  },
+  "controls": {
+    "live_sdk_header": "pass",
+    "decoder_tokens": "pass",
+    "decoder_boundaries": "pass",
+    "decoder_required": "pass"
+  }
+}
